@@ -18,7 +18,7 @@ Byte-equivalence is promised **within** a profile; cross-profile equivalence is 
 
 | Profile label | Architecture | Runner platform | Image manifest digest | Equivalence | Status |
 |---|---|---|---|---|---|
-| `linux-amd64-v1` | amd64 | actions-runner rootless Podman (workstation-a, lab-host-1–lab-host-3) | `<pinned at build, S4>` | byte-equivalent | proposed |
+| `linux-amd64-v1` | amd64 | actions-runner rootless Podman (workstation-a, lab-host-1–lab-host-3) | `sha256:5e73b5bd…7f2548` | byte-equivalent | proposed |
 | `linux-arm64-v1` | arm64 | TBD — owner decision Q5 | `<pinned at build, S4>` | byte-equivalent | pending owner decision |
 
 ## Owner decision (Q5)
