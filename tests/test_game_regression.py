@@ -301,8 +301,8 @@ def test_comment_describing_a_pattern_is_not_a_hit():
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
-        text = ('# Wiring looks like btn.connect("pressed", callable) — described here.\n'
-                '// and the same in a C-style comment: x.connect("pressed")\n')
+        text = ('# Wiring looks like btn.connect("pressed", callable) — described here.\n'  # guardrails-allow ORPHAN_SIGNAL: fixture text describing the pattern
+                '// and the same in a C-style comment: x.connect("pressed")\n')  # guardrails-allow ORPHAN_SIGNAL: fixture text describing the pattern
         assert _scan_text(tmp, "g.gd", text) == []
 
 

@@ -297,7 +297,7 @@ def _is_comment_line(line):
     it is either documentation or code that was deliberately disabled — and
     this scanner's own docstrings describe the patterns it looks for, which
     otherwise makes it report itself (measured 2026-10-26: the only hit in
-    DevGate's own tree was `scene_inventory.py` explaining `.connect("pressed")`
+    DevGate's own tree was `scene_inventory.py` explaining `.connect("pressed")` (guardrails-allow ORPHAN_SIGNAL: self-documentation, this docstring must name the pattern)
     in a comment).
     """
     stripped = line.lstrip()
