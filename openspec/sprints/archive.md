@@ -588,3 +588,7 @@ Historical checklist: 0 unchecked, 0 partial.
 Hold for reference. If the detached-range requirement changes, collect the historic receipt and route current qualification through its published capability plan. Production authority issuance and adoption remain owner decisions.
 
 Published plan: [data-corruption](capabilities/data-corruption.md).
+
+### 2026-12-01-qualify-secret-history-dispositions
+
+The [proposal](../changes/archive/2026-12-01-qualify-secret-history-dispositions/proposal.md), [completed tasks](../changes/archive/2026-12-01-qualify-secret-history-dispositions/tasks.md) and [independent scan results](../changes/archive/2026-12-01-qualify-secret-history-dispositions/evidence.md) document the 42 historical fixture matches. Route changes to the [published capability plan](capabilities/secret-history-dispositions.md).

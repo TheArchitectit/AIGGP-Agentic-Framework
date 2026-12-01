@@ -44,7 +44,7 @@ from fleet_manager.reconcile import (  # noqa: E402
 )
 
 # This suite keeps its own floor; see the note in test_model_v1.py.
-EXPECTED_TEST_COUNT = 29
+EXPECTED_TEST_COUNT = 30
 
 CASES_PATH = Path(__file__).resolve().parent / "fixtures" / "reconcile" / "cases.json"
 REPO_ROOT = PKG_ROOT.parent
@@ -314,6 +314,16 @@ class TestRunningWorkIsNeverDisturbed(unittest.TestCase):
         self.assertEqual(1, blocked[0].count)
         self.assertNotIn(ChangeKind.COMPLETE_DRAIN, {c.kind for c in result.changes})
 
+    def test_a_silent_draining_host_is_not_completed_without_a_report(self) -> None:
+        result = reconcile(_drain_state("ucs03"), ())
+        self.assertEqual((), result.candidates)
+        self.assertEqual((), result.changes)
+        self.assertEqual((), result.deferred)
+        blocked = [d for d in result.drifts if d.kind is DriftKind.DRAIN_BLOCKED]
+        self.assertEqual(1, len(blocked))
+        self.assertEqual("ucs03", blocked[0].host_id)
+        self.assertIn("explicit empty report", blocked[0].reason)
+
     def test_a_drain_with_nothing_left_is_completed(self) -> None:
         result = _run(_cases()["drain-completable"])
         self.assertEqual(
@@ -378,8 +388,12 @@ class TestTheReconciliationIsAValueNotAState(unittest.TestCase):
         report_ucs04 = Observation(
             host_id="ucs04", observed_at="2026-10-24T06:00:00+00:00", runners=()
         )
+        report_ucs03 = Observation(
+            host_id="ucs03", observed_at="2026-10-24T06:00:00+00:00", runners=()
+        )
         result = reconcile(
-            state, (report_ucs04,), limits=ConvergenceLimits(max_host_mutations=2)
+            state, (report_ucs03, report_ucs04),
+            limits=ConvergenceLimits(max_host_mutations=2),
         )
         self.assertEqual(
             [ChangeKind.COMPLETE_DRAIN, ChangeKind.ASSIGN],
