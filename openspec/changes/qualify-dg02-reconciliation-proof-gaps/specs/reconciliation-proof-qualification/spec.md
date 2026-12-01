@@ -14,6 +14,12 @@ collections that can change their accounting after construction.
 - **WHEN** two otherwise identical reconciliations differ only in `halted`
 - **THEN** their identities SHALL differ and the specification SHALL name that input
 
+#### Scenario: existing identity compatibility is preserved
+
+- **WHEN** an existing reconciliation fixture is evaluated with its recorded
+  revision, observations, limits and halt state
+- **THEN** its identity and full document SHALL remain byte-for-byte unchanged
+
 #### Scenario: result collections are mutated
 
 - **WHEN** a caller mutates a collection supplied to a public result constructor
@@ -29,7 +35,10 @@ boundary and a no-mutation negative control proves the refusal path.
 #### Scenario: silent draining host
 
 - **WHEN** a draining host has no observation
-- **THEN** the result SHALL follow the explicit safety policy and preserve a no-mutation receipt
+- **THEN** the result SHALL report `drain_blocked` and emit no
+  `complete_drain` candidate, even when it has no desired assignments
+- **AND** when the host later supplies an explicit empty observation, the
+  ordinary convergence caps SHALL govern whether completion is submitted
 
 ### Requirement: Qualification evidence is independently sealed
 <!-- id: dg02-recon-proof-03 -->
