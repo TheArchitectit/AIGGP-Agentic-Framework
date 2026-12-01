@@ -17,6 +17,8 @@ See the [hosted pilot and enforcing owners](hosted-pilot.md) for source revision
 - [ ] 2.2 Verify promotion evidence against a synthetic artifact digest,
   authorized fixture approval, and recovery reference. Reject wrong-revision,
   wrong-artifact, skipped, and failed-check fixtures.
+  - [x] Replay the hosted receipts, signed candidate, pinned artifact and recovery digests, scoped test approval and negative controls. [Fixture receipt](receipts/promotion-rehearsal.json).
+  - [ ] Connect the consumer-approved authority to its protected promotion path and record the decision for the selected digest.
 - [x] 2.3 Demonstrate required check enforcement on a disposable protected
   promotion path. Keep post-push observations visible as observations.
 
@@ -30,3 +32,5 @@ See the [hosted pilot and enforcing owners](hosted-pilot.md) for source revision
 ## 4. Verify deployed artifact identity
 
 - [ ] 4.1 Replay exact and mismatched destination and digest controls using an isolated deployment readback fixture. Require the existing subject attestation and detached approval before recording verified deployment.
+  - [x] Exercise the isolated target and compare observed artifact bytes to the approved digest. [Replay tests](../../../tests/test_consumer_promotion_rehearsal.py).
+  - [ ] Obtain target readback through the adopting deployment path and verify it under the consumer approval policy.
