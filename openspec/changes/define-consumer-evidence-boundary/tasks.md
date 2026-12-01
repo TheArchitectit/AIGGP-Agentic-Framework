@@ -2,7 +2,7 @@
 
 ## 1. Specify the boundary
 
-- [ ] 1.1 Review the published evidence, decision, context, policy, and integration contracts; keep the proposal additive and avoid new wire formats.
+- [x] 1.1 Review the published evidence, decision, context, policy, and integration contracts; keep the proposal additive and avoid new wire formats. [Review](contract-review.md).
 - [ ] 1.2 Define consumer responsibilities for trusted context, immutable subject/provenance binding, advisory versus mandatory handling, bounded coverage claims, and effect authorization.
 - [ ] 1.3 Map the generic contract to a hermetic consumer fixture without naming a private deployment or requiring an optional platform.
 
