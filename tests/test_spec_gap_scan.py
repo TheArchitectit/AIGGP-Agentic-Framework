@@ -328,7 +328,7 @@ def test_declared_scope_that_escapes_the_root_is_a_config_error(tmp_path):
     """An absolute or `..` anchor would silently widen the swept surface beyond
     the repo - louder than a shrug, and never a fall back to the defaults."""
     tmp_path.joinpath(".guardrails").mkdir(parents=True, exist_ok=True)
-    for bad in ("../outside", "/etc"):
+    for bad in ("../outside", "/etc", r"..\outside", r"C:\outside"):
         tmp_path.joinpath(".guardrails/scope.json").write_text(
             json.dumps({"inventory_dirs": [bad]}), encoding="utf-8")
         r = run([], root=tmp_path)

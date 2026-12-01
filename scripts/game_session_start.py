@@ -43,6 +43,8 @@ DEVGATE_ROOT = gate_common.devgate_root()
 SCHEMA_PATH = (DEVGATE_ROOT / ".guardrails" / "prevention-rules"
                / "session-manifest.schema.json")
 LOG_REL = Path(".guardrails") / "sessions.jsonl"
+
+
 GAP_REPORT_REL = Path(".guardrails") / "spec-gap-report.json"
 SCENE_REPORT_REL = Path(".guardrails") / "scene-inventory-report.json"
 PRE_WORK_REL = Path(".guardrails") / "pre-work-check.md"
@@ -337,9 +339,9 @@ def advisory(manifest: dict, root: Path, det: tuple[str, str],
                          "(see .guardrails/failure-registry.jsonl)")
     if kind == "work":
         if (root / PRE_WORK_REL).exists():
-            lines.append(f"  pre-work check: {PRE_WORK_REL}")
+            lines.append(f"  pre-work check: {PRE_WORK_REL.as_posix()}")
         else:
-            lines.append(f"  pre-work check: absent ({PRE_WORK_REL} not in "
+            lines.append(f"  pre-work check: absent ({PRE_WORK_REL.as_posix()} not in "
                          "this root)")
         lines.extend(gap_lines(gap))
     else:
@@ -448,7 +450,7 @@ def main(argv: list[str] | None = None) -> int:
             "determinism": {"state": det[0], "detail": det[1]},
             "gap": {key: gap[key] for key in
                     ("state", "count", "worst", "reason", "source")},
-            "log": str(log_path.relative_to(root)),
+            "log": log_path.relative_to(root).as_posix(),
         }, indent=1))
     else:
         for line in lines:

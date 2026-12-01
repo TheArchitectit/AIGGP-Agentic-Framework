@@ -14,8 +14,11 @@ session, 1 cannot say - the inverse of the secret-scan family).
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import subprocess
 import sys
+import venv
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -443,7 +446,8 @@ def test_spec_gap_scan_write_report_feeds_brain_default_path(tmp_path):
     assert scan_res.returncode == 0, scan_res.stderr
     out = run(tmp_path, work()).stdout
     assert "worst-tracked gaps: 1" in out
-    assert "worst: economy-manager [src/autoload/economy_manager.gd:2-" in out
+    expected = "src/autoload/economy_manager.gd"
+    assert f"worst: economy-manager [{expected}:2-" in out
 
 
 def test_play_advisory_renders_evaluated_screen_inventory_report(tmp_path):
@@ -481,9 +485,22 @@ def test_registry_hit_surfaces_seed_and_stream_id_join_tags(tmp_path, monkeypatc
     assert any("FAIL-det01 [high] [seed=1337 stream=mk-alpha-1337]" in ln for ln in lines)
 
 
+def _bash_command() -> str:
+    candidates = []
+    if os.name == "nt":
+        for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramW6432")):
+            if base:
+                candidates.extend((Path(base) / "Git" / "bin" / "bash.exe", Path(base) / "Git" / "usr" / "bin" / "bash.exe"))
+    bash = shutil.which("bash")
+    if bash:
+        candidates.append(Path(bash))
+    for candidate in candidates:
+        if candidate.is_file():
+            return str(candidate)
+    raise AssertionError("a Bash executable is required for carrier tests")
+
+
 def test_shell_and_opencode_carrier_adapters_accept_and_refuse(tmp_path):
-    import os
-    import shutil
     dg_scripts = tmp_path / ".devgate" / "scripts"
     dg_rules = tmp_path / ".devgate" / ".guardrails" / "prevention-rules"
     dg_scripts.mkdir(parents=True)
@@ -493,12 +510,17 @@ def test_shell_and_opencode_carrier_adapters_accept_and_refuse(tmp_path):
     shutil.copytree(REPO / "scripts" / "lib", dg_scripts / "lib")
     shutil.copy2(brain.SCHEMA_PATH, dg_rules / "session-manifest.schema.json")
     write_game_manifest(tmp_path, enabled=True)
+    runtime = tmp_path / "runtime with spaces"
+    venv.EnvBuilder(with_pip=False, clear=True).create(runtime)
+    space_python = runtime / ("Scripts" if os.name == "nt" else "bin") / (
+        "python.exe" if os.name == "nt" else "python")
+    assert space_python.is_file()
 
     hooks_dir = REPO / "templates" / "hooks"
     carriers = [
-        ("claude-code", ["bash", str(hooks_dir / "claude-code" / "session-start.sh")]),
-        ("codex", ["bash", str(hooks_dir / "codex" / "session-start.sh")]),
-        ("mimo", ["bash", str(hooks_dir / "mimo" / "session-start.sh")]),
+        ("claude-code", [_bash_command(), str(hooks_dir / "claude-code" / "session-start.sh")]),
+        ("codex", [_bash_command(), str(hooks_dir / "codex" / "session-start.sh")]),
+        ("mimo", [_bash_command(), str(hooks_dir / "mimo" / "session-start.sh")]),
         ("opencode", ["node", str(hooks_dir / "opencode" / "session-start.mjs")]),
     ]
     for carrier_name, cmd in carriers:
@@ -506,6 +528,7 @@ def test_shell_and_opencode_carrier_adapters_accept_and_refuse(tmp_path):
         env["AIGGP_PROJECT_ROOT"] = str(tmp_path)
         env["AIGGP_GAME"] = "mergekingdom"
         env["AIGGP_PHASE"] = "alpha"
+        env["AIGGP_PYTHON"] = str(space_python)
         r = subprocess.run(cmd, input="{}", capture_output=True, text=True, env=env)
         assert r.returncode == 0, f"{carrier_name} failed: {r.stderr}"
         assert f"work session in mergekingdom (agent:{carrier_name})" in r.stdout
@@ -516,7 +539,16 @@ def test_shell_and_opencode_carrier_adapters_accept_and_refuse(tmp_path):
         env_refuse.pop("AIGGP_SEED", None)
         r_ref = subprocess.run(cmd, input="{}", capture_output=True, text=True, env=env_refuse)
         assert r_ref.returncode == 2, f"{carrier_name} expected exit 2, got {r_ref.returncode}"
-    assert len(log_rows(tmp_path)) == 4
+    if os.name != "nt":
+        default_env = dict(os.environ)
+        default_env["AIGGP_PROJECT_ROOT"] = str(tmp_path)
+        default_env["AIGGP_GAME"] = "mergekingdom"
+        default_env["AIGGP_PHASE"] = "alpha"
+        default_env.pop("AIGGP_PYTHON", None)
+        default_run = subprocess.run(carriers[0][1], input="{}", capture_output=True,
+                                     text=True, env=default_env)
+        assert default_run.returncode == 0, default_run.stderr
+    assert len(log_rows(tmp_path)) == (5 if os.name != "nt" else 4)
 
 
 def test_work_session_makes_no_false_phase_matrix_enforcement_claim(tmp_path):

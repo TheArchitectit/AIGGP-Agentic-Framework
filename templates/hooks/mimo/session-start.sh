@@ -5,6 +5,8 @@
 # --stdin, (3) emit stdout on exit 0 or refuse with non-zero exit.
 set -uo pipefail
 
+PYTHON_BIN="${AIGGP_PYTHON:-python3}"
+
 ROOT="${AIGGP_PROJECT_ROOT:-$(pwd)}"
 if [ -f "$ROOT/.devgate/scripts/game_session_start.py" ]; then
   BRAIN="$ROOT/.devgate/scripts/game_session_start.py"
@@ -20,7 +22,7 @@ if [ ! -t 0 ]; then
   EVENT_JSON="$(cat)"
 fi
 
-MANIFEST="$(EVENT_JSON="$EVENT_JSON" ROOT="$ROOT" python3 -c '
+MANIFEST="$(EVENT_JSON="$EVENT_JSON" ROOT="$ROOT" "${PYTHON_BIN}" -c '
 import datetime, json, os, pathlib
 root = pathlib.Path(os.environ["ROOT"]).resolve()
 raw = os.environ.get("EVENT_JSON", "").strip()
@@ -63,5 +65,5 @@ if stream:
 print(json.dumps(doc))
 ')"
 
-printf '%s\n' "$MANIFEST" | python3 "$BRAIN" --stdin --root "$ROOT"
+printf '%s\n' "$MANIFEST" | "${PYTHON_BIN}" "$BRAIN" --stdin --root "$ROOT"
 exit $?

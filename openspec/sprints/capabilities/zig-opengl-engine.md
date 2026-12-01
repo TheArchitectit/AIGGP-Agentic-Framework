@@ -18,6 +18,8 @@ Route acceptance to the **framework tooling maintainer and the consuming game ow
 
 ## Requirement acceptance
 
+The [scene inventory portability change](../../changes/qualify-zig-portable-paths/sprint-plan.md) tracks the Windows separator and Linux filename checks for the UI inventory requirement.
+
 | ID and published contract | Scenarios to account for |
 | --- | --- |
 | [`zig-engine-01`](../../specs/zig-opengl-engine/spec.md#requirement-engine-detection-follows-the-manifest-then-project-files) engine detection follows the manifest then project files | Zig project without a manifest |

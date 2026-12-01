@@ -29,7 +29,7 @@ import argparse
 import json
 import re
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from spec_discovery import collect_markers, collect_requirements, find_spec_files  # noqa: E402
@@ -79,10 +79,13 @@ def anchor_dirs(root: Path) -> tuple[tuple[str, ...], str]:
     cleaned = []
     for d in dirs:
         name = str(d).strip().rstrip("/")
-        p = Path(name)
+        posix_path = PurePosixPath(name)
+        windows_path = PureWindowsPath(name)
         if not name:
             raise ValueError(f"{cfg}: bad inventory_dirs entry {d!r}")
-        if name != "." and (p.is_absolute() or ".." in p.parts):
+        if name != "." and (
+                posix_path.is_absolute() or windows_path.anchor
+                or ".." in posix_path.parts or ".." in windows_path.parts):
             # coh-sec-01, same rule as the size gate's walk roots: a declared
             # anchor must stay inside the repo, or the swept surface silently
             # widens past everything the gate can answer for.
@@ -100,7 +103,7 @@ def file_anchor(path: Path, root: Path) -> dict:
     """Evidence pointer: repo-relative path, first code line..last line."""
     lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
     first = next((i + 1 for i, ln in enumerate(lines) if GD_CODE_START.match(ln)), 1)
-    return {"path": str(path.relative_to(root)), "line": first,
+    return {"path": path.relative_to(root).as_posix(), "line": first,
             "end_line": len(lines), "lines": len(lines)}
 
 
@@ -185,7 +188,7 @@ def claimed_but_absent(root: Path) -> list[dict]:
             m = CONST_DECL.match(ln.strip())
             if m and len(re.findall(rf"\b{m.group(1)}\b", blob)) <= 1:
                 rows.append({"kind": "const-dead", "claim": m.group(1),
-                             "evidence": f"{path.relative_to(root)}:{i + 1}",
+                             "evidence": f"{path.relative_to(root).as_posix()}:{i + 1}",
                              "note": "defined; no other reference in src/"})
     emitters = set(TRACK_EMIT.findall(blob))
     if (root / "data").is_dir():
@@ -195,7 +198,7 @@ def claimed_but_absent(root: Path) -> list[dict]:
                 for ev in re.findall(r'"event"\s*:\s*"([a-z_][a-z0-9_]*)"', ln):
                     if ev not in emitters:
                         rows.append({"kind": "event-claimed", "claim": ev,
-                                     "evidence": f"{path.relative_to(root)}:{i + 1}",
+                                     "evidence": f"{path.relative_to(root).as_posix()}:{i + 1}",
                                      "note": "quest template event; no "
                                              "track_event emitter in src/"})
     return rows
@@ -226,7 +229,7 @@ def scan(root: Path) -> dict:
         for rid, spec in sorted(reqs.items()):
             if rid not in markers:
                 uncovered_ids.append({"id": rid, "capability": capability,
-                                      "evidence": str(spec.relative_to(root))})
+                                      "evidence": spec.relative_to(root).as_posix()})
     total_ids = sum(len(r) for r in requirements.values())
 
     cba = claimed_but_absent(root)
@@ -407,7 +410,7 @@ def main() -> int:
             wrote += 1
             print(f"spec-gap-scan: scaffold {'draft ' if args.draft else 'stub '}"
                   f"for {cap['capability']} -> "
-                  f"{path.relative_to(root)}")
+                  f"{path.relative_to(root).as_posix()}")
         print(f"spec-gap-scan: wrote {wrote}/{len(report['inventory']['unspaced'])}"
               f" scaffold{' drafts' if args.draft else ' stubs'}; scaffolds are "
               "not requirements — review before counting (SGA-02)")
