@@ -14,13 +14,14 @@ hub/coherence/schemas/*.schema.json text eol=lf
 
 # DG-02 batch evidence hashes raw artifact bytes; keep manifests, dispositions,
 # and finding payloads byte-stable on Windows checkouts as well as Linux.
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-002/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-003/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-004/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-005/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-006/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-007/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-008/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-009/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-010/** text eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-011/** text eol=lf
+openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-*/** text=auto eol=lf
+
+# Checksum generation hashes raw shipped source bytes; keep cross-platform
+# checkouts on the committed LF representation.
+CHECKSUMS.sha256 text eol=lf
+scripts/**/*.py text eol=lf
+scripts/**/*.sh text eol=lf
+scripts/**/*.mjs text eol=lf
+hub/**/*.py text eol=lf
+hub/**/*.sh text eol=lf
+hub/**/*.mjs text eol=lf
