@@ -50,3 +50,16 @@ duplicate candidates `(A, A)` combined with deferred `(A, B)` can satisfy the
 current aggregate checks while `B` is absent and no change is submitted. This
 is recorded as follow-up task 1.5; the ownership fix deliberately does not
 claim to repair arbitrary duplicate/partition corruption.
+
+## Task 1.2 structural repair receipt — 2026-12-01
+
+The hosted size gate identified the pre-existing `reconcile.py` hard-limit
+failure on the exact parent `e29bbe238cb2505a48bbb8fb3e02a61645182ee8`.
+The reconciliation value objects, deterministic identity, and observation
+document projection now live in the sibling `reconcile_values.py`; the diff
+engine remains in `reconcile.py`. Both production modules stay below the
+500-line hard limit. The original `fleet_manager.reconcile` names remain
+re-exported, and the fleet suite verifies unchanged construction,
+serialization, fixtures, and exception behavior. This is a structural
+qualification only: it does not alter task 1.2 ownership semantics, promote
+historical evidence, or claim the separate partition/silent-drain controls.
