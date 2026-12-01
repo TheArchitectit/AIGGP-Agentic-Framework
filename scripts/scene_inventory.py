@@ -74,6 +74,11 @@ def detect_engine(root):
         pass
     return "unknown"
 
+
+def _portable_relative_path(path, root):
+    """Return a report path with stable separators without changing file I/O."""
+    return Path(path).relative_to(root).as_posix()
+
 # === GODOT SCANNER ===
 
 def discover_scenes_godot(root):
@@ -88,7 +93,7 @@ def discover_scenes_godot(root):
     for r in roots:
         if r.is_dir():
             for p in sorted(r.rglob("*.tscn")):
-                rel = str(p.relative_to(root))
+                rel = _portable_relative_path(p, root)
                 if rel not in scenes:
                     scenes.append(rel)
     for p in sorted(root.glob("*.tscn")):
@@ -316,10 +321,10 @@ def discover_zig_screens(root):
         return screens
     non_screen = load_non_screen_files(root)
     for p in sorted(ui_dir.rglob("*.zig")):
-        rel = str(p.relative_to(root)).replace("\\", "/")
+        rel = _portable_relative_path(p, root)
         if rel in non_screen:
             continue
-        screens.append(str(p.relative_to(root)))
+        screens.append(rel)
     return screens
 
 def parse_zig_handlers(screen_path):

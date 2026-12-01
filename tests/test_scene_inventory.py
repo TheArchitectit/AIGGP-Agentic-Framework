@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import os
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -142,6 +143,65 @@ class TestTscnParsing(unittest.TestCase):
             scenes = si.discover_scenes_godot(root)
         self.assertIn("scenes/Main.tscn", scenes,
                       "standard res://scenes layout must not be invisible")
+
+
+class TestZigEngineBehavior(unittest.TestCase):
+    def test_build_zig_selects_zig_engine_and_scan_dispatches(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "build.zig").write_text("pub fn build() void {}\n")
+            write_scene(root, "src/ui/Menu.zig", '''
+const Button = struct { label: []const u8, handler: []const u8 };
+const play = Button{ .label = "Play", .handler = "on_play" };
+fn on_play() void {}
+''')
+            report = {}
+            rc = si.scan_project(root, last_report=report)
+        self.assertEqual(rc, 0)
+        self.assertEqual(report["engine"], "Zig + OpenGL")
+        self.assertEqual(report["summary"]["orphans"], 0)
+
+    def test_manifest_unknown_engine_does_not_guess_from_build_marker(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "build.zig").write_text("pub fn build() void {}\n")
+            (root / "game-manifest.json").write_text('{"engine": "Custom"}\n')
+            self.assertEqual(si.detect_engine(root), "Custom")
+            self.assertEqual(si.scan_project(root), 0)
+
+
+class TestZigUiInventoryBehavior(unittest.TestCase):
+    def test_connected_zig_handler_passes_and_uses_portable_report_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "build.zig").write_text("pub fn build() void {}\n")
+            write_scene(root, "src/ui/Menu.zig", '''
+const play = .{ .label = "Play", .handler = "on_play" };
+fn on_play() void {}
+''')
+            self.assertEqual(si.discover_zig_screens(root), ["src/ui/Menu.zig"])
+            self.assertEqual(si.scan_project(root), 0)
+
+    def test_orphaned_zig_handler_fails_and_names_the_screen(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "build.zig").write_text("pub fn build() void {}\n")
+            write_scene(root, "src/ui/Menu.zig", '''
+const play = .{ .label = "Play", .handler = "on_play" };
+fn on_play() void {}
+fn on_quit() void {}
+''')
+            self.assertEqual(si.scan_project(root), 1)
+
+    @unittest.skipIf(os.name == "nt", "Linux permits a literal backslash in a filename")
+    def test_linux_literal_backslash_is_preserved_in_report_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ui = root / "src" / "ui"
+            ui.mkdir(parents=True)
+            odd = ui / "menu\\screen.zig"
+            odd.write_text('fn on_play() void {}\n')
+            self.assertEqual(si.discover_zig_screens(root), ["src/ui/menu\\screen.zig"])
 
 
 class TestCodeSideWiring(unittest.TestCase):

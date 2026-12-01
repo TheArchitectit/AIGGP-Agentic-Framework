@@ -6,6 +6,11 @@ Route acceptance to the **framework tooling maintainer and the consuming game ow
 
 **Session adapters.** Run the five carrier entry points and preserve a separate decision and log receipt for each. [Role and adapter assignments](../../SPRINTS.md#session-adapter-matrix).
 
+**Windows portability qualification (2026-12-01).** Repository-relative
+advisory, machine-result and scene-report paths use stable `/` separators;
+shell/OpenCode carriers accept `AIGGP_PYTHON` where native Windows lacks a
+`python3` alias. This does not close framework evidence or consumer-owner gaps.
+
 ## Sprint assignments
 
 | Sprint and role | Work product |

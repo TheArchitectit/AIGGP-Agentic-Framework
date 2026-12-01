@@ -73,7 +73,7 @@ export function runOpenCodeSessionStart(options = {}) {
     return { exitCode: 1, stdout: "", stderr: msg };
   }
   const manifest = buildOpenCodeManifest(root, options.event || {});
-  const res = spawnSync("python3", [brain, "--stdin", "--root", root], {
+  const res = spawnSync(process.env.AIGGP_PYTHON || "python3", [brain, "--stdin", "--root", root], {
     input: JSON.stringify(manifest),
     encoding: "utf-8",
   });

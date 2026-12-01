@@ -135,7 +135,7 @@
   "test_runner_image_cycle": 23,
   "test_runner_scan_report": 11,
   "test_runner_toolchain_probe": 13,
-  "test_scene_inventory": 14,
+  "test_scene_inventory": 18,
   "test_schema_health_exitcodes": 6,
   "test_scope_contract": 5,
   "test_secret_scan": 21,
