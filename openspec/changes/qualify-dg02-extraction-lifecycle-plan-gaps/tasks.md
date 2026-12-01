@@ -3,7 +3,7 @@
 ## 1. Extraction rehearsal — rows 145–147
 
 - [ ] 1.1 Exercise Phase A in isolated extracted workspaces: declared build inputs only, no undeclared open-core files, and an undeclared-import negative control (`repo-005-01`).
-- [ ] 1.2 Exercise Phase B with boundary absent and nonempty core test collection. Make required scanner absence/nonzero execution fail the rehearsal; explicitly test missing Node where the scanner currently reports `SKIPPED` and ensure the rehearsal exits nonzero (`repo-005-02`).
+- [x] 1.2 Exercise Phase B with the boundary absent and nonempty core test collection. The public CLI rejects an absent Node runtime or nonzero required scanner result (`repo-005-02`). See the [full-source and disposable control receipts](evidence-extraction-rehearsal.md).
 - [ ] 1.3 Verify invocation-path allowlist and dependency direction, including an undeclared reference and a path incorrectly placed under the boundary (`repo-005-03`). Retain exact workspace manifests and exit/output receipts.
 
 ## 2. Job lifecycle model — rows 148–152

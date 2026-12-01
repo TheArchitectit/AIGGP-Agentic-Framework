@@ -88,7 +88,10 @@ def test_temporary_catalog_covers_legacy_deltas_batches_and_dynamic_changes(tmp_
     empty_legacy = root / "openspec/changes/archive/empty-legacy-record"
     empty_legacy.mkdir(parents=True)
 
+    for name in ("a-links.md", "Z-links.md"):
+        (active / name).write_text("# Supporting evidence\n", encoding="utf-8")
     rendered = spec_catalog.render(root, [capability])
+    assert rendered.index("legacy-without-proposal/Z-links.md") < rendered.index("legacy-without-proposal/a-links.md")
     assert "specs/demo/spec.md#requirement-punctuation-in-a-name" in rendered
     assert "specs/demo/spec.md#requirement-punctuation-in-a-name-1" in rendered
     assert "changes/legacy-without-proposal/tasks.md" in rendered
@@ -121,17 +124,19 @@ def test_specs_only_repository_without_changes_directory_renders(tmp_path):
     assert "0 archived changes are cataloged" in rendered
 
 
-def test_catalog_markdown_links_use_case_sensitive_path_order(tmp_path):
-    change = tmp_path / "openspec/changes/mixed-case-order"
-    change.mkdir(parents=True)
-    (change / "README.md").write_text("readme\n", encoding="utf-8")
-    (change / "acceptance.md").write_text("acceptance\n", encoding="utf-8")
-
-    rendered = spec_catalog.render(tmp_path, [])
-
-    readme_link = "changes/mixed-case-order/README.md"
-    acceptance_link = "changes/mixed-case-order/acceptance.md"
-    assert rendered.index(readme_link) < rendered.index(acceptance_link)
+def test_path_sort_key_is_case_sensitive_and_repository_relative(tmp_path):
+    cases = [
+        (["changes/Z.md", "changes/a.md"], ["changes/Z.md", "changes/a.md"]),
+        (["changes/specs/zeta.md", "changes/specs/Alpha.md"],
+         ["changes/specs/Alpha.md", "changes/specs/zeta.md"]),
+        (["openspec/README.md", "openspec/readme.md"],
+         ["openspec/README.md", "openspec/readme.md"]),
+    ]
+    for paths, expected in cases:
+        actual = sorted((tmp_path / path for path in paths),
+                        key=lambda path: spec_catalog._path_sort_key(
+                            path, tmp_path))
+        assert [path.relative_to(tmp_path).as_posix() for path in actual] == expected
 
 
 def test_sprint_plans_cover_the_published_requirements_and_change_packages():
@@ -158,3 +163,16 @@ def test_sprint_plans_cover_the_published_requirements_and_change_packages():
     assert sorted(re.findall(r"^### (.+)$", archive, re.MULTILINE)) == packages
     for name in packages:
         assert f"](sprints/archive.md#{name})" in index
+
+
+def test_catalog_markdown_links_use_case_sensitive_path_order(tmp_path):
+    change = tmp_path / "openspec/changes/mixed-case-order"
+    change.mkdir(parents=True)
+    (change / "README.md").write_text("readme\n", encoding="utf-8")
+    (change / "acceptance.md").write_text("acceptance\n", encoding="utf-8")
+
+    rendered = spec_catalog.render(tmp_path, [])
+
+    readme_link = "changes/mixed-case-order/README.md"
+    acceptance_link = "changes/mixed-case-order/acceptance.md"
+    assert rendered.index(readme_link) < rendered.index(acceptance_link)
