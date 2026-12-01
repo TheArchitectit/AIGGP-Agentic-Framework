@@ -1,0 +1,44 @@
+# Reconciliation proof qualification Specification
+
+## ADDED Requirements
+
+### Requirement: Identity inputs are explicit and immutable
+<!-- id: dg02-recon-proof-01 -->
+The reconciliation identity contract SHALL name every input that changes the
+identity, including the halted state when it participates in identity
+construction. Public result values SHALL not expose caller-owned mutable
+collections that can change their accounting after construction.
+
+#### Scenario: halted is an identity input
+
+- **WHEN** two otherwise identical reconciliations differ only in `halted`
+- **THEN** their identities SHALL differ and the specification SHALL name that input
+
+#### Scenario: result collections are mutated
+
+- **WHEN** a caller mutates a collection supplied to a public result constructor
+- **THEN** the constructed result SHALL retain its original accounting or refuse the input
+
+### Requirement: Missing observation evidence is fail-safe
+<!-- id: dg02-recon-proof-02 -->
+A reconciliation SHALL apply the published policy when a draining host has no
+observation. It SHALL not emit a destructive completion solely because the
+host is marked draining unless the policy explicitly accepts that evidence
+boundary and a no-mutation negative control proves the refusal path.
+
+#### Scenario: silent draining host
+
+- **WHEN** a draining host has no observation
+- **THEN** the result SHALL follow the explicit safety policy and preserve a no-mutation receipt
+
+### Requirement: Qualification evidence is independently sealed
+<!-- id: dg02-recon-proof-03 -->
+Each reviewed requirement SHALL have a row-specific sealed finding, a shared
+receipt with exact commands and times, the reviewed head, source/test range,
+expected digest and validator result before a lifecycle transition is
+proposed. Unsupported claims SHALL remain `UNPROVEN`.
+
+#### Scenario: incomplete proof
+
+- **WHEN** a historical bundle or expected digest is absent
+- **THEN** the row SHALL remain `UNPROVEN` and the state gate SHALL create no transition

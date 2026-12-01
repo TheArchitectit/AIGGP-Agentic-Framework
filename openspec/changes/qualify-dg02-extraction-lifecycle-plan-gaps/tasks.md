@@ -13,6 +13,7 @@
 - [ ] 2.3 Qualify inspectable quarantine identity/reason/time and exclusion from warm capacity (`fleet-008-03`).
 - [ ] 2.4 Qualify required, positive, bounded resource limits and command rendering of the validated values (`fleet-008-04`).
 - [ ] 2.5 Qualify the closed typed-error taxonomy and unexpected-error classification with value-level negative controls (`fleet-008-05`). State clearly that model tests do not prove host cleanup collection or command execution; add separate runtime evidence only if claiming that integration.
+- [ ] 2.6 Decide and qualify the silent-draining-host boundary for `fleet-003-03`: a draining host with no observation currently reaches `complete_drain` in `reconcile.py:416-418`. Require an explicit observed-state policy and a no-mutation negative control before treating that path as proven.
 
 ## 3. Plan/apply — rows 153–156
 
@@ -23,6 +24,7 @@
 
 ## 4. Provenance and evidence
 
+- **DG02-U-157 review note:** the historical reconciliation controls are reproducible, but the published `fleet-003-01` identity list names base revision, observations and convergence limits while omitting `halted`; the scenario, implementation and tests include `halted`, and switching only that input changes the identity. The public result constructor also needs a mutable-input provenance/accounting negative control; the ordinary factory path already tuples its inputs. Keep the row `UNPROVEN` until the normative contract is reconciled, the constructor boundary is qualified, and the row-specific sealed bundle and expected digest are accepted. The fixture checks pin four hand-written result fields plus seven envelope keys; the separate repeatability receipt covers the complete rendered document.
 - [ ] 4.1 For each row 145–156, establish an ordered, reachable historical source/test range with relevant enforcement and tests in range; do not infer historical behavior from current source markers or QA prose alone.
 - [ ] 4.2 Create a requirement-specific bundle per claim containing exact source/test paths, named test IDs and receipts, synthetic-control inputs/results, reviewed revision, expected digest and validator result. Preserve NOT_RUN/UNPROVEN when historical provenance or required evidence is unavailable.
 - [ ] 4.3 Have an independent reviewer replay the controls and verify range overlap, bundle digests and validator acceptance. Submit only conjunctively supported candidates to the canonical state gate; keep all other rows UNPROVEN.

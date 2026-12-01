@@ -1,6 +1,6 @@
 # Sprint plan — DG-02 extraction, lifecycle, and planning evidence gaps
 
-**Status:** active qualification routing. Batch 013 covers DG02-U-145 through DG02-U-156; all 182 baseline requirements remain UNPROVEN. The next DG-02 review starts at DG02-U-157.
+**Status:** active qualification routing. Batch 014 covers DG02-U-157 through DG02-U-160; all 182 baseline requirements remain UNPROVEN. The next DG-02 review starts at DG02-U-161. Reconciliation-specific contract and safety follow-up is tracked in [qualify-dg02-reconciliation-proof-gaps](../qualify-dg02-reconciliation-proof-gaps/sprint-plan.md).
 
 ## Scope and entry points
 
