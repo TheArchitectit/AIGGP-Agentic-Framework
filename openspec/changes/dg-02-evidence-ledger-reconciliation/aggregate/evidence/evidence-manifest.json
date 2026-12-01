@@ -1,0 +1,1 @@
+{"api_version":"devgate.spec-coherence.evidence/v1","objects":[{"assertion_id":"dg02.aggregate","digest":"sha256:b804e8dc3d1dc6b1dce013ca5dd35a4f850c2f7f0b2b74ab6a0caacedce48597","media_type":"application/json","path":"evidence/findings/dg02.aggregate--b804e8dc3d1dc6b1.json","redacted":true,"retention_class":"standard"}]}
