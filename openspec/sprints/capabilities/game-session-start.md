@@ -9,7 +9,7 @@ Route acceptance to the **framework tooling maintainer and the consuming game ow
 **Windows portability qualification (2026-12-01).** Repository-relative
 advisory, machine-result and scene-report paths use stable `/` separators;
 shell/OpenCode carriers accept `AIGGP_PYTHON` where native Windows lacks a
-`python3` alias. This does not close framework evidence or consumer-owner gaps.
+`python3` alias. [Windows qualification receipt](../../changes/archive/2026-12-01-qualify-game-session-windows-portability/evidence.md).
 
 ## Sprint assignments
 

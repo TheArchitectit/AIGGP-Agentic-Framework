@@ -10,10 +10,6 @@ fields SHALL be refused, and `kind` SHALL be the single enum `play`|`work`.
 Two rules SHALL be enforced by the brain because the static subset cannot
 express them: a declared `capture` block SHALL carry a non-empty `stream_id`,
 and a `play` session under determinism SHALL carry a non-empty `seed`.
-The shell and OpenCode carriers SHALL invoke the existing brain with `python3`
-by default and SHALL accept an explicit `AIGGP_PYTHON` executable override
-where that alias is unavailable; the override SHALL affect process selection
-only, not manifest validation, policy, refusal, or exit-code behavior.
 
 #### Scenario: the required fields, both kinds
 
@@ -48,6 +44,12 @@ only, not manifest validation, policy, refusal, or exit-code behavior.
 - **THEN** its description names both conditionals, the brain that enforces
   them and this spec, so the schema is never mistaken for the whole contract
 
+#### Scenario: a carrier selects its Python executable
+- **WHEN** a shell or OpenCode carrier starts without an executable override
+- **THEN** it SHALL use `python3` to invoke the session brain
+- **WHEN** the operator supplies `AIGGP_PYTHON`
+- **THEN** it SHALL invoke that executable with the original manifest and preserve the session's policy, refusal and exit behavior
+
 #### Scenario: Native Windows carrier uses configured tools
 
 - **WHEN** a carrier runs with Git Bash and `AIGGP_PYTHON` set to an installed native Python executable
@@ -63,10 +65,7 @@ pre-work-check pointer and the gap line; `play` SHALL carry registry hits and a
 screen-inventory block. Both SHALL carry the determinism banner and the capture
 pointer, or an honest-empty `capture: none`. Any block that could not be
 evaluated SHALL say so explicitly and SHALL NOT render as a clean or zero
-result. Repository-relative report, pre-work-check, evidence, and session-log
-paths SHALL use `/` separators on Windows and Unix; normalization SHALL
-identify the same real file and SHALL not change evaluation, logging, refusal,
-or exit-code behavior.
+result.
 
 #### Scenario: a block that was not evaluated says so
 
@@ -109,6 +108,7 @@ or exit-code behavior.
 - **WHEN** an accepted work session has a pre-work check and scanner evidence
 - **THEN** human output SHALL print repository-relative paths with `/` separators
 - **AND** machine output SHALL report `.guardrails/sessions.jsonl` with `/` separators
+- **AND** on Windows and Unix those paths SHALL identify the same project files and preserve evaluation, logging, refusal and exit behavior
 
 #### Scenario: Windows scope configuration remains repository-relative
 - **WHEN** `.guardrails/scope.json` declares an inventory directory using a

@@ -1,6 +1,6 @@
 # Sprint plan — portable scene-inventory paths
 
-This change extends the [`zig-opengl-engine` capability sprint](../../sprints/capabilities/zig-opengl-engine.md)
+This change extends the [`zig-opengl-engine` capability sprint](../../../sprints/capabilities/zig-opengl-engine.md)
 with a report-boundary portability control. The framework tooling maintainer
 owns the implementation; the independent auditor replays Windows and Linux
 fixtures; the consuming game owner remains responsible for any game-specific

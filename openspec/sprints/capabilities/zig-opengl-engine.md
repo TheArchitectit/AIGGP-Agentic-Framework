@@ -18,7 +18,7 @@ Route acceptance to the **framework tooling maintainer and the consuming game ow
 
 ## Requirement acceptance
 
-The [scene inventory portability change](../../changes/qualify-zig-portable-paths/sprint-plan.md) tracks the Windows separator and Linux filename checks for the UI inventory requirement.
+The [scene inventory portability change](../../changes/archive/2026-12-01-qualify-zig-portable-paths/sprint-plan.md) tracks the Windows separator and Linux filename checks for the UI inventory requirement.
 
 | ID and published contract | Scenarios to account for |
 | --- | --- |

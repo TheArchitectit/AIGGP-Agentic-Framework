@@ -50,6 +50,19 @@ and a `play` session under determinism SHALL carry a non-empty `seed`.
 - **THEN** its description names both conditionals, the brain that enforces
   them and this spec, so the schema is never mistaken for the whole contract
 
+#### Scenario: a carrier selects its Python executable
+- **WHEN** a shell or OpenCode carrier starts without an executable override
+- **THEN** it SHALL use `python3` to invoke the session brain
+- **WHEN** the operator supplies `AIGGP_PYTHON`
+- **THEN** it SHALL invoke that executable with the original manifest and preserve the session's policy, refusal and exit behavior
+
+#### Scenario: Native Windows carrier uses configured tools
+
+- **WHEN** a carrier runs with Git Bash and `AIGGP_PYTHON` set to an installed native Python executable
+- **THEN** accepted work SHALL produce the normal advisory and append one row
+- **AND WHEN** deterministic play has no seed
+- **THEN** the existing refusal exit code 2 and no-append behavior SHALL remain
+
 ### Requirement: The seed rule is one hard rule, at boot
 <!-- id: session-02 -->
 **WHEN** a manifest's `kind` is `play`, the project's `game-manifest.json` has
@@ -129,6 +142,18 @@ result.
   rule
 - **AND WHEN** the merged registry cannot be read
 - **THEN** the block reads `registry hits: unknown`, not `0`
+
+#### Scenario: Windows work output is portable
+- **WHEN** an accepted work session has a pre-work check and scanner evidence
+- **THEN** human output SHALL print repository-relative paths with `/` separators
+- **AND** machine output SHALL report `.guardrails/sessions.jsonl` with `/` separators
+- **AND** on Windows and Unix those paths SHALL identify the same project files and preserve evaluation, logging, refusal and exit behavior
+
+#### Scenario: Windows scope configuration remains repository-relative
+- **WHEN** `.guardrails/scope.json` declares an inventory directory using a
+  rooted POSIX or Windows path, or a parent traversal in either path grammar
+- **THEN** the scanner SHALL refuse the configuration as escaping the repository
+  root rather than silently widening its search surface
 
 ### Requirement: Accepted sessions append to one immutable log
 <!-- id: session-04 -->

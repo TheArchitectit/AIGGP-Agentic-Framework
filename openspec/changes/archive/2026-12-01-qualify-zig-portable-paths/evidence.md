@@ -19,4 +19,4 @@ python -m unittest discover -s tests -p test_scene_inventory.py -v
 ```
 
 The reviewed files have the same Git object IDs in the combined Windows
-qualification. That run accounts for the host-specific skip in its [receipt](../qualify-game-session-windows-portability/evidence.md).
+qualification. That run accounts for the host-specific skip in its [receipt](../2026-12-01-qualify-game-session-windows-portability/evidence.md).

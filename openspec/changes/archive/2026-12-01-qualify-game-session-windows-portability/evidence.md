@@ -19,4 +19,4 @@ python -m pytest -q tests/test_game_session_start.py tests/test_scene_inventory.
 ```
 
 The skipped Windows test requires a filesystem that permits a literal backslash
-in a filename. Its acceptance is recorded in the [Linux scene receipt](../qualify-zig-portable-paths/evidence.md).
+in a filename. Its acceptance is recorded in the [Linux scene receipt](../2026-12-01-qualify-zig-portable-paths/evidence.md).
