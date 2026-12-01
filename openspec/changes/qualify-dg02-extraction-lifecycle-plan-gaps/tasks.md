@@ -16,7 +16,7 @@
 
 ## 3. Plan/apply — rows 153–156
 
-- [ ] 3.1 Qualify deterministic identity, ordered change simulation, impossible-change diagnostics and capacity impact (`fleet-002-01`). Directly instantiate or otherwise exercise every public construction path with synthetic caller-supplied capacity summaries that are false, incomplete, reordered or inconsistent; require rejection or recomputation from the base state and changes.
+- [x] 3.1 Qualify deterministic identity, ordered change simulation, impossible-change diagnostics and capacity impact (`fleet-002-01`). Directly instantiate or otherwise exercise every public construction path with synthetic caller-supplied capacity summaries that are false, incomplete, reordered or inconsistent; require rejection or recomputation from the base state and changes. See the [source-pinned model receipt](evidence-plan-capacity.md).
 - [ ] 3.2 Qualify apply revision binding, principal scopes, destructive authorization and revalidation against current state/time (`fleet-002-02`). Include stale revision and changed-capacity negative controls and assert no partial state mutation.
 - [ ] 3.3 Qualify idempotent same-key/same-plan replay and same-key/different-plan refusal (`fleet-002-03`).
 - [ ] 3.4 Qualify append-only audit sequence/timestamp rules, refusal receipts and credential-shaped reason non-disclosure (`fleet-002-04`).
