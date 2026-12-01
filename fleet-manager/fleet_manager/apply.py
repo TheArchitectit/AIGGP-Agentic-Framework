@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from .audit import AuditEvent, AuditLog, Outcome
 from .auth import AuthorizationError, Principal, Scope
 from .model import DesiredState, ModelError, _instant
-from .plan import Plan, simulate
+from .plan import CapacityImpact, Plan, PlanError, simulate, validate_plan_against_state
 
 _KEY = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$")
 
@@ -52,10 +52,13 @@ class IdempotencyLedger:
     """Which key applied which plan, and what revision that produced."""
 
     entries: tuple[tuple[str, str, int], ...] = ()
+    capacity_receipts: tuple[tuple[str, tuple[CapacityImpact, ...]], ...] = ()
 
     def __post_init__(self) -> None:
         if not isinstance(self.entries, tuple):
             raise ApplyError("idempotency.entries: must be a tuple")
+        if not isinstance(self.capacity_receipts, tuple):
+            raise ApplyError("idempotency.capacity_receipts: must be a tuple")
         seen: set[str] = set()
         for index, entry in enumerate(self.entries):
             if not isinstance(entry, tuple) or len(entry) != 3:
@@ -77,6 +80,27 @@ class IdempotencyLedger:
                     f"idempotency.entries[{index}]: key {key} appears twice"
                 )
             seen.add(key)
+        receipt_keys: set[str] = set()
+        for index, receipt in enumerate(self.capacity_receipts):
+            if not isinstance(receipt, tuple) or len(receipt) != 2:
+                raise ApplyError(
+                    f"idempotency.capacity_receipts[{index}]: must be (key, impacts)"
+                )
+            key, impacts = receipt
+            _key(key, f"idempotency.capacity_receipts[{index}].key")
+            if key in receipt_keys:
+                raise ApplyError(
+                    f"idempotency.capacity_receipts[{index}]: key {key} appears twice"
+                )
+            if key not in seen or not isinstance(impacts, tuple):
+                raise ApplyError(
+                    f"idempotency.capacity_receipts[{index}]: key must have an entry and immutable impacts"
+                )
+            if not all(isinstance(impact, CapacityImpact) for impact in impacts):
+                raise ApplyError(
+                    f"idempotency.capacity_receipts[{index}]: impacts must be CapacityImpact values"
+                )
+            receipt_keys.add(key)
 
     def lookup(self, idempotency_key: str) -> tuple[str, int] | None:
         for key, plan_id, revision in self.entries:
@@ -84,8 +108,15 @@ class IdempotencyLedger:
                 return plan_id, revision
         return None
 
+    def capacity_for(self, idempotency_key: str) -> tuple[CapacityImpact, ...] | None:
+        for key, impacts in self.capacity_receipts:
+            if key == idempotency_key:
+                return impacts
+        return None
+
     def with_applied(
-        self, *, idempotency_key: str, plan_id: str, resulting_revision: int
+        self, *, idempotency_key: str, plan_id: str, resulting_revision: int,
+        capacity_impacts: tuple[CapacityImpact, ...] | None = None,
     ) -> "IdempotencyLedger":
         _key(idempotency_key, "idempotency.key")
         if self.lookup(idempotency_key) is not None:
@@ -93,8 +124,12 @@ class IdempotencyLedger:
                 f"idempotency: key {idempotency_key} is already recorded; "
                 "a ledger is appended to, never rewritten"
             )
+        receipts = self.capacity_receipts
+        if capacity_impacts is not None:
+            receipts += ((idempotency_key, capacity_impacts),)
         return IdempotencyLedger(
-            entries=self.entries + ((idempotency_key, plan_id, resulting_revision),)
+            entries=self.entries + ((idempotency_key, plan_id, resulting_revision),),
+            capacity_receipts=receipts,
         )
 
 
@@ -161,6 +196,16 @@ def apply_plan(
     except AuthorizationError as exc:
         raise refused(str(exc)) from None
 
+    # Validate while the supplied state is still the plan's base revision.
+    # This also covers a same-state replay; a stale replay remains governed by
+    # its recorded idempotency result and is not simulated a second time.
+    authoritative_impacts: tuple[CapacityImpact, ...] | None = None
+    if plan.base_revision == state.revision:
+        try:
+            authoritative_impacts = validate_plan_against_state(plan, state)
+        except PlanError as exc:
+            raise refused(str(exc)) from None
+
     # 2. Idempotency. Same key and same plan: the work already happened.
     previous = book.lookup(idempotency_key)
     if previous is not None:
@@ -169,6 +214,20 @@ def apply_plan(
             raise refused(
                 f"idempotency: key {idempotency_key} was already used for plan "
                 f"{recorded_plan}; it cannot also cover {plan.plan_id}"
+            )
+        receipt = book.capacity_for(idempotency_key)
+        if receipt is None:
+            if authoritative_impacts is None:
+                raise refused(
+                    "idempotency: replay has no usable matching capacity receipt"
+                )
+        elif authoritative_impacts is not None and authoritative_impacts != receipt:
+            raise refused(
+                "idempotency: authoritative capacity differs from the recorded receipt"
+            )
+        elif plan.impacts and plan.impacts != receipt:
+            raise refused(
+                "idempotency: replay has no usable matching capacity receipt"
             )
         return ApplyResult(
             state=state,
@@ -230,6 +289,7 @@ def apply_plan(
         idempotency_key=idempotency_key,
         plan_id=plan.plan_id,
         resulting_revision=working.revision,
+        capacity_impacts=authoritative_impacts,
     )
     return ApplyResult(
         state=working,

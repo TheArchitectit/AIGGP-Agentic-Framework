@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 from typing import Iterator, Sequence
@@ -73,7 +73,12 @@ class Change:
         if not isinstance(self.parameters, tuple):
             raise PlanError("change.parameters: must be a tuple of (name, value) pairs")
         seen = set()
-        for name, value in self.parameters:
+        for index, pair in enumerate(self.parameters):
+            if not isinstance(pair, tuple) or len(pair) != 2:
+                raise PlanError(
+                    f"change.parameters[{index}]: must be an immutable (name, value) pair"
+                )
+            name, value = pair
             if not isinstance(name, str) or not name or not isinstance(value, str):
                 raise PlanError("change.parameters: names and values must be strings")
             if name in seen:
@@ -106,6 +111,13 @@ class CapacityImpact:
     before_free: int
     after_free: int
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.host_id, str) or not self.host_id:
+            raise PlanError("plan.impacts.host_id: must be a non-empty string")
+        for name, value in (("before_free", self.before_free), ("after_free", self.after_free)):
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                raise PlanError(f"plan.impacts.{name}: must be a non-negative integer")
+
     @property
     def delta(self) -> int:
         return self.after_free - self.before_free
@@ -118,8 +130,18 @@ class Plan:
     changes: tuple[Change, ...]
     impacts: tuple[CapacityImpact, ...]
     resulting_revision: int
+    # Planner-built values retain the state from which their derived impact was
+    # calculated.  It is deliberately excluded from the public document and
+    # plan identity so existing IDs and serialized API values remain stable.
+    _base_state: DesiredState | None = field(default=None, repr=False, compare=False)
 
     def __post_init__(self) -> None:
+        if not isinstance(self.changes, tuple):
+            raise PlanError("plan.changes: must be an immutable tuple")
+        if not isinstance(self.impacts, tuple):
+            raise PlanError("plan.impacts: must be an immutable tuple")
+        if not all(isinstance(impact, CapacityImpact) for impact in self.impacts):
+            raise PlanError("plan.impacts: every row must be a CapacityImpact")
         if not self.changes:
             raise PlanError("plan: at least one change is required")
         if not all(isinstance(change, Change) for change in self.changes):
@@ -134,12 +156,35 @@ class Plan:
             raise PlanError(
                 "plan.resulting_revision: must be the base revision plus one per change"
             )
+        if self._base_state is not None and (
+            not isinstance(self._base_state, DesiredState)
+            or self._base_state.revision != self.base_revision
+        ):
+            raise PlanError("plan.base_state: must match the plan base revision")
+        if self._base_state is not None:
+            object.__setattr__(self, "impacts", _capacity_impacts(self._base_state, self.changes))
 
     @property
     def destructive(self) -> bool:
         return any(change.destructive for change in self.changes)
 
-    def document(self) -> dict:
+    def document(self, *, state: DesiredState | None = None) -> dict:
+        if self._base_state is not None and state is not None and state != self._base_state:
+            raise PlanError("plan.document: explicit state does not match the bound base state")
+        authoritative = self._base_state if self._base_state is not None else state
+        if authoritative is None:
+            raise PlanError(
+                "plan.document: authoritative state is required for a direct-constructed plan"
+            )
+        if not isinstance(authoritative, DesiredState):
+            raise PlanError("plan.document: state must be a DesiredState")
+        if authoritative.revision != self.base_revision:
+            raise PlanError("plan.document: state revision does not match base_revision")
+        impacts = (
+            self.impacts
+            if self._base_state is not None
+            else _capacity_impacts(authoritative, self.changes)
+        )
         return {
             "schema": "fleet-manager-plan/1",
             "plan_id": self.plan_id,
@@ -153,7 +198,7 @@ class Plan:
                     "before_free": impact.before_free,
                     "after_free": impact.after_free,
                 }
-                for impact in self.impacts
+                for impact in impacts
             ],
         }
 
@@ -173,12 +218,28 @@ def build_plan(state: DesiredState, changes: Sequence[Change]) -> Plan:
     ordered = tuple(changes)
     if not ordered:
         raise PlanError("plan: at least one change is required")
+    for index, change in enumerate(ordered):
+        if not isinstance(change, Change):
+            raise PlanError(f"plan: change {index} is not a Change")
 
+    return Plan(
+        plan_id=plan_id_for(state.revision, ordered),
+        base_revision=state.revision,
+        changes=ordered,
+        impacts=(),
+        resulting_revision=state.revision + len(ordered),
+        _base_state=state,
+    )
+
+
+def _capacity_impacts(
+    state: DesiredState, changes: Sequence[Change]
+) -> tuple[CapacityImpact, ...]:
+    """Simulate the ordered changes and collect each affected host's free slots."""
     working = state
     first_before: dict[str, int] = {}
     last_after: dict[str, int] = {}
-
-    for index, change in enumerate(ordered):
+    for index, change in enumerate(changes):
         if not isinstance(change, Change):
             raise PlanError(f"plan: change {index} is not a Change")
         try:
@@ -193,29 +254,34 @@ def build_plan(state: DesiredState, changes: Sequence[Change]) -> Plan:
             ) from None
         host_id = _host_of(change)
         if host_id is None and change.kind is ChangeKind.RELEASE:
-            # A release names only the assignment; the host comes from the state
-            # it was issued against. Simulate succeeded, so the lookup is safe.
             host_id = working.assignment(change.subject).host_id
         if host_id is not None:
             first_before.setdefault(host_id, _free(working, host_id))
             last_after[host_id] = _free(following, host_id)
         working = following
-
-    impacts = tuple(
+    return tuple(
         CapacityImpact(
             host_id=host_id,
             before_free=first_before[host_id],
-            after_free=last_after.get(host_id, first_before[host_id]),
+            after_free=last_after[host_id],
         )
         for host_id in sorted(first_before)
     )
-    return Plan(
-        plan_id=plan_id_for(state.revision, ordered),
-        base_revision=state.revision,
-        changes=ordered,
-        impacts=impacts,
-        resulting_revision=state.revision + len(ordered),
-    )
+
+
+def validate_plan_against_state(plan: Plan, state: DesiredState) -> tuple[CapacityImpact, ...]:
+    """Recompute a direct-constructed plan before apply mutates any state."""
+    if plan.base_revision != state.revision:
+        raise PlanError(
+            "plan: authoritative state revision does not match the plan base revision"
+        )
+    expected = _capacity_impacts(state, plan.changes)
+    if plan.impacts and plan.impacts != expected:
+        raise PlanError(
+            "plan.impacts: caller-supplied capacity impact is inconsistent with "
+            "the authoritative base state and ordered changes"
+        )
+    return expected
 
 
 def plan_clock(state: DesiredState) -> str:
