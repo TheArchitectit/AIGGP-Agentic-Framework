@@ -592,3 +592,11 @@ Published plan: [data-corruption](capabilities/data-corruption.md).
 ### 2026-12-01-qualify-secret-history-dispositions
 
 The [proposal](../changes/archive/2026-12-01-qualify-secret-history-dispositions/proposal.md), [completed tasks](../changes/archive/2026-12-01-qualify-secret-history-dispositions/tasks.md) and [independent scan results](../changes/archive/2026-12-01-qualify-secret-history-dispositions/evidence.md) document the 42 historical fixture matches. Route changes to the [published capability plan](capabilities/secret-history-dispositions.md).
+
+### 2026-12-01-qualify-game-session-windows-portability
+
+The Windows session and scanner suites passed in both Python text modes. Each carrier accepted a Python executable with spaces in its path. [Acceptance evidence](../changes/archive/2026-12-01-qualify-game-session-windows-portability/evidence.md).
+
+### 2026-12-01-qualify-zig-portable-paths
+
+All 21 Linux scene-inventory tests passed, including the literal-backslash filename control. [Acceptance evidence](../changes/archive/2026-12-01-qualify-zig-portable-paths/evidence.md).

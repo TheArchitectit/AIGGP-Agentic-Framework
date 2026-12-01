@@ -5,5 +5,5 @@
 - [x] 3. Add positive/negative engine and Zig UI behavior tests, including the
   Linux literal-backslash regression fixture.
 - [x] 4. Run the Linux-specific control and independent review before archive. [Linux receipt](evidence.md).
-- [ ] 5. Update the published capability only through the normal OpenSpec
+- [x] 5. Update the published capability only through the normal OpenSpec
   archive ceremony; do not alter historical DG02 lifecycle state here.
