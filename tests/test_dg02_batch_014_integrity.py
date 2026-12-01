@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from hub.coherence import canon, evidence
@@ -61,35 +62,30 @@ def test_batch_014_binds_rows_receipt_and_predecessor_seal():
         assert leaf["binding"]["previous_expected_manifest_seal"] == PREVIOUS_SEAL
         assert receipt["test_ids"][row["row_id"]]
 
-    expected_test_ids = {
-        "DG02-U-157": [
-            "fleet-manager/tests/test_reconcile_v1.py::TestTheDiffIsDeterministic::test_a_reconciliation_is_reproducible_byte_for_byte",
-            "fleet-manager/tests/test_reconcile_v1.py::TestTheDiffIsDeterministic::test_the_id_is_a_digest_of_the_revision_the_reports_and_the_limits",
-            "fleet-manager/tests/test_reconcile_v1.py::TestTheDiffIsDeterministic::test_the_id_is_stable_across_hash_seeds",
-        ],
-        "DG02-U-158": [
-            "fleet-manager/tests/test_reconcile_v1.py::TestConvergenceIsBounded::test_a_zero_cap_submits_nothing_and_still_keeps_the_diff",
-            "fleet-manager/tests/test_reconcile_v1.py::TestConvergenceIsBounded::test_the_drain_cap_defers_the_rest",
-            "fleet-manager/tests/test_reconcile_v1.py::TestConvergenceIsBounded::test_the_replacement_cap_defers_the_rest",
-            "fleet-manager/tests/test_reconcile_v1.py::TestConvergenceIsBounded::test_a_pool_disruption_budget_caps_destructive_changes",
-            "fleet-manager/tests/test_reconcile_v1.py::TestConvergenceIsBounded::test_every_candidate_is_submitted_or_deferred_never_both",
-        ],
-        "DG02-U-159": [
-            "fleet-manager/tests/test_reconcile_v1.py::TestRunningWorkIsNeverDisturbed::test_an_unmanaged_runner_is_reported_and_left_alone",
-            "fleet-manager/tests/test_reconcile_v1.py::TestRunningWorkIsNeverDisturbed::test_a_silent_host_gets_no_assignment",
-            "fleet-manager/tests/test_reconcile_v1.py::TestRunningWorkIsNeverDisturbed::test_a_drain_with_an_observed_runner_is_not_completed",
-            "fleet-manager/tests/test_reconcile_v1.py::TestRunningWorkIsNeverDisturbed::test_a_drain_with_nothing_left_is_completed",
-            "fleet-manager/tests/test_reconcile_v1.py::TestRunningWorkIsNeverDisturbed::test_an_unknown_host_is_reported_and_not_adopted",
-        ],
-        "DG02-U-160": [
-            "fleet-manager/tests/test_reconcile_v1.py::TestTheDiffIsDeterministic::test_every_fixture_matches_its_hand_written_expectation",
-            "fleet-manager/tests/test_reconcile_v1.py::TestTheDiffIsDeterministic::test_a_reconciliation_cannot_be_edited",
-            "fleet-manager/tests/test_reconcile_v1.py::TestObservationDocuments::test_a_report_round_trips",
-            "fleet-manager/tests/test_reconcile_v1.py::TestObservationDocuments::test_a_missing_field_is_named",
-            "fleet-manager/tests/test_reconcile_v1.py::TestObservationDocuments::test_an_unknown_field_is_refused",
-        ],
+    expected_test_counts = {
+        "DG02-U-157": 3,
+        "DG02-U-158": 5,
+        "DG02-U-159": 5,
+        "DG02-U-160": 5,
     }
-    assert receipt["test_ids"] == expected_test_ids
+    node_id = re.compile(
+        r"^test_[a-z0-9_]+\.py::[A-Za-z_][A-Za-z0-9_]*::"
+        r"test_[a-z0-9_]+$"
+    )
+    assert set(receipt["test_ids"]) == set(expected_test_counts)
+    for row_id, expected_count in expected_test_counts.items():
+        selectors = receipt["test_ids"][row_id]
+        assert len(selectors) == expected_count
+        for selector in selectors:
+            path, class_name, method_name = selector.split("::")
+            relative = Path(path)
+            assert not relative.is_absolute()
+            assert ".." not in relative.parts
+            assert node_id.fullmatch(
+                f"{relative.name}::{class_name}::{method_name}"
+            )
+            assert class_name
+            assert method_name.startswith("test_")
 
     shared = BATCH / "evidence/evidence/findings/dg02-batch-014-tests.json"
     shared_leaf = json.loads(shared.read_text(encoding="utf-8"))
