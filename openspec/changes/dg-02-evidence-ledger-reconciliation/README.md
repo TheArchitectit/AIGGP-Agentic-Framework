@@ -1,6 +1,6 @@
 # DG-02 evidence review
 
-The baseline contains 182 requirements across 42 published capabilities. Detailed independent reviews cover rows 001-160. All 182 requirements remain **UNPROVEN**. The remaining 22 start at **DG02-U-161**. [Baseline roster](unproven-baseline-roster.jsonl) and [reconciliation tasks](tasks.md).
+The baseline contains 182 requirements across 42 published capabilities. Detailed independent reviews cover rows 001-164. All 182 requirements remain **UNPROVEN**. The remaining 18 start at **DG02-U-165**. [Baseline roster](unproven-baseline-roster.jsonl) and [reconciliation tasks](tasks.md).
 
 Use the batch summaries to find each requirement's observations, missing proof and validator command. Each manifest records the reviewed revision, row IDs and expected batch seal. An accepted batch seal verifies the review record. Requirement closure separately requires attributable implementation history and an accepted requirement-specific evidence bundle. [Proof rules](design.md) and [initial discovery](task-1.2-evidence.md).
 
@@ -20,6 +20,7 @@ Use the batch summaries to find each requirement's observations, missing proof a
 | [batch-012](batches/batch-012/README.md) | DG02-U-133 | DG02-U-144 | [Manifest](batches/batch-012/batch-manifest.json) |
 | [batch-013](batches/batch-013/README.md) | DG02-U-145 | DG02-U-156 | [Manifest](batches/batch-013/batch-manifest.json) |
 | [batch-014](batches/batch-014/README.md) | DG02-U-157 | DG02-U-160 | [Manifest](batches/batch-014/batch-manifest.json) |
+| [batch-015](batches/batch-015/README.md) | DG02-U-161 | DG02-U-164 | [Manifest](batches/batch-015/batch-manifest.json) |
 
 Batch 012 found that adding an unsupported reason code to the consumer fixture leaves the v1 contract suite passing. The corresponding qualification task is open. [Qualification tasks](../qualify-dg02-boundary-contract-domain-gaps/tasks.md).
 

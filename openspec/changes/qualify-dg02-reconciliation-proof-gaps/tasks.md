@@ -12,7 +12,7 @@
 
 - [x] 2.1 Re-run the historical range and live-head suite from clean snapshots using the portable pinned command; retain exact UTC receipts and the full replay digest.
 - [x] 2.2 Seal four row findings and one shared receipt finding; bind each row to its individual finding digest and the receipt digest.
-- [ ] 2.3 Verify the predecessor chain, all checked-in/reachable evidence manifests, raw disposition/receipt/manifest hashes and negative mutation controls.
+- [x] 2.3 Verify the predecessor chain, all checked-in/reachable evidence manifests, raw disposition/receipt/manifest hashes and negative mutation controls.
 - [ ] 2.4 Keep all four rows `UNPROVEN` until the requirement-specific bundle and expected digest are independently accepted; then run the canonical state gate with no invented transition.
 
 ## Verification receipts

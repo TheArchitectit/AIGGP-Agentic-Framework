@@ -3,7 +3,7 @@
 ## 1. Reconciliation roster
 
 - [x] 1.1 Extract all 182 unproven rows with spec/requirement IDs; verify exact one-to-one roster mapping and record a stable input digest.
-- [ ] 1.2 For every row, inspect the enforcement site, behavioral tests, reachable ordered commits and evidence validator result. Record each proof conjunct and the missing evidence. Initial discovery covers all 182 rows. Fourteen reviewed batches cover rows 001-160. All 182 remain UNPROVEN. The remaining 22 start at DG02-U-161. [Initial discovery](task-1.2-evidence.md) and [batch index](README.md).
+- [ ] 1.2 For every row, inspect the enforcement site, behavioral tests, reachable ordered commits and evidence validator result. Record each proof conjunct and the missing evidence. Initial discovery covers all 182 rows. Fifteen reviewed batches cover rows 001-164. All 182 remain UNPROVEN. The remaining 18 start at DG02-U-165. [Initial discovery](task-1.2-evidence.md) and [batch index](README.md).
 
 ## 2. Sealed disposition
 
