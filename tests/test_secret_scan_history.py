@@ -1,6 +1,7 @@
 """Focused controls for exact, history-only secret dispositions."""
 
 import json
+import hashlib
 import os
 import shlex
 import shutil
@@ -33,6 +34,26 @@ def history_entry(**overrides):
 
 def historical_finding(**overrides):
     row = dict(FINDING, Commit=HIST_SHA)
+    row.update(overrides)
+    return row
+
+
+def artifact_entry(root=None, **overrides):
+    observed = (root / "src" / "app.py").read_bytes() if root is not None else b"print('hi')\n"
+    row = {
+        "scope": "working-tree",
+        "rule": "github-pat",
+        "path": "src/app.py",
+        "lines": [42],
+        "bytes_sha256": hashlib.sha256(observed).hexdigest(),
+        "reason": "synthetic immutable working-tree fixture",
+    }
+    row.update(overrides)
+    return row
+
+
+def working_tree_finding(**overrides):
+    row = dict(FINDING, Commit="")
     row.update(overrides)
     return row
 
@@ -243,3 +264,84 @@ def test_report_keeps_twelve_char_commit_contract_and_not_secret_value(tmp_path)
     assert body["findings"][0]["commit"] == HIST_SHA[:12]
     assert "commit_sha" not in body["findings"][0]
     assert "Secret" not in report.read_text(encoding="utf-8")
+
+
+def test_working_tree_artifact_disposition_requires_and_matches_raw_bytes(tmp_path):
+    g = configure_windows(Gate(tmp_path, findings=[working_tree_finding()]), tmp_path)
+    g.allowlist([artifact_entry(tmp_path)])
+    result = g.runs("--tree")
+    assert result.returncode == 0, result.stderr
+    assert "allowlisted" in result.stdout
+
+
+def test_working_tree_artifact_disposition_never_covers_history(tmp_path):
+    g = configure_windows(Gate(tmp_path, findings=[historical_finding()]), tmp_path)
+    g.allowlist([artifact_entry(tmp_path)])
+    result = g.runs("--all")
+    assert result.returncode == 1
+    assert "FINDING" in result.stdout
+
+
+def test_working_tree_artifact_disposition_rejects_changed_bytes_before_scanning(tmp_path):
+    g = configure_windows(Gate(tmp_path), tmp_path)
+    row = artifact_entry(tmp_path)
+    (tmp_path / "src" / "app.py").write_bytes(b"changed\n")
+    g.allowlist([row])
+    result = g.runs("--tree")
+    assert result.returncode == 3
+    assert "bytes_sha256" in result.stderr
+    assert not g.calls()
+
+
+@pytest.mark.parametrize("path", ["src/missing.py", "src/../src/app.py", "./src/app.py", "/src/app.py"])
+def test_working_tree_artifact_disposition_rejects_missing_or_noncanonical_paths(tmp_path, path):
+    g = configure_windows(Gate(tmp_path), tmp_path)
+    g.allowlist([artifact_entry(tmp_path, path=path)])
+    result = g.runs("--tree")
+    assert result.returncode == 3
+    assert not g.calls()
+
+
+def test_working_tree_artifact_disposition_rejects_symlink(tmp_path):
+    g = configure_windows(Gate(tmp_path), tmp_path)
+    link = tmp_path / "src" / "link.py"
+    try:
+        link.symlink_to(tmp_path / "src" / "app.py")
+    except (OSError, NotImplementedError):
+        pytest.skip("symlink creation is unavailable on this Windows host")
+    g.allowlist([artifact_entry(tmp_path, path="src/link.py")])
+    result = g.runs("--tree")
+    assert result.returncode == 3
+    assert "symlink" in result.stderr or "regular" in result.stderr
+    assert not g.calls()
+
+
+def test_working_tree_artifact_disposition_requires_a_full_lowercase_sha(tmp_path):
+    for digest in ("a" * 63, "A" * 64):
+        g = configure_windows(Gate(tmp_path), tmp_path)
+        g.allowlist([artifact_entry(tmp_path, bytes_sha256=digest)])
+        result = g.runs("--tree")
+        assert result.returncode == 3
+        assert not g.calls()
+
+
+def test_working_tree_artifact_disposition_rejects_history_fields_and_partial_scope(tmp_path):
+    g = configure_windows(Gate(tmp_path), tmp_path)
+    rows = [
+        artifact_entry(tmp_path, commit="0123456789ab"),
+        {"rule": "github-pat", "path": "src/app.py", "reason": "x", "bytes_sha256": "a" * 64},
+    ]
+    for row in rows:
+        g.allowlist([row])
+        result = g.runs("--tree")
+        assert result.returncode == 3
+        assert not g.calls()
+
+
+def test_duplicate_working_tree_artifact_identity_fails_closed(tmp_path):
+    g = configure_windows(Gate(tmp_path), tmp_path)
+    row = artifact_entry(tmp_path)
+    g.allowlist([row, dict(row)])
+    result = g.runs("--tree")
+    assert result.returncode == 3
+    assert not g.calls()
