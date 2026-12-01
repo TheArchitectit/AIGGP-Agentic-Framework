@@ -36,3 +36,9 @@ The independent missing-Node run used the Windows newline-converted source with 
 Commit `19f2fba8015b887e44d252652487f846740570e9` changed the shipped `scripts/game_regression.py` after its recorded checksum was generated. The manifest now records the actual Git blob's SHA-256, `bcfdc7ade7b1a79361da24cee1e9db0afb02044d7276eb9a360d3d022cdd837a`. All 164 shipped checksums matched the canonical source. Windows newline conversion changes checkout hashes.
 
 This closes the current Phase B behavioral task. The undeclared-import and invocation-path controls remain in tasks 1.1 and 1.3. Historical implementation provenance, row-specific accepted evidence bundles, and canonical ledger transitions remain separate. All 182 ledger rows retain their existing status.
+
+## Gates checked during integration
+
+The generated evidence index must match the committed catalog (spec-state-07). Windows originally reordered four existing catalog rows because it compared path objects without case sensitivity. Catalog listings now sort by repository-relative POSIX path strings. A mixed-case fixture verifies the rendered links. Regeneration adds the new extraction receipt to the owning change's row.
+
+The failure registry references the published fixing commit. The open-item detector also found two expired reviews. The [prior accepted OpenSpec](../archive/2026-11-20-add-open-item-gates/tasks.md) and commit `5c85ca0` already implement both choices. On 1 December the evidence-claim gate accepted the abstract method and rejected an ordinary unimplemented method. The rotation gate accepted the five reviewed non-secret groups and rejected a fixture without a determination and an overdue unrevoked control. The [triage history](../../../docs/open-items-triage.jsonl) records both fixes and preserves the earlier deferrals.
