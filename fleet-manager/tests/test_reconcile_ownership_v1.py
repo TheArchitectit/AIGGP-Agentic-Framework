@@ -11,7 +11,7 @@ sys.path.insert(0, str(TESTS))
 sys.path.insert(0, str(PKG_ROOT))
 
 from test_reconcile_v1 import _cases, _run, _state, _observations, _limits  # noqa: E402
-from fleet_manager.reconcile import ReconcileError, Reconciliation  # noqa: E402
+from fleet_manager.reconcile import Deferred, ReconcileError, Reconciliation  # noqa: E402
 
 
 def test_public_constructor_owns_allowed_deferred_list() -> None:
@@ -64,6 +64,29 @@ def test_list_inputs_keep_candidate_submit_defer_consistency() -> None:
         assert "reconciliation.changes" in str(exc)
     else:
         raise AssertionError("inconsistent submitted/deferred candidates were accepted")
+
+
+def test_duplicate_candidate_cannot_hide_unlisted_deferred_change() -> None:
+    result = _run(_cases()["bounded-by-host-mutations"])
+    first = result.deferred[0].change
+    second = result.changes[0]
+    try:
+        Reconciliation(
+            reconciliation_id=result.reconciliation_id,
+            base_revision=result.base_revision,
+            observations=result.observations,
+            limits=result.limits,
+            halted=result.halted,
+            drifts=result.drifts,
+            candidates=(first, first),
+            changes=(),
+            deferred=(Deferred(change=first, reason="already deferred"),
+                      Deferred(change=second, reason="not a candidate")),
+        )
+    except ReconcileError as exc:
+        assert "reconciliation.candidates" in str(exc)
+    else:
+        raise AssertionError("duplicate/mismatched candidate partition was accepted")
 
 
 def test_malformed_collection_types_are_named_reconcile_errors() -> None:

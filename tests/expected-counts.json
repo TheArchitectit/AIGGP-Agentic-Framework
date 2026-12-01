@@ -141,6 +141,7 @@
   "test_secret_scan": 21,
   "test_secret_scan_declared": 10,
   "test_secret_scan_fleet": 16,
+  "test_secret_scan_history": 14,
   "test_secret_validation_template": 14,
   "test_silent_success_gate": 3,
   "test_silent_success_overlay": 9,
