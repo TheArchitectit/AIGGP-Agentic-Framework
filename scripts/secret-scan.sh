@@ -40,8 +40,12 @@
 # not excluded from the scan, because docs are where people paste real
 # credentials. A history-only entry may additionally set scope=history and
 # must bind the rule, exact path, full 40-character commit_sha, and one or more
-# exact lines. History entries never cover the working tree or another commit,
-# path, rule, or line.
+# exact lines. A reviewed working-tree artifact may instead set
+# scope=working-tree and must bind the rule, canonical path, exact positive
+# lines, and the full SHA-256 of the raw bytes currently on disk. History
+# entries never cover the working tree; working-tree entries never cover
+# history, another path/rule/line, missing or unreadable files, symlinks,
+# outside paths, or changed bytes.
 #
 # WHY THE WORKING TREE IS SCOPED BY CONTRACT
 # `gitleaks --no-git` walks the filesystem, so it reports build artifacts as
@@ -107,7 +111,7 @@ ALLOWLIST="$REPO/.guardrails/secret-allowlist.json"
 # must not spend a scan and then report a finding as if the scan had settled
 # anything.
 python3 - "$ALLOWLIST" <<'PY'
-import json, os, posixpath, sys
+import hashlib, json, os, posixpath, sys
 
 path = sys.argv[1]
 if not os.path.exists(path):
@@ -134,43 +138,89 @@ for i, e in enumerate(entries):
                   f"a tolerated finding needs a rule, a path, and a reason", file=sys.stderr)
             sys.exit(3)
     if "scope" in e:
-        if e.get("scope") != "history":
+        if e.get("scope") not in ("history", "working-tree"):
             print(f"[secret-scan] allowlist entry {i} has an unsupported scope — "
-                  "only 'history' is allowed", file=sys.stderr)
+                  "only 'history' or 'working-tree' is allowed", file=sys.stderr)
             sys.exit(3)
-        sha = e.get("commit_sha")
         lines = e.get("lines")
         path_value = e.get("path")
         if (not isinstance(path_value, str) or not path_value or
                 "\\" in path_value or path_value.startswith("/") or
                 path_value.startswith("./") or path_value == "." or
+                (len(path_value) > 1 and path_value[1] == ":") or
                 posixpath.normpath(path_value) != path_value or
                 any(part == ".." for part in path_value.split("/"))):
-            print(f"[secret-scan] allowlist history entry {i} needs a canonical repo-relative POSIX path", file=sys.stderr)
-            sys.exit(3)
-        if not isinstance(sha, str) or len(sha) != 40 or sha != sha.lower() or any(c not in "0123456789abcdef" for c in sha):
-            print(f"[secret-scan] allowlist history entry {i} needs a full lowercase commit_sha", file=sys.stderr)
+            print(f"[secret-scan] allowlist {e['scope']} entry {i} needs a canonical repo-relative POSIX path", file=sys.stderr)
             sys.exit(3)
         if not isinstance(lines, list) or not lines or any(isinstance(n, bool) or not isinstance(n, int) or n < 1 for n in lines):
-            print(f"[secret-scan] allowlist history entry {i} needs a non-empty positive lines list", file=sys.stderr)
+            print(f"[secret-scan] allowlist {e['scope']} entry {i} needs a non-empty positive lines list", file=sys.stderr)
             sys.exit(3)
         if len(set(lines)) != len(lines):
-            print(f"[secret-scan] allowlist history entry {i} has duplicate lines", file=sys.stderr)
+            print(f"[secret-scan] allowlist {e['scope']} entry {i} has duplicate lines", file=sys.stderr)
             sys.exit(3)
-        if e.get("commit") is not None:
-            print(f"[secret-scan] allowlist history entry {i} must use commit_sha, not legacy commit", file=sys.stderr)
-            sys.exit(3)
-    elif any(k in e for k in ("commit_sha", "lines")):
-        print(f"[secret-scan] allowlist entry {i} has partial history fields", file=sys.stderr)
+        if e["scope"] == "history":
+            sha = e.get("commit_sha")
+            if not isinstance(sha, str) or len(sha) != 40 or sha != sha.lower() or any(c not in "0123456789abcdef" for c in sha):
+                print(f"[secret-scan] allowlist history entry {i} needs a full lowercase commit_sha", file=sys.stderr)
+                sys.exit(3)
+            if e.get("commit") is not None:
+                print(f"[secret-scan] allowlist history entry {i} must use commit_sha, not legacy commit", file=sys.stderr)
+                sys.exit(3)
+            if "bytes_sha256" in e:
+                print(f"[secret-scan] allowlist history entry {i} cannot carry bytes_sha256", file=sys.stderr)
+                sys.exit(3)
+        else:
+            digest = e.get("bytes_sha256")
+            if (not isinstance(digest, str) or len(digest) != 64 or
+                    digest != digest.lower() or
+                    any(c not in "0123456789abcdef" for c in digest)):
+                print(f"[secret-scan] allowlist working-tree entry {i} needs a full lowercase bytes_sha256", file=sys.stderr)
+                sys.exit(3)
+            if e.get("commit") is not None or e.get("commit_sha") is not None:
+                print(f"[secret-scan] allowlist working-tree entry {i} cannot carry commit fields", file=sys.stderr)
+                sys.exit(3)
+            repo_root = os.path.abspath(os.path.join(os.path.dirname(path), ".."))
+            candidate = os.path.abspath(os.path.join(repo_root, *path_value.split("/")))
+            real_root = os.path.realpath(repo_root)
+            real_candidate = os.path.realpath(candidate)
+            expected = os.path.abspath(os.path.join(real_root, *path_value.split("/")))
+            try:
+                inside = os.path.commonpath((os.path.normcase(real_root), os.path.normcase(real_candidate))) == os.path.normcase(real_root)
+            except ValueError:
+                inside = False
+            if not inside or os.path.normcase(real_candidate) != os.path.normcase(expected):
+                print(f"[secret-scan] allowlist working-tree entry {i} needs a regular, non-symlink path inside the repository", file=sys.stderr)
+                sys.exit(3)
+            if not os.path.isfile(candidate) or os.path.islink(candidate):
+                print(f"[secret-scan] allowlist working-tree entry {i} names a missing, unreadable, or symlinked file: {path_value}", file=sys.stderr)
+                sys.exit(3)
+            try:
+                with open(candidate, "rb") as fh:
+                    actual = hashlib.sha256(fh.read()).hexdigest()
+            except OSError as exc:
+                print(f"[secret-scan] allowlist working-tree entry {i} cannot read {path_value}: {exc}", file=sys.stderr)
+                sys.exit(3)
+            if actual != digest:
+                print(f"[secret-scan] allowlist working-tree entry {i} bytes_sha256 does not match observed raw bytes: {path_value}", file=sys.stderr)
+                sys.exit(3)
+    elif any(k in e for k in ("commit_sha", "lines", "bytes_sha256")):
+        print(f"[secret-scan] allowlist entry {i} has partial scoped disposition fields", file=sys.stderr)
         sys.exit(3)
 
 history_keys = []
+working_tree_keys = []
 for i, e in enumerate(entries):
     if e.get("scope") == "history":
         history_keys.extend((e["rule"], e["path"], e["commit_sha"], line)
                             for line in e["lines"])
+    elif e.get("scope") == "working-tree":
+        working_tree_keys.extend((e["rule"], e["path"], e["bytes_sha256"], line)
+                                  for line in e["lines"])
 if len(history_keys) != len(set(history_keys)):
     print("[secret-scan] allowlist contains duplicate history dispositions", file=sys.stderr)
+    sys.exit(3)
+if len(working_tree_keys) != len(set(working_tree_keys)):
+    print("[secret-scan] allowlist contains duplicate working-tree artifact dispositions", file=sys.stderr)
     sys.exit(3)
 PY
 
@@ -249,7 +299,7 @@ GATE_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 export GATE_DIR
 
 python3 - "$ALLOWLIST" "$REPORT" "$TREE_RC:$TMPD/tree.json" "$HIST_RC:$HIST_JSON" "$SCOPE" "$HISTORY_MODE" <<'PY'
-import json, os, sys
+import hashlib, json, os, sys
 
 allow_path, report_path, *rest = sys.argv[1:]
 scope, history_mode = rest[-2], rest[-1]
@@ -357,6 +407,29 @@ if dropped:
 def matches(e, f):
     if e["rule"] != f["rule"] or e["path"] != f["path"]:
         return False
+    if e.get("scope") == "working-tree":
+        if f["commit_sha"] != "" or f["line"] not in e["lines"]:
+            return False
+        # spec: scan-history-03, scan-history-04
+        # Re-read the observed raw bytes at match time. A working-tree
+        # disposition is not a path exclusion: a missing, unreadable,
+        # symlinked, outside, or changed file never earns coverage.
+        candidate = os.path.abspath(os.path.join(REPO_ROOT, *e["path"].split("/")))
+        real_root = os.path.realpath(REPO_ROOT)
+        real_candidate = os.path.realpath(candidate)
+        expected = os.path.abspath(os.path.join(real_root, *e["path"].split("/")))
+        try:
+            inside = os.path.commonpath((os.path.normcase(real_root), os.path.normcase(real_candidate))) == os.path.normcase(real_root)
+        except ValueError:
+            inside = False
+        if (not inside or os.path.normcase(real_candidate) != os.path.normcase(expected)
+                or not os.path.isfile(candidate) or os.path.islink(candidate)):
+            return False
+        try:
+            with open(candidate, "rb") as fh:
+                return hashlib.sha256(fh.read()).hexdigest() == e["bytes_sha256"]
+        except OSError:
+            return False
     if e.get("scope") != "history":
         return True
     return (f["commit_sha"] != "" and f["commit_sha"] == e["commit_sha"]
