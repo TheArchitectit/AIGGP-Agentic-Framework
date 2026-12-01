@@ -1,62 +1,38 @@
-# Extraction rehearsal evidence update
+# Required extraction scan | 1 December 2026
 
-## Scope
+Task 1.2 qualifies the current Phase B rehearsal for `repo-005-02`. A missing Node executable now produces an explicit failure and exit 1 after collection. A scanner exit other than zero also fails the rehearsal. Previously a missing executable could leave the final result green. The failure registry records `FAIL-611db273`.
 
-This update addresses only the missing-Node control for `repo-005-02`. It does
-not close the extraction qualification task, change the baseline DG-02 ledger,
-or claim accepted historical provenance for rows `DG02-U-145` through
-`DG02-U-147`.
+## Reproduction and results
 
-## Change under review
+The [tested source commit](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/commit/57f95b7c7e7ee8739e91bbd470e393c80ff40f90) has tree `37bfa08a73920112caab477f334ddbdbf9beb343` and parent `53108d07184bbc81c199b985d01c0c419d9a2643`. The rehearsal script blob is `0a2164975ca03b6cd6209a182f427c13449a2969`, the contract test blob is `7c265b1428669502bca8bfb44fc2e3bb9403edf2`, and the repository scanner blob is `562ee1afd209016fcc2988f92c5c20a9ffbe4b65`. The runs used disposable Windows workspaces, Python 3.12.10, pytest 8.4.2 and Node 24.22.3.
 
-`fleet-manager/scripts/extraction_rehearsal.py` now treats the Phase B
-guardrails scan as required. If `node` is unavailable, the rehearsal emits an
-explicit diagnostic and returns a Phase B failure instead of printing a
-visible skip and ending `OK`. When Node is available, the existing scan command
-and success path are unchanged. The focused contract tests cover both branches
-and assert that the missing-runtime branch does not invoke the scanner.
+```sh
+python -m pytest -q fleet-manager/tests/test_contracts_v1.py
+python fleet-manager/scripts/extraction_rehearsal.py --source . --keep
+```
 
-## Proof recorded in this branch
+| Control | Phase A | Phase B | Final result |
+| --- | --- | --- | --- |
+| Full source, native Node on PATH | Extracted package tests exited 0 | Boundary absent, 2,173 core tests collected, repository scanner exited 0 | Exit 0, OK |
+| Full source, only the PATH entry supplying Node removed | Extracted package tests exited 0 | Boundary absent, 2,173 core tests collected, explicit missing-Node diagnostic, no scan | Exit 1, FAIL |
+| Disposable CLI source, scanner returns 7 | Extracted fixture passed | One core test collected, scan exited 7 | Exit 1, FAIL |
 
-- Missing-Node control: `fleet-manager/tests/test_contracts_v1.py` patches the
-  public CLI's `PATH` to a disposable directory and verifies the real process
-  exits 1, reports the nonempty Phase B collection, and emits the runtime
-  diagnostic.
-- Normal-success control: the same test module runs the public CLI with the
-  installed Node executable and a disposable scan script; it verifies exit 0,
-  the nonempty Phase B collection, the scan exit 0 line, and the final `OK`.
-- Nonzero-scan control: the same public CLI run uses a disposable scan script
-  that exits 7 and verifies rehearsal exit 1, the scan exit 7 line, and the
-  final `FAIL`.
-- Focused native result: `python -m pytest fleet-manager/tests/test_contracts_v1.py -q` produced `27 passed` in the review environment. The two Node-present controls are explicitly skipped, with a clear reason, when Node is unavailable; the missing-Node control remains unconditional.
-- Full extracted-workspace Phase A/Phase B receipts, the nonempty core
-  collection from the repository source, the exact workspace manifests, and
-  independent replay remain to be collected by the auditor. The focused
-  fixture uses only synthetic paths and one-line test/scan controls; it does
-  not establish the full-catalog result.
+The missing-runtime control used an absolute Python executable, confirmed that Git was available and that `shutil.which("node")` returned `None`. The separate positive and missing-runtime public CLI fixtures used the same entry point. All 27 tests in the contract module passed on the normal host. An independent package replay from the 44 extracted files passed with both a Node-only PATH (423 passed, two skipped) and an empty PATH (421 passed, four skipped). The two additional skips require a real Node executable; the missing-Node case ran.
 
-## Failure-registry binding
+## Workspace identities
 
-The observed vacuous-green defect is append-recorded as `FAIL-611db273` in
-`.guardrails/failure-registry.jsonl`, scoped to
-`fleet-manager/scripts/extraction_rehearsal.py`. Its regression pattern covers
-the former visible-skip branch, and the CLI controls above are the prevention
-tests.
+The canonical positive run verified every source blob using its Git object ID before extraction. The digest below is SHA-256 of sorted manifest lines encoded as UTF-8: `<lowercase file SHA-256><two spaces><relative POSIX path><LF>`. The manifest covers regular files and excludes Git and Python test caches. Phase B was compared to the entire source manifest with the `fleet-manager/` subtree removed.
 
-## Canonical checksum repair
+| Canonical workspace | Files | Manifest SHA-256 |
+| --- | ---: | --- |
+| Source | 1,764 | `3942088ef91adbb31fd72fc20d417d98eae972d3b27721b002eba68c05d920e1` |
+| Phase A | 44 | `18931e287598750a5bd313d8d1a60192a31854f681314d97f55a03c8929de7a0` |
+| Phase B | 1,723 | `d29d65d988047e6ca1caa0beaa43a1a95e198a850f2289f193ec98d8309d57e5` |
 
-Independent verification of the base after source commit `19f2fba` found one
-checksum drift: `scripts/game_regression.py` was listed as
-`08b96182eaadb54bcb320ea60123d311760f960c1ac8ce171b6e1bf41340b708`, while the
-SHA-256 of its canonical Git blob bytes is
-`bcfdc7ade7b1a79361da24cee1e9db0afb02044d7276eb9a360d3d022cdd837a`. The
-manifest entry was corrected to the canonical value. Checkout line endings
-were not used. The checksum verifier should be rerun by the lead against the
-staged tree; this repair is unrelated to the extraction behavior change.
+The independent missing-Node run used the Windows newline-converted source with the same rehearsal, test and scanner blobs after line-ending normalization. Its Phase B contained 1,723 files. Its manifest digest was `ca685748d694408bd02f15aebf3495106cafaf290cf2b2cd566d0b1605add608`, computed over sorted UTF-8 relative paths, a NUL, the 32 raw file digest bytes and LF per file, excluding the project’s ignored cache directories.
 
-## Remaining controls
+## Checksum correction and remaining scope
 
-Task 1.2 remains open until the rehearsal is run in isolated extracted
-workspaces with the exact manifests and receipts retained. Rows 145–147 remain
-`UNPROVEN`; this focused fix alone does not establish historical provenance,
-requirement-specific bundles, expected digests, or a ledger transition.
+Commit `19f2fba8015b887e44d252652487f846740570e9` changed the shipped `scripts/game_regression.py` after its recorded checksum was generated. The manifest now records the actual Git blob's SHA-256, `bcfdc7ade7b1a79361da24cee1e9db0afb02044d7276eb9a360d3d022cdd837a`. All 164 shipped checksums matched the canonical source. Windows newline conversion changes checkout hashes.
+
+This closes the current Phase B behavioral task. The undeclared-import and invocation-path controls remain in tasks 1.1 and 1.3. Historical implementation provenance, row-specific accepted evidence bundles, and canonical ledger transitions remain separate. All 182 ledger rows retain their existing status.
