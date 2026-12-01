@@ -1,7 +1,7 @@
 # Sprint plan — DG-02 evidence ledger reconciliation
 
 **Scope:** complete task 1.2 for the remaining rows, then finish the sealed disposition flow.
-Rows 001–164 have 15 reviewed batches; batch-015 covers 161–164 and leaves every row UNPROVEN. The next row is DG02-U-165; remaining range is 165–182.
+Rows 001–172 have 16 reviewed batches; batch-016 covers 165–172 and leaves every row UNPROVEN. The next row is DG02-U-173; remaining range is 173–182.
 
 ## Sequence
 
