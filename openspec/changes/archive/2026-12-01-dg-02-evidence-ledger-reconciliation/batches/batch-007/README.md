@@ -19,7 +19,7 @@ The [dispositions](batch-007-disposition.jsonl) bind the evidence and missing pr
 | DG02-U-083 | `coh-int-06` | Workflow template tests exercise explicit skip branches and nonzero outcome. | The reviewed receipt does not demonstrate the entire CI-to-hub nonpassing path. |
 | DG02-U-084 | `coh-int-07` | Runbook and monitor tests cover parts of repository and branch monitoring. | A two-repository isolation control, including empty watched branches, needs row-bound proof. |
 
-The first 84 of 182 rows have detailed reviews. The next 98 begin at `DG02-U-085`. The [remediation change](../../../qualify-dg02-hub-integration-gaps/proposal.md) tracks the configuration gap and behavioral evidence work.
+The first 84 of 182 rows have detailed reviews. The next 98 begin at `DG02-U-085`. The [remediation change](../../../../qualify-dg02-hub-integration-gaps/proposal.md) tracks the configuration gap and behavioral evidence work.
 
 ## Verify the batch
 

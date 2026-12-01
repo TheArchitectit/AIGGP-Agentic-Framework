@@ -27,6 +27,6 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-Coordinate overlapping work with [dg-02-evidence-ledger-reconciliation](../../changes/dg-02-evidence-ledger-reconciliation/sprint-plan.md).
+Coordinate overlapping work with [dg-02-evidence-ledger-reconciliation](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/sprint-plan.md).
 
 [Published specification](../../specs/spec-status-disposition/spec.md) and [sprint dispatch](../../SPRINTS.md).

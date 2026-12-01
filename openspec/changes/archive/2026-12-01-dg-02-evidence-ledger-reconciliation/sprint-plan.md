@@ -1,6 +1,6 @@
 # Sprint plan — DG-02 evidence ledger reconciliation
 
-Task 1.2 covers the full baseline. The remaining work prepares and independently verifies the sealed disposition under tasks 2.1–2.4.
+Tasks 1.1–2.4 are complete. The [acceptance record](acceptance.md) identifies the reviewed revisions, the independent checks and the proof still needed for each requirement. The sequence below records the original plan.
 Rows 001–182 have 17 reviewed batches. [Batch 017](batches/batch-017/README.md) records the last ten. Each row retains its original UNPROVEN state.
 
 ## Sequence
@@ -9,7 +9,7 @@ Rows 001–182 have 17 reviewed batches. [Batch 017](batches/batch-017/README.md
 
 - Preserve the pinned roster/input digest and immutable source ledger; verify batch-012’s manifest/receipt before using it as history.
 - Reconcile rows 165–182 in bounded capability slices. Each is discovery, not automatic acceptance.
-- Verify batch-013 and its batch seal before using it as prior review history. Its extraction rehearsal can return overall OK with Node absent after skipping the required scan. A caller can also substitute a capacity summary while retaining the plan identity. Route those open controls through [extraction, lifecycle, and planning qualification](../qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md).
+- Verify batch-013 and its batch seal before using it as prior review history. Its extraction rehearsal can return overall OK with Node absent after skipping the required scan. A caller can also substitute a capacity summary while retaining the plan identity. Route those open controls through [extraction, lifecycle, and planning qualification](../../qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md).
 
 ### S2 — implementation or evidence collection
 
@@ -36,6 +36,6 @@ Rows 001–182 have 17 reviewed batches. [Batch 017](batches/batch-017/README.md
 ## Sources
 
 - [Proposal](proposal.md) · [Tasks](tasks.md) · [Input manifest and roster evidence](roster-evidence.md)
-- [Task 1.2 discovery](task-1.2-evidence.md) · [Batch 012](batches/batch-012/README.md) · [Batch 013](batches/batch-013/README.md) · [Global sprint plan](../../SPRINTS.md)
+- [Task 1.2 discovery](task-1.2-evidence.md) · [Batch 012](batches/batch-012/README.md) · [Batch 013](batches/batch-013/README.md) · [Global sprint plan](../../../SPRINTS.md)
 
-Use the package’s native acceptance path. If the session interface changes, assign its carrier-specific work through the [five-adapter matrix](../../SPRINTS.md#session-adapter-matrix).
+Use the package’s native acceptance path. If the session interface changes, assign its carrier-specific work through the [five-adapter matrix](../../../SPRINTS.md#session-adapter-matrix).

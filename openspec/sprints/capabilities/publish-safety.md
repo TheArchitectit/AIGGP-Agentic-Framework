@@ -28,7 +28,7 @@ Route acceptance to the **release owner**. Bring a named candidate and disposabl
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-090, DG02-U-091, DG02-U-092. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-090, DG02-U-091, DG02-U-092. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 Coordinate overlapping work with [qualify-dg02-package-release-rule-gaps](../../changes/qualify-dg02-package-release-rule-gaps/sprint-plan.md).
 

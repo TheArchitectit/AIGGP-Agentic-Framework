@@ -1,6 +1,6 @@
 # Sprint plan — archive artifact integrity disposition
 
-**Status:** active defensive qualification. The implementer owns only the
+**Status:** completed. The acceptance record documents the physical archive and the three scan scopes. The implementer owns only the
 scanner candidate and synthetic controls. The lead owns the independent audit
 and any future archive relocation.
 

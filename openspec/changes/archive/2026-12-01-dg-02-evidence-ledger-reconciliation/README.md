@@ -24,8 +24,12 @@ Use the batch summaries to find each requirement's observations, missing proof a
 | [batch-016](batches/batch-016/README.md) | DG02-U-165 | DG02-U-172 | [Manifest](batches/batch-016/batch-manifest.json) |
 | [batch-017](batches/batch-017/README.md) | DG02-U-173 | DG02-U-182 | [Manifest](batches/batch-017/batch-manifest.json) |
 
-Batch 012 found that adding an unsupported reason code to the consumer fixture leaves the v1 contract suite passing. The corresponding qualification task is open. [Qualification tasks](../qualify-dg02-boundary-contract-domain-gaps/tasks.md).
+Batch 012 found that adding an unsupported reason code to the consumer fixture leaves the v1 contract suite passing. The corresponding qualification task is open. [Qualification tasks](../../qualify-dg02-boundary-contract-domain-gaps/tasks.md).
 
-Batch 013 records current source and synthetic-test observations for extraction, job lifecycle, and fleet planning. All twelve claims remain UNPROVEN because historical provenance and accepted row-bound evidence are not established. The extraction rehearsal exits successfully after skipping the scan when Node is absent. A plan can retain its ID when a caller replaces its capacity summary. Track both findings in [extraction and lifecycle qualification](../qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md).
+Batch 013 records current source and synthetic-test observations for extraction, job lifecycle, and fleet planning. All twelve claims remain UNPROVEN because historical provenance and accepted row-bound evidence are not established. The extraction rehearsal exits successfully after skipping the scan when Node is absent. A plan can retain its ID when a caller replaces its capacity summary. Track both findings in [extraction and lifecycle qualification](../../qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md).
 
-The repository index covers published requirements and change packages. [OpenSpec index](../../INDEX.md).
+The repository index covers published requirements and change packages. [OpenSpec index](../../../INDEX.md).
+
+The batch commands and repository-relative paths in signed manifests use the layout at the [reviewed Git revision](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/tree/2fef657d9f19dc4947752d03171c70fa1c223ce2/openspec/changes/dg-02-evidence-ledger-reconciliation). To replay a historical command unchanged, use a worktree at that revision. The local batch links above use the archive layout. [Independent 182-row receipt](aggregate/independent-audit.json).
+
+[Acceptance record](acceptance.md) · [Rebuild and validate the sealed disposition](aggregate/README.md).

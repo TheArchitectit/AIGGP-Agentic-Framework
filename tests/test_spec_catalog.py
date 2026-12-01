@@ -49,15 +49,14 @@ def test_generated_catalog_lists_every_active_and_archived_change():
 
 
 def test_review_batches_have_navigable_catalog_links():
-    change = ROOT / "openspec/changes/dg-02-evidence-ledger-reconciliation"
-    if not change.is_dir():
-        return
+    change = ROOT / "openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation"
+    assert (change / "batches/batch-017/batch-manifest.json").is_file()
     rendered = spec_index.render(
         ROOT, ROOT / "openspec/state-ledger.jsonl",
         ROOT / "openspec/state-unproven.jsonl")
     for batch in sorted((change / "batches").glob("batch-*")):
         if batch.is_dir():
-            assert f"changes/dg-02-evidence-ledger-reconciliation/batches/{batch.name}/" in rendered
+            assert f"changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/batches/{batch.name}/" in rendered
 
 
 def test_temporary_catalog_covers_legacy_deltas_batches_and_dynamic_changes(tmp_path):

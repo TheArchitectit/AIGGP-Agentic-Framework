@@ -9,7 +9,7 @@ from pathlib import Path
 from hub.coherence import canon, evidence
 
 ROOT = Path(__file__).resolve().parents[1]
-BATCH = ROOT / "openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-014"
+BATCH = ROOT / "openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/batches/batch-014"
 EXPECTED_BATCH_MANIFEST = "sha256:a1540d96305312adbd4e92a3a960b40b6c73bbd4614eb169a8a5a50581a66394"
 EXPECTED_EVIDENCE_SEAL = "sha256:ab73b2c36af2eb2ce8055502ff202f22d7717ea85b67436b358e950dca6939f9"
 PREVIOUS_SEAL = "sha256:3fe84def525a3b1f0cd88f7f787b5a82eefdfc51b23335b83222a357b57a3efb"
@@ -35,7 +35,7 @@ def test_batch_014_binds_rows_receipt_and_predecessor_seal():
     assert batch_manifest["batch_disposition_sha256"] == raw_sha(disposition_path)
     assert batch_manifest["previous_batch"]["evidence_manifest_digest"] == PREVIOUS_SEAL
     assert batch_manifest["previous_batch"]["manifest_file_sha256"] == "sha256:978c8b1d08bf6cf9c83d46860c04579842671b20bb5f91c9b622b2167a3de3d1"
-    prior = ROOT / "openspec/changes/dg-02-evidence-ledger-reconciliation/task-1.2-disposition.jsonl"
+    prior = ROOT / "openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/task-1.2-disposition.jsonl"
     normalized_prior = prior.read_bytes().replace(b"\r\n", b"\n")
     prior_digest = "sha256:" + hashlib.sha256(normalized_prior).hexdigest()
     assert len(prior_digest.removeprefix("sha256:")) == 64

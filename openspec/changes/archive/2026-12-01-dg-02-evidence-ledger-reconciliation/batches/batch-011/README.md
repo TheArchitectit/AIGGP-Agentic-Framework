@@ -19,7 +19,7 @@ The [dispositions](batch-011-disposition.jsonl) bind the evidence and missing pr
 | DG02-U-131 | `repo-002-02` | Boundary tests exercise malformed manifests and separate-grant rejection. | The historical citation is empty; direct proof of every license and README clause remains unbound. |
 | DG02-U-132 | `repo-002-03` | Boundary tests exercise rejected core imports and allowed boundary-to-core imports. | The historical citation is empty; historical CI enforcement and accepted row-specific evidence remain unproven. |
 
-The first 132 of 182 rows have detailed reviews. The next 50 begin at `DG02-U-133`. Rows 121-132 have rejected provenance because their historical citations are empty. The [remediation change](../../../qualify-dg02-agent-operations-boundary-gaps/proposal.md) tracks the observed gap and outstanding controls.
+The first 132 of 182 rows have detailed reviews. The next 50 begin at `DG02-U-133`. Rows 121-132 have rejected provenance because their historical citations are empty. The [remediation change](../../../../qualify-dg02-agent-operations-boundary-gaps/proposal.md) tracks the observed gap and outstanding controls.
 
 ## Verify the batch
 

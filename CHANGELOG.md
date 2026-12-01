@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Qualified byte-bound secret-scan dispositions for immutable archived artifacts. The working-tree, pushed-range and all-refs scans passed.
+
+- Completed the DG-02 review of 182 requirements. The sealed report and independent audit retain every UNPROVEN verdict and record the missing proof for each row.
+
 - Game-session and scene-inventory reports use portable repository-relative paths. Shell and OpenCode carriers accept an explicit Python executable, including paths with spaces.
 
 - Bound historical secret-scan dispositions to the original rule, file, full commit SHA and line. A copy of the same fixture in a new commit or working tree triggers a finding.
@@ -29,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added [sprint plans and role assignments](openspec/SPRINTS.md) for published capabilities and active changes, with routing for archived packages.
 
 - Expanded the [OpenSpec index](openspec/INDEX.md) to include published requirements and change packages.
-- Recorded [DG-02 batch 012](openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-012/README.md) and the [fleet contract qualification gap](openspec/changes/qualify-dg02-boundary-contract-domain-gaps/proposal.md). The twelve reviewed claims remain UNPROVEN.
+- Recorded [DG-02 batch 012](openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/batches/batch-012/README.md) and the [fleet contract qualification gap](openspec/changes/qualify-dg02-boundary-contract-domain-gaps/proposal.md). The twelve reviewed claims remain UNPROVEN.
 - Published the bank AI tooling assessment, its qualification tasks, and the
   integration record for PRs #32, #33, and #46 through #49.
 - Added an opt-in protected transition review mode for committed corruption ranges. It reads a protected external catalog and per-run binding, matches only the exact reviewed substitution, keeps matched findings visible as `EXCEPTION-ADVISORY`, and leaves ordinary invocations strict. A rootless Podman smoke step in the evaluator-image CI job exercises synthetic protected-store inputs, including matching, revocation, and rejection cases. Production controller provisioning, independent security review, upstream approval, and protected-CI rollout remain pending.

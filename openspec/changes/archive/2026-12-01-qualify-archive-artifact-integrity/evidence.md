@@ -46,15 +46,12 @@ historical packages with incomplete legacy task boxes; this candidate adds no
 archived package and does not claim that repository-wide historical gate is
 green.
 
-## Limits
+## Rehearsal boundaries
 
 The symlink negative control was skipped on this Windows host because pytest
 could not create a symlink. The implementation still rejects symlinks and
 resolved paths outside the checkout, and the missing/changed/noncanonical
-controls exercised the fail-closed path. No public archive relocation, signed
-artifact rewrite, upstream merge, hosted CI result, or production credential
-was performed. The candidate allowlist remains inert until the DG-02 owner
-physically relocates the evidence and applies it in a reviewed patch.
+controls exercised the fail-closed path. The rehearsal exercised synthetic fixtures in an isolated checkout. The rehearsal kept its allowlist changes outside the original checkout. The physical archive qualification below records the subsequent activation.
 
 ## Independent Linux acceptance
 
@@ -67,3 +64,17 @@ a disposable temporary filesystem.
 ```sh
 python -m pytest -q tests/test_secret_scan_history.py tests/test_secret_scan.py
 ```
+
+## Physical archive qualification on December 1
+
+The DG-02 package was archived with the repository-pinned OpenSpec CLI. The lead verified all 289 preexisting immutable Git blob identities and 163 preexisting relative links after relocation. The original batch and aggregate dispositions retain their signed bytes. Their prior occurrences are bound to the exact historical commit and line. Their archived working-tree entries require the observed file hash, rule, path and line.
+
+The local public-history checkout used pinned Gitleaks 8.30.1 and the same working tree for these three runs. The pushed-range comparison started at `cb9b3fb90b860e25f9be58ed3602f15fd0c6b475`. All 44 distinct allowlist entries matched in the all-refs scan.
+
+| Scan scope | Observations | Reviewed observations | Uncovered |
+| --- | ---: | ---: | ---: |
+| Working tree | 36 | 36 | 0 |
+| Committed range and working tree | 38 | 38 | 0 |
+| All local public refs and working tree | 88 | 88 | 0 |
+
+A fresh full checkout can run `bash scripts/secret-scan.sh --tree`, `bash scripts/secret-scan.sh --range cb9b3fb90b860e25f9be58ed3602f15fd0c6b475..HEAD` and `bash scripts/secret-scan.sh --all`. The inventory depends on the public refs present at scan time. The acceptance condition is zero uncovered findings.

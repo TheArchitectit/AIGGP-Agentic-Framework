@@ -188,10 +188,12 @@ def render(root: Path, capabilities: list[tuple[str, str, list[str], str]]) -> s
                        key=lambda p: _path_sort_key(p, root)):
         materials.append((path, path.name))
 
-    dg02 = openspec / "changes" / "dg-02-evidence-ledger-reconciliation"
+    dg02 = archive_root / "2026-12-01-dg-02-evidence-ledger-reconciliation"
     for name in ("unproven-baseline-roster.jsonl", "input-manifest.json",
                  "roster-evidence.md", "task-1.2-evidence.md",
-                 "task-1.2-disposition.jsonl"):
+                 "task-1.2-disposition.jsonl", "aggregate/README.md",
+                 "aggregate/disposition.jsonl", "aggregate/independent-audit.json",
+                 "aggregate/seal-pin.json"):
         path = dg02 / name
         if path.is_file():
             materials.append((path, f"dg-02/{name}"))

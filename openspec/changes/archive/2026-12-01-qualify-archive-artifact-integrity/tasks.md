@@ -31,7 +31,7 @@
 
 - [x] 4.1 Exercise the focused suite with the pinned Windows Python and Git Bash
   path; record the symlink-control host limitation if creation is unavailable.
-- [ ] 4.2 After physical archive relocation only: apply the separate candidate
+- [x] 4.2 After physical archive relocation only: apply the separate candidate
   allowlist patch, verify the preserved DG-02 seals, and rerun full-history,
   range, and working-tree scans.
 - [x] 4.3 Run strict OpenSpec 1.14.3, index, checksum, and reversible archive

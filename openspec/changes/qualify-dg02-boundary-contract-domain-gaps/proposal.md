@@ -14,4 +14,4 @@ The `repo-004-01` consumer contract requires its fixture to catch both a missing
 
 ## Impact
 
-The follow-up covers the fleet boundary gate, v1 contract suite, desired-state model and DG-02 evidence review. The requirements already exist in the [boundary](../../specs/fleet-manager-boundary/spec.md), [contract](../../specs/fleet-manager-contracts/spec.md) and [domain](../../specs/fleet-manager-domain/spec.md) specifications. [Batch 012 evidence](../dg-02-evidence-ledger-reconciliation/batches/batch-012/README.md).
+The follow-up covers the fleet boundary gate, v1 contract suite, desired-state model and DG-02 evidence review. The requirements already exist in the [boundary](../../specs/fleet-manager-boundary/spec.md), [contract](../../specs/fleet-manager-contracts/spec.md) and [domain](../../specs/fleet-manager-domain/spec.md) specifications. [Batch 012 evidence](../archive/2026-12-01-dg-02-evidence-ledger-reconciliation/batches/batch-012/README.md).
