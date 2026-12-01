@@ -12,5 +12,5 @@
 
 ## 3. Verify release and reconcile the change
 
-- [ ] 3.1 After the authorized owner releases the reviewed source, verify the annotated tag target and GitHub Release.
+- [x] 3.1 After the authorized owner releases the reviewed source, verify the annotated tag target and GitHub Release. The December 1 readback identifies both published objects for v1.4.0. The owner's approval record is tracked separately in 2.1. [Release evidence](evidence.md#published-v140).
 - [ ] 3.2 Independently review the evidence. Update the relevant OpenSpec and audit records, run strict validation and traceability, and archive when complete.

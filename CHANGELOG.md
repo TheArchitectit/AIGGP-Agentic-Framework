@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added a reproducible synthetic promotion rehearsal to the consumer delivery
+  OpenSpec and updated the lab handoff with release and approval evidence.
+
 - Fixed cross-platform OpenSpec catalog ordering and preserved the checked-out
   bytes used by the release and DG-02 evidence manifests. Refreshed the shipped
   checksums after the game-regression and catalog updates.

@@ -1,6 +1,6 @@
 # Resume consumer delivery qualification in the lab
 
-**Checkpoint, November 27, 2026.** Start with the hosted reference consumer (delivery tasks 1.1, 1.2 and 2.1). In parallel, investigate the separate approval required by the deployment readback fixture (4.1). The interrupted session produced a design and source findings. The reference application, its materializer, its hosted runs and the readback fixture still need to be created. The working tree was clean before this handoff. All six bank qualification tasks remain open. [Delivery tasks](tasks.md) and [bank qualification tasks](../audit-bank-ai-tooling-platform-fit/tasks.md).
+**Checkpoint, December 1, 2026.** The November hosted pilot and the local artifact promotion rehearsal have receipts. Resume with the consumer release owner's approval interface and the deployment owner's target readback for tasks 2.2 and 4.1. Task 3.2 covers acceptance and archival. The six bank qualification tasks still require evidence from the bank's chosen environment. [Hosted pilot](hosted-pilot.md), [delivery tasks](tasks.md) and [bank qualification tasks](../audit-bank-ai-tooling-platform-fit/tasks.md).
 
 ## Fresh checkout
 
@@ -13,7 +13,7 @@ git switch main
 git pull --ff-only origin main
 git status --short --branch
 git rev-parse HEAD
-git merge-base --is-ancestor ab8ac7dd4de811f3b6c0c8cbf0df655dba49b881 HEAD
+git merge-base --is-ancestor 53108d07184bbc81c199b985d01c0c419d9a2643 HEAD
 git switch -c lab/consumer-delivery-qualification
 ```
 
@@ -26,25 +26,22 @@ The ancestry check exits zero when the lab checkout contains the reviewed baseli
 | Bank fit assessment and PR closeout | [PR #57](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/pull/57) published the 12-area assessment, six qualification tasks and earlier merge receipts at `804e221`. [Bank assessment](../audit-bank-ai-tooling-platform-fit/bank-platform-fit.md) and [PR reconciliation](../archive/2026-11-25-reconcile-upstream-aiggp-pull-requests/evidence.md). |
 | Monitor state inventory | [PR #58](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/pull/58) merged at `ab8ac7d` and completed monitor task 1.1. Start with 1.2 and its manifest/receipt schemas. The inventory identifies pending enrollment values, legacy credentials and private alert data that make raw file copying unsuitable for a backup. [Inventory](../qualify-monitor-recovery/state-inventory.md) and [monitor tasks](../qualify-monitor-recovery/tasks.md). |
 | DG-02 review | [PR #59](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/pull/59) tracks the separate 025-036 evidence review. Thirteen sealed batches cover rows 001-156. All 182 remain UNPROVEN. Resume at DG02-U-157. [DG-02 review index](../dg-02-evidence-ledger-reconciliation/README.md). |
-| Release coverage | At `ab8ac7d`, `VERSION` was `1.3.52` and the annotated tag still targeted `7d17d6f`. The main Release Coverage workflow failed. The release owner selects the candidate, version and notes under DG-22. [Workflow receipt](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46020968872) and [DG-22 tasks](../dg22-prepare-approved-main-release/tasks.md). |
+| Release coverage | GitHub published v1.4.0 at the annotated tag targeting `c131115`. Its CI and Release Coverage checks passed. DG-22 tracks the outstanding owner evidence and final review. [Release verification](../dg22-prepare-approved-main-release/evidence.md#published-v140). |
 
-## First lab run: a clean hosted consumer
+## Reuse the hosted receipts
 
-1. **Select the target.** Use a disposable consumer repository whose owner permits GitHub-hosted Linux, the required check configuration and synthetic test commits. Record the repository, default branch, runner label and check owners. Target selection and Actions eligibility were still open at transfer. AIGGP's own CI uses its self-hosted runner. Keep that runner configuration intact. Qualify any additional private runner or forge separately when adopted.
-2. **Materialize the consumer.** The proposed source directory is `templates/consumer-delivery-reference/`. Build a small Python application with a behavior test that invokes its real entry point. A Python 3.12 and Git materializer can populate an empty directory and produce a standalone repository. Keep the application's positive path, its failing cases and its named required checks reproducible from the lab clone.
-3. **Reuse the published workflow.** Use the candidate tool pin `80d18b0f0f4e080c9e47d4e534cc2c56c29308ca`. Extract `templates/github-workflows/text-integrity.yml` from that Git object and replace the single `DEVGATE_SHA` placeholder with the full SHA. Keep its pinned checkout and setup-python actions. Supply the consumer's applicable scope/allowlists, LF attributes and `.gitignore` entry for `.devgate/`. Verify that a clean checkout bootstraps the pinned tooling. [Workflow template](../../../templates/github-workflows/text-integrity.yml), [bootstrap tests](../../../tests/test_github_workflow_bootstrap.py) and [onboarding](../../../docs/NEW_REPO_ONBOARDING.md).
-4. **Run both positive and negative controls on the hosted runner.** The existing workflow is named `Text Integrity` and the job `Text integrity (charset / encoding / corruption)`. The proposed application workflow/job names are `Reference Consumer` and `Synthetic source behavior`. Use the actual check names GitHub emits when configuring the disposable promotion path. Run a passing consumer revision. On a separate fixture revision, introduce a tracked, in-scope text file containing U+00A7 and observe the pinned charset gate reject it. Also exercise a failing application case at the normal entry point. Keep the failed run and its diagnostic as evidence.
-5. **Capture the receipts.** For each revision save the consumer SHA, actual checkout SHA, tool SHA, runner class, event, workflow/run and job URLs, check names, conclusions and nonzero input counts. Identify the tested merge SHA when a PR run tests a merge ref. Attribute each check to the revision it evaluated. For task 2.3, demonstrate that a failed or missing required check actually blocks the disposable protected promotion path. A post-push detection is observational. Check off only the tasks exercised.
+The pilot used DevGate `bdbd450e0275a05b319ce29d83f761e8ed552e69` on GitHub-hosted Linux. It exercised the real CLI, the pinned text gates, and required App checks on the disposable branch. Five cases cover a passing candidate, a charset violation, an application regression, a stale tooling pin and missing checks followed by a superseded merge revision. Each receipt distinguishes the candidate head from the merge revision that ran the checks. Use the recorded [pilot](hosted-pilot.md), [hosted receipts](receipts/hosted.json) and [branch protection readback](receipts/protected-branch.json) as inputs to the promotion rehearsal. A new candidate or runner class needs its own receipts.
 
-## Parallel lab run: approval and deployment readback
+## Approval and deployment readback
 
 The current `verify_run` checks a sealed evaluation and its evidence. `verify_promotion` additionally compares the attested subject digest with the candidate. The published `coh-ev-07` contract describes detached **package** approval, binding the digest, authority, repository scope and validity window. The review found no executable verifier for a separate deployment approval in the inspected coherence implementation. An exact match between the selected and reported artifact still leaves approval unresolved. [Attestation code](../../../hub/coherence/attest.py), [detached attestation](../../../hub/coherence/attest_detached.py), [package resolution](../../../hub/coherence/package.py) and [approval contract](../../specs/evidence-and-attestation/spec.md).
 
-| What to exercise in the lab | Evidence required for delivery tasks 2.2 and 4.1 |
-| --- | --- |
-| Subject and promotion evidence | Produce a real signed synthetic evaluation with the [existing fixtures](../../../tests/fixtures/coherence/fixtures.py). Replay matching and wrong source, candidate and artifact digests, missing/failed/skipped checks, and an incorrect recovery reference. Keep source revision, evaluated subject digest and deployable artifact digest as distinct fields. |
-| Independent approval | Identify the consumer-owned authority and its verification interface. Exercise scope, validity and exact approved subject/artifact. If an interface still needs design, record that dependency in the active OpenSpec and keep the successful deployment case open. |
-| Destination readback | Use an isolated fake destination. Exercise exact match, wrong target, wrong or missing digest and unavailable readback. Require verified attestation, separate approval and a matching observed immutable artifact before emitting a verified deployment receipt. Retain the reason for each unresolved result. |
+| Evidence | Exercised here | Remaining owner evidence |
+| --- | --- | --- |
+| Promotion | Two hosted check receipts, the exact PR #65 application bytes, a signed evaluation and a separately signed, scoped fixture approval. The reference also binds the packaged artifact and pinned recovery state. | The consumer release owner identifies the trusted approver and verifies a decision through its promotion interface. |
+| Readback | The local destination fixture returns the package bytes for comparison with the approved digest. | The adopting deployment path supplies a receipt from its selected target and a recovery reference for that deployment. |
+
+Replay the [reference tests](../../../tests/test_consumer_promotion_rehearsal.py) to reproduce the [recorded rehearsal](receipts/promotion-rehearsal.json). Tasks 2.2 and 4.1 retain the owner integration and acceptance work. The fixture uses disposable keys and the signed fixture times shown in the test.
 
 ## Bank-owned work after the delivery pilot
 
@@ -65,10 +62,10 @@ lab_venv="$(mktemp -d)/aiggp-lab"
 python3 -m venv "$lab_venv"
 . "$lab_venv/bin/activate"
 python3 -m pip install pytest cryptography==45.0.7 PyNaCl==1.5.0
-python3 -m pytest -q tests/test_github_workflow_bootstrap.py tests/test_hub_coherence_attest.py tests/test_hub_coherence_attestation.py
+python3 -m pytest -q tests/test_consumer_promotion_rehearsal.py tests/test_github_workflow_bootstrap.py tests/test_hub_coherence_attest.py tests/test_hub_coherence_attestation.py
 npx --yes --package=@fission-ai/openspec@1.14.3 openspec validate --all --strict
 python3 scripts/spec_index.py --check
 python3 scripts/spec_traceability.py --root . --ratchet
 ```
 
-Use one Luna agent to write the fixture and another to audit the actual positive and negative runs. The lead reconciles findings, stages the intended changes, runs the pre-commit gates in `AGENTS.md`, then commits and pushes. Run staged regression with `--fail-if-empty` while there is a staged diff. For committed changes, use `--base origin/main` on the feature branch. Record the exact head SHA and wait for the applicable GitHub checks before merging. Verify the merged files on upstream `main`. Update the linked OpenSpec tasks with the receipts and archive only when their acceptance criteria are met.
+For the next integration, use one Luna agent to implement the owner interface and another to verify decisions and destination observations independently. The lead reconciles findings, stages the intended changes, runs the pre-commit gates in `AGENTS.md`, then commits and pushes. Run staged regression with `--fail-if-empty` while there is a staged diff. For committed changes, use `--base origin/main` on the feature branch. Record the exact head SHA and wait for the applicable GitHub checks before merging. Verify the merged files on upstream `main`. Update the linked OpenSpec tasks with the receipts and archive only when their acceptance criteria are met.
