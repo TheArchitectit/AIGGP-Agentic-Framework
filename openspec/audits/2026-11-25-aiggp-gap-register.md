@@ -36,7 +36,7 @@ evidence gate accepts proof for each requirement.
 | ID | State | Owner role | Observed gap or evidence | Full OpenSpec |
 |---|---|---|---|---|
 | `DG-01` | Verified and archived | Spec maintainers | Eight stable IDs restored. The pinned CLI and shared parser now agree on the published inventory. | [Archived DG-01 evidence](../changes/archive/2026-11-25-dg-01-id-and-gate-alignment/evidence.md) |
-| `DG-02` | Open | Spec evidence owners | The generated index lists 42 UNPROVEN specs. The ledger has 182 unproven records that need per-requirement evidence or continued explicit disposition. | [dg-02-evidence-ledger-reconciliation](../changes/dg-02-evidence-ledger-reconciliation/proposal.md) |
+| `DG-02` | Open | Spec evidence owners | The generated index lists 42 UNPROVEN specs. The ledger has 182 unproven records that need per-requirement evidence or continued explicit disposition. | [dg-02-evidence-ledger-reconciliation](../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/proposal.md) |
 | `DG-03` | Disposition verified and archived | Capability owners | Evidence dispositions cover 21 UNKNOWN capabilities and 77 requirement IDs after archiving. Leadership state remains the responsibility of the canonical index and lifecycle ledgers. | [Archived DG-03 evidence](../changes/archive/2026-11-25-dg-03-unknown-status-disposition/evidence.md) |
 | `DG-04` | Open | Archive maintainers | Ten of 43 archives fail archived strict validation because tasks remain unchecked. Reconcile each original disposition while retaining its historical checkboxes. | [dg-04-archive-task-reconciliation](../changes/dg-04-archive-task-reconciliation/proposal.md) |
 | `DG-05` | Partially verified | Fleet enrollment maintainers | Advisory traceability now identifies the nine reviewed requirement IDs. The 18 local tests passed. Configured signing and live fleet proof remain open, with the workflow authentication gap tracked by DG-19. | [DG-05 scenario map](../changes/dg-05-fleet-app-enrollment-traceability/traceability-map.md) |
@@ -72,9 +72,9 @@ open. [DG-04 inventory and evidence](../changes/dg-04-archive-task-reconciliatio
 The verified baseline has 182 unproven requirement records across 42 specs.
 The candidate review covers all 182 records and resolves 113 ordered commit
 ranges. Each requirement still needs its own enforcement, behavioral test,
-and sealed evidence before a lifecycle transition. [DG-02 candidate review](../changes/dg-02-evidence-ledger-reconciliation/task-1.2-evidence.md)
+and sealed evidence before a lifecycle transition. [DG-02 candidate review](../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/task-1.2-evidence.md)
 
-November 27 follow-up. 156 of the 182 rows have detailed dispositions through batch 013. All 182 remain UNPROVEN. The batch-013 extraction rehearsal reports overall OK when Node is absent after skipping the guardrails scan. A plan accepted a changed capacity summary under its original ID. [Review index](../changes/dg-02-evidence-ledger-reconciliation/README.md), [fleet boundary, contract and domain follow-up](../changes/qualify-dg02-boundary-contract-domain-gaps/proposal.md), and [extraction, lifecycle and planning qualification](../changes/qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md).
+November 27 follow-up. 156 of the 182 rows have detailed dispositions through batch 013. All 182 remain UNPROVEN. The batch-013 extraction rehearsal reports overall OK when Node is absent after skipping the guardrails scan. A plan accepted a changed capacity summary under its original ID. [Review index](../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md), [fleet boundary, contract and domain follow-up](../changes/qualify-dg02-boundary-contract-domain-gaps/proposal.md), and [extraction, lifecycle and planning qualification](../changes/qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md).
 
 ## Existing active work
 

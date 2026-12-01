@@ -19,7 +19,7 @@ The [dispositions](batch-009-disposition.jsonl) bind the evidence and missing pr
 | DG02-U-107 | `mon-sec-02` | Registry and isolated enrollment tests exercise hashed verifiers, revocation and a mode-0600 token file without output disclosure. | A local stubbed harness does not establish CI-log behavior or accepted historical evidence. |
 | DG02-U-108 | `ci-sec-01` | Template tests audit shipped workflow actions and image references; the historical citation templates/github/workflows/ is absent. | Establish valid commit provenance for templates/github-workflows/ and prove the remaining health-check, adjacent-version and secrets drop-in clauses. |
 
-The first 108 of 182 rows have detailed reviews. The next 74 begin at `DG02-U-109`. Row 108 has rejected provenance because its cited path is absent and is not a commit range. The [remediation change](../../../qualify-dg02-monitor-scanner-security-gaps/proposal.md) tracks the observed gaps and outstanding controls.
+The first 108 of 182 rows have detailed reviews. The next 74 begin at `DG02-U-109`. Row 108 has rejected provenance because its cited path is absent and is not a commit range. The [remediation change](../../../../qualify-dg02-monitor-scanner-security-gaps/proposal.md) tracks the observed gaps and outstanding controls.
 
 ## Verify the batch
 

@@ -28,7 +28,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-109, DG02-U-110, DG02-U-111. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-109, DG02-U-110, DG02-U-111. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 Coordinate overlapping work with [qualify-dg02-spec-3d-fleet-gaps](../../changes/qualify-dg02-spec-3d-fleet-gaps/sprint-plan.md).
 

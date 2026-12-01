@@ -30,7 +30,7 @@ Route acceptance to the **monitor service owner and lab operator**. Bring an iso
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-073, DG02-U-074, DG02-U-075, DG02-U-076, DG02-U-077. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-073, DG02-U-074, DG02-U-075, DG02-U-076, DG02-U-077. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 Coordinate overlapping work with [qualify-dg02-hub-integration-gaps](../../changes/qualify-dg02-hub-integration-gaps/sprint-plan.md), [qualify-monitor-recovery](../../changes/qualify-monitor-recovery/sprint-plan.md).
 

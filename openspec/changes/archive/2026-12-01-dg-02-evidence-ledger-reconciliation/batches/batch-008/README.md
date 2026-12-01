@@ -19,7 +19,7 @@ The [dispositions](batch-008-disposition.jsonl) bind the evidence and missing pr
 | DG02-U-095 | `rule-truth-01` | The hygiene implementation checks enabled semantic rule IDs against registered checkers and validates pattern schema. | The cited scoping tests do not establish hygiene failure for an enabled unknown checker or complete all-shipped-rule enforcement. |
 | DG02-U-096 | `rule-behavior-01` | The template test checks extracted-rules absence and the skills directory exists. | A per-former-rule mapping from documentation to a covering skill template remains unverified. |
 
-The first 96 of 182 rows have detailed reviews. The next 86 begin at `DG02-U-097`. The [remediation change](../../../qualify-dg02-package-release-rule-gaps/proposal.md) tracks the observed gaps and outstanding controls.
+The first 96 of 182 rows have detailed reviews. The next 86 begin at `DG02-U-097`. The [remediation change](../../../../qualify-dg02-package-release-rule-gaps/proposal.md) tracks the observed gaps and outstanding controls.
 
 ## Verify the batch
 

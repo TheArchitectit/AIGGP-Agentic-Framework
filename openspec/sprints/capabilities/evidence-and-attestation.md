@@ -32,7 +32,7 @@ Route acceptance to the **coherence service maintainer**. Bring pinned context, 
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-052, DG02-U-053, DG02-U-054, DG02-U-055, DG02-U-056, DG02-U-057, DG02-U-058. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-052, DG02-U-053, DG02-U-054, DG02-U-055, DG02-U-056, DG02-U-057, DG02-U-058. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 Coordinate overlapping work with [qualify-consumer-delivery-evidence](../../changes/qualify-consumer-delivery-evidence/sprint-plan.md).
 

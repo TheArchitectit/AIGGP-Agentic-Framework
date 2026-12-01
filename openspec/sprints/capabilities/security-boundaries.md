@@ -29,7 +29,7 @@ Route acceptance to the **security control owner and service maintainer**. Bring
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-105, DG02-U-106, DG02-U-107, DG02-U-108. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-105, DG02-U-106, DG02-U-107, DG02-U-108. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 Coordinate overlapping work with [gate-scope-honesty](../../changes/gate-scope-honesty/sprint-plan.md), [qualify-dg02-monitor-scanner-security-gaps](../../changes/qualify-dg02-monitor-scanner-security-gaps/sprint-plan.md).
 

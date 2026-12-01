@@ -16,8 +16,8 @@ identifies the owning change and its acceptance tasks.
   Preserve the original roster and apply lifecycle transitions only for
   requirements with accepted evidence. Batch 013 brings detailed coverage to 156 of 182.
   All 182 remain UNPROVEN. Resume at DG02-U-157. The extraction/lifecycle/planning
-  controls include the missing-Node skip path and a caller-supplied capacity summary accepted under the same plan ID. Batch 014 now reviews DG02-U-157..160; all 182 remain UNPROVEN and the next row is DG02-U-161. The reconciliation proof qualification tracks the halt identity wording, mutable constructor boundary and silent-drain safety decision.
-  [Review index](../changes/dg-02-evidence-ledger-reconciliation/README.md) ·
+  controls include the missing-Node skip path and a caller-supplied capacity summary accepted under the same plan ID. At the batch-014 checkpoint the review covered DG02-U-157..160 and was due to resume at DG02-U-161. The later seventeen-batch review kept all 182 UNPROVEN. The reconciliation proof qualification tracks the halt identity wording, mutable constructor boundary and silent-drain safety decision.
+  [Review index](../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md) ·
   [qualification plan](../changes/qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md) ·
   [reconciliation proof qualification](../changes/qualify-dg02-reconciliation-proof-gaps/sprint-plan.md).
 

@@ -600,3 +600,11 @@ The Windows session and scanner suites passed in both Python text modes. Each ca
 ### 2026-12-01-qualify-zig-portable-paths
 
 All 21 Linux scene-inventory tests passed, including the literal-backslash filename control. [Acceptance evidence](../changes/archive/2026-12-01-qualify-zig-portable-paths/evidence.md).
+
+### 2026-12-01-dg-02-evidence-ledger-reconciliation
+
+The 17 batches and final disposition cover all 182 baseline rows across 42 capabilities. The original roster and lifecycle ledger retain their original bytes. Use the [sealed review index](../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md) to trace a row and commission its remaining proof.
+
+### 2026-12-01-qualify-archive-artifact-integrity
+
+The [physical archive qualification](../changes/archive/2026-12-01-qualify-archive-artifact-integrity/evidence.md) covers Windows and Linux controls, byte-bound dispositions and all three scanner scopes.

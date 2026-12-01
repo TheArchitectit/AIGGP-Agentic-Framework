@@ -1,6 +1,6 @@
 # Sprint plan — DG-02 spec, 3D, and fleet gaps
 
-Use the [sprint dispatch guide](../../SPRINTS.md) with this package’s [tasks](tasks.md), [proposal](proposal.md), and [batch 010 review](../dg-02-evidence-ledger-reconciliation/batches/batch-010/README.md).
+Use the [sprint dispatch guide](../../SPRINTS.md) with this package’s [tasks](tasks.md), [proposal](proposal.md), and [batch 010 review](../archive/2026-12-01-dg-02-evidence-ledger-reconciliation/batches/batch-010/README.md).
 
 Exercise the native entry point for this change. A change to session startup or manifest handling also needs a carrier-specific receipt. [Session adapter assignments](../../SPRINTS.md#session-adapter-matrix).
 

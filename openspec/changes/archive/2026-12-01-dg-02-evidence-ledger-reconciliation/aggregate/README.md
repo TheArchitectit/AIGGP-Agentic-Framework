@@ -24,7 +24,7 @@ python tools/dg02-aggregate-generate.py `
   --revision 2fef657d9f19dc4947752d03171c70fa1c223ce2 `
   --receipt-revision cb9b3fb90b860e25f9be58ed3602f15fd0c6b475 `
   --source-root openspec/changes/dg-02-evidence-ledger-reconciliation `
-  --change-root openspec/changes/dg-02-evidence-ledger-reconciliation `
+  --change-root openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation `
   --audit-receipt openspec/changes/dg-02-evidence-ledger-reconciliation/aggregate/independent-audit.json `
   --expected-audit-receipt-sha256 sha256:7264b58b7e95052b47f004de902b4d4a62537fea4d9761d7905f85a2237fa741 `
   --write --seal
@@ -33,9 +33,11 @@ python tools/dg02-aggregate-validate.py `
   --revision 2fef657d9f19dc4947752d03171c70fa1c223ce2 `
   --receipt-revision cb9b3fb90b860e25f9be58ed3602f15fd0c6b475 `
   --source-root openspec/changes/dg-02-evidence-ledger-reconciliation `
-  --change-root openspec/changes/dg-02-evidence-ledger-reconciliation `
+  --change-root openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation `
   --audit-receipt openspec/changes/dg-02-evidence-ledger-reconciliation/aggregate/independent-audit.json `
   --expected-audit-receipt-sha256 sha256:7264b58b7e95052b47f004de902b4d4a62537fea4d9761d7905f85a2237fa741 `
   --expected-aggregate-sha256 sha256:76b980a084967a83027a9ac49fb16054052860e39d9009fc5dcfb7aee1468cca `
   --expected-evidence-digest sha256:bc756eeca8dacc1b1c3a16770accffe2073fdcbe83b3361b7d7ba266f53495c0
 ```
+
+To replay the relocation and changed-artifact controls, repeat the validation command above with `tools/dg02-aggregate-replay.py` in place of `tools/dg02-aggregate-validate.py`. Run the replay in a disposable checkout with write access to its temporary directories.

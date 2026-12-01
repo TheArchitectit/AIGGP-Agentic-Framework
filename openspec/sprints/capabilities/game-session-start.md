@@ -36,6 +36,6 @@ shell/OpenCode carriers accept `AIGGP_PYTHON` where native Windows lacks a
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-165, DG02-U-166, DG02-U-167, DG02-U-168, DG02-U-169, DG02-U-170. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-165, DG02-U-166, DG02-U-167, DG02-U-168, DG02-U-169, DG02-U-170. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 [Published specification](../../specs/game-session-start/spec.md) and [sprint dispatch](../../SPRINTS.md).

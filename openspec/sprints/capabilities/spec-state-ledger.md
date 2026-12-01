@@ -29,11 +29,12 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`spec-state-07`](../../specs/spec-state-ledger/spec.md#requirement-the-published-index-is-generated-and-drift-fails) The published index is generated, and drift fails | hand-edited index |
 | [`spec-state-08`](../../specs/spec-state-ledger/spec.md#requirement-migration-proves-what-is-provable-and-marks-the-rest) Migration proves what is provable and marks the rest | history merged from another repository |
 | [`spec-state-09`](../../specs/spec-state-ledger/spec.md#requirement-enforcement-placement-is-stated-honestly) Enforcement placement is stated honestly | overclaimed enforcement / reviewed remote protection / host configuration is unavailable / local hook is bypassable |
+| [`spec-state-12`](../../specs/spec-state-ledger/spec.md#requirement-unproven-requirements-receive-an-immutable-evidence-disposition) Immutable evidence disposition | required evidence is missing / proof conditions are all met / roster tampering |
 
 ## Evidence handoff
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-Coordinate overlapping work with [dg-02-evidence-ledger-reconciliation](../../changes/dg-02-evidence-ledger-reconciliation/sprint-plan.md).
+Coordinate overlapping work with [dg-02-evidence-ledger-reconciliation](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/sprint-plan.md).
 
 [Published specification](../../specs/spec-state-ledger/spec.md) and [sprint dispatch](../../SPRINTS.md).

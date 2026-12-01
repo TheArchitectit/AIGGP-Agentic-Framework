@@ -19,7 +19,7 @@ The [dispositions](batch-012-disposition.jsonl) bind the evidence and missing pr
 | DG02-U-143 | `fleet-001-04` | Host eligibility tests cover runtime, architecture, pool allow-list and active state, and accept an eligible assignment. | Recover the original source and accepted evidence for the eligibility decision. |
 | DG02-U-144 | `fleet-001-05` | Transition tests exercise slot accounting, release, a drain with outstanding work and rollout digest validation, rollback and revision updates. | Bind the historical capacity, drain and rollout transitions to accepted evidence. |
 
-This batch brings detailed review to 144 of 182 rows. The remaining 38 begin at `DG02-U-145`. The [remediation change](../../../qualify-dg02-boundary-contract-domain-gaps/proposal.md) tracks the observed gap and outstanding controls.
+This batch brings detailed review to 144 of 182 rows. The remaining 38 begin at `DG02-U-145`. The [remediation change](../../../../qualify-dg02-boundary-contract-domain-gaps/proposal.md) tracks the observed gap and outstanding controls.
 
 ## Verify the batch
 

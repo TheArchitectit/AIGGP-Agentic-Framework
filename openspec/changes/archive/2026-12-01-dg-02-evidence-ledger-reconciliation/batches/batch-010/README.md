@@ -19,7 +19,7 @@ The [dispositions](batch-010-disposition.jsonl) bind the evidence and missing pr
 | DG02-U-119 | `fleet-007-04` | Warm-pool and ephemeral-command tests cover used stock, bounds, image identity and command shape. | The historical record has no cited implementation path or accepted bundle; qualify actual runtime lifecycle separately. |
 | DG02-U-120 | `fleet-004-01` | The channel import test checks the module for a fixed set of imports. | The historical record has no cited implementation path or accepted bundle; prove the host-initiated path and runtime boundary. |
 
-The first 120 of 182 rows have detailed reviews. The next 62 begin at `DG02-U-121`. Rows 116-120 have rejected provenance because their historical citations are empty. The [remediation change](../../../qualify-dg02-spec-3d-fleet-gaps/proposal.md) tracks the observed gap and outstanding controls.
+The first 120 of 182 rows have detailed reviews. The next 62 begin at `DG02-U-121`. Rows 116-120 have rejected provenance because their historical citations are empty. The [remediation change](../../../../qualify-dg02-spec-3d-fleet-gaps/proposal.md) tracks the observed gap and outstanding controls.
 
 ## Verify the batch
 

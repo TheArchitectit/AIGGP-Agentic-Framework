@@ -32,7 +32,7 @@ Route acceptance to the **consumer integration owner**. Bring a synthetic consum
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-078, DG02-U-079, DG02-U-080, DG02-U-081, DG02-U-082, DG02-U-083, DG02-U-084. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-078, DG02-U-079, DG02-U-080, DG02-U-081, DG02-U-082, DG02-U-083, DG02-U-084. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 Coordinate overlapping work with [qualify-dg02-hub-integration-gaps](../../changes/qualify-dg02-hub-integration-gaps/sprint-plan.md), [qualify-consumer-delivery-evidence](../../changes/qualify-consumer-delivery-evidence/sprint-plan.md).
 

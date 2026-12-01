@@ -31,7 +31,7 @@ Route acceptance to the **fleet manager maintainer and the operator for any live
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-DG-02 tracks DG02-U-134, DG02-U-135, DG02-U-136, DG02-U-137, DG02-U-138, DG02-U-139. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
+DG-02 tracks DG02-U-134, DG02-U-135, DG02-U-136, DG02-U-137, DG02-U-138, DG02-U-139. [Row dispositions and batch seals](../../changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/README.md).
 
 Coordinate overlapping work with [qualify-dg02-boundary-contract-domain-gaps](../../changes/qualify-dg02-boundary-contract-domain-gaps/sprint-plan.md).
 

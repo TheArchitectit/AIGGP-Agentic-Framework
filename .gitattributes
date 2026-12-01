@@ -14,8 +14,9 @@ hub/coherence/schemas/*.schema.json text eol=lf
 
 # DG-02 batch evidence hashes raw artifact bytes; keep manifests, dispositions,
 # and finding payloads byte-stable on Windows checkouts as well as Linux.
-openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-*/** text=auto eol=lf
-openspec/changes/dg-02-evidence-ledger-reconciliation/aggregate/** text=auto eol=lf
+openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/batches/batch-*/** text=auto eol=lf
+openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/aggregate/** text=auto eol=lf
+openspec/changes/archive/2026-12-01-dg-02-evidence-ledger-reconciliation/*.json* text=auto eol=lf
 
 # Checksum generation hashes raw shipped source bytes; keep cross-platform
 # checkouts on the committed LF representation.
