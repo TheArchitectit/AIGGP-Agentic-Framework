@@ -121,6 +121,19 @@ def test_specs_only_repository_without_changes_directory_renders(tmp_path):
     assert "0 archived changes are cataloged" in rendered
 
 
+def test_catalog_markdown_links_use_case_sensitive_path_order(tmp_path):
+    change = tmp_path / "openspec/changes/mixed-case-order"
+    change.mkdir(parents=True)
+    (change / "README.md").write_text("readme\n", encoding="utf-8")
+    (change / "acceptance.md").write_text("acceptance\n", encoding="utf-8")
+
+    rendered = spec_catalog.render(tmp_path, [])
+
+    readme_link = "changes/mixed-case-order/README.md"
+    acceptance_link = "changes/mixed-case-order/acceptance.md"
+    assert rendered.index(readme_link) < rendered.index(acceptance_link)
+
+
 def test_sprint_plans_cover_the_published_requirements_and_change_packages():
     openspec = ROOT / "openspec"
     index = (openspec / "INDEX.md").read_text(encoding="utf-8")
