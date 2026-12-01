@@ -34,10 +34,14 @@
 # value locally. The scanner's raw report is written into a temporary directory
 # that is removed on exit, so no unredacted artifact survives the run.
 #
-# Dispositions live in .guardrails/secret-allowlist.json: an entry names a rule
-# AND a path and carries a reason. A rule alone is not a disposition — one
-# entry for one false positive must not immunise a ruleset — and docs are not
-# excluded from the scan, because docs are where people paste real credentials.
+# Dispositions live in .guardrails/secret-allowlist.json: a legacy entry names
+# a rule AND a path and carries a reason. A rule alone is not a disposition —
+# one entry for one false positive must not immunise a ruleset — and docs are
+# not excluded from the scan, because docs are where people paste real
+# credentials. A history-only entry may additionally set scope=history and
+# must bind the rule, exact path, full 40-character commit_sha, and one or more
+# exact lines. History entries never cover the working tree or another commit,
+# path, rule, or line.
 #
 # WHY THE WORKING TREE IS SCOPED BY CONTRACT
 # `gitleaks --no-git` walks the filesystem, so it reports build artifacts as
@@ -98,11 +102,12 @@ fi
 
 ALLOWLIST="$REPO/.guardrails/secret-allowlist.json"
 
+# spec: scan-history-02
 # The allowlist is validated before the scan runs: a gate configured wrongly
 # must not spend a scan and then report a finding as if the scan had settled
 # anything.
 python3 - "$ALLOWLIST" <<'PY'
-import json, os, sys
+import json, os, posixpath, sys
 
 path = sys.argv[1]
 if not os.path.exists(path):
@@ -128,6 +133,45 @@ for i, e in enumerate(entries):
             print(f"[secret-scan] allowlist entry {i} is missing {field!r} — "
                   f"a tolerated finding needs a rule, a path, and a reason", file=sys.stderr)
             sys.exit(3)
+    if "scope" in e:
+        if e.get("scope") != "history":
+            print(f"[secret-scan] allowlist entry {i} has an unsupported scope — "
+                  "only 'history' is allowed", file=sys.stderr)
+            sys.exit(3)
+        sha = e.get("commit_sha")
+        lines = e.get("lines")
+        path_value = e.get("path")
+        if (not isinstance(path_value, str) or not path_value or
+                "\\" in path_value or path_value.startswith("/") or
+                path_value.startswith("./") or path_value == "." or
+                posixpath.normpath(path_value) != path_value or
+                any(part == ".." for part in path_value.split("/"))):
+            print(f"[secret-scan] allowlist history entry {i} needs a canonical repo-relative POSIX path", file=sys.stderr)
+            sys.exit(3)
+        if not isinstance(sha, str) or len(sha) != 40 or sha != sha.lower() or any(c not in "0123456789abcdef" for c in sha):
+            print(f"[secret-scan] allowlist history entry {i} needs a full lowercase commit_sha", file=sys.stderr)
+            sys.exit(3)
+        if not isinstance(lines, list) or not lines or any(isinstance(n, bool) or not isinstance(n, int) or n < 1 for n in lines):
+            print(f"[secret-scan] allowlist history entry {i} needs a non-empty positive lines list", file=sys.stderr)
+            sys.exit(3)
+        if len(set(lines)) != len(lines):
+            print(f"[secret-scan] allowlist history entry {i} has duplicate lines", file=sys.stderr)
+            sys.exit(3)
+        if e.get("commit") is not None:
+            print(f"[secret-scan] allowlist history entry {i} must use commit_sha, not legacy commit", file=sys.stderr)
+            sys.exit(3)
+    elif any(k in e for k in ("commit_sha", "lines")):
+        print(f"[secret-scan] allowlist entry {i} has partial history fields", file=sys.stderr)
+        sys.exit(3)
+
+history_keys = []
+for i, e in enumerate(entries):
+    if e.get("scope") == "history":
+        history_keys.extend((e["rule"], e["path"], e["commit_sha"], line)
+                            for line in e["lines"])
+if len(history_keys) != len(set(history_keys)):
+    print("[secret-scan] allowlist contains duplicate history dispositions", file=sys.stderr)
+    sys.exit(3)
 PY
 
 TMPD="$(mktemp -d)"
@@ -244,11 +288,13 @@ for spec in scans:
     for f in loaded or []:
         # Deliberately not carried through: Secret, Match, Author, Email. A
         # finding is a location, not a value.
+        commit = f.get("Commit") or ""
         findings.append({
             "rule": f.get("RuleID") or f.get("Rule") or "unknown",
             "path": repo_rel(f.get("File") or "unknown"),
             "line": f.get("StartLine") or 0,
-            "commit": (f.get("Commit") or "")[:12] or "working tree",
+            "commit": commit[:12] or "working tree",
+            "commit_sha": commit,
         })
 
 # A working-tree finding inside a directory every other gate already skips
@@ -307,13 +353,22 @@ if dropped:
     print(f"[secret-scan] out of scope: {len(dropped)} finding(s) in directory trees "
           f"the scope contract skips (build/vendored artifacts — not repository content)")
 
+# spec: scan-history-01, scan-history-02
+def matches(e, f):
+    if e["rule"] != f["rule"] or e["path"] != f["path"]:
+        return False
+    if e.get("scope") != "history":
+        return True
+    return (f["commit_sha"] != "" and f["commit_sha"] == e["commit_sha"]
+            and f["line"] in e["lines"])
+
 def covered(f):
-    return any(e["rule"] == f["rule"] and e["path"] == f["path"] for e in entries)
+    return any(matches(e, f) for e in entries)
 
 uncovered = [f for f in findings if not covered(f)]
 covered_findings = [f for f in findings if covered(f)]
 matched = {i for i, e in enumerate(entries)
-           if any(e["rule"] == f["rule"] and e["path"] == f["path"] for f in findings)}
+           if any(matches(e, f) for f in findings)}
 
 for f in findings:
     verdict = "allowlisted" if covered(f) else "FINDING"
@@ -327,9 +382,15 @@ for i, e in enumerate(entries):
     # only when the claim is definite, so this line stays a signal instead of
     # four lines of noise on every push that readers learn to skip.
     if history_mode == "all":
-        print(f"[secret-scan] allowlist stale: no finding matches "
-              f"{e['rule']} {e['path']} anywhere in the history — remove the entry "
-              f"or re-check it. Reason on file: {e['reason']}")
+        if e.get("scope") == "history":
+            print(f"[secret-scan] history disposition stale: no finding matches "
+                  f"{e['rule']} {e['path']} at {e['commit_sha'][:12]} on lines "
+                  f"{','.join(str(n) for n in e['lines'])} — remove the entry or re-check it. "
+                  f"Reason on file: {e['reason']}")
+        else:
+            print(f"[secret-scan] allowlist stale: no finding matches "
+                  f"{e['rule']} {e['path']} anywhere in the history — remove the entry "
+                  f"or re-check it. Reason on file: {e['reason']}")
     else:
         print(f"[secret-scan] allowlist: {e['rule']} {e['path']} not matched in this "
               f"scope (may be stale — run with --all to settle it)")
@@ -339,13 +400,15 @@ print(f"[secret-scan] scanned {len(findings)} finding(s): "
 print(f"[secret-scan] allowlist: {len(entries)} entry/entries, {len(matched)} matched")
 
 if report_path:
+    public_findings = [{k: v for k, v in f.items() if k != "commit_sha"}
+                       for f in findings]
     with open(report_path, "w") as fh:
         json.dump({
             "scope": scope,
             "history_mode": history_mode,
             "allowlist_entries": len(entries),
             "allowlist_matched": len(matched),
-            "findings": findings,          # locations only; no Secret, no Match
+            "findings": public_findings,   # locations only; no Secret, no Match
             "uncovered": len(uncovered),
         }, fh, indent=2, sort_keys=True)
 
