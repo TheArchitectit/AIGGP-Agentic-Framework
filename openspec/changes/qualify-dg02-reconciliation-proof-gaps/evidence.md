@@ -153,3 +153,27 @@ re-exported, and the fleet suite verifies unchanged construction,
 serialization, fixtures, and exception behavior. This is a structural
 qualification only: it does not alter task 1.2 ownership semantics, promote
 historical evidence, or claim the separate partition/silent-drain controls.
+
+## Historical evidence search and tamper controls
+
+On December 1, 2026 the independent review checked batch 014 from Git tree
+`6338d06e2d28b8b5e608a149621df63e70e6f97f`. This directory has the same
+bytes at the fleet candidate and audit commit
+`ad5a3ed0710cbef087a1553a23c3e061ade6f7d8`. Both repository binding
+tests passed. They check the predecessor seal, batch-manifest and disposition
+bytes, four individual findings and the shared test receipt.
+
+At candidate `c98554e2e8a24cec6ccec7be08f1bea9a9a61b05`, the tree contains 15
+files named `evidence-manifest.json`. The full reachable Git history contains
+17 distinct blob versions at those paths. Inspecting their assertion IDs
+found zero matching `fleet-003-01` through `fleet-003-04`. One manifest
+records the four review findings `dg02-u-157` through `dg02-u-160`.
+The state ledger has zero matching records. Its raw SHA-256 is
+`94dcc7211c33f64946499d77fe1f38fbf5c307d85ddfe09ce5868343acc4d386`.
+
+The independent validator accepted all 15 sealed review bundles present at
+the audit commit, which includes batch 015. For every bundle, the reviewer
+changed one finding in a temporary copy, then tested a second copy with a
+matching recalculated object digest in its manifest. The validator rejected
+all 30 copies against the original expected seals. The four historical
+requirements retain their `UNPROVEN` dispositions.
