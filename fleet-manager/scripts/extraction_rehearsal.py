@@ -133,16 +133,24 @@ def phase_b(source: Path, workspace: Path) -> list:
         else:
             print(f"[rehearsal] phase B: {len(collected)} core tests collect")
 
-    if shutil.which("node"):
-        rc, out = _run(["node", "scripts/guardrails-scan.mjs"], workspace, env)
-        print(f"[rehearsal] phase B: guardrails scan -> exit {rc}")
-        if rc != 0:
-            failures.append("phase B: guardrails scan fails without the "
-                            "boundary\n" + out.strip()[-2000:])
-    else:
-        print("[rehearsal] phase B: node absent — guardrails half skipped "
-              "(stated, not silently passed)")
+    failures.extend(run_required_guardrails_scan(workspace, env))
     return failures
+
+
+def run_required_guardrails_scan(workspace: Path, env: dict) -> list:
+    """Run the required Phase B scan, refusing an unverifiable rehearsal."""
+    if not shutil.which("node"):
+        message = ("phase B: node is unavailable, so the required guardrails "
+                   "scan could not run")
+        print(f"[rehearsal] {message}")
+        return [message]
+
+    rc, out = _run(["node", "scripts/guardrails-scan.mjs"], workspace, env)
+    print(f"[rehearsal] phase B: guardrails scan -> exit {rc}")
+    if rc != 0:
+        return ["phase B: guardrails scan fails without the boundary\n"
+                + out.strip()[-2000:]]
+    return []
 
 
 def main() -> int:

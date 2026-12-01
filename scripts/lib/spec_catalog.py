@@ -12,9 +12,10 @@ TITLE = re.compile(r"^#\s+(.+?)\s*$", re.M)
 GENERIC_TITLES = {"proposal", "change"}
 
 
-def _path_order(path: Path) -> str:
-    """Stable case-sensitive path order on Windows and POSIX hosts."""
-    return path.as_posix()
+def _path_sort_key(path: Path, root: Path | None = None) -> str:
+    """Sort repository paths by stable, case-sensitive POSIX spelling."""
+    relative = path.relative_to(root) if root is not None else path
+    return relative.as_posix()
 
 
 def _slug(text: str) -> str:
@@ -72,13 +73,14 @@ def _change_artifacts(change: Path, root: Path) -> list[str]:
             links.append(_markdown_link(path, root, label))
 
     primary_names = {name for name, _label in primary}
-    for path in sorted(change.glob("*.md"), key=_path_order):
+    for path in sorted(change.glob("*.md"), key=lambda p: _path_sort_key(p, root)):
         if path.name not in primary_names:
             links.append(_markdown_link(path, root, path.stem))
 
     delta_root = change / "specs"
     if delta_root.is_dir():
-        for path in sorted(delta_root.rglob("*.md"), key=_path_order):
+        for path in sorted(delta_root.rglob("*.md"),
+                           key=lambda p: _path_sort_key(p, root)):
             label = "delta: " + path.relative_to(delta_root).with_suffix("").as_posix()
             links.append(_markdown_link(path, root, label))
 
@@ -93,15 +95,17 @@ def _change_artifacts(change: Path, root: Path) -> list[str]:
     batch_root = change / "batches"
     if batch_root.is_dir():
         batch_dirs.extend(batch_root.glob("batch-*"))
-    for batch in sorted((p for p in batch_dirs if p.is_dir()), key=_path_order):
+    for batch in sorted((p for p in batch_dirs if p.is_dir()),
+                        key=lambda p: _path_sort_key(p, root)):
         entry = next((batch / candidate for candidate in
                       ("README.md", "batch-manifest.json", "batch-disposition.jsonl")
                       if (batch / candidate).is_file()), None)
         if entry is None:
             entry = next(iter(sorted(batch.glob("*-disposition.jsonl"),
-                                     key=_path_order)), None)
+                                     key=lambda p: _path_sort_key(p, root))), None)
         if entry is None:
-            entry = next(iter(sorted(batch.glob("*.md"), key=_path_order)), None)
+            entry = next(iter(sorted(batch.glob("*.md"),
+                                     key=lambda p: _path_sort_key(p, root))), None)
         if entry is not None:
             label = f"{batch.parent.name}/{batch.name}" if batch.parent == batch_root else batch.name
             links.append(_markdown_link(entry, root, label))
@@ -148,11 +152,13 @@ def render(root: Path, capabilities: list[tuple[str, str, list[str], str]]) -> s
         lines.append(f"| [{title}](specs/{slug}/spec.md) (`{slug}`) | {req_links} | **{lifecycle}** | {plan_link} |")
 
     changes_root = root / "openspec" / "changes"
-    active = ([p for p in sorted(changes_root.iterdir(), key=_path_order)
+    active = ([p for p in sorted(changes_root.iterdir(),
+                                 key=lambda p: _path_sort_key(p, root))
                if p.is_dir() and p.name != "archive"]
               if changes_root.is_dir() else [])
     archive_root = changes_root / "archive"
-    archived = ([p for p in sorted(archive_root.iterdir(), key=_path_order)
+    archived = ([p for p in sorted(archive_root.iterdir(),
+                                  key=lambda p: _path_sort_key(p, root))
                  if p.is_dir()] if archive_root.is_dir() else [])
 
     for heading, entries in (("Active changes", active), ("Archived changes", archived)):
@@ -170,14 +176,16 @@ def render(root: Path, capabilities: list[tuple[str, str, list[str], str]]) -> s
                   "Entry points for project context, standalone records, evidence, audits, and lifecycle data.\n"])
     materials = []
     openspec = root / "openspec"
-    for path in sorted(openspec.iterdir(), key=_path_order):
+    for path in sorted(openspec.iterdir(),
+                       key=lambda p: _path_sort_key(p, root)):
         if path.is_file() and path.name != "INDEX.md":
             materials.append((path, path.name))
     for dirname in ("audits", "evidence", "aiggp-source"):
         path = openspec / dirname
         if path.is_dir():
             materials.append((path, f"{dirname}/"))
-    for path in sorted((openspec / "changes").glob("*.md"), key=_path_order):
+    for path in sorted((openspec / "changes").glob("*.md"),
+                       key=lambda p: _path_sort_key(p, root)):
         materials.append((path, path.name))
 
     dg02 = openspec / "changes" / "dg-02-evidence-ledger-reconciliation"
