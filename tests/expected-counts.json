@@ -17,6 +17,7 @@
   "test_corruption_review": 11,
   "test_corruption_reviews": 15,
   "test_detect_host_ci": 8,
+  "test_dg02_batch_014_integrity": 2,
   "test_dg02_batch_attributes": 1,
   "test_diff_pattern_allow": 6,
   "test_drift_scan_template": 4,

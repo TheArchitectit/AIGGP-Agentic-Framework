@@ -3,9 +3,10 @@
 ## 1. Contract and model qualification
 
 - [ ] 1.1 Resolve whether `halted` belongs in the `fleet-003-01` identity list; retain a control that changes only `halted` and a normative review receipt.
-- [ ] 1.2 Qualify public result-constructor ownership for drifts, changes and deferred collections with post-construction mutation controls and provenance/accounting assertions.
+- [x] 1.2 Qualify public result-constructor ownership for drifts, changes and deferred collections with post-construction mutation controls and provenance/accounting assertions. The public `Reconciliation` constructor retains the existing tuple-only contract for observations, drifts, candidates and changes; it defensively copies an accepted deferred list to a tuple and rejects unsupported generator/set/map inputs with named `ReconcileError` values. Candidate/submit/defer consistency remains enforced. Receipt: `fleet-manager/tests/test_reconcile_ownership_v1.py`, 2026-12-01.
 - [ ] 1.3 Decide and qualify the silent-draining-host/no-observation policy for `fleet-003-03`; require a no-mutation negative control.
 - [ ] 1.4 Preserve the distinction between four hand-written fixture result fields and the seven other envelope keys covered by full-document replay.
+- [ ] 1.5 Qualify candidate partition identity separately: an independent control found duplicate candidates `(A, A)` paired with deferred `(A, B)` can pass the existing aggregate checks while `B` is absent and nothing is submitted. Preserve this as a distinct follow-up; task 1.2 changes ownership only and does not claim to fix arbitrary duplicate/partition corruption.
 
 ## 2. Historical evidence and acceptance
 

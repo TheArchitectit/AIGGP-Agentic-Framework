@@ -75,6 +75,15 @@ class ReconcileError(ValueError):
     """A reconciliation that cannot be computed. Names the input at fault."""
 
 
+def _owned_deferred(value: object) -> tuple:
+    """Copy the one legacy list-shaped result collection we accept."""
+    if isinstance(value, tuple):
+        return value
+    if isinstance(value, list):
+        return tuple(value)
+    raise ReconcileError("reconciliation.deferred: must be a tuple or list")
+
+
 class DriftKind(str, Enum):
     WARM_SHORTFALL = "warm_shortfall"
     UNMANAGED_RUNNER = "unmanaged_runner"
@@ -186,8 +195,10 @@ class Reconciliation:
     def __post_init__(self) -> None:
         if not isinstance(self.base_revision, int) or isinstance(self.base_revision, bool):
             raise ReconcileError("reconciliation.base_revision: must be an integer")
-        if not isinstance(self.observations, tuple):
-            raise ReconcileError("reconciliation.observations: must be a tuple")
+        for name in ("observations", "drifts", "candidates", "changes"):
+            if not isinstance(getattr(self, name), tuple):
+                raise ReconcileError(f"reconciliation.{name}: must be a tuple")
+        object.__setattr__(self, "deferred", _owned_deferred(self.deferred))
         for index, observation in enumerate(self.observations):
             if not isinstance(observation, Observation):
                 raise ReconcileError(
