@@ -20,8 +20,12 @@ package alone (which is also what the extraction rehearsal in 1.3 needs).
 """
 import copy
 import json
+import os
 import re
+import shutil
 import sys
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -355,6 +359,74 @@ class TestRehearsalDeclaresTheSameBuildInputs(unittest.TestCase):
                 modules.add(rel[:-3].replace("/", "."))
         imported = {m for m in modules if not m.endswith(".__init__")}
         self.assertEqual(imported, TestCoreImportSurfacePinned.ALLOWED)
+
+    def _run_rehearsal_fixture(self, node_exit=None):
+        root = Path(tempfile.mkdtemp(prefix="rehearsal-contract-"))
+        try:
+            (root / "fleet-manager" / "tests").mkdir(parents=True)
+            (root / "fleet-manager" / "manifest.json").write_text(
+                '{"paths": []}\n', encoding="utf-8")
+            (root / "fleet-manager" / "tests" / "test_fixture.py").write_text(
+                "def test_extracted_boundary_fixture():\n    assert True\n",
+                encoding="utf-8")
+            (root / "hub" / "coherence").mkdir(parents=True)
+            for rel in ("hub/__init__.py", "hub/coherence/__init__.py",
+                        "hub/coherence/schemacheck.py"):
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("\n", encoding="utf-8")
+            (root / "tests").mkdir()
+            (root / "tests" / "test_core_fixture.py").write_text(
+                "def test_core_fixture_collects():\n    assert True\n",
+                encoding="utf-8")
+            (root / "scripts").mkdir()
+            scan_exit = 0 if node_exit is None else node_exit
+            (root / "scripts" / "guardrails-scan.mjs").write_text(
+                f"process.exit({scan_exit});\n", encoding="utf-8")
+
+            bin_dir = root / "bin"
+            bin_dir.mkdir()
+
+            env = dict(os.environ)
+            if node_exit is None:
+                env["PATH"] = str(bin_dir)
+            else:
+                node = shutil.which("node")
+                self.assertIsNotNone(node, "Node is required for scan controls")
+                env["PATH"] = str(Path(node).parent)
+            proc = subprocess.run(
+                [sys.executable, str(PKG_ROOT / "scripts" /
+                                     "extraction_rehearsal.py"),
+                 "--source", str(root)],
+                cwd=str(REPO_ROOT), env=env, capture_output=True, text=True)
+            return proc.returncode, proc.stdout + proc.stderr
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    @unittest.skipUnless(shutil.which("node"),
+                         "requires Node for the positive scanner control")
+    def test_rehearsal_cli_succeeds_with_nonempty_phase_b_collection(self):
+        rc, output = self._run_rehearsal_fixture(node_exit=0)
+        self.assertEqual(rc, 0, output)
+        self.assertIn("phase B: 1 core tests collect", output)
+        self.assertIn("phase B: guardrails scan -> exit 0", output)
+        self.assertIn("[rehearsal] OK", output)
+
+    def test_rehearsal_cli_fails_when_node_is_missing(self):
+        rc, output = self._run_rehearsal_fixture(node_exit=None)
+        self.assertEqual(rc, 1, output)
+        self.assertIn("phase B: 1 core tests collect", output)
+        self.assertIn("node is unavailable", output)
+        self.assertIn("[rehearsal] FAIL", output)
+
+    @unittest.skipUnless(shutil.which("node"),
+                         "requires Node for the nonzero scanner control")
+    def test_rehearsal_cli_fails_when_scanner_returns_nonzero(self):
+        rc, output = self._run_rehearsal_fixture(node_exit=7)
+        self.assertEqual(rc, 1, output)
+        self.assertIn("phase B: 1 core tests collect", output)
+        self.assertIn("guardrails scan -> exit 7", output)
+        self.assertIn("[rehearsal] FAIL", output)
 
 
 class TestCoreImportSurfacePinned(unittest.TestCase):
