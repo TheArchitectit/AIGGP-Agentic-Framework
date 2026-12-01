@@ -88,7 +88,10 @@ def test_temporary_catalog_covers_legacy_deltas_batches_and_dynamic_changes(tmp_
     empty_legacy = root / "openspec/changes/archive/empty-legacy-record"
     empty_legacy.mkdir(parents=True)
 
+    for name in ("a-links.md", "Z-links.md"):
+        (active / name).write_text("# Supporting evidence\n", encoding="utf-8")
     rendered = spec_catalog.render(root, [capability])
+    assert rendered.index("legacy-without-proposal/Z-links.md") < rendered.index("legacy-without-proposal/a-links.md")
     assert "specs/demo/spec.md#requirement-punctuation-in-a-name" in rendered
     assert "specs/demo/spec.md#requirement-punctuation-in-a-name-1" in rendered
     assert "changes/legacy-without-proposal/tasks.md" in rendered
@@ -119,6 +122,21 @@ def test_specs_only_repository_without_changes_directory_renders(tmp_path):
     assert "0 active changes are cataloged" in rendered
     assert "## Archived changes" in rendered
     assert "0 archived changes are cataloged" in rendered
+
+
+def test_path_sort_key_is_case_sensitive_and_repository_relative(tmp_path):
+    cases = [
+        (["changes/Z.md", "changes/a.md"], ["changes/Z.md", "changes/a.md"]),
+        (["changes/specs/zeta.md", "changes/specs/Alpha.md"],
+         ["changes/specs/Alpha.md", "changes/specs/zeta.md"]),
+        (["openspec/README.md", "openspec/readme.md"],
+         ["openspec/README.md", "openspec/readme.md"]),
+    ]
+    for paths, expected in cases:
+        actual = sorted((tmp_path / path for path in paths),
+                        key=lambda path: spec_catalog._path_sort_key(
+                            path, tmp_path))
+        assert [path.relative_to(tmp_path).as_posix() for path in actual] == expected
 
 
 def test_sprint_plans_cover_the_published_requirements_and_change_packages():
