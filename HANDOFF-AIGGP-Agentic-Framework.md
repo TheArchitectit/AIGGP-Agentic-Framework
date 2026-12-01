@@ -11,8 +11,8 @@
 > [future readiness audit](docs/AIGGP-FUTURE-READINESS.md) for dependencies,
 > owners, and what this repository can support in a consumer deployment.
 >
-> **Continuing in the lab?** The [November 27 lab handoff](openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md)
-> records the checkout commands, hosted consumer test plan, approval-verification gap and outstanding bank tasks.
+> **Continuing in the lab?** The [consumer delivery handoff](openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md)
+> links the hosted pilot, synthetic promotion receipt and the remaining owner approval, deployment readback and bank acceptance work.
 
 For the separate DG-02 review, resume at **DG02-U-157**. Batch 013 brings the detailed review through row 156. All 182 baseline rows remain UNPROVEN. Continue with the [batch index and evidence](openspec/changes/dg-02-evidence-ledger-reconciliation/README.md). The extraction/lifecycle/planning follow-up tracks the successful rehearsal exit when Node is missing and a plan that accepts an inconsistent capacity summary. [qualification plan](openspec/changes/qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md).
 
