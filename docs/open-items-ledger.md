@@ -42,9 +42,9 @@ Their recorded disposition is in [the triage history](open-items-triage.jsonl).
   `@abc.abstractmethod`. The archived qualification records the negative
   controls: a bare raise and a decorator on a different method still fail;
   the same-method abstract body passes. See
-  `openspec/changes/archive/2026-11-20-add-open-item-gates/tasks.md` §5.2.
+  `openspec/changes/archive/2026-11-20-add-open-item-gates/tasks.md` section 5.2.
 - **OI-006 — fixed in `5c85ca0`.** The rotation gate accepts a reviewed
   non-secret only with a determination and reports the count. The archived
   qualification records five reviewed rows accepted; it does not claim a
   provider revocation or a new per-hit reconciliation of the historical 42.
-  See `openspec/changes/archive/2026-11-20-add-open-item-gates/tasks.md` §5.1.
+  See `openspec/changes/archive/2026-11-20-add-open-item-gates/tasks.md` section 5.1.
