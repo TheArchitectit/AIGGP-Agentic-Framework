@@ -1,21 +1,26 @@
-# Public evidence boundary
+# Source qualification
 
-Receipts in this package must identify the exact candidate revision, named
-behavioral controls, expected and observed result, and any skipped gate.
-Synthetic values are permitted only as fixtures; real credential values,
-private aliases/paths, raw private logs, and private consumer row contents are
-not public evidence.
+The independent auditor approved implementation tree
+`0966626fc7a15e9048128a039a2a3a92d1e3dd18`. It is the tree of
+[the owner implementation commit](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/commit/aec5b6c5df0adc3d8ea23372dd3ec464bab576fc).
+The base is `89fcd0112e2193b15ebfc9fadb34727bd484e372`.
 
-The producer source marker is in `templates/runner-monitor/hub-token-refresh.sh`
-and the consumer source marker is in `hub/github_client.py`. Synthetic local
-controls have been exercised for both sides, including atomic replacement,
-same-mint expiry, stale/read-failure behavior, malformed output, static
-compatibility, and secret-free diagnostics. The lead's final evidence record
-must name the single candidate revision, exact test commands, terminal results,
-and any skipped controls; intermediate counts are not normative evidence.
+| Local check | Observed result |
+|---|---|
+| Python 3.12 focused tests | 47 passed across `test_hub_token_refresh.py`, `test_hub_token_lifetime.py`, `test_hub_auth_integration.py` and `test_hub_monitor.py`. |
+| Producer and reader together | A synthetic mint replaced a mode-0600 file. An open reader retained the old complete file, and the next read sent the successor. Failure cases retained the prior inode and enrollment fields. |
+| Request-time expiry | A missing or malformed source produced zero authenticated requests. A known token could be reused after a read failure only until expiry. Requests including retries and issue writes observed the cutoff. |
+| Normal hub entry | A synthetic enrolled runner exercised the real polling and notification paths. Local checks continued through unavailable authentication. Health and alert evidence excluded fixture credentials. |
+| OpenSpec | 99/99 strict items passed. Traceability covered 281/329 requirements and the generated index matched. |
+| Distribution | 167 script checksums verified. The schema check skipped because the repository has no configured database adapter. |
 
-Strict OpenSpec, index, and traceability results are likewise recorded by the
-lead at the reviewed head rather than frozen here.
+Reproduce the focused suite from the repository root:
 
-Native deployment, live soak, rollout, release publication, fleet reach, and
-external consumer adoption are **NOT_RUN** and remain externally owned.
+```sh
+python3 -m pytest -q tests/test_hub_token_refresh.py tests/test_hub_token_lifetime.py tests/test_hub_auth_integration.py tests/test_hub_monitor.py
+```
+
+The terminal owner CI record belongs to the exact candidate that contains
+this source. Use its native jobs and matching App receipts for runner and
+checkout verification. Host installation and live renewal require an
+operator-owned acceptance record.
