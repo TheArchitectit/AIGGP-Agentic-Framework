@@ -74,10 +74,8 @@ class TestTraceabilityMarkerScan(unittest.TestCase):
             self.assertEqual(fs, [])
 
     def test_shell_and_zig_markers_cover(self):
-        # The gate scans .sh and .zig (scripts/specs-validate-negative-control.sh
-        # carries `# // spec:` markers); the evaluator's extension list lacked
-        # them, so the same silent-discovery class as the `#` prefix: covered
-        # by the gate, invisible here.
+        # Shell and Zig markers exercise the shared prefix grammar over their
+        # own source extensions.
         with tempfile.TemporaryDirectory() as td:
             subj = Path(td) / "subject"
             (subj / "scripts").mkdir(parents=True)
@@ -107,15 +105,27 @@ class TestTraceabilityMarkerScan(unittest.TestCase):
             self.assertEqual(fs, [])
 
     def test_sql_and_tsx_markers_cover(self):
-        # The gate scans .sql/.lua/.gd/.tsx; the evaluator's extension list
-        # stopped at .zig, so the same marker shape read UNMARKED on those
-        # surfaces (same class as the .sh/.zig drift above).
+        # SQL and TSX markers exercise the shared prefix grammar over their
+        # own source extensions.
         with tempfile.TemporaryDirectory() as td:
             subj = Path(td) / "subject"
             (subj / "db").mkdir(parents=True)
             (subj / "web").mkdir(parents=True)
             (subj / "db" / "schema.sql").write_text("-- spec: r1\n", encoding="utf-8")
             (subj / "web" / "Router.tsx").write_text("// spec: r2\n", encoding="utf-8")
+            fs = evaluators.traceability_completeness(
+                self._assertion(), dict(self.PKG), str(subj))
+            self.assertEqual(fs, [])
+
+    def test_go_implementation_and_test_markers_cover(self):
+        with tempfile.TemporaryDirectory() as td:
+            subj = Path(td) / "subject"
+            (subj / "src").mkdir(parents=True)
+            (subj / "tests").mkdir(parents=True)
+            (subj / "src" / "router.go").write_text(
+                "package src\n// spec: r1\n", encoding="utf-8")
+            (subj / "tests" / "router_test.go").write_text(
+                "package tests\n// spec: r2\n", encoding="utf-8")
             fs = evaluators.traceability_completeness(
                 self._assertion(), dict(self.PKG), str(subj))
             self.assertEqual(fs, [])

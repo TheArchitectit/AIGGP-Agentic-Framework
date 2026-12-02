@@ -41,7 +41,7 @@ ID = re.compile(r"[A-Za-z0-9-]+")
 # repos mark coverage in GDScript source, and a marker the discovery cannot
 # read is an uncovered requirement forever. No .gd file exists in this repo
 # and MergeKingdom has no markers yet, so no existing number shifts.
-SCAN_EXTS = {".rs", ".py", ".mjs", ".js", ".ts", ".tsx", ".sh", ".zig", ".gd", ".sql", ".lua"}
+SCAN_EXTS = {".rs", ".py", ".mjs", ".js", ".ts", ".tsx", ".sh", ".zig", ".gd", ".sql", ".lua", ".go"}
 SCAN_SKIP = {"target", "node_modules", ".git", "openspec", ".devgate"}
 YAML_EXTS = {".yml", ".yaml"}
 YAML_SOURCE_ROOTS = {

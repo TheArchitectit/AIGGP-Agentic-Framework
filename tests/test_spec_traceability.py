@@ -48,6 +48,33 @@ def test_marker_satisfies_requirement(tmp_path):
     assert "router-req-01: covered" in result.stdout
 
 
+# spec: spec-fmt-07
+def test_go_implementation_and_test_markers_count_as_coverage(tmp_path):
+    """Go uses the already-supported // comment syntax; both production and test files are source."""
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    second = SPEC.replace("router-req-01", "router-test-req-02")
+    write(tmp_path / "openspec/specs/router-tests/spec.md", second)
+    write(tmp_path / "internal/router.go", "package internal\n// spec: router-req-01\nfunc route() {}\n")
+    write(tmp_path / "internal/router_test.go", "package internal\n// spec: router-test-req-02\nfunc TestRoute() {}\n")
+    result = run(tmp_path, "--report")
+    assert result.returncode == 0, result.stdout
+    assert "router-req-01: covered" in result.stdout
+    assert "router-test-req-02: covered" in result.stdout
+    assert "2/2 requirements covered" in result.stdout
+
+
+def test_go_markers_under_excluded_roots_do_not_count(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / "openspec/specs/router/marker.go",
+          "package router\n// spec: router-req-01\n")
+    write(tmp_path / ".devgate/marker.go",
+          "package gate\n// spec: router-req-01\n")
+    result = run(tmp_path, "--report")
+    assert result.returncode == 0, result.stdout
+    assert "router-req-01: UNCOVERED" in result.stdout
+    assert "0/1 requirements covered" in result.stdout
+
+
 def test_blocking_fails_on_uncovered(tmp_path):
     write(tmp_path / "openspec/specs/router/spec.md", SPEC)
     cfg = {"default_mode": "blocking", "specs": {}}
