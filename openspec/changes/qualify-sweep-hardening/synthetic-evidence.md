@@ -34,7 +34,19 @@ coverage handoff), never a clean or scanned result.
 
 An independent Luna auditor ran all 21 focused tests and checked the shell entry point separately. A scoped pass with a finding and an unfinished repository returned 4 and retained the finding. A complete pass with a finding returned 1. The auditor also checked the existing monitor callers and the fresh-process restart.
 
-The separate mutation replay killed all 12 defects in the fleet-sweep battery. The prose-only negative control survived as intended. The implementation commit is `f2a8ed241eb9ad7dcecee6fad21399bb55c1e423`.
+The fleet-sweep battery caught 12 of 12 mutations and its prose control
+survived. The implementation commit is `f2a8ed241eb9ad7dcecee6fad21399bb55c1e423`.
+
+The first candidate's evaluator job found that S20 could no longer introduce
+the intended fault. The corrected mutation renames the repository field as
+the sweep serializes its report. The heartbeat reads that report and detects
+the missing field. The report battery caught 18 of 18 mutations and its four
+prose controls survived. [Original evaluator job](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46966768486/job/143769821296).
+
+Independent replay also found that the scan-view battery's M4 no longer put
+a network request ahead of the local registry check. The revised mutation
+does so while preserving the local call. The outage test detected the missing
+alert. The battery caught 16 of 16 mutations and both prose controls survived.
 
 ## Test-count manifest correction
 
