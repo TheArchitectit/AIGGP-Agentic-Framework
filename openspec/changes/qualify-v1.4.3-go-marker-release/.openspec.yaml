@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-02
+skip_specs: true
+goal: Qualify the Go marker-discovery release and its separately approved consumer handoff with exact-source evidence.

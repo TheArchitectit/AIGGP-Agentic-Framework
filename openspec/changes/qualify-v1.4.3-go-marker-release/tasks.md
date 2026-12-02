@@ -1,0 +1,18 @@
+# Tasks
+
+Detailed candidate results and the original-failure reconciliation are in the [source-candidate evidence](../../../docs/release-evidence/AIGGP-v1.4.3-source-candidate.md). Each item names one accountable role and the evidence required to close it.
+
+| Status | Owner and action | Close with |
+|---|---|---|
+| [x] | **AIGGP source maintainer:** implement Go marker discovery across all three consumers and qualify candidate `6f2ad137908754b0e16d0a4b2349105250ebd8f9`. | Focused test, OpenSpec, checksum, traceability, and schema receipts recorded in the source evidence. Preserve the advisory uncovered count and schema skip. |
+| [x] | **Independent test auditor:** reconcile reported local failures and run controlled replay plus broad suites. | Source evidence records recovered node identities, unresolved original subtest identities, replay results, and all skips. |
+| [x] | **AIGGP CI owner:** complete native candidate checks for [run 46950929996](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46950929996). | Seven executed native checks passed on UCS03; the Allowlist health advisory step and `publish=false` image job are explicitly recorded in the source evidence. |
+| [x] | **AI02 App operator:** read back companion receipts for candidate native checks. | Seven of seven App receipts match the native jobs and exact source SHA; URLs and runner starts are in the source evidence. |
+| [ ] | **GitHub repository owner:** resolve or explicitly disposition the observed `main` enforcement gap. | Live branch-protection or ruleset readback and the owner decision. |
+| [ ] | **AIGGP release owner:** publish v1.4.3 from the approved exact source with an annotated tag and verification asset. | Tag object and peeled commit, Release Coverage result, GitHub Release URL, and uploaded asset hash read back independently. |
+| [ ] | **Image publisher:** publish and identify the v1.4.3 image and platform profile. | Build receipt and immutable digest. |
+| [ ] | **Promotion approver:** decide separately whether to change a consumer pin. | Recorded approval and exact consumer digest readback; publication alone does not establish approval. |
+| [x] | **AIGGP security owner:** run the shipped history-scan entrypoint against AIGGP only, all refs, and the candidate source. | Native job 143711633829 reports 86/86 covered, 42/42 dispositions matched, and zero uncovered; this does not establish owner-wide fleet status. |
+| [ ] | **Gateway consumer owner:** update exact approved source/image pins and map the 62 baseline gaps in the private ledger. | Gateway CI and traceability receipts, private reproductions and links, and owner review. Public navigation is limited to the [Gateway sprint index at the verified commit](https://github.com/TheArchitectit/rad-gateway/blob/6e53e5baca8cf0335de7dfb94e23de9dae41117d/docs/sprints/openspec/changes.md); scanner discovery alone does not close requirements. |
+| [x] | **AIGGP documentation owner:** restore prior release verification reports. | v1.4.1 matches its public asset at SHA-256 `9feccf4cc33170b9db4f5d5dc536b11d99f00a36775d8750cc62eb86053d7e66`. For v1.4.2, record public SHA-256 `46e22f3b379daf03bf086f8f92f452070252b7017aa77bbff0bb9d3eaa648a2e`, normalized line 19 trailing space, and repository SHA-256 `516ae9a93baeada1ac3e8447816d0e48a1516ba621c960a46f7fa91bbd057998`. |
+| [ ] | **AIGGP release owner:** reconcile evidence, update the index and DG-22 record, and archive only after independent review. | Exact-release checks and review record; retain unresolved failures, skips, enforcement gaps, and downstream adoption limits. |

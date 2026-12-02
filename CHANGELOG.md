@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-02
+
+- Added Go `// spec:` marker discovery for implementation and test files across the shared traceability and capability-gap scanners and the coherence evaluator. Existing marker syntax and excluded paths are unchanged. Updated the existing [`spec-fmt-07` OpenSpec delta](openspec/changes/2026-12-02-go-source-marker-traceability/specs/requirement-id-inventory/spec.md) and added cross-consumer regression coverage.
+- Qualified source candidate `6f2ad137908754b0e16d0a4b2349105250ebd8f9`; seven UCS03 native checks passed with seven matching Mission Control App receipts. The AIGGP-only full-history scan covered 86/86 entries, matched 42/42 dispositions, and found zero uncovered. Detailed links, runner starts, skips, and local results are recorded in the [v1.4.3 source evidence](docs/release-evidence/AIGGP-v1.4.3-source-candidate.md).
+- Restored the public [v1.4.1](docs/release-evidence/AIGGP-release-v1.4.1-18-paired-receipts.md) and [v1.4.2](docs/release-evidence/AIGGP-v1.4.2-verification.md) verification reports under `docs/release-evidence/`; the v1.4.2 copy normalizes one trailing space from the published asset.
+
 ## [1.4.2] - 2026-12-02
 
 - Promoted the v1.4.1-built coherence evaluator from source commit `438f3c5bf7d686793675207a8c84091a39f5bd14` (source tag `sha-438f3c5bf7d6`) to `linux-amd64-v1` at registry manifest digest `sha256:eb158e06c8848b070c0f9db3c0a3edee6b1d5bb4f167db074793da7ffdf32e24`. Updated the consumer template to pin this digest and DevGate commit `621c3cc03096517af83d6399fdb1001fd51ee0a9`. On UCS03 the digest-pinned image loaded both schemas, returned PASS for valid input, and returned ERROR with exit 30 for the malformed request.

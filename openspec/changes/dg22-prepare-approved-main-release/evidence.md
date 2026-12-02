@@ -54,3 +54,37 @@ notes. [Publishing workflow](https://github.com/TheArchitectit/AIGGP-Agentic-Fra
 [tagged Release Coverage](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46079140187),
 [post-release CI](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46208318762)
 and [post-release Release Coverage](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46208318737).
+
+## v1.4.3 source candidate receipts
+
+Candidate `6f2ad137908754b0e16d0a4b2349105250ebd8f9` completed [GitHub Actions run 46950929996](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46950929996) successfully. Seven executed UCS03 native jobs have seven matching AI02-published Mission Control App receipts; GitHub Actions is the native check issuer. The advisory Allowlist health step was skipped, and image-publish job [143711691679](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46950929996/job/143711691679) was skipped with `publish=false` and no runner. The native per-file suite passed 2,688 tests across 185 files; native core pytest passed 2,221 with 10 skips and 221 subtests. AIGGP-only full-history scan [143711633829](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46950929996/job/143711633829) reports 86/86 covered, 42/42 dispositions matched and zero uncovered. The [source evidence](../../../docs/release-evidence/AIGGP-v1.4.3-source-candidate.md) records all seven job/App URLs, runner IDs, and UTC starts.
+
+These are source-candidate receipts. They do not establish release-tag CI, branch enforcement, a published image digest, production-profile promotion, or Gateway adoption.
+
+## Public v1.4.1 and v1.4.2 verification reports
+
+The two published verification assets are restored in
+[`docs/release-evidence/`](../../../docs/release-evidence/). The v1.4.1
+[GitHub Release asset](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/releases/download/v1.4.1/AIGGP-release-v1.4.1-18-paired-receipts.md)
+matches `AIGGP-release-v1.4.1-18-paired-receipts.md` byte-for-byte with SHA-256
+`9feccf4cc33170b9db4f5d5dc536b11d99f00a36775d8750cc62eb86053d7e66`.
+The v1.4.2
+[GitHub Release asset](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/releases/download/v1.4.2/AIGGP-v1.4.2-verification.md)
+has upstream SHA-256
+`46e22f3b379daf03bf086f8f92f452070252b7017aa77bbff0bb9d3eaa648a2e`.
+The v1.4.2 public asset had one trailing space on line 19. The repository copy
+removes only that space so `git diff --check` stays clean; its SHA-256 is
+`516ae9a93baeada1ac3e8447816d0e48a1516ba621c960a46f7fa91bbd057998`.
+The change is limited to that whitespace; the v1.4.1 report remains
+byte-for-byte identical to its public asset.
+
+These reports document their own release identities and checks; they do not
+substitute for v1.4.3 evidence. The active
+[v1.4.3 qualification and consumer handoff](../qualify-v1.4.3-go-marker-release/proposal.md)
+links the [v1.4.3 source-candidate evidence](../../../docs/release-evidence/AIGGP-v1.4.3-source-candidate.md)
+and records candidate source checks, the 26-failure replay and its evidence limits,
+seven successful UCS03 native/App pairs, the observed main-branch enforcement
+gap, release/image approval boundaries, the one-repository scan result, and
+Gateway pinning and private gap mapping as distinct items. Gateway's public navigation is limited
+to the [Gateway OpenSpec index](https://github.com/TheArchitectit/rad-gateway/blob/6e53e5baca8cf0335de7dfb94e23de9dae41117d/docs/sprints/openspec/changes.md);
+no row-level private data is copied into this public repository.

@@ -89,6 +89,14 @@ changes and archived packages. The [DG-02 batch index](openspec/changes/dg-02-ev
 links the evidence for 160 detailed reviews. The next row is `DG02-U-161`. All 182 baseline rows remain
 `UNPROVEN`.
 
+The active [v1.4.3 Go-marker release qualification](openspec/changes/qualify-v1.4.3-go-marker-release/proposal.md)
+tracks exact-source checks, publication, digest promotion and downstream
+handoff as separate evidence. The [v1.4.3 source candidate evidence](docs/release-evidence/AIGGP-v1.4.3-source-candidate.md)
+records source qualification, seven successful UCS03 native/App pairs, and the AIGGP-only full-history result; release-tag evidence and image promotion are tracked separately.
+Public receipts for [v1.4.1](docs/release-evidence/AIGGP-release-v1.4.1-18-paired-receipts.md)
+and [v1.4.2](docs/release-evidence/AIGGP-v1.4.2-verification.md) are restored
+under `docs/release-evidence/` and linked from DG-22.
+
 Use the [sprint dispatch guide](openspec/SPRINTS.md) to select a workstream, assign a writer and a separate auditor, and find the applicable session adapter. Each published capability and active change has a plan in the index.
 
 Run `python3 scripts/spec_index.py --write` to regenerate the catalog and its
