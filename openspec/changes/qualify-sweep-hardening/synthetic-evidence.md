@@ -33,3 +33,5 @@ non-clean bounded failure (exit 2 at the scanner boundary, or exit 4 at the
 coverage handoff), never a clean or scanned result.
 
 An independent Luna auditor ran all 21 focused tests and checked the shell entry point separately. A scoped pass with a finding and an unfinished repository returned 4 and retained the finding. A complete pass with a finding returned 1. The auditor also checked the existing monitor callers and the fresh-process restart.
+
+The separate mutation replay killed all 12 defects in the fleet-sweep battery. The prose-only negative control survived as intended. The implementation commit is `f2a8ed241eb9ad7dcecee6fad21399bb55c1e423`.
