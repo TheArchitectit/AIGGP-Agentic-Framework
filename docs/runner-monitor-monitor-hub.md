@@ -111,6 +111,59 @@ This is still instance state on the hub volume, never committed
 (`mon-registry-01` honored) — hashing bounds the blast radius of a volume
 read; it does not make the volume safe to share.
 
+### Installation-token lifetime — opt-in daemon file
+
+The monitor's expiry-aware consumer path is opt-in. Set
+`HUB_GITHUB_TOKEN_FILE` to the token file; the shipped optional mount exposes
+the operator file at `/run/secrets/devgate-hub/token.env` inside the hub. Its
+file-mode entries are:
+
+```
+GITHUB_TOKEN=<opaque installation credential>
+GITHUB_TOKEN_EXPIRES_AT=<RFC3339 timestamp>
+```
+
+The hub reads the file through `hub/monitor.py` and
+`hub/github_client.py`; the producer wrapper is
+`templates/runner-monitor/hub-token-refresh.sh`. A fresh readable file is healthy. A read failure before
+the known expiry may retain the cached credential only with degraded health;
+expiry, missing or malformed metadata, and a read failure after expiry refuse
+authenticated requests. `/health` exposes the state and expiry metadata, never
+the credential value. Existing callers that do not configure the daemon file
+continue to use the static `GITHUB_TOKEN` environment mode.
+
+The optional producer service and timer are
+`templates/runner-monitor/devgate-hub-token-refresh.service` and
+`templates/runner-monitor/devgate-hub-token-refresh.timer`. The producer mints
+and validates a successor from the same result, preserves required metadata,
+and atomically replaces a mode-600 complete file on a 30-minute cadence for a
+one-hour credential. The optional directory mount is
+`templates/runner-monitor/devgate-hub.container.d/10-token-file.mount.conf`.
+The producer command is supplied through `HUB_TOKEN_REFRESH_MINT_COMMAND`; it
+must print exactly one JSON object to stdout (the token is intentionally present
+in that object), with no additional diagnostic or credential output:
+
+```
+{"token":"<opaque installation credential>","expires_at":"<RFC3339 timestamp>"}
+```
+
+For the shipped user-unit layout, install the wrapper as
+`~/.config/containers/hub-token-refresh.sh`, the service and timer as
+`~/.config/systemd/user/devgate-hub-token-refresh.service` and
+`~/.config/systemd/user/devgate-hub-token-refresh.timer`, and create the
+credential directory at `~/.config/devgate-hub/credentials`. Initialize
+`token.env` before enabling the timer with the required keys, owned by the
+service's configured container owner `999:999`, and mode 600. The credential
+directory itself must also be owned by `999:999` and mode 700; this lets the
+rootless container user traverse it while keeping other users out. When the
+optional mount is used, both ownership and traversal restrictions must remain
+intact. The wrapper's default destination is
+`$HOME/.config/devgate-hub/credentials/token.env` and it preserves all other
+non-secret lines in the initialized file.
+This runbook documents the interface and controls; it does not authorize
+credential minting, timer installation, host deployment, live soak, rollout,
+or release.
+
 ### Request size cap
 
 JSON endpoints accept bodies up to `HUB_MAX_BODY_BYTES` (default 1 MiB).

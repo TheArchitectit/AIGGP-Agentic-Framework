@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-12-02
+goal: Qualify the existing monitor identity channel against stale or unknown-expiry installation credentials.

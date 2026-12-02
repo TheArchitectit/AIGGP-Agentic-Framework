@@ -348,6 +348,12 @@ requirement → a `// spec: <id>` marker ties the fix back to that requirement.
 
 ## Runner fleet monitoring (`hub/`)
 
+The active [monitor credential-lifetime qualification](openspec/changes/2026-12-02-ci-daemon-token-lifetime/sprint-plan.md)
+ships both sides of the opt-in contract: the atomic 30-minute producer under
+`templates/runner-monitor/` and the expiry-aware `hub/github_client.py`
+consumer. Native deployment, live soak, release, fleet, and external-adoption
+claims remain separate until independently evidenced.
+
 The stdlib-only hub watches a self-hosted runner fleet from one machine. Spokes
 enroll with one-time tokens and heartbeat with per-runner revocable tokens;
 only salted hashes are stored at rest. The hub polls the GitHub API for runner

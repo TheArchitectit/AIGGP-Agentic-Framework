@@ -34,6 +34,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import tokens
 from . import toolchain_api
+from .auth import AuthHealth
 from .config import Config
 from .registry import UNREPORTED, Registry, PLATFORMS
 # The boundary's exception types and per-field caps live in request_limits.py:
@@ -117,11 +118,38 @@ class HubState:
         # will stay null forever" from "polling is enabled but the loop died" —
         # otherwise an unconfigured hub reads as a dead one.
         self.polling_enabled: bool = False
+        self._github_auth = AuthHealth()
         self._lock = threading.Lock()
+
+    def set_github_auth(self, state: str, detail: str, expires_at: str | None = None) -> None:
+        with self._lock:
+            self._github_auth = AuthHealth(state, detail, expires_at)
+
+    def set_polling_enabled(self, enabled: bool) -> None:
+        with self._lock:
+            self.polling_enabled = enabled
 
     def note_poll(self) -> None:
         """Record that a full poll cycle completed (drives /health staleness)."""
-        self.last_poll_at = datetime.now(timezone.utc)
+        with self._lock:
+            self.last_poll_at = datetime.now(timezone.utc)
+
+    def health_snapshot(self) -> dict:
+        """Return one lock-consistent, secret-free liveness snapshot."""
+        with self._lock:
+            now = datetime.now(timezone.utc)
+            iso = lambda value: value.strftime("%Y-%m-%dT%H:%M:%SZ") if value else None
+            return {
+                "ok": True,
+                "last_poll_at": iso(self.last_poll_at),
+                "last_alert_at": iso(self.last_alert_at),
+                "registered_runners": sum(
+                    1 for runner in self.registry.runners() if runner.get("enrolled")),
+                "uptime_sec": (now - self.started_at).total_seconds(),
+                "polling_enabled": self.polling_enabled,
+                "poll_interval_sec": self.config.poll_interval_sec,
+                **self._github_auth.readback(now, self.polling_enabled),
+            }
 
     # // spec: mon-deadman-01 — the hub-side half of the requirement: the
     # /health contract a spoke watchdog reads (polling_enabled separates
@@ -197,24 +225,7 @@ class HubHandler(BaseHTTPRequestHandler):
     def do_GET(self):  # noqa: N802 (http.server API)
         if self.path == "/health":
             state: HubState = self.server.hub_state
-            now = datetime.now(timezone.utc)
-            uptime = (now - state.started_at).total_seconds()
-            iso = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None  # noqa: E731
-            self._send(200, {
-                "ok": True,
-                "last_poll_at": iso(state.last_poll_at),
-                "last_alert_at": iso(state.last_alert_at),
-                # The LIVE set, like the monitor's per-cycle filter: revoked
-                # rows stay in the registry for audit but must not make
-                # /health promise monitoring the hub will never perform.
-                "registered_runners": sum(
-                    1 for r in state.registry.runners() if r.get("enrolled")),
-                "uptime_sec": uptime,
-                # Watchdogs need these to judge staleness without guessing:
-                # polling_enabled=false means last_poll_at is null by design.
-                "polling_enabled": state.polling_enabled,
-                "poll_interval_sec": state.config.poll_interval_sec,
-            })
+            self._send(200, state.health_snapshot())
         elif self.path == "/toolchain/requests":
             state = self.server.hub_state
             self._handle_toolchain_requests(state)
