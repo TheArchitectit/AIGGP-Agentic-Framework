@@ -79,7 +79,7 @@ def traceability_completeness(assertion: dict, package: dict, subject_root: str,
 MARKER_RE = re.compile(r"(?://|#|--)\s*spec:[ \t]*([A-Za-z0-9-]+(?:[ \t]*,[ \t]*[A-Za-z0-9-]+)*)")
 MARKER_ID_RE = re.compile(r"[A-Za-z0-9-]+")
 MARKER_EXTS = {".rs", ".py", ".mjs", ".js", ".ts", ".tsx", ".sh", ".zig",
-               ".gd", ".sql", ".lua"}
+               ".gd", ".sql", ".lua", ".go"}
 MARKER_SKIP = {"target", "node_modules", ".git", "openspec", ".devgate"}
 
 

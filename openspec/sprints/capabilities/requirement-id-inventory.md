@@ -23,6 +23,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`spec-fmt-04`](../../specs/requirement-id-inventory/spec.md#requirement-strict-validation-is-proven-able-to-fail) strict validation is proven able to fail | validator accepts malformed input |
 | [`spec-fmt-05`](../../specs/requirement-id-inventory/spec.md#requirement-every-canonical-requirement-heading-has-a-stable-identity) Every canonical requirement heading has a stable identity | missing or malformed identity / valid identity is preserved |
 | [`spec-fmt-06`](../../specs/requirement-id-inventory/spec.md#requirement-owned-yaml-workflow-preambles-carry-discoverable-requirement-markers) Owned YAML workflow preambles carry discoverable requirement markers | an owned YAML workflow declares a source marker / a YAML example or fixture is excluded / marker-shaped YAML values are excluded |
+| [`spec-fmt-07`](../../changes/2026-12-02-go-source-marker-traceability/specs/requirement-id-inventory/spec.md#requirement-go-source-and-test-markers-are-discoverable) Go source and test markers are discoverable | Go implementation and test markers count / existing path exclusions remain in force |
 
 ## Evidence handoff
 

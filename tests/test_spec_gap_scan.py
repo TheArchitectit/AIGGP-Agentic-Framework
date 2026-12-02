@@ -238,6 +238,23 @@ def test_scaffold_ignores_claimed_but_absent(tmp_path):
 
 # --- SGA-05: shared discovery agreement ------------------------------------
 
+def test_go_source_marker_coverage_agrees_with_traceability(tmp_path):
+    """The shared Go marker inventory must drive both consumer reports."""
+    make_repo(tmp_path)
+    gd(tmp_path / "openspec/specs/router/spec.md",
+       "### Requirement: router contract\n<!-- id: go-route-01 -->\n\n"
+       "The router SHALL dispatch.\n\n#### Scenario: dispatch\n- WHEN a route is requested\n- THEN a route is selected\n")
+    gd(tmp_path / "internal/router.go",
+       "package internal\n// spec: go-route-01\nfunc route() {}\n")
+    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    assert report["coverage"]["uncovered_ids"] == []
+    trace = subprocess.run([sys.executable, str(TRACE), "--root", str(tmp_path), "--report"],
+                           capture_output=True, text=True)
+    assert trace.returncode == 0, trace.stdout
+    assert "go-route-01: covered" in trace.stdout
+    assert report["coverage"]["requirement_ids"] == 1
+
+
 def test_scanner_and_traceability_agree_on_coverage(tmp_path):
     make_repo(tmp_path)
     gd(tmp_path / "openspec/specs/economy-manager/spec.md",
