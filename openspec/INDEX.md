@@ -185,7 +185,7 @@ Every published capability and requirement is linked to its canonical specificat
 
 ## Active changes
 
-27 active changes are cataloged from their change directories.
+28 active changes are cataloged from their change directories.
 
 | Change | Links |
 |---|---|
@@ -215,6 +215,7 @@ Every published capability and requirement is linked to its canonical specificat
 | Qualify reconciliation proof gaps (`qualify-dg02-reconciliation-proof-gaps`) | [sprint plan](changes/qualify-dg02-reconciliation-proof-gaps/sprint-plan.md) · [proposal](changes/qualify-dg02-reconciliation-proof-gaps/proposal.md) · [tasks](changes/qualify-dg02-reconciliation-proof-gaps/tasks.md) · [design](changes/qualify-dg02-reconciliation-proof-gaps/design.md) · [evidence](changes/qualify-dg02-reconciliation-proof-gaps/evidence.md) · [delta: fleet-manager-reconciliation/spec](changes/qualify-dg02-reconciliation-proof-gaps/specs/fleet-manager-reconciliation/spec.md) · [delta: reconciliation-proof-qualification/spec](changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md) · [OpenSpec metadata](changes/qualify-dg02-reconciliation-proof-gaps/.openspec.yaml) |
 | Qualify spec, 3D and fleet-manager evidence gaps (`qualify-dg02-spec-3d-fleet-gaps`) | [sprint plan](changes/qualify-dg02-spec-3d-fleet-gaps/sprint-plan.md) · [proposal](changes/qualify-dg02-spec-3d-fleet-gaps/proposal.md) · [tasks](changes/qualify-dg02-spec-3d-fleet-gaps/tasks.md) · [OpenSpec metadata](changes/qualify-dg02-spec-3d-fleet-gaps/.openspec.yaml) |
 | Qualify monitor recovery under single-writer ownership (`qualify-monitor-recovery`) | [sprint plan](changes/qualify-monitor-recovery/sprint-plan.md) · [proposal](changes/qualify-monitor-recovery/proposal.md) · [tasks](changes/qualify-monitor-recovery/tasks.md) · [design](changes/qualify-monitor-recovery/design.md) · [state-inventory](changes/qualify-monitor-recovery/state-inventory.md) · [delta: hub-architecture/spec](changes/qualify-monitor-recovery/specs/hub-architecture/spec.md) · [OpenSpec metadata](changes/qualify-monitor-recovery/.openspec.yaml) |
+| Qualify bounded sweep hardening (`qualify-sweep-hardening`) | [sprint plan](changes/qualify-sweep-hardening/sprint-plan.md) · [proposal](changes/qualify-sweep-hardening/proposal.md) · [tasks](changes/qualify-sweep-hardening/tasks.md) · [synthetic-evidence](changes/qualify-sweep-hardening/synthetic-evidence.md) · [delta: sweep-hardening/spec](changes/qualify-sweep-hardening/specs/sweep-hardening/spec.md) · [OpenSpec metadata](changes/qualify-sweep-hardening/.openspec.yaml) |
 | Qualify v1.4.3 Go marker discovery and handoff (`qualify-v1.4.3-go-marker-release`) | [sprint plan](changes/qualify-v1.4.3-go-marker-release/sprint-plan.md) · [proposal](changes/qualify-v1.4.3-go-marker-release/proposal.md) · [tasks](changes/qualify-v1.4.3-go-marker-release/tasks.md) · [OpenSpec metadata](changes/qualify-v1.4.3-go-marker-release/.openspec.yaml) |
 
 ## Archived changes

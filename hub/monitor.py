@@ -34,6 +34,7 @@ from . import registry
 from .alerts import AlertSink
 from . import coherence_view
 from .github_client import GitHubClient, parse_iso
+from .sweep import RateLimited, ResumableSweep
 from .scan_view import scan_alerts
 from .server import HubState
 
@@ -85,6 +86,10 @@ class MonitorLoop:
             backoff_max=self.config.api_backoff_max_sec,
         )
         self.alert_sink = alert_sink  # Sprint 4: AlertEngine with dedupe
+        self.sweep = ResumableSweep(
+            os.path.join(self.config.data_dir, "github-sweep-checkpoint.json"),
+            os.path.join(self.config.data_dir, "github-sweep-report.json"),
+        )
 
     def run(self, stop_event) -> None:
         """Main poll loop. Blocks until stop_event is set."""
@@ -122,13 +127,47 @@ class MonitorLoop:
             if repo:
                 repos.setdefault(repo, []).append(runner)
 
+        declared = list(repos)
+        # Registry-only alerts are independent of API reach and run for every
+        # enrolled repository on every cycle, including rate-limited ones.
         for repo, repo_runners in repos.items():
             try:
-                self._poll_repo(repo, repo_runners)
-            except Exception as e:  # noqa: BLE001
-                log.error("poll failed for %s: %s", repo, e, exc_info=True)
+                self._run_registry_checks(repo, repo_runners)
+            except Exception as exc:  # noqa: BLE001 - isolate one registry record
+                log.error("registry checks failed for %s: %s", repo, type(exc).__name__)
+                self._raise_alert(repo, "registry_check_failed", "monitor",
+                                  "local registry check did not complete")
+        # Reach is intentionally the enrolled hub registry. Installation reach
+        # discovery is a separate producer and is not silently inferred here.
+        self.sweep.run(
+            declared, declared,
+            lambda repo: self._scan_repo_for_sweep(repo, repos[repo]),
+            reach_identity="enrolled-hub-registry",
+        )
 
-    def _poll_repo(self, repo: str, runners: list[dict]) -> None:
+    def _scan_repo_for_sweep(self, repo: str, runners: list[dict]) -> dict:
+        """Run the existing local checks and preserve transport exhaustion."""
+        self.client.begin_repository()
+        self._poll_repo(repo, runners, registry_checks=False)
+        if self.client.repository_exhausted:
+            result = self.client.last_result
+            if result is None:
+                raise RuntimeError("rate-limit exhaustion had no transport result")
+            raise RateLimited(result)
+        if self.client.repository_failed:
+            raise RuntimeError("repository API request did not complete")
+        return {
+            "state": "scanned",
+            "rate_limits": list(self.client.repository_rate_limits),
+        }
+
+    def _run_registry_checks(self, repo: str, runners: list[dict]) -> None:
+        """Run checks backed only by the local registry, without API calls."""
+        self._check_image_readiness(repo, runners)
+        self._check_image_pin_divergence(repo, runners)
+        self._check_scan_state(repo, runners)
+
+    def _poll_repo(self, repo: str, runners: list[dict], *, registry_checks: bool = True) -> None:
         """Poll all checks for a single repo.
 
         The two checks that read ONLY the registry run FIRST, before any call
@@ -140,14 +179,8 @@ class MonitorLoop:
         (Measured — placed last, a closed port silences both.)
         """
         owner = repo.split("/")[0]
-        # --- 3.5 image readiness (img-cycle-03)
-        self._check_image_readiness(repo, runners)
-
-        # --- 3.5b served-vs-record (img-cycle-05)
-        self._check_image_pin_divergence(repo, runners)
-
-        # --- 3.6 Fleet scan state (secret-scan-07)
-        self._check_scan_state(repo, runners)
+        if registry_checks:
+            self._run_registry_checks(repo, runners)
         # --- 3.1 runner status + queued-run age (mon-online-01, mon-queue-01)
         self._check_runner_status(repo, runners)
         self._check_queue_drain(repo, runners)

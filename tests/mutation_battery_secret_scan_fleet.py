@@ -29,13 +29,20 @@ import mutation_harness  # noqa: E402  (sibling module, tests/ is sys.path[0])
 
 SCRIPT = "scripts/secret-scan-fleet.sh"
 T = "tests/test_secret_scan_fleet.py"
+TRANSPORT = "hub/github_client.py"
+RESUME = "hub/sweep.py"
+RT = "tests/test_sweep_resume.py"
+TT = "tests/test_sweep_transport.py"
+CT = "tests/test_secret_scan_fleet_coverage.py"
 
 MUTATIONS = [
     # F1 — the unknown exit code collapses to success. The report still carries
     # the unfetchable repository, so only the summary an operator's cron reads
     # is wrong — which is exactly the shape secret-scan-07 exists to stop.
     ("F1: an unscannable fleet exits 0 instead of 4",
-     [(SCRIPT, "    exit 4\n", "    exit 0\n")], [T], {}),
+     [(SCRIPT,
+       '    echo "[secret-scan-fleet] UNKNOWN: at least one declared repository could not be scanned — see the report" >&2\n    exit 4\n',
+       '    echo "[secret-scan-fleet] UNKNOWN: at least one declared repository could not be scanned — see the report" >&2\n    exit 0\n')], [T], {}),
 
     # F2 — the unfetchable repository is dropped from the report instead of
     # recorded. The fleet reads as a shorter, greener list.
@@ -89,6 +96,33 @@ MUTATIONS = [
        '            why="$(head -n 1 "$TMPD/$IDX-gate.log" 2>/dev/null || true)"\n'
        '            record "$name" "$url" unscannable \\\n'
        '                "scanner unusable:')], [T], {}),
+    # F9 — the server-provided lower bound is authoritative. Falling back to
+    # local exponential backoff can retry before Retry-After permits it.
+    ("F9: Retry-After is ignored in favor of capped local backoff",
+     [(TRANSPORT,
+       "        wait = info.retry_after if info.retry_after is not None else min(float(2 ** attempt * 10), float(self.backoff_max))\n",
+       "        wait = min(float(2 ** attempt * 10), float(self.backoff_max))\n")], [TT], {}),
+
+    # F10 — successful records are the durable resume cursor. Discarding them
+    # makes an interrupted pass repeat already completed repositories.
+    ("F10: durable resume resets the cursor and discards completed scans",
+     [(RESUME,
+       '        old = previous.get("repos", {}) if same else {}\n',
+       "        old = {}\n")], [RT], {}),
+
+    # F11 — the shell report must not claim complete coverage while a declared
+    # repository is unfinished or outside the selected reach.
+    ("F11: partial nightly coverage is forced complete",
+     [(SCRIPT,
+       'print("true" if int(sys.argv[2]) > 0 and reached > 0 and len(repos) == int(sys.argv[2]) and all(r.get("state") in finished for r in repos) else "false")\n',
+       'print("true")\n')], [CT], {}),
+
+    # F12 — the Python hub summary has the same truthfulness obligation as the
+    # shell fleet report: a partial reachable set is incomplete.
+    ("F12: unfinished hub repositories are forced into complete coverage",
+     [(RESUME,
+       '              "coverage_complete": bool(declared) and bool(measured_reach) and not unfinished,\n',
+       '              "coverage_complete": bool(declared),\n')], [RT], {}),
 ]
 
 # Must SURVIVE. A message reworded inside the sweep: no test reads this string,

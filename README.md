@@ -89,6 +89,12 @@ changes and archived packages. The [DG-02 batch index](openspec/changes/dg-02-ev
 links the evidence for 160 detailed reviews. The next row is `DG02-U-161`. All 182 baseline rows remain
 `UNPROVEN`.
 
+The active [bounded sweep-hardening qualification](openspec/changes/qualify-sweep-hardening/proposal.md)
+defines rate-limit classification, durable resume, declared/reached/scanned
+coverage, and complete-versus-findings exit semantics. Its initial tests use
+synthetic transport responses and clocks; operational fleet dispatch remains a
+separate owner decision.
+
 The active [v1.4.3 Go-marker release qualification](openspec/changes/qualify-v1.4.3-go-marker-release/proposal.md)
 tracks exact-source checks, publication, digest promotion and downstream
 handoff as separate evidence. The [v1.4.3 source candidate evidence](docs/release-evidence/AIGGP-v1.4.3-source-candidate.md)

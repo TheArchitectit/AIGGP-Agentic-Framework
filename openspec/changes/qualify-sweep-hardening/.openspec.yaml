@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-12-02
+goal: Define bounded, resumable sweep evidence without conflating reachability with findings.

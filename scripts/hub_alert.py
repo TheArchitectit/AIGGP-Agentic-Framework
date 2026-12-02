@@ -23,7 +23,7 @@ Exit: 0 the alert was delivered (or skipped, see --dry-run), 2 the alert
 API was unreachable, 3 bad invocation. An alert that could not be raised
 is non-zero because a silent alert is the same failure as a silent scanner.
 
-// spec: mon-alert-01
+// spec: mon-alert-01, sweep-04
 """
 from __future__ import annotations
 
@@ -98,9 +98,13 @@ def extract_summary(report: dict) -> tuple[str, int, int, list[dict]]:
                 safe.append(kept)
 
     counts = ", ".join(f"{k}={v}" for k, v in sorted(states.items())) or "states=?"
+    measured = "coverage_complete" in report
+    complete = report.get("coverage_complete") is True
+    coverage = f"coverage_complete={str(complete).lower()}, " if measured else ""
     summary = (
         f"declared={report.get('declared', '?')}, "
-        f"scanned={report.get('scanned', scanned)}, {counts}, "
+        f"reached={report.get('reached', '?')}, "
+        f"scanned={report.get('scanned', scanned)}, {coverage}{counts}, "
         f"uncovered_total={uncovered_total}, locations={len(safe)}"
     )
     return summary, uncovered_total, scanned, safe
@@ -139,7 +143,9 @@ def _drift_line(d: dict) -> str | None:
 
 def detail_from_report(report: dict) -> str:
     summary, _uncovered, _scanned, locations = extract_summary(report)
-    lines = [summary, ""]
+    lines = (["INCOMPLETE COVERAGE — this feed item is not a complete fleet result", summary, ""]
+             if "coverage_complete" in report and report.get("coverage_complete") is not True
+             else [summary, ""])
     if locations:
         shown = locations[:MAX_BODY_LOCATIONS]
         lines.append("locations (rule, path, line, commit):")
@@ -161,13 +167,13 @@ def detail_from_report(report: dict) -> str:
     # declaration line they cannot identify.
     holes = [e for e in (report.get("repos") or [])
              if isinstance(e, dict)
-             and e.get("state") in ("unfetchable", "unscannable")]
+             and e.get("state") in ("unfetchable", "unscannable", "rate_limited", "pending", "failed", "reach_unknown")]
     if holes:
         lines.append("")
         lines.append("could not be scanned (name — reason):")
         for e in holes[:MAX_BODY_UNSCANNED]:
             reason = str(e.get("reason") or "")[:REASON_MAX_CHARS]
-            lines.append(f"  {e.get('name', '?')} — {e.get('state')}"
+            lines.append(f"  {e.get('identifier', e.get('name', '?'))} — {e.get('state')}"
                          f"{': ' + reason if reason else ''}")
         if len(holes) > MAX_BODY_UNSCANNED:
             lines.append(f"  … {len(holes) - MAX_BODY_UNSCANNED} more: "
@@ -208,6 +214,20 @@ def detail_from_report(report: dict) -> str:
     # It is never a copy of the report, and never a field that could carry
     # a value.
     return "\n".join(lines)
+
+
+def feed_item(report: dict) -> dict:
+    """Structured downstream result: partial data remains explicitly partial."""
+    return {
+        "declared": report.get("declared", 0),
+        "reached": report.get("reached", 0),
+        "scanned": report.get("scanned", 0),
+        "coverage_complete": report.get("coverage_complete") is True,
+        "unfinished": list(report.get("unfinished") or []),
+        "unreachable": list(report.get("unreachable") or []),
+        "rate_limit_classifications": list(report.get("rate_limit_classifications") or []),
+        "detail": detail_from_report(report),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -251,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[hub_alert] cannot read report {args.report}: {exc}",
                   file=sys.stderr)
             return 3
-        body = detail_from_report(report)
+        body = feed_item(report)["detail"]
     else:
         body = args.detail
 
