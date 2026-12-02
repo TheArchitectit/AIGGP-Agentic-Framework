@@ -35,3 +35,14 @@ coverage handoff), never a clean or scanned result.
 An independent Luna auditor ran all 21 focused tests and checked the shell entry point separately. A scoped pass with a finding and an unfinished repository returned 4 and retained the finding. A complete pass with a finding returned 1. The auditor also checked the existing monitor callers and the fresh-process restart.
 
 The separate mutation replay killed all 12 defects in the fleet-sweep battery. The prose-only negative control survived as intended. The implementation commit is `f2a8ed241eb9ad7dcecee6fad21399bb55c1e423`.
+
+## Test-count manifest correction
+
+The self-gates job for `6014da5bab0bc4df2dfef34e099462d5023f1433`
+failed because the three new suites were missing from the test-count manifest.
+The test-floor command passed on that run. [Failed manifest join](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46966768486/job/143769821419).
+
+Pinned pytest collected seven tests in each new file and 2,252 across 157
+suites. The repository's 90% policy gives each new suite a floor of six and
+sets the total floor to 2,026. Both the floor check and the bidirectional
+manifest join passed locally with the corrected entries.
