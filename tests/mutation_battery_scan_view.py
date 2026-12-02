@@ -187,20 +187,15 @@ MUTATIONS = [
              "            for check_class, detail in scan_alerts(runners[0]):")],
      [T_MON], {}),
 
-    # M4 — a network call is put ahead of the registry-only checks. This is the
-    # ordering defect an adversarial audit found by measurement, not by reading:
-    # the client catches HTTPError but NOT URLError, so a refused connection
-    # raises out of `_check_runner_status` into poll_cycle's per-repo handler
-    # and aborts the checks after it. The dispatch is untouched and every
-    # sentence is perfect; the alert is simply never reached.
+    # M4 — registry-only checks must run before the sweep's first GitHub call.
+    # Inserting a networked status call immediately before the unchanged local
+    # check makes a closed port raise before scan-state/image alerts are emitted
+    # while preserving healthy-API local alerts.
     ("M4: a network call runs before the registry-only checks",
-     [(MON, '        (Measured — placed last, a closed port silences both.)\n'
-            '        """\n'
-            '        owner = repo.split("/")[0]\n',
-            '        (Measured — placed last, a closed port silences both.)\n'
-            '        """\n'
-            '        owner = repo.split("/")[0]\n'
-            '        self._check_runner_status(repo, runners)  # mutated: a call that can raise\n')],
+     [(MON,
+       '                self._run_registry_checks(repo, repo_runners)\n',
+       '                self._check_runner_status(repo, repo_runners)  # mutated: network before registry checks\n'
+       '                self._run_registry_checks(repo, repo_runners)\n')],
      [T_MON], {}),
 ]
 
@@ -215,8 +210,8 @@ NEGATIVE_CONTROLS = [
              "# The sweep's own vocabulary (scripts/secret-scan-fleet.sh: clean, findings,")],
      [T_VIEW], {}),
     ("N2: a monitor comment reworded, saying exactly the same thing",
-     [(MON, "# --- 3.6 Fleet scan state (secret-scan-07)",
-            "# --- 3.6 The fleet sweep's scan state (secret-scan-07)")],
+     [(MON, "        # Registry-only alerts are independent of API reach and run for every",
+            "        # Registry-only alerts are independent of API reach and run for each")],
      [T_MON], {}),
 ]
 

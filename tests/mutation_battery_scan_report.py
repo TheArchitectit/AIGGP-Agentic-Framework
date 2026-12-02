@@ -237,8 +237,9 @@ MUTATIONS = [
     # test_the_report_the_heartbeat_reads_is_the_one_the_sweep_actually_wrote,
     # which is the only test that runs a real sweep into a real heartbeat.
     ("S20: the sweep names a repository under a key the heartbeat never reads",
-     [(FLEET, '        "name": name,\n        "url": url,',
-              '        "repo_name": name,\n        "url": url,')],
+     [(FLEET, '            "repos": repos,',
+              '            "repos": [dict(("repo_name" if key == "name" else key, value) '
+              'for key, value in row.items()) for row in repos],')],
      [T_SPOKE, T_FLEET], {}),
 
     # S19 — the failure path stops cleaning up. The temporary is left beside the
