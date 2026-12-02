@@ -24,3 +24,12 @@ The terminal owner CI record belongs to the exact candidate that contains
 this source. Use its native jobs and matching App receipts for runner and
 checkout verification. Host installation and live renewal require an
 operator-owned acceptance record.
+
+The first [native suite](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/46988752284/job/143849627634)
+at `9db1685978444757784cde424c3df2a46707905a` recorded 2 failures,
+2,280 passes, 10 skips and 221 passing subtests. Two hub entry tests failed
+before the hub started because the isolated child could not load the Linux
+interpreter's shared library. The [fixture correction](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/commit/d9667ea686aa8f28eb9a791518801897ac140d63)
+supplies the selected interpreter's own library directory. A relocated
+interpreter control reproduced both failures on the original fixture and
+passed both cases on corrected tree `691b58626250a0433590b17ecf33f4c88a11196d`.
