@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-02
+
 - Bound historical secret-scan dispositions to the original rule, file, full commit SHA and line. A copy of the same fixture in a new commit or working tree triggers a finding.
 - Fleet reconciliation now blocks drain completion until the host reports and rejects inconsistent submitted and deferred candidates.
 
