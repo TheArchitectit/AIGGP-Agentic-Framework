@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-02
+
+- Promoted the v1.4.1-built coherence evaluator from source commit `438f3c5bf7d686793675207a8c84091a39f5bd14` (source tag `sha-438f3c5bf7d6`) to `linux-amd64-v1` at registry manifest digest `sha256:eb158e06c8848b070c0f9db3c0a3edee6b1d5bb4f167db074793da7ffdf32e24`. Updated the consumer template to pin this digest and DevGate commit `621c3cc03096517af83d6399fdb1001fd51ee0a9`. On UCS03 the digest-pinned image loaded both schemas, returned PASS for valid input, and returned ERROR with exit 30 for the malformed request.
+
 ## [1.4.1] - 2026-12-02
 
 - Bound historical secret-scan dispositions to the original rule, file, full commit SHA and line. A copy of the same fixture in a new commit or working tree triggers a finding.
