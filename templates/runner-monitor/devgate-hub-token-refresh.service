@@ -1,0 +1,9 @@
+[Unit]
+Description=Atomically refresh devgate-hub GITHUB_TOKEN (every 30 minutes)
+
+[Service]
+Type=oneshot
+# The operator supplies HUB_TOKEN_REFRESH_MINT_COMMAND in the service
+# environment; it must return token and expires_at from one mint response.
+Environment=HUB_TOKEN_REFRESH_OWNER=999:999
+ExecStart=/usr/bin/podman unshare /usr/bin/env HOME=%h %h/.config/containers/hub-token-refresh.sh

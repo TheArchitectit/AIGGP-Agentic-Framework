@@ -32,6 +32,7 @@ from datetime import datetime, timezone
 
 from . import registry
 from .alerts import AlertSink
+from .auth import default_token_file
 from . import coherence_view
 from .github_client import GitHubClient, parse_iso
 from .sweep import RateLimited, ResumableSweep
@@ -60,31 +61,20 @@ NON_PASSING_CONCLUSIONS = frozenset(
 
 
 class MonitorLoop:
-    """Polls GitHub for runner/queue/gate/drift status per registered repo.
-
-    Runs in a daemon thread. Each cycle:
-      1. For each enrolled runner's repo:
-         a. Check runner online status (mon-online-01)
-         b. Check queued-run age (mon-queue-01)
-         c. Check check-run conclusions on watched branches (mon-gates-01)
-         d. Check drift-scan recency (mon-drift-01)
-         e. Check spec-coherence presence/recency (coh-int-02, coh-int-07)
-      2. Evaluate heartbeat freshness (mon-online-01, mon-channels-01)
-      3. Raise alerts via AlertSink for any failures detected.
-
-    Alerts are deduplicated by (repo, check-class, runner) — see Sprint 4.
-    """
+    """Poll the GitHub API and check heartbeats for each enrolled repository."""
 
     def __init__(self, state: HubState, alert_sink: "AlertSink | None" = None) -> None:
         self.state = state
         self.config = state.config
-        token_file = os.path.join(self.config.data_dir, "github_token.txt")
+        token_file = default_token_file(self.config.data_dir)
         self.client = GitHubClient(
             api_base=self.config.github_api_base,
             token=os.environ.get("GITHUB_TOKEN", ""),
             token_file=token_file,
             backoff_max=self.config.api_backoff_max_sec,
         )
+        self.client.refresh_token()
+        self._publish_auth_state()
         self.alert_sink = alert_sink  # Sprint 4: AlertEngine with dedupe
         self.sweep = ResumableSweep(
             os.path.join(self.config.data_dir, "github-sweep-checkpoint.json"),
@@ -111,9 +101,14 @@ class MonitorLoop:
         log.info("monitor loop stopped")
 
     def poll_cycle(self) -> None:
-        """One full monitoring cycle across all registered repos."""
-        # Refresh token from file so rotations (revoke/re-enroll) take effect.
-        self.client.refresh_token()
+        """Run both evidence channels and publish auth health even after a failed poll."""
+        try:
+            self.client.refresh_token()
+            self._poll_enrolled_repositories()
+        finally:
+            self._publish_auth_state()
+
+    def _poll_enrolled_repositories(self) -> None:
         # A locked deep copy: HTTP threads mutate these dicts in place
         # (heartbeat writes digest/reason/scan_state as separate assignments),
         # and the readiness checks below read fields across those writes.
@@ -145,6 +140,12 @@ class MonitorLoop:
             reach_identity="enrolled-hub-registry",
         )
 
+    def _publish_auth_state(self) -> None:
+        """Expose secret-free token state to the hub health endpoint."""
+        self.state.set_github_auth(
+            self.client.auth_state, self.client.auth_detail,
+            self.client.token_expires_at)
+
     def _scan_repo_for_sweep(self, repo: str, runners: list[dict]) -> dict:
         """Run the existing local checks and preserve transport exhaustion."""
         self.client.begin_repository()
@@ -163,9 +164,14 @@ class MonitorLoop:
 
     def _run_registry_checks(self, repo: str, runners: list[dict]) -> None:
         """Run checks backed only by the local registry, without API calls."""
-        self._check_image_readiness(repo, runners)
-        self._check_image_pin_divergence(repo, runners)
-        self._check_scan_state(repo, runners)
+        try:
+            self._check_image_readiness(repo, runners)
+            self._check_image_pin_divergence(repo, runners)
+            self._check_scan_state(repo, runners)
+        except Exception as exc:  # noqa: BLE001 - isolate one registry record
+            log.error("registry checks failed for %s: %s", repo, type(exc).__name__)
+            self._raise_alert(repo, "registry_check_failed", "monitor",
+                              "local registry check did not complete")
 
     def _poll_repo(self, repo: str, runners: list[dict], *, registry_checks: bool = True) -> None:
         """Poll all checks for a single repo.

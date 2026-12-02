@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from .github_client import GitHubClient
 
 from .config import Config
 
@@ -81,9 +82,11 @@ class GitHubIssueNotifier(AlertSink):
     LABEL = "devgate-monitor"
 
     def __init__(self, api_base: str, token: str, alerts_dir: str,
-                 comment_cooldown_sec: float = 3600.0) -> None:
+                 comment_cooldown_sec: float = 3600.0,
+                 auth_client: GitHubClient | None = None) -> None:
         self.api_base = api_base.rstrip("/")
         self.token = token
+        self.auth_client = auth_client
         self.alerts_dir = Path(alerts_dir)
         self.comment_cooldown_sec = float(comment_cooldown_sec)
         self._lock = threading.Lock()
@@ -101,7 +104,7 @@ class GitHubIssueNotifier(AlertSink):
         self._append_log(repo, check_class, runner, detail)
 
         # 2. Deliver via GitHub issue (the default channel, Q1).
-        if not self.token:
+        if not self._auth_available():
             log.warning("ALERT [%s/%s/%s] %s (no GITHUB_TOKEN — issue filing skipped)",
                         repo, check_class, runner, detail)
             return
@@ -164,6 +167,8 @@ class GitHubIssueNotifier(AlertSink):
 
         # GitHub search API: repo + is:issue + is:open + in:title.
         query = f"repo:{repo} is:issue is:open in:title \"{title}\""
+        if not self._auth_available():
+            return None
         url = f"{self.api_base}/search/issues?q={urllib.parse.quote(query)}&per_page=1"
         req = urllib.request.Request(url, headers=self._headers())
         try:
@@ -195,6 +200,8 @@ class GitHubIssueNotifier(AlertSink):
     def _file_issue(self, repo: str, title: str, body: str) -> int | None:
         """File a new GitHub issue. Returns the issue number or None on failure."""
         url = f"{self.api_base}/repos/{repo}/issues"
+        if not self._auth_available():
+            return None
         payload = json.dumps({
             "title": title,
             "body": body,
@@ -217,6 +224,8 @@ class GitHubIssueNotifier(AlertSink):
         cooldown anyway, which suppressed the next genuine attempt for an hour.
         """
         url = f"{self.api_base}/repos/{repo}/issues/{issue_number}/comments"
+        if not self._auth_available():
+            return False
         payload = json.dumps({"body": body}).encode()
         req = urllib.request.Request(url, data=payload, headers=self._headers(), method="POST")
         try:
@@ -238,12 +247,22 @@ class GitHubIssueNotifier(AlertSink):
         )
 
     def _headers(self) -> dict[str, str]:
+        # The monitor client is the source of truth for the currently
+        # validated bearer.  Using self.token here could send a stale
+        # environment credential after rotation or expiry.
+        token = self.auth_client.token if self.auth_client is not None else self.token
         return {
-            "Authorization": f"Bearer {self.token}",
+            "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
             "Content-Type": "application/json",
         }
+
+    def _auth_available(self) -> bool:
+        """Apply the monitor's current expiry gate to every issue request."""
+        if self.auth_client is not None:
+            return self.auth_client.authentication_usable()
+        return bool(self.token)
 
 
 class NullNotifier(AlertSink):
@@ -263,7 +282,7 @@ class NullNotifier(AlertSink):
         log.warning("ALERT [%s/%s/%s] %s", repo, check_class, runner, detail)
 
 
-def build_notifier(config: Config) -> AlertSink:
+def build_notifier(config: Config, auth_client: GitHubClient | None = None) -> AlertSink:
     """Factory: pick the notifier based on HUB_ALERT_CHANNEL (Q1)."""
     channel = config.alert_channel  # "github_issue" | "null"
     if channel == "github_issue":
@@ -272,6 +291,7 @@ def build_notifier(config: Config) -> AlertSink:
             token=os.environ.get("GITHUB_TOKEN", ""),
             alerts_dir=config.alerts_dir,
             comment_cooldown_sec=config.comment_cooldown_sec,
+            auth_client=auth_client,
         )
     else:
         return NullNotifier(alerts_dir=config.alerts_dir)

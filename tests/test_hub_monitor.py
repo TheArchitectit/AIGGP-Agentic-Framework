@@ -1,5 +1,7 @@
 """Tests for hub/monitor.py core polling (Sprint 3.1–3.3).
 
+# spec: mon-auth-expiry-01
+
 Dual-runnable: pytest collects test_*; `python3 tests/test_hub_monitor.py` runs them too.
 Helpers live in tests/hub_monitor_harness.py.
 """
@@ -46,29 +48,75 @@ def test_the_monitor_runs_the_transport_the_tests_pin():
         "hub/monitor.py binds a different GitHubClient than hub/github_client.py " \
         "defines — a second copy is shadowing the import again"
 
-def test_refresh_token_rereads_the_file_and_keeps_the_token_on_failure(tmp_path):
-    """The rotation feature, on the class that actually runs.
+def _token_file(path, expiry):
+    path.write_text(f"GITHUB_TOKEN=synthetic-token\nGITHUB_TOKEN_EXPIRES_AT={expiry}\n")
 
-    The failure half must force a real READ failure: an ABSENT path never
-    reaches the except (isfile short-circuits) and a DIRECTORY reads as "" on
-    Linux rather than raising. Measured — a mutation blanking the token on
-    every read error survived both. At mode 0o000 the path IS a file and
-    read_text raises PermissionError, the one shape that reaches the branch.
-    """
+
+def test_refresh_token_requires_expiry_and_adopts_fresh_file(tmp_path):
+    """mon-auth-expiry-01: opaque tokens require trusted expiry metadata."""
     tok = tmp_path / "github_token.txt"
-    tok.write_text("ghs_first\n")
-    client = GitHubClient(api_base="http://127.0.0.1:1", token="stale",
+    _token_file(tok, "2026-12-02T13:00:00Z")
+    client = GitHubClient(api_base="http://127.0.0.1:1", token="old",
+                          token_file=str(tok), clock=lambda: 1796212800.0)
+    client.refresh_token()
+    assert client.token == "synthetic-token"
+    assert client.auth_state == "healthy"
+    assert client.token_expiry == parse_iso("2026-12-02T13:00:00Z")
+
+
+def test_readable_expired_file_refuses_authenticated_use(tmp_path):
+    tok = tmp_path / "github_token.txt"
+    _token_file(tok, "2026-12-02T11:59:00Z")
+    client = GitHubClient(api_base="http://127.0.0.1:1", token="old",
+                          token_file=str(tok), clock=lambda: 1796212800.0)
+    client.refresh_token()
+    assert client.auth_state == "unavailable"
+    assert not client.authentication_usable()
+    assert client.token == ""
+    assert client.auth_state == "unavailable"
+
+
+def test_missing_or_invalid_expiry_refuses_authentication(tmp_path):
+    tok = tmp_path / "github_token.txt"
+    tok.write_text("GITHUB_TOKEN=synthetic-token\n")
+    client = GitHubClient(api_base="http://127.0.0.1:1", token="old",
                           token_file=str(tok))
     client.refresh_token()
-    assert client.token == "ghs_first", "rotation did not take effect"
+    assert client.auth_state == "unavailable"
+    assert not client.authentication_usable()
+    assert client.token == ""
 
-    if os.geteuid() != 0:  # root ignores the mode bits; the branch is unreachable
-        tok.chmod(0o000)
-        client.refresh_token()
-        assert client.token == "ghs_first", \
-            "an unreadable token file dropped the token — every check in that " \
-            "cycle would 401 instead of reusing the last known-good token"
-        tok.chmod(0o600)  # let tmp_path cleanup remove it
+
+def test_unreadable_file_before_cached_expiry_is_degraded_but_usable(tmp_path, monkeypatch):
+    tok = tmp_path / "github_token.txt"
+    _token_file(tok, "2026-12-02T13:00:00Z")
+    now = 1796212800.0
+    client = GitHubClient(api_base="http://127.0.0.1:1", token="old",
+                          token_file=str(tok), clock=lambda: now)
+    client.refresh_token()
+    original = Path.read_text
+    monkeypatch.setattr(Path, "read_text", lambda *_args, **_kwargs: (_ for _ in ()).throw(PermissionError("denied")))
+    client.refresh_token()
+    assert client.token == "synthetic-token"
+    assert client.auth_state == "degraded"
+    assert "synthetic-token" not in client.auth_detail
+    monkeypatch.setattr(Path, "read_text", original)
+
+
+def test_unreadable_file_after_cached_expiry_refuses_authentication(tmp_path, monkeypatch):
+    tok = tmp_path / "github_token.txt"
+    _token_file(tok, "2026-12-02T11:59:00Z")
+    client = GitHubClient(api_base="http://127.0.0.1:1", token="old",
+                          token_file=str(tok), clock=lambda: 1796212800.0)
+    # Seed a previously trusted token, then advance beyond its expiry.
+    _token_file(tok, "2026-12-02T12:01:00Z")
+    client.refresh_token()
+    client._clock = lambda: 1796212861.0
+    monkeypatch.setattr(Path, "read_text", lambda *_args, **_kwargs: (_ for _ in ()).throw(PermissionError("denied")))
+    client.refresh_token()
+    assert client.auth_state == "unavailable"
+    assert not client.authentication_usable()
+    assert client.token == ""
 
 def test_github_client_backoff():
     """GitHubClient backs off on 403/429 and eventually returns the body."""

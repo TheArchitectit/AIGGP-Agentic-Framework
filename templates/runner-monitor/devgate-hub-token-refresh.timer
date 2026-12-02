@@ -1,0 +1,10 @@
+[Unit]
+Description=Thirty-minute App-token refresh for devgate-hub
+
+[Timer]
+# A one-hour token gets a scheduled successor after 30 minutes, not at expiry.
+OnCalendar=*:10,40
+Persistent=true
+
+[Install]
+WantedBy=timers.target
