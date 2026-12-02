@@ -43,6 +43,7 @@
   "test_guardrails_scan_node": 2,
   "test_hub_alert": 18,
   "test_hub_alerts": 8,
+  "test_hub_auth_integration": 3,
   "test_hub_boundary_validation": 2,
   "test_hub_build_report_wire": 8,
   "test_hub_coherence": 40,
@@ -85,7 +86,7 @@
   "test_hub_enroll_heartbeat": 16,
   "test_hub_hardening": 5,
   "test_hub_main": 9,
-  "test_hub_monitor": 12,
+  "test_hub_monitor": 16,
   "test_hub_monitor_coherence": 3,
   "test_hub_monitor_default_deny": 4,
   "test_hub_monitor_image": 10,
@@ -99,6 +100,8 @@
   "test_hub_services": 5,
   "test_hub_sessions": 3,
   "test_hub_spec_coherence": 11,
+  "test_hub_token_lifetime": 7,
+  "test_hub_token_refresh": 15,
   "test_hub_toolchain_evidence": 26,
   "test_hub_toolchain_record": 5,
   "test_hub_toolchain_requests": 21,
@@ -160,5 +163,5 @@
   "test_template_supply_chain": 9,
   "test_workflow_read": 15
  },
- "total_floor": 2033
+ "total_floor": 2062
 }

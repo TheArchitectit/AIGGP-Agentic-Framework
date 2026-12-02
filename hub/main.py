@@ -75,6 +75,17 @@ def load_enrollment_tokens(registry, env_value: str) -> list[str]:
     return accepted
 
 
+def _read_env_file_value(path: str, key: str) -> str:
+    """Read one non-secret configuration value without echoing its value."""
+    try:
+        for line in open(path, encoding="utf-8"):
+            if line.startswith(f"{key}="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    except (OSError, UnicodeError):
+        return ""
+    return ""
+
+
 def main() -> int:
     args = parse_args(sys.argv[1:])
     config = Config.from_env()
@@ -106,8 +117,12 @@ def main() -> int:
     # // spec: mon-monitor-hub-01 — the credential half of the requirement: hub
     # secrets are env-only, so no committed file carries a token. The runbook
     # half (machine duties documented off-repo) is docs/runner-monitor-monitor-hub.md.
-    load_enrollment_tokens(state.registry,
-                           os.environ.get("HUB_ENROLLMENT_TOKENS", ""))
+    enrollment_value = os.environ.get("HUB_ENROLLMENT_TOKENS", "")
+    if not enrollment_value:
+        token_file = os.environ.get("HUB_GITHUB_TOKEN_FILE", "").strip()
+        if token_file:
+            enrollment_value = _read_env_file_value(token_file, "HUB_ENROLLMENT_TOKENS")
+    load_enrollment_tokens(state.registry, enrollment_value)
     state.registry.save()
 
     # Service-discovery map: create an empty one at startup if missing, same
@@ -118,16 +133,19 @@ def main() -> int:
         state.services.save()
 
     poll_thread = None
-    if os.environ.get("GITHUB_TOKEN"):
+    if os.environ.get("GITHUB_TOKEN") or os.environ.get("HUB_GITHUB_TOKEN_FILE"):
         from .alerts import build_notifier
         from .monitor import MonitorLoop  # imported here: polling needs ghapi
-        notifier = build_notifier(config)
-        state.polling_enabled = True
+        monitor = MonitorLoop(state)
+        notifier = build_notifier(config, auth_client=monitor.client)
+        monitor.alert_sink = notifier
+        state.set_polling_enabled(True)
         poll_thread = threading.Thread(
-            target=MonitorLoop(state, alert_sink=notifier).run,
+            target=monitor.run,
             args=(stop,), daemon=True)
         poll_thread.start()
     else:
+        state.set_github_auth("degraded", "GITHUB_TOKEN not set")
         print("[hub] WARNING: GITHUB_TOKEN not set — API polling disabled; "
               "enrollment/heartbeat/health only (mon-channels-01)")
 

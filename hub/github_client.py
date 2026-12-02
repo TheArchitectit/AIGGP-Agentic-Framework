@@ -1,19 +1,18 @@
 """Read-only GitHub transport with classified, bounded rate-limit handling.
 
-# spec: mon-channels-01, sweep-01, sweep-02
+# spec: mon-channels-01, mon-auth-expiry-01, sweep-01, sweep-02
 """
 from __future__ import annotations
 import json
 import logging
-import os
 import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from pathlib import Path
 from typing import Callable
+from .auth import CredentialError, read_credential
 
 log = logging.getLogger("hub.github_client")
 PRIMARY, SECONDARY, UNKNOWN = "PRIMARY", "SECONDARY", "UNKNOWN"
@@ -30,6 +29,7 @@ def parse_iso(value: str | None) -> datetime | None:
         return datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
+
 
 def _headers(headers: dict | None) -> dict[str, str]:
     return {str(k).casefold(): str(v) for k, v in (headers or {}).items()}
@@ -106,12 +106,30 @@ class TransportResult:
     rate_limits: list[dict] = field(default_factory=list)
 
 class GitHubClient:
-    """Minimal stdlib client; identity rotation is intentionally unsupported."""
+    """Minimal stdlib client with bounded daemon token rotation.
+
+    The long-running hub is the sole caller allowed to use ``token_file``.
+    Its env-shaped file must contain a token and a trusted
+    ``GITHUB_TOKEN_EXPIRES_AT`` value.  A read failure may retain a token only
+    until its known expiry; missing or malformed metadata fails closed.
+    """
     def __init__(self, api_base: str, token: str, backoff_max: int = 120,
-                 token_file: str = "", *, sleep: Callable[[float], None] = time.sleep,
-                 clock: Callable[[], float] = time.time) -> None:
+                 token_file: str = "", *,
+                 sleep: Callable[[float], None] = time.sleep,
+                 clock: Callable[[], float] = time.time,
+                 renewal_interval_sec: int = 1800) -> None:
         self.api_base, self.token, self.backoff_max = api_base.rstrip("/"), token, max(0, backoff_max)
         self.token_file, self._sleep, self._clock = token_file, sleep, clock
+        self.token_expiry: datetime | None = None
+        self.renewal_interval_sec = renewal_interval_sec
+        self._read_failed = False
+        self._has_read_success = False
+        # A configured file is an explicit, bounded credential source.  Do
+        # not infer its state from path existence (and do not fall back to an
+        # environment token); until the first successful read the state is
+        # deliberately unknown and no request may be sent.
+        self.auth_state = "healthy" if token and not token_file else "unknown"
+        self.auth_detail = "static token" if token and not token_file else "token file not read"
         self.last_rate_limit = None
         self.last_result: TransportResult | None = None
         self.repository_rate_limits: list[dict] = []
@@ -119,12 +137,80 @@ class GitHubClient:
         self.repository_failed = False
         self._repository_mode = False
 
+    @property
+    def token_expires_at(self) -> str | None:
+        return self.token_expiry.isoformat().replace("+00:00", "Z") if self.token_expiry else None
+
+    def _set_auth(self, state: str, detail: str) -> None:
+        self.auth_state, self.auth_detail = state, detail
+
+    def _evaluate_cached(self) -> bool:
+        if not self.token_file:
+            # Legacy callers (including hermetic transport fixtures) own the
+            # decision to provide an Authorization header. The expiry gate is
+            # only for the explicitly configured daemon file.
+            self._set_auth("healthy" if self.token else "degraded",
+                           "static token" if self.token else "token unavailable")
+            return True
+        # The file path itself selects file-only mode.  Existence is checked
+        # only by refresh_token(), never per request; missing/removed files
+        # therefore cannot silently turn into static-token transport.
+        if not self._has_read_success:
+            if self.auth_state != "unavailable":
+                self._set_auth("unknown", "token file not read")
+            return False
+        if not self.token or self.token_expiry is None:
+            if self.auth_state in {"unknown", "unavailable"}:
+                return False
+            self._set_auth("unavailable", "token expiry metadata missing or invalid")
+            return False
+        now = datetime.fromtimestamp(self._clock(), tz=timezone.utc)
+        if self.token_expiry <= now:
+            self._set_auth("unavailable", "token expired; refresh required")
+            return False
+        remaining = (self.token_expiry - now).total_seconds()
+        if self._read_failed or remaining <= self.renewal_interval_sec:
+            self._set_auth("degraded", "token refresh/read degraded")
+        else:
+            self._set_auth("healthy", "token and expiry read successfully")
+        return True
+
+    def authentication_usable(self) -> bool:
+        """Return whether an authenticated request may be sent."""
+        return self._evaluate_cached()
+
     def refresh_token(self) -> None:
-        if self.token_file and os.path.isfile(self.token_file):
-            try:
-                self.token = Path(self.token_file).read_text().strip()
-            except OSError:
-                pass
+        """Adopt a fresh token, or report bounded degraded authentication.
+
+        The file is deliberately parsed as a small environment file rather
+        than assuming a JWT (installation tokens are opaque).  No token is
+        included in the state or exception text.
+        """
+        if not self.token_file:
+            return
+        now = datetime.fromtimestamp(self._clock(), tz=timezone.utc)
+        try:
+            credential = read_credential(self.token_file, now)
+            self.token, self.token_expiry = credential.token, credential.expires_at
+            self._read_failed = False
+            self._has_read_success = True
+            self._evaluate_cached()
+        except UnicodeError:
+            self._reject_auth("token file is not valid UTF-8")
+        except OSError:
+            if self.token and self.token_expiry is not None and self.token_expiry > now:
+                self._read_failed = True
+                self._set_auth("degraded", "token refresh/read failed; cached token remains valid")
+                log.warning("github token refresh/read failed; cached token remains valid")
+                return
+            self._reject_auth("token refresh/read failed")
+        except CredentialError as exc:
+            self._reject_auth(str(exc))
+
+    def _reject_auth(self, detail: str) -> None:
+        self.token = ""
+        self.token_expiry = None
+        self._set_auth("unavailable", detail)
 
     def begin_repository(self) -> None:
         self.repository_rate_limits, self.repository_exhausted = [], False
@@ -133,6 +219,9 @@ class GitHubClient:
 
     def _request(self, method: str, path: str, body: dict | None = None,
                  accept: str = "application/vnd.github+json") -> tuple[int, dict | list, dict]:
+        if not self.authentication_usable():
+            return 0, {"error": "github_authentication_unavailable",
+                       "detail": self.auth_detail}, {}
         headers = {"Authorization": f"Bearer {self.token}", "Accept": accept,
                    "X-GitHub-Api-Version": "2022-11-28"}
         data = None
