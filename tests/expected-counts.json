@@ -141,6 +141,7 @@
   "test_secret_scan": 21,
   "test_secret_scan_declared": 10,
   "test_secret_scan_fleet": 16,
+  "test_secret_scan_fleet_coverage": 6,
   "test_secret_scan_history": 14,
   "test_secret_validation_template": 14,
   "test_silent_success_gate": 3,
@@ -153,8 +154,10 @@
   "test_spec_traceability": 21,
   "test_spec_yaml_workflow_markers": 4,
   "test_storage_hygiene_template": 10,
+  "test_sweep_resume": 6,
+  "test_sweep_transport": 6,
   "test_template_supply_chain": 9,
   "test_workflow_read": 15
  },
- "total_floor": 1975
+ "total_floor": 2026
 }
