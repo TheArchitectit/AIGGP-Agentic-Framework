@@ -46,6 +46,7 @@
 # one. The gate's report is written into the sweep's temporary directory and
 # removed on exit.
 set -euo pipefail
+# spec: sweep-03, sweep-04, ci-06
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 GATE="$SCRIPT_DIR/secret-scan.sh"
@@ -53,6 +54,8 @@ GATE="$SCRIPT_DIR/secret-scan.sh"
 DECLARED=""
 REPORT=""
 WORK=""
+REACH=""
+REACH_ERROR=""
 
 die() { echo "[secret-scan-fleet] $*" >&2; exit 3; }
 
@@ -61,6 +64,8 @@ while [ $# -gt 0 ]; do
         --declared) [ $# -ge 2 ] || die "--declared needs a file"; DECLARED="$2"; shift ;;
         --report)   [ $# -ge 2 ] || die "--report needs a file"; REPORT="$2"; shift ;;
         --work)     [ $# -ge 2 ] || die "--work needs a directory"; WORK="$2"; shift ;;
+        --reach)    [ $# -ge 2 ] || die "--reach needs a snapshot"; REACH="$2"; shift ;;
+        --reach-error) [ $# -ge 2 ] || die "--reach-error needs a JSON file"; REACH_ERROR="$2"; shift ;;
         *) die "unrecognised argument: $1" ;;
     esac
     shift
@@ -70,6 +75,9 @@ done
 declaration would scan nothing and exit 0, which reads as a clean fleet"
 [ -f "$DECLARED" ] || die "--declared is not a file: $DECLARED"
 [ -x "$GATE" ] || [ -f "$GATE" ] || die "the gate script is not beside this one: $GATE"
+[ -z "$REACH" ] || [ -f "$REACH" ] || die "--reach is not a file: $REACH"
+[ -z "$REACH_ERROR" ] || [ -f "$REACH_ERROR" ] || die "--reach-error is not a file: $REACH_ERROR"
+[ -z "$REACH" ] || [ -z "$REACH_ERROR" ] || die "--reach and --reach-error are mutually exclusive"
 
 command -v git >/dev/null 2>&1 || die "git is not on PATH: nothing can be fetched"
 command -v python3 >/dev/null 2>&1 || die "python3 is not on PATH: the report cannot be built"
@@ -117,12 +125,71 @@ trap cleanup EXIT
 
 RECORDS="$TMPD/records.jsonl"
 : > "$RECORDS"
+REACHED_KEYS="$TMPD/reached-keys"
+: > "$REACHED_KEYS"
+REACH_MODE="direct-transport"
+RATE_LIMIT_CLASS=""
+REACH_ERROR_STATE="rate_limited"
+if [ -n "$REACH" ]; then
+    REACH_MODE="installation"
+    if ! python3 - "$REACH" "$REACHED_KEYS" <<'PY'
+import json, sys
+doc = json.load(open(sys.argv[1], encoding="utf-8"))
+if doc.get("schema_version") != 1 or doc.get("token_mode") != "app" or doc.get("tier") != "T1":
+    raise SystemExit("installation reach snapshot has invalid schema, mode, or tier")
+repos = doc.get("repositories")
+if not isinstance(repos, list) or not all(isinstance(r, str) for r in repos):
+    raise SystemExit("installation reach snapshot has no valid repositories list")
+if len(set(r.casefold() for r in repos)) != len(repos):
+    raise SystemExit("installation reach snapshot contains duplicate repositories")
+if doc.get("repository_count") != len(repos):
+    raise SystemExit("installation reach snapshot repository_count does not match repositories")
+with open(sys.argv[2], "w", encoding="utf-8") as fh:
+    for repo in repos:
+        fh.write(repo.casefold() + "\n")
+PY
+    then
+        die "invalid --reach snapshot"
+    fi
+elif [ -n "$REACH_ERROR" ]; then
+    REACH_MODE="unavailable"
+    if ! REACH_ERROR_FIELDS="$(python3 - "$REACH_ERROR" <<'PY'
+import json, sys
+doc = json.load(open(sys.argv[1], encoding="utf-8"))
+if not isinstance(doc, dict) or doc.get("state") not in {"reach_unknown", "rate_limited"}:
+    raise SystemExit("reach-error must name reach_unknown or rate_limited")
+print(doc.get("limit_class", "UNKNOWN"))
+print(doc["state"])
+PY
+    )"; then
+        die "invalid --reach-error document"
+    fi
+    RATE_LIMIT_CLASS="$(printf '%s\n' "$REACH_ERROR_FIELDS" | sed -n '1p')"
+    REACH_ERROR_STATE="$(printf '%s\n' "$REACH_ERROR_FIELDS" | sed -n '2p')"
+fi
 
 name_of() {  # <url> -> the last path segment, minus a .git suffix
     local base="${1%%\?*}"
     base="${base%/}"
     base="${base##*/}"
-    printf '%s' "${base%.git}"
+    base="${base%.git}"
+    printf '%s' "$base"
+}
+
+display_name() {
+    local value="$1"
+    case "$value" in
+        https://github.com/*/*)
+            repo_key "$value" ;;
+        *)
+            name_of "$value" ;;
+    esac
+}
+
+repo_key() {
+    local base="${1%%\?*}"; base="${base%/}"; base="${base%.git}"
+    base="${base#*://}"; base="${base#*/}"
+    printf '%s' "${base,,}"
 }
 
 # Record one repository in the report. Written by python3 rather than by hand
@@ -150,8 +217,12 @@ if gate_report and os.path.exists(gate_report):
     findings = len(locations)
 
 with open(records, "a") as fh:
+    identifier = name
+    if url.startswith(("https://github.com/", "https://gitlab.com/")):
+        identifier = url.split("?", 1)[0].rstrip("/").removesuffix(".git").split("://", 1)[1].split("/", 1)[1]
     fh.write(json.dumps({
         "name": name,
+        "identifier": identifier,
         "url": url,
         "state": state,
         "reason": reason or None,
@@ -171,13 +242,24 @@ HAD_FINDINGS=0
 HAD_UNSCANNED=0
 ABORTED=0
 SCANNED=0
+REACHED_N=0
 IDX=0
 
 for url in "${URLS[@]}"; do
     IDX=$((IDX + 1))
-    name="$(name_of "$url")"
+    name="$(display_name "$url")"
     [ -n "$name" ] || name="repo-$IDX"
 
+    if [ "$REACH_MODE" = "unavailable" ]; then
+        record "$name" "$url" "$REACH_ERROR_STATE" "installation reach unavailable; class=${RATE_LIMIT_CLASS:-UNKNOWN}" "" 0 ""
+        HAD_UNSCANNED=1
+        continue
+    fi
+    if [ "$REACH_MODE" = "installation" ] && [[ "$url" == https://github.com/*/* ]] && ! grep -Fxiq -- "$(repo_key "$url")" "$REACHED_KEYS"; then
+        record "$name" "$url" unreachable_by_construction "declared repository is absent from the selected installation reach" "" 0 ""
+        echo "[secret-scan-fleet] UNREACHABLE BY CONSTRUCTION $url"
+        continue
+    fi
     if [ "$ABORTED" -eq 1 ]; then
         # The scanner is unusable, so every remaining repository would fail the
         # same way. They are still recorded, because secret-scan-07 is about the
@@ -205,6 +287,7 @@ for url in "${URLS[@]}"; do
         HAD_UNSCANNED=1
         continue
     fi
+    REACHED_N=$((REACHED_N + 1))
 
     gate_report="$TMPD/$IDX-report.json"
     rm -f "$gate_report"
@@ -251,6 +334,14 @@ except Exception: print(0)' "$gate_report")"
 done
 
 DECLARED_N="${#URLS[@]}"
+COVERAGE_COMPLETE="$(python3 - "$RECORDS" "$DECLARED_N" <<'PY'
+import json, sys
+repos = [json.loads(line) for line in open(sys.argv[1]) if line.strip()]
+finished = {"clean", "findings", "unreachable_by_construction"}
+reached = sum(1 for r in repos if r.get("state") != "unreachable_by_construction")
+print("true" if int(sys.argv[2]) > 0 and reached > 0 and len(repos) == int(sys.argv[2]) and all(r.get("state") in finished for r in repos) else "false")
+PY
+)"
 if [ -n "$REPORT" ]; then
     # Written to a sibling and RENAMED into place, never opened for writing at
     # its final path. The report has a second reader now — the heartbeat, on its
@@ -266,14 +357,22 @@ if [ -n "$REPORT" ]; then
     # mkstemp creates 0600. Left there rather than widened: the file sits in the
     # runner's own runtime directory (/run/user/$UID, itself 0700) and nothing
     # but this runner's user and its units reads it.
-    python3 - "$RECORDS" "$REPORT" "$DECLARED_N" "$SCANNED" <<'PY'
+    python3 - "$RECORDS" "$REPORT" "$DECLARED_N" "$SCANNED" "$REACHED_N" "$REACH_MODE" "${REACH_ERROR:-$REACH}" "$COVERAGE_COMPLETE" <<'PY'
 import json, os, sys, tempfile
 
-records_path, report_path, declared, scanned = sys.argv[1:5]
+records_path, report_path, declared, scanned, reached, reach_mode, reach_details, complete = sys.argv[1:9]
 repos = [json.loads(l) for l in open(records_path) if l.strip()]
 states = {"clean": 0, "findings": 0, "unfetchable": 0, "unscannable": 0}
 for r in repos:
     states[r["state"]] = states.get(r["state"], 0) + 1
+details = {}
+if reach_details:
+    try: details = json.load(open(reach_details, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError): details = {}
+classes = details.get("rate_limit_classifications") or []
+if details.get("limit_class"): classes = sorted(set(classes) | {details["limit_class"]})
+unfinished = [r.get("identifier", r["name"]) for r in repos if r["state"] not in {"clean", "findings", "unreachable_by_construction"}]
+unreachable = [r.get("identifier", r["name"]) for r in repos if r["state"] == "unreachable_by_construction"]
 # The temp goes in the report own directory, which is what makes the rename
 # below atomic: `os.replace` is atomic within a filesystem and a directory is
 # the unit of "same filesystem" we can name. No abspath() here, and the absence
@@ -288,7 +387,14 @@ try:
     with os.fdopen(fd, "w") as fh:
         json.dump({
             "declared": int(declared),
+            "reached": int(reached),
             "scanned": int(scanned),
+            "coverage_complete": complete == "true",
+            "reach_mode": reach_mode,
+            "reach_identity": details.get("reach_identity"),
+            "rate_limit_classifications": classes,
+            "unfinished": unfinished,
+            "unreachable": unreachable,
             "states": states,
             "repos": repos,
         }, fh, indent=2, sort_keys=True)
@@ -299,7 +405,7 @@ except BaseException:
 PY
 fi
 
-echo "[secret-scan-fleet] declared $DECLARED_N, scanned $SCANNED, states: $(python3 -c 'import json,sys
+echo "[secret-scan-fleet] declared=$DECLARED_N, reached=$REACHED_N, scanned=$SCANNED, coverage_complete=$COVERAGE_COMPLETE, states: $(python3 -c 'import json,sys
 repos=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 seen={}
 for r in repos: seen[r["state"]]=seen.get(r["state"],0)+1
@@ -313,6 +419,10 @@ if [ "$ABORTED" -eq 1 ]; then
     echo "[secret-scan-fleet] FAIL: the scanner is unusable — no verdict from this sweep is trustworthy" >&2
     exit 2
 fi
+if [ "$REACH_MODE" != "direct-transport" ] && [ "$COVERAGE_COMPLETE" != "true" ]; then
+    echo "[secret-scan-fleet] FAIL: scoped reach is incomplete; findings are retained in the report" >&2
+    exit 4
+fi
 if [ "$HAD_FINDINGS" -eq 1 ]; then
     echo "[secret-scan-fleet] FAIL: at least one repository has an uncovered finding" >&2
     exit 1
@@ -321,4 +431,8 @@ if [ "$HAD_UNSCANNED" -eq 1 ]; then
     echo "[secret-scan-fleet] UNKNOWN: at least one declared repository could not be scanned — see the report" >&2
     exit 4
 fi
-echo "[secret-scan-fleet] OK: every declared repository scanned clean"
+if [ "$COVERAGE_COMPLETE" != "true" ]; then
+    echo "[secret-scan-fleet] FAIL: no reachable declared repository established complete coverage" >&2
+    exit 4
+fi
+echo "[secret-scan-fleet] OK: every reachable declared repository scanned clean; outside-reach entries are named"
