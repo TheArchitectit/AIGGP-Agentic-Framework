@@ -103,6 +103,11 @@ Public receipts for [v1.4.1](docs/release-evidence/AIGGP-release-v1.4.1-18-paire
 and [v1.4.2](docs/release-evidence/AIGGP-v1.4.2-verification.md) are restored
 under `docs/release-evidence/` and linked from DG-22.
 
+The active [CI token-selection readback qualification](openspec/changes/qualify-ci-token-readbacks/proposal.md)
+keeps T1 App and T2 repository-token choices explicit in the owner workflows,
+with synthetic resolver and always-run routing evidence only; live fallback,
+fleet, and release runs remain `NOT_RUN`.
+
 Use the [sprint dispatch guide](openspec/SPRINTS.md) to select a workstream, assign a writer and a separate auditor, and find the applicable session adapter. Each published capability and active change has a plan in the index.
 
 Run `python3 scripts/spec_index.py --write` to regenerate the catalog and its
