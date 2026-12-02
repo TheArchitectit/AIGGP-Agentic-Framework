@@ -96,6 +96,11 @@ def _start(tmp_path: Path, api_port: int, *, credential_file: Path,
         env["GITHUB_TOKEN_EXPIRES_AT"] = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
         env["GITHUB_TOKEN"] = static_token
         env["HUB_ENROLLMENT_TOKENS"] = ENROLL
+    # Hosted setup-python interpreters may not inherit their runtime library
+    # directory when launched from a hermetic child environment.  Preserve
+    # the exact interpreter while making its shared lib discoverable.
+    if sys.platform.startswith("linux"):
+        env["LD_LIBRARY_PATH"] = str(Path(sys.base_prefix) / "lib")
     proc = subprocess.Popen([sys.executable, "-m", "hub.main"], cwd=ROOT,
                             env=env, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True)
