@@ -4,6 +4,8 @@ The baseline contains 182 requirements across 42 published capabilities. Sevente
 
 Use the batch summaries to find each requirement's observations, missing proof and validator command. Each manifest records the reviewed revision, row IDs and expected batch seal. An accepted batch seal verifies the review record. Requirement closure separately requires attributable implementation history and an accepted requirement-specific evidence bundle. [Proof rules](design.md) and [initial discovery](task-1.2-evidence.md).
 
+The sealed [aggregate disposition](aggregate/dg02-row-disposition.jsonl) carries one row per requirement with its normalized verdict, missing conjuncts, reviewer and timestamp, and the full review chain (batch row digest, review evidence, test receipt, bundle digest). Zero rows hold an accepted requirement-specific bundle and trusted expected digest, so all 182 remain **UNPROVEN** and no ledger transitions are prepared. [Aggregate manifest](aggregate/aggregate-manifest.json) · [sealed aggregate evidence](aggregate/evidence/) (manifest digest `sha256:5214d4525bee673c5ea2fedda0f3e198810d88de0ed4cdd049feccf8cf4cbd37`).
+
 | Batch | First row | Last row | Evidence |
 | --- | --- | --- | --- |
 | [batch-001](batches/batch-001/README.md) | DG02-U-001 | DG02-U-012 | [Manifest](batches/batch-001/batch-manifest.json) |

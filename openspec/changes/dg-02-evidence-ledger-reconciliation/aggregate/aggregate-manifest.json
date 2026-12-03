@@ -1,0 +1,169 @@
+{
+ "baseline_roster_sha256": "sha256:92c30d3b19cebdfac4a99f3a8a47ebbdb7ca3e28dcd8b35d63e16d1e4da4b27a",
+ "batches": {
+  "batch-001": {
+   "batch_disposition_sha256": "sha256:497edb64a0b561d602e357f4d25a3e63e676116cb73163064ad7e4a02d7ad275",
+   "batch_row_schema": "dg02-batch-disposition-row/v1",
+   "evidence_manifest_digest": "sha256:c38f778668dcd4db5577308b2441eb640f0d77de6dfdd141bc30142e3a24d7cd",
+   "first_row": "DG02-U-001",
+   "last_row": "DG02-U-012",
+   "reviewed_head": "36567d0b706a160f64a939ffcffff3bf6c8bdd59",
+   "row_count": 12
+  },
+  "batch-002": {
+   "batch_disposition_sha256": "sha256:6ae73ada6e69aec182db877e66ff858ef0df0c5a63c66d6ad0ea6ddc4b7b2fdd",
+   "batch_row_schema": "dg02-batch-disposition-row/v1",
+   "evidence_manifest_digest": "sha256:a32302aae669af0f63b44c28dbfd478d0c1cadaf899dfdd1dd58b228c9c30b09",
+   "first_row": "DG02-U-013",
+   "last_row": "DG02-U-024",
+   "reviewed_head": "93c4ff99ff417f0686d0866a1c974ee153d9a75e",
+   "row_count": 12
+  },
+  "batch-003": {
+   "batch_disposition_sha256": "sha256:4883d23c1c1c75b6a82332f7a82ee12a96283d3f3e41740c302ffceb74bf3c4b",
+   "batch_row_schema": "dg02-batch-disposition-row/v1",
+   "evidence_manifest_digest": "sha256:2eb3803fa4b467b79416e92de85877cd858db6cfa4588aaef9363114021c0c13",
+   "first_row": "DG02-U-025",
+   "last_row": "DG02-U-036",
+   "reviewed_head": "80d18b0f0f4e080c9e47d4e534cc2c56c29308ca",
+   "row_count": 12
+  },
+  "batch-004": {
+   "batch_disposition_sha256": "sha256:58d337d34c3fe9174c78c9f3922968ced3b412aea699a4f1765b5d20d01326ff",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:728533e782a0117cb58a8c7653422dc769ec6aec8a2f978e34c6570e5cad945f",
+   "first_row": "DG02-U-037",
+   "last_row": "DG02-U-048",
+   "reviewed_head": "bdbd450e0275a05b319ce29d83f761e8ed552e69",
+   "row_count": 12
+  },
+  "batch-005": {
+   "batch_disposition_sha256": "sha256:81b2b8641c5ccf97609759b33578023f2a1637db86a465100349102fb24dd809",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:517a5a7c24967cfcdc6cfd469f179148d0b31fb9036c9c6dd67925db56649c69",
+   "first_row": "DG02-U-049",
+   "last_row": "DG02-U-060",
+   "reviewed_head": "383eb4dc4077a44d9e834ef54142d325455ca682",
+   "row_count": 12
+  },
+  "batch-006": {
+   "batch_disposition_sha256": "sha256:175332377207a1469262ec1a36278e5de4c75eb9ac63664125f467338046364a",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:83420bbfdc1c52bc76fdfae9e168b734d58f0329277465e6116d712c2ed95d1e",
+   "first_row": "DG02-U-061",
+   "last_row": "DG02-U-072",
+   "reviewed_head": "666cbed7caa59d315fb1ecde780a7661eb4828ac",
+   "row_count": 12
+  },
+  "batch-007": {
+   "batch_disposition_sha256": "sha256:f2d106988c4d8916cd896afb5f98e22dacde0a49d602cabe7797454d59cfc96c",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:c3208e61de610df2e3152f86916528f32c52ea11ba74c0c197e6dfc58efedda0",
+   "first_row": "DG02-U-073",
+   "last_row": "DG02-U-084",
+   "reviewed_head": "5df1164e039084475c03683b15607fbca07b34c6",
+   "row_count": 12
+  },
+  "batch-008": {
+   "batch_disposition_sha256": "sha256:4094f5d746fc98fb0c6f3344f2dec4398df8d0bf89e2789965abfa53c67188d9",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:5838339bd6017885acb943ee9d87d3a6ff6f383938408920ee70943c848d2cb4",
+   "first_row": "DG02-U-085",
+   "last_row": "DG02-U-096",
+   "reviewed_head": "febe1ef2fa10f131fb7955db4171e77e670f4c50",
+   "row_count": 12
+  },
+  "batch-009": {
+   "batch_disposition_sha256": "sha256:f2979d30420dfbbce15c1cbc625025e384ef0aea3583e74e155c75aab777f855",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:111a0bc2d2d101c731ffad796787231bab355eb238bcd9d37ff73d0d11e20296",
+   "first_row": "DG02-U-097",
+   "last_row": "DG02-U-108",
+   "reviewed_head": "259a5708e25ebf4222db8cd0525f739ba6f59c77",
+   "row_count": 12
+  },
+  "batch-010": {
+   "batch_disposition_sha256": "sha256:25e998a2d95ef21546872a2f26b538789732990bfc2e5f96c2983719b88cde25",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:b4156064ba176bf3b1d2cc758f57f1798392adb7834b01eab35d4a04b2c6f121",
+   "first_row": "DG02-U-109",
+   "last_row": "DG02-U-120",
+   "reviewed_head": "8f5233d880cf5920c474345bbe79379248bbf6b9",
+   "row_count": 12
+  },
+  "batch-011": {
+   "batch_disposition_sha256": "sha256:d977a0490f7e26b5f46f0e3d0797216396be9f892a569376314eace7b8499764",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:dbfc962b838b0b692895e521ab9addac49f8c134bbc50ce50bd00e4cde645c2d",
+   "first_row": "DG02-U-121",
+   "last_row": "DG02-U-132",
+   "reviewed_head": "39ccf6fdd8a99df96b5b473ff62026d8d6948644",
+   "row_count": 12
+  },
+  "batch-012": {
+   "batch_disposition_sha256": "sha256:c8f6d365662606249c27ccfefa404486ed5a83ad96ea0a9ecd1dabb97e8c9ef7",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:bf8fc918229affdcc2540277a06d11aab2fd15de33364354f3b8206f363a4aac",
+   "first_row": "DG02-U-133",
+   "last_row": "DG02-U-144",
+   "reviewed_head": "90cd3673bae8a13a643481dd55815b0a1997a424",
+   "row_count": 12
+  },
+  "batch-013": {
+   "batch_disposition_sha256": "sha256:bd3b5e58b645dc0d1af786a21bd3d6865c520c9ebac7d593ce5066932b9966c8",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:3fe84def525a3b1f0cd88f7f787b5a82eefdfc51b23335b83222a357b57a3efb",
+   "first_row": "DG02-U-145",
+   "last_row": "DG02-U-156",
+   "reviewed_head": "c1311159e5c13f44c1bc514713c6578d57cb5065",
+   "row_count": 12
+  },
+  "batch-014": {
+   "batch_disposition_sha256": "sha256:36d49ce8171bca50fba27ebb8303b45ea985c9342fceb402638a12eb317d00d9",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:ab73b2c36af2eb2ce8055502ff202f22d7717ea85b67436b358e950dca6939f9",
+   "first_row": "DG02-U-157",
+   "last_row": "DG02-U-160",
+   "reviewed_head": "3d60adf6672809baba03000727a459f10ac1c42b",
+   "row_count": 4
+  },
+  "batch-015": {
+   "batch_disposition_sha256": "sha256:2b27d5bfc7ccf97e9db69c49996933db948f3446112a132dd4c16324623fa97c",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:9b360180ff6452eadec7e87f1e1fa365f6da8c86dcc723ee053f0d36e50712c2",
+   "first_row": "DG02-U-161",
+   "last_row": "DG02-U-164",
+   "reviewed_head": "e29bbe238cb2505a48bbb8fb3e02a61645182ee8",
+   "row_count": 4
+  },
+  "batch-016": {
+   "batch_disposition_sha256": "sha256:4937fec577c743a8257dd9cea466f5a55bc89f7b35e9193317fd33727904a655",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:fcec174d122bf3fbfcdce8d41d14440f8d60c767fe56c1ceb07039c52c690c94",
+   "first_row": "DG02-U-165",
+   "last_row": "DG02-U-172",
+   "reviewed_head": "60834938c48f7e55c060f21ea1cc178acb98f60d",
+   "row_count": 8
+  },
+  "batch-017": {
+   "batch_disposition_sha256": "sha256:f8f59c59336691ff6ad00249d7011bc60d3d5c5f09cec12e17bccdfccd5ff0f4",
+   "batch_row_schema": "dg02-batch-review-row/v1",
+   "evidence_manifest_digest": "sha256:3e2aa69673c41495c179296be96690b94441fbbe5be75d6ca5039af587328ac1",
+   "first_row": "DG02-U-173",
+   "last_row": "DG02-U-182",
+   "reviewed_head": "e29bbe238cb2505a48bbb8fb3e02a61645182ee8",
+   "row_count": 10
+  }
+ },
+ "canonical_roster_ledger_state_unchanged": true,
+ "discovery_disposition_sha256": "sha256:a77e3e9966e72dd8c2233444e424d4e39fb4e074fe60a567616019c19addac79",
+ "disposition_ref": "openspec/changes/dg-02-evidence-ledger-reconciliation/aggregate/dg02-row-disposition.jsonl",
+ "disposition_sha256": "sha256:e518c0633543704b904a86d668345c26e7ee0d46ed0642adec6ed10170395da1",
+ "evidence_manifest_digest": "sha256:5214d4525bee673c5ea2fedda0f3e198810d88de0ed4cdd049feccf8cf4cbd37",
+ "evidence_manifest_file_sha256": "sha256:9181abeebb02cc6cd211cd6207ca6c1f4c97713e653fc42ee297aa474749f69b",
+ "format": "dg02-aggregate-manifest/v1",
+ "independent_audit_sha256": "sha256:7264b58b7e95052b47f004de902b4d4a62537fea4d9761d7905f85a2237fa741",
+ "lifecycle_transitions": "NONE \u2014 zero rows hold an accepted requirement-specific evidence bundle and trusted expected digest; all 182 remain UNPROVEN",
+ "qualified_rows": [],
+ "row_count": 182
+}
