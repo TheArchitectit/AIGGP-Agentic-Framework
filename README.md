@@ -95,6 +95,14 @@ coverage, and complete-versus-findings exit semantics. Its initial tests use
 synthetic transport responses and clocks; operational fleet dispatch remains a
 separate owner decision.
 
+The [v1.4.4 release source evidence](docs/release-evidence/AIGGP-v1.4.4-source-candidate.md)
+records the qualified sweep-hardening and CI token-readback source
+(`89fcd0112e2193b15ebfc9fadb34727bd484e372`, containing the qualified sweep
+commit `137ee77066deea972425707e2e6a93054463c959`), each topic's seven
+UCS03 native/App pairs, the preserved earlier-candidate failures, and the
+scope limits (no publication, no live fleet sweep, no Gateway adoption —
+the separate daemon-token candidate stays with Gateway and the operator).
+
 The active [v1.4.3 Go-marker release qualification](openspec/changes/qualify-v1.4.3-go-marker-release/proposal.md)
 tracks exact-source checks, publication, digest promotion and downstream
 handoff as separate evidence. The [v1.4.3 source candidate evidence](docs/release-evidence/AIGGP-v1.4.3-source-candidate.md)

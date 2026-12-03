@@ -185,10 +185,11 @@ Every published capability and requirement is linked to its canonical specificat
 
 ## Active changes
 
-29 active changes are cataloged from their change directories.
+30 active changes are cataloged from their change directories.
 
 | Change | Links |
 |---|---|
+| 2026 12 02 ci daemon token lifetime (`2026-12-02-ci-daemon-token-lifetime`) | [directory](changes/2026-12-02-ci-daemon-token-lifetime/) |
 | Discover Go source and test markers across scanner surfaces (`2026-12-02-go-source-marker-traceability`) | [sprint plan](changes/2026-12-02-go-source-marker-traceability/sprint-plan.md) · [proposal](changes/2026-12-02-go-source-marker-traceability/proposal.md) · [tasks](changes/2026-12-02-go-source-marker-traceability/tasks.md) · [design](changes/2026-12-02-go-source-marker-traceability/design.md) · [delta: requirement-id-inventory/spec](changes/2026-12-02-go-source-marker-traceability/specs/requirement-id-inventory/spec.md) · [OpenSpec metadata](changes/2026-12-02-go-source-marker-traceability/.openspec.yaml) |
 | Proposal: add-gitlab-forge-support (`add-gitlab-forge-support`) | [sprint plan](changes/add-gitlab-forge-support/sprint-plan.md) · [proposal](changes/add-gitlab-forge-support/proposal.md) · [tasks](changes/add-gitlab-forge-support/tasks.md) · [design](changes/add-gitlab-forge-support/design.md) · [delta: forge-parity/spec](changes/add-gitlab-forge-support/specs/forge-parity/spec.md) · [delta: instance-and-runner/spec](changes/add-gitlab-forge-support/specs/instance-and-runner/spec.md) |
 | Audit AIGGP future readiness (`audit-aiggp-future-readiness`) | [sprint plan](changes/audit-aiggp-future-readiness/sprint-plan.md) · [proposal](changes/audit-aiggp-future-readiness/proposal.md) · [tasks](changes/audit-aiggp-future-readiness/tasks.md) · [OpenSpec metadata](changes/audit-aiggp-future-readiness/.openspec.yaml) |

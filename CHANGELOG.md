@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-02
+
+- Added sweep hardening for fleet scans: primary/secondary/ambiguous rate-limit classification with header-driven retry timing (`sweep-01`), credential-free 0600 checkpoints that resume unfinished work in a new process while keeping local registry alerts active (`sweep-02`), declaration vs installation-reach vs scanned-repository distinction that keeps contradictory installation data unknown (`sweep-03`), and partial reports that name every unfinished entry with truthful exit codes (4 for incomplete-with-findings, 1 for complete-with-findings) (`sweep-04`). See the [sweep qualification](openspec/changes/qualify-sweep-hardening/synthetic-evidence.md).
+- Added CI token readbacks: the selected credential is verified and reported at each of the four workflow sites across configured-App, unset-App, empty-mint and empty-workflow-token cases (`tier-01`), and mode/tier/selection reporting covers five always-run routes with missing credentials and refuses T2 full-fleet scope (`tier-02`). See the [tier qualification](openspec/changes/qualify-ci-token-readbacks/evidence.md).
+- Qualified release source `89fcd0112e2193b15ebfc9fadb34727bd484e372` (contains the qualified sweep commit `137ee77066deea972425707e2e6a93054463c959`): each topic battery ran seven UCS03 native checks with seven matching Mission Control App receipts, 0 failed. The two earlier candidates are preserved with their failures. Detailed job links, runner starts, mutation-battery results and scope limits are recorded in the [v1.4.4 source evidence](docs/release-evidence/AIGGP-v1.4.4-source-candidate.md). The separate daemon-token candidate is not part of this source; its adoption stays with Gateway and the operator.
+
 ## [1.4.3] - 2026-12-02
 
 - Added Go `// spec:` marker discovery for implementation and test files across the shared traceability and capability-gap scanners and the coherence evaluator. Existing marker syntax and excluded paths are unchanged. Updated the existing [`spec-fmt-07` OpenSpec delta](openspec/changes/2026-12-02-go-source-marker-traceability/specs/requirement-id-inventory/spec.md) and added cross-consumer regression coverage.
