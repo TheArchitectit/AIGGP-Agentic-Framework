@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-02T22:45:55Z
+# DevGate release checksums — generated 2026-12-04T22:56:45Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 39db74e0227632965bd70c3e6b7898032fbfccc8817bffde359c15464f37c5df  hub/alerts.py
@@ -123,7 +123,7 @@ d428532da0eabccf62a62258b25eadfa3bc665382f416f943ffcf4e04ea8e427  scripts/lib/ru
 ee6fa39a64819716394f62200b41a61460192b8a366977a96461799aabc805a7  scripts/lib/spec_discovery.py
 72ebf577d603fbca883af6e48d5843719db23fbe3f537991f3d613577fb218c2  scripts/lib/test-runner-select.mjs
 d0db7d8b8bfc1c77e171acc9e9f0d7cd8d1afe4737f5745c8cb3de31ceb012f5  scripts/lib/toolchain_probe.py
-4543240f283b539aa01e7e1026d2c88d8b970d1ac953131719b7b6ef3e04f46b  scripts/log_failure.py
+613710df77848b71f64697154297ee795579ee01311285114113d2be076f4c4d  scripts/log_failure.py
 f36b19f0437fc2be8cd7e533ac14f6b9310a66f8ee1c252142a07f98ef6c7730  scripts/migrate_spec_format.py
 f1c2477b90b713deb9323bc02b6803ecdc325375aeb37304504740818f663e52  scripts/mutation_check.py
 0ed9084ecbce72462f8a86b3c8e54d4d9d5f12907c9211ce6334473f2fe78a43  scripts/negative_controls.py
