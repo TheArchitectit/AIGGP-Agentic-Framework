@@ -47,6 +47,19 @@ class TestLogFailureTargeting(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue(target.exists())
 
+    def test_affected_files_accepts_comma_lists_and_repeats(self):
+        # A comma-joined list used to be recorded verbatim as ONE "path",
+        # which failure_registry_check then reds as nonexistent.
+        target = self.tmp / "files.jsonl"
+        r = run_log("--error-message", "boom",
+                    "--affected-files", "a/one.rs,b/two.rs",
+                    "--affected-files", "c/three.rs",
+                    "--registry", str(target))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = json.loads(target.read_text().strip())
+        self.assertEqual(entry["affected_files"],
+                         ["a/one.rs", "b/two.rs", "c/three.rs"])
+
     def test_standalone_default_is_the_repo_registry(self):
         # Standalone (clone) layout: DevGate IS the project, so the default
         # target resolves to the repo's own .guardrails/failure-registry.jsonl.

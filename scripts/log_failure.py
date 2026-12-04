@@ -99,7 +99,15 @@ def build_entry(args: argparse.Namespace) -> dict:
         "severity": args.severity,
         "error_message": args.error_message,
         "root_cause": args.root_cause,
-        "affected_files": args.affected_files,
+        # Normalize: each --affected-files value may carry several
+        # comma-separated paths (the natural way to record a file list), and
+        # the registry's own hygiene gate requires one real path per element.
+        # A comma-joined string recorded verbatim becomes one nonexistent
+        # "path" and reds failure_registry_check downstream.
+        "affected_files": [
+            part for value in args.affected_files
+            for part in (p.strip() for p in value.split(",")) if part
+        ],
         "fix_commit": args.fix_commit,
         "regression_pattern": args.regression_pattern,
         "prevention_rule": args.prevention_rule,
@@ -157,7 +165,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         metavar="PATH",
-        help="repo-relative file involved (repeatable)",
+        help="repo-relative file involved (repeatable; comma-separated lists are split)",
     )
     ap.add_argument("--fix-commit", default="", help="git SHA of the fixing commit")
     ap.add_argument(
