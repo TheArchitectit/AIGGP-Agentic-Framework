@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.5] - 2026-12-04
+
+- Added hub credential lifetime handling: atomic same-directory mode-0600 token replacement that preserves enrollment fields and is adopted by the reader without a restart (`daemon-03` / `mon-auth-renewal-01`), and expiry-aware polling and issue delivery that require a verified unexpired credential, allow only bounded degraded reuse on read errors, and refuse network requests on malformed, unknown or expired credentials (`daemon-04` / `mon-auth-expiry-01`). Shipped as `templates/runner-monitor/hub-token-refresh.sh` with its systemd service, timer (two triggers 30 minutes apart) and mount hardening. See the [daemon change package](openspec/changes/2026-12-02-ci-daemon-token-lifetime/proposal.md).
+- Qualified source `d31d48d430208a117293fe610cf54de5882a09f5` (implementation `aec5b6c5`, first candidate `9db16859` with its two preserved fixture failures and the recorded correction `d9667ea6`): 7 of 7 executed UCS03 jobs passed with 7 matching Mission Control App receipts. The landed line is the same four commits rebased onto the v1.4.4 line, proven patch-identical (stable patch-id `e27561e3e0fee404db484880b9eaf8040fb99540`). Detailed job links, behavioral scope, the first-candidate record and scope limits are in the [v1.4.5 source evidence](docs/release-evidence/AIGGP-v1.4.5-source-candidate.md). Gateway adoption of the `daemon-03`/`daemon-04` evidence is a separate downstream act.
+
 ## [1.4.4] - 2026-12-02
 
 - Added sweep hardening for fleet scans: primary/secondary/ambiguous rate-limit classification with header-driven retry timing (`sweep-01`), credential-free 0600 checkpoints that resume unfinished work in a new process while keeping local registry alerts active (`sweep-02`), declaration vs installation-reach vs scanned-repository distinction that keeps contradictory installation data unknown (`sweep-03`), and partial reports that name every unfinished entry with truthful exit codes (4 for incomplete-with-findings, 1 for complete-with-findings) (`sweep-04`). See the [sweep qualification](openspec/changes/qualify-sweep-hardening/synthetic-evidence.md).

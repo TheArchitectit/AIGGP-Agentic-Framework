@@ -95,6 +95,14 @@ coverage, and complete-versus-findings exit semantics. Its initial tests use
 synthetic transport responses and clocks; operational fleet dispatch remains a
 separate owner decision.
 
+The [v1.4.5 release source evidence](docs/release-evidence/AIGGP-v1.4.5-source-candidate.md)
+records the qualified hub credential-lifetime source
+(`d31d48d430208a117293fe610cf54de5882a09f5`, landed patch-identically on the
+v1.4.4 line), the 7-of-7 UCS03 native/App pairs, the preserved
+first-candidate fixture failures and correction, and the scope limits —
+Gateway adoption of the `daemon-03`/`daemon-04` evidence remains a separate
+downstream act.
+
 The [v1.4.4 release source evidence](docs/release-evidence/AIGGP-v1.4.4-source-candidate.md)
 records the qualified sweep-hardening and CI token-readback source
 (`89fcd0112e2193b15ebfc9fadb34727bd484e372`, containing the qualified sweep
