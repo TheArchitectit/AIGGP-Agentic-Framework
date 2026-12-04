@@ -1,0 +1,23 @@
+{
+ "api_version": "devgate.corruption-range-review/v1",
+ "base_commit": "c4d9a997d35432637b5426b76455fb066868800d",
+ "target_tree": "f76ab92f1f6345741f9324461254ba46701dc600",
+ "repository": "TheArchitectit/rad-gateway",
+ "review_id": "radgw-daemon-gap-closure-20261204-f76ab92f1f63",
+ "inventory": {
+ "flips": [
+  "docs/sprints/openspec/changes/2026-12-02-gap-daemon-03.md:12: substitution flip (70% of characters changed, length within 9%)",
+  "openspec/changes/2026-12-02-gap-daemon-03/tasks.md:26: substitution flip (98% of characters changed, length within 6%)",
+  "openspec/changes/2026-12-02-gap-daemon-04/tasks.md:28: substitution flip (99% of characters changed, length within 13%)"
+ ],
+ "mass_rewrites": [],
+ "strict_mass_rewrite": false,
+ "bulk_mutation": null,
+ "failures": [
+  "docs/sprints/openspec/changes/2026-12-02-gap-daemon-03.md:12: substitution flip (70% of characters changed, length within 9%)",
+  "openspec/changes/2026-12-02-gap-daemon-03/tasks.md:26: substitution flip (98% of characters changed, length within 6%)",
+  "openspec/changes/2026-12-02-gap-daemon-04/tasks.md:28: substitution flip (99% of characters changed, length within 13%)"
+ ],
+ "warnings": []
+}
+}
