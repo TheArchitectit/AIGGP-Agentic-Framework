@@ -59,6 +59,9 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from hub.safe_redirects import urlopen as _safe_urlopen  # noqa: E402
+
 API_ROOT = "https://api.github.com"
 API_HOST = "api.github.com"
 VARIABLE_NAME = "DEVGATE_SWEEP_APP_ID"
@@ -111,7 +114,7 @@ def _require_https(url: str) -> None:
 def _urlopen_transport(method, url, headers, body, timeout):
     request = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with _safe_urlopen(request, timeout=timeout) as response:
             return response.status, dict(response.headers), response.read()
     except urllib.error.HTTPError as exc:
         try:

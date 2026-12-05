@@ -31,7 +31,7 @@ def test_missing_at_startup_is_unknown_and_makes_no_request(tmp_path):
     client = GitHubClient("https://example.invalid", "startup-token",
                           token_file=str(path), clock=lambda: NOW)
     calls = []
-    with patch("urllib.request.urlopen", lambda request, **_: calls.append(request)):
+    with patch("hub.github_client._safe_urlopen", lambda request, **_: calls.append(request)):
         status, _, _ = client.get("/user")
     assert status == 0 and calls == []
     assert client.auth_state == "unknown"
@@ -46,7 +46,7 @@ def test_readable_invalid_bytes_invalidate_the_previous_token(tmp_path):
     assert client.authentication_usable()
     path.write_bytes(b"\xff")
     client.refresh_token()
-    with patch("urllib.request.urlopen") as opened:
+    with patch("hub.github_client._safe_urlopen") as opened:
         assert client.post("/issues", {})[0] == 0
     opened.assert_not_called()
     assert client.auth_state == "unavailable"
@@ -58,7 +58,7 @@ def test_rotation_is_adopted_and_header_is_from_file(tmp_path):
     client = GitHubClient("https://example.invalid", "env-token",
                           token_file=str(path), clock=lambda: NOW)
     seen = []
-    with patch("urllib.request.urlopen",
+    with patch("hub.github_client._safe_urlopen",
                lambda request, **_: (seen.append(request.get_header("Authorization"))
                                      or Response(b"{}"))):
         client.refresh_token()
@@ -119,7 +119,7 @@ def test_retry_crossing_expiry_stops_before_second_request(tmp_path):
         raise urllib.error.HTTPError(request.full_url, 429, "limit",
                                      {"Retry-After": "1"}, io.BytesIO(b"{}"))
 
-    with patch("urllib.request.urlopen", throttle):
+    with patch("hub.github_client._safe_urlopen", throttle):
         result = client.request_with_backoff("/limited", max_retries=3)
     assert calls == ["Bearer short-lived"]
     assert result.attempts == 2 and result.status == 0
@@ -140,11 +140,11 @@ def test_notifier_uses_rotated_bearer_and_blocks_after_expiry(tmp_path):
         seen.append(request.get_header("Authorization"))
         return Response(b'{"items": []}')
 
-    with patch("urllib.request.urlopen", search):
+    with patch("hub.alerts._safe_urlopen", search):
         notifier._find_open_issue("o/r", "[devgate-monitor] check: runner")
     assert seen == ["Bearer new-bearer"]
     clock[0] += 3601
     seen.clear()
-    with patch("urllib.request.urlopen", search):
+    with patch("hub.alerts._safe_urlopen", search):
         assert notifier._find_open_issue("o/r", "[devgate-monitor] check: runner") is None
     assert seen == []
