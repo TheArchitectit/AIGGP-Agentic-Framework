@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-05T03:40:42Z
+# DevGate release checksums — generated 2026-12-05T05:31:10Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 78ae1cb0b3f35ed7bb4add84ead7d895b962ad4f7ed56586cae930cd02f54abe  hub/alerts.py
@@ -141,7 +141,7 @@ efcfd53e55216bd155b09fb805b5422348919d83e13090476fb5c65f8421ad90  scripts/regres
 70e60c6a30a25ed00a01f64759e818e2482d80b9950e1895b2c1854cad40cd43  scripts/resource_audit.py
 e52295495a7480c36e21a43670d783c631e0f89f8fd9b7d878a40c8a6eac0e2f  scripts/rules_check.py
 a8801827950f46770022f8070d45c487ed768b3081c37a50155c45587fd85b18  scripts/run-tests.mjs
-b1361435e19e0afa8339f893d1899002c59f4698810ae5a261b57be645fb1208  scripts/runner-enroll.sh
+2a21a01acf16308e11b93794f0fc939cdca5d55b199b2ed6eba79934f4ef9848  scripts/runner-enroll.sh
 0003ba27bdf19d63d69346d80d0756906177d0381ea7c7e45deb0c2e40b2f3f1  scripts/runner-heartbeat.sh
 d3343622996e52d68ed2796f7bf6c179088e8c0ecf16942214b603570cb14c52  scripts/runner-image-cycle.sh
 543a7b90e2f83ddc646b03d8ffeebc067a25ee6ac7c17ab43f9e0b52d1ec4671  scripts/scene_inventory.py
