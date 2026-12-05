@@ -1,39 +1,72 @@
-# Sprint plan — AIGGP future readiness
+# Sprint plan — AIGGP business readiness
 
-**Scope:** keep the public readiness statement bounded to evidence at exact revisions.
-Tasks 1.1–2.3 are historical completion, including independent review and six applicable CI jobs at `31566e5`; they are not reopened here.
+**Status:** readiness audit refreshed; independent review pending. This plan
+routes adopter qualification only after the adopter selects a scope and owners.
+The source baseline is `26ed88af3473b0a3f01e34aae941a3b271bdd133`.
 
-## Sequence
+## Readiness-record review prerequisite
 
-### S1 — intake/baseline
+The assessment writer has refreshed the report at this change's source
+baseline. A separate reviewer must verify the index counts and workstream
+links and manually replay the record examples in
+[`acceptance-record.md`](acceptance-record.md). This is a documentation
+contract review; this change does not implement a readiness validator. Keep
+the replay `NOT_RUN` until the independent reviewer records its input,
+expected and observed disposition, revision, and verdict. This prerequisite
+is outside the adopter sprint numbering below.
 
-- Re-read the readiness document, handoff, project context, generated index, and owning changes at their current revisions before changing any support claim.
-- Task 3.1 is the sole unchecked source task: revisit readiness against exact-revision evidence from linked changes.
+## Adopter sprint sequence and dependencies
 
-### S2 — implementation or evidence collection
+| Sprint | Depends on | Writer / collector | Exit tests and evidence | Independent handoff |
+| --- | --- | --- | --- | --- |
+| S0 — Select adopter profile | Named business sponsor and selected application | Adopter business owner with security, data, platform and service owners | Written use/data/deployment scope; chosen runner and checks; trusted identity; effect scope; recovery, support and acceptance criteria. Missing answers are `NOT_RUN`. | Lead confirms owners and scope; no product implementation begins outside this profile. |
+| S1 — Qualify delivery path | S0 | Consumer CI/release owner; use `qualify-consumer-delivery-evidence` | Exact-source/tool run; required positive and failed/missing/skipped results; protected path blocks; destination artifact readback matches approved digest. Use test consumer for first pass. | Independent auditor replays controls; release owner supplies consumer approval. |
+| S2 — Qualify runtime boundary | S0; may run alongside S1 with synthetic data | Runtime/evidence writer plus identity/data collector; use `define-consumer-evidence-boundary` | Matching allow; deny/unavailable/stale/unsupported/mismatched inputs; exact subject/context binding; denied requests produce zero fake-sink effects; advisory outcome never authorizes; no sensitive payload leakage. | Separate security/runtime auditor; target owner reviews effect boundary. |
+| S3 — Qualify operations and recovery | S0 and selected test environment; may run alongside S1/S2 | Monitor maintainer and operator; use `qualify-monitor-recovery` | Digest and path validation; failure preserves prior state; single-writer fence; authenticated reconciliation; alert continuity; measured time against owner-set recovery objective. | Independent operator/recovery reviewer; platform owner accepts environment-specific limits. |
+| S4 — Release and business acceptance | Accepted S1–S3 evidence for exact source and selected scope | Business, security, data, platform, legal/service and release owners | Receipt matrix binds source, required checks, artifact, approval, rollback/recovery, policy and runtime behavior. Owner decisions identify accepted scope and limitations. | Independent auditor verifies receipts; lead reconciles; accountable owners retain their approval authority. |
 
-- Collect each linked change’s current receipt and owner disposition; distinguish local fixtures, accepted evidence, conditional work, and NOT_RUN live/external proof.
-- Update only claims whose linked evidence supports the stated integration breadth; retain explicit gaps and owners for all others.
+## Roles and artifact handoffs
 
-### S3 — independent qualification
+- **Assessment writer:** updates the report and leaves linked OpenSpec states
+  and owner decisions unchanged.
+- **Evidence collector:** captures checkout SHA, environment, exact command,
+  fixture/subject digests, expected and observed result, exit status, and
+  artifact digest. Synthetic, hosted, private-host, and adopter receipts are
+  labeled separately.
+- **Independent auditor:** receives the produced artifact and reproduces each
+  exit control in a distinct session; records PASS/FAIL/NOT_RUN per claim.
+- **Lead:** reconciles findings, repeats repository checks at the candidate
+  revision, and approves only the exact bounded wording and scope.
+- **Accountable owners:** select policy and accept their own runtime,
+  security, data, service, recovery, release, and business decisions. A role
+  assignment does not create access or approval.
 
-- A separate audit session follows every readiness claim to its cited revision and receipt, checks index status, and flags inference from source markers or proposal text.
-- Stop on stale/missing receipts or unresolved owner conditions; leave the broader claim qualified as unverified.
+## Commands and acceptance
 
-### S4 — integration/closeout
+Repository planning artifact checks:
 
-- Lead reconciles changes in the readiness document, handoff, and project context, runs strict OpenSpec validation and applicable checks, then signs off the exact wording.
-- Close task 3.1 only when the revision/evidence references are current and independently reviewed; do not claim product behavior from this documentation change.
+```sh
+openspec validate audit-aiggp-future-readiness --strict
+openspec validate --all --strict
+python3 scripts/spec_index.py --check
+python3 scripts/spec_traceability.py
+```
 
-## Bounded roles and acceptance
-
-- Lead: own the claim boundary, review, and sign-off. Luna: gather revision-pinned source receipts and prepare the smallest documentation diff.
-- A distinct audit session verifies citation reachability and whether each claim matches the referenced evidence; it does not rely on the writer’s summary.
-- No external integration or owner-dependent action is scheduled by this plan; obtain the relevant owner decision before treating optional work as adopted.
+Existing downstream behavioral evidence belongs to its owner package. The
+consumer delivery package includes `tests/test_consumer_promotion_rehearsal.py`;
+the consumer boundary defines hermetic accept/refuse/fake-effect controls;
+the recovery package defines integrity, fencing, restore, and convergence
+controls. Their tests are not run or represented as passing by this audit.
+Before customer or production claims, capture real environment receipts and
+owner decisions; otherwise mark the item `NOT_RUN` and leave the change open.
 
 ## Sources
 
-- [Proposal](proposal.md) · [Tasks and historical CI/PR receipt](tasks.md) · [PR #49](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/pull/49) · [CI run](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/45743755213)
-- [Readiness document](../../../docs/AIGGP-FUTURE-READINESS.md) · [Global sprint plan](../../SPRINTS.md)
-
-Use the package’s native acceptance path. If the session interface changes, assign its carrier-specific work through the [five-adapter matrix](../../SPRINTS.md#session-adapter-matrix).
+- [Readiness gap analysis and S0–S4 sequence](../../../docs/AIGGP-FUTURE-READINESS.md)
+- [Global sprint dispatch and adapter matrix](../../SPRINTS.md)
+- [Consumer delivery](../qualify-consumer-delivery-evidence/sprint-plan.md)
+- [Consumer evidence boundary](../define-consumer-evidence-boundary/sprint-plan.md)
+- [Monitor recovery](../qualify-monitor-recovery/sprint-plan.md)
+- [DG-22 release](../dg22-prepare-approved-main-release/sprint-plan.md)
+- [Bank platform fit](../audit-bank-ai-tooling-platform-fit/sprint-plan.md)
+- [DG-02 evidence review](../dg-02-evidence-ledger-reconciliation/sprint-plan.md)

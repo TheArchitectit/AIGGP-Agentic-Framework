@@ -8,13 +8,21 @@
 
 > Start with the [generated spec index](openspec/INDEX.md) for the current
 > capability and package states. See the
-> [future readiness audit](docs/AIGGP-FUTURE-READINESS.md) for dependencies,
-> owners, and what this repository can support in a consumer deployment.
+> [business-readiness gap analysis](docs/AIGGP-FUTURE-READINESS.md) for the
+> current bounded readiness decision, dependencies, owners, and support
+> boundaries. Its active [OpenSpec change](openspec/changes/audit-aiggp-future-readiness/sprint-plan.md)
+> carries the qualification sequence and writer/auditor/lead handoffs.
 >
 > **Continuing in the lab?** The [consumer delivery handoff](openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md)
 > links the hosted pilot, synthetic promotion receipt and the remaining owner approval, deployment readback and bank acceptance work.
 
-For the separate DG-02 review, resume at **DG02-U-161**. Batch 014 brings the detailed review through row 160; rows 157–160 remain UNPROVEN pending reconciliation identity, constructor ownership, silent-drain safety and requirement-specific bundles. Continue with the [batch index and evidence](openspec/changes/dg-02-evidence-ledger-reconciliation/README.md). The extraction/lifecycle/planning follow-up tracks the successful rehearsal exit when Node is missing and a plan that accepts an inconsistent capacity summary. [qualification plan](openspec/changes/qualify-dg02-extraction-lifecycle-plan-gaps/sprint-plan.md) · [reconciliation proof qualification](openspec/changes/qualify-dg02-reconciliation-proof-gaps/sprint-plan.md).
+DG-02 now has 17 reviewed batches for rows 001–182. Every baseline row
+remains UNPROVEN because no row has an accepted requirement-specific evidence
+bundle and trusted expected digest. Start from the [current batch index and
+aggregate evidence](openspec/changes/dg-02-evidence-ledger-reconciliation/README.md),
+not the older row-161 checkpoint. Review the current
+[reconciliation proof qualification](openspec/changes/qualify-dg02-reconciliation-proof-gaps/sprint-plan.md)
+for its distinct active follow-up.
 
 For sprint pickup, select the published capability or active change in the [OpenSpec index](openspec/INDEX.md) and use its plan for role assignments, dependencies and acceptance receipts. [Sprint sequence and agent queues](openspec/SPRINTS.md).
 
