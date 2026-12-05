@@ -213,8 +213,10 @@ MUTATIONS = [
     # unit — the actual failure — so the killer is now the test that asserts the
     # unit still carries the systemd token.
     ("F1: the Spoke inherits ambient COHERENCE_* (the branch is chosen by the host)",
+     # The anchor moved with the code: the scrub list grew the hosted-runner
+     # marker (mon-deadman-01), so the filter line carries the extra clause.
      [(FIX, '            **{k: v for k, v in os.environ.items()\n'
-            '               if not k.startswith("COHERENCE_")},', "            **os.environ,")],
+            '               if not k.startswith("COHERENCE_") and k != "ImageOS"},', "            **os.environ,")],
      [T_IMG], {"COHERENCE_IMAGE": "ambient", "COHERENCE_IMAGE_MANIFEST_DIGEST": "sha256:a",
                   "COHERENCE_PODMAN_STORE": "/tmp/ambient-store",
                   "SECRET_SCAN_DECLARED": "/tmp/ambient-declared.txt"}),
