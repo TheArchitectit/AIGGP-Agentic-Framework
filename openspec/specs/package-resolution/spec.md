@@ -1,6 +1,6 @@
 # Package Resolution
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (5 of 5 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -98,8 +98,8 @@ The set of normative files MUST be fixed by an authenticated inventory in the pa
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-pkg-01` (explicit package resolution) | **WIRED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
-| `coh-pkg-02` (package structural validity) | **WIRED** | `hub/coherence/__main__.py`, `hub/coherence/package.py`, `hub/coherence/schemacheck.py` | `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence_normative.py` |
-| `coh-pkg-03` (normative boundary) | **WIRED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py` |
-| `coh-pkg-04` (frozen import closure) | **WIRED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
-| `coh-pkg-05` (authenticated normative inventory) | **WIRED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
+| `coh-pkg-01` (explicit package resolution) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
+| `coh-pkg-02` (package structural validity) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/package.py`, `hub/coherence/schemacheck.py` | `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence_normative.py` |
+| `coh-pkg-03` (normative boundary) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py` |
+| `coh-pkg-04` (frozen import closure) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
+| `coh-pkg-05` (authenticated normative inventory) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |

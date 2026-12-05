@@ -122,10 +122,10 @@ The only writable filesystem is the bounded scratch volume plus a designated bou
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-rt-01` (immutable runtime) | **WIRED** | `hub/coherence/container_exec.py`, `hub/coherence/invoke.py`, `hub/coherence/launcher.py` | `tests/test_coherence_image_identity.py`, `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_invoke.py` |
-| `coh-rt-02` (launcher-validated isolation) | **WIRED** | `hub/coherence/container_exec.py`, `hub/coherence/launcher.py` | `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_launcher.py` |
+| `coh-rt-01` (immutable runtime) | **EXERCISED** | `hub/coherence/container_exec.py`, `hub/coherence/invoke.py`, `hub/coherence/launcher.py` | `tests/test_coherence_image_identity.py`, `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_invoke.py` |
+| `coh-rt-02` (launcher-validated isolation) | **EXERCISED** | `hub/coherence/container_exec.py`, `hub/coherence/launcher.py` | `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_launcher.py` |
 | `coh-rt-03` (default-deny network) | **WIRED** | `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_hub_coherence_runtime.py` |
 | `coh-rt-04` (least-privilege secrets) | **WIRED** | `hub/coherence/evidence.py` | `tests/test_hub_coherence_runtime.py` |
-| `coh-rt-05` (bounded execution) | **WIRED** | `hub/coherence/container_exec.py`, `hub/coherence/evaluate.py`, `hub/coherence/launcher.py` | `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_launcher.py` |
-| `coh-rt-06` (built-in evaluators for the initial runtime) | **WIRED** | `hub/coherence/evaluate.py`, `hub/coherence/plan.py` | `tests/test_hub_coherence_allowlist.py`, `tests/test_hub_coherence_assertion_schema.py`, `tests/test_hub_coherence_compat.py` |
-| `coh-rt-07` (writable output handling) | **WIRED** | `hub/coherence/container_exec.py`, `hub/coherence/evidence.py`, `hub/coherence/launcher.py` | `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_launcher.py`, `tests/test_hub_coherence_runtime.py` |
+| `coh-rt-05` (bounded execution) | **EXERCISED** | `hub/coherence/container_exec.py`, `hub/coherence/evaluate.py`, `hub/coherence/launcher.py` | `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_launcher.py` |
+| `coh-rt-06` (built-in evaluators for the initial runtime) | **EXERCISED** | `hub/coherence/evaluate.py`, `hub/coherence/plan.py` | `tests/test_hub_coherence_allowlist.py`, `tests/test_hub_coherence_assertion_schema.py`, `tests/test_hub_coherence_compat.py` |
+| `coh-rt-07` (writable output handling) | **EXERCISED** | `hub/coherence/container_exec.py`, `hub/coherence/evidence.py`, `hub/coherence/launcher.py` | `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_launcher.py`, `tests/test_hub_coherence_runtime.py` |

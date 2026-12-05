@@ -1,0 +1,2689 @@
+{
+ "DG02-U-001": {
+  "row_id": "DG02-U-001",
+  "req": "fleet-add-01",
+  "spec": "add-runner-to-fleet",
+  "closes": false,
+  "opened": "6443036aaefcced9f454bf14e6828a0f56f1c6b5",
+  "landed": "c406671a71576de7dd5440cb32e7504a7a7c97e9",
+  "marker_files": [
+   "tests/test_mon_session_rule_qualification.py",
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-002": {
+  "row_id": "DG02-U-002",
+  "req": "coh-pol-01",
+  "spec": "adoption-and-policy",
+  "closes": true,
+  "opened": "787f35ce42fe8b79bd8edcd7ae4f16b4837f8f51",
+  "landed": "e9fd429cf16a82829191feddd0876d8d4ef9b456",
+  "marker_files": [
+   "hub/coherence/plan.py",
+   "hub/coherence/policy.py",
+   "tests/test_adoption_policy_qualification.py",
+   "tests/test_hub_coherence_allowlist.py",
+   "tests/test_hub_coherence_antirollback.py",
+   "tests/test_hub_coherence_modes.py",
+   "tests/test_hub_coherence_modes_cli.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-003": {
+  "row_id": "DG02-U-003",
+  "req": "coh-pol-02",
+  "spec": "adoption-and-policy",
+  "closes": true,
+  "opened": "ccc974d3eb2f60d104e4c3a9e309bd336bb8f64c",
+  "landed": "53384aca2dbcdb84d9d1d504518f13088829a06e",
+  "marker_files": [
+   "hub/coherence/__main__.py",
+   "hub/coherence/attest_detached.py",
+   "hub/coherence/policy.py",
+   "tests/test_hub_coherence_antirollback.py",
+   "tests/test_hub_coherence_attest.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-004": {
+  "row_id": "DG02-U-004",
+  "req": "coh-pol-03",
+  "spec": "adoption-and-policy",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/policy.py",
+   "hub/coherence/report.py",
+   "tests/test_hub_coherence_adoption_policy.py",
+   "tests/test_hub_coherence_ladder.py",
+   "tests/test_hub_coherence_report.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-005": {
+  "row_id": "DG02-U-005",
+  "req": "coh-pol-04",
+  "spec": "adoption-and-policy",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/adoption.py",
+   "scripts/ratchet_demo.py",
+   "tests/fixtures/coherence/fixtures.py",
+   "tests/test_hub_coherence_adoption_policy.py",
+   "tests/test_hub_coherence_conformance.py",
+   "tests/test_hub_coherence_exitcodes.py",
+   "tests/test_hub_coherence_ladder.py",
+   "tests/test_hub_coherence_modes.py",
+   "tests/test_hub_coherence_modes_cli.py",
+   "tests/test_hub_coherence_schema.py",
+   "tests/test_ratchet_demo.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-006": {
+  "row_id": "DG02-U-006",
+  "req": "coh-pol-05",
+  "spec": "adoption-and-policy",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/adoption.py",
+   "hub/coherence/issue.py",
+   "scripts/ratchet_demo.py",
+   "tests/fixtures/coherence/fixtures.py",
+   "tests/test_adoption_policy_qualification.py",
+   "tests/test_hub_coherence_adoption_policy.py",
+   "tests/test_hub_coherence_conformance.py",
+   "tests/test_hub_coherence_exitcodes.py",
+   "tests/test_hub_coherence_issue.py",
+   "tests/test_hub_coherence_schema.py",
+   "tests/test_ratchet_demo.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-007": {
+  "row_id": "DG02-U-007",
+  "req": "coh-pol-06",
+  "spec": "adoption-and-policy",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/adoption.py",
+   "hub/coherence/report.py",
+   "scripts/ratchet_demo.py",
+   "tests/fixtures/coherence/fixtures.py",
+   "tests/test_hub_coherence_conformance.py",
+   "tests/test_hub_coherence_exitcodes.py",
+   "tests/test_hub_coherence_ladder.py",
+   "tests/test_hub_coherence_report.py",
+   "tests/test_hub_coherence_schema.py",
+   "tests/test_ratchet_demo.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-008": {
+  "row_id": "DG02-U-008",
+  "req": "coh-pol-07",
+  "spec": "adoption-and-policy",
+  "closes": false,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "hub/coherence/attest.py",
+   "hub/coherence_view.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-009": {
+  "row_id": "DG02-U-009",
+  "req": "coh-assert-01",
+  "spec": "assertions-and-evaluators",
+  "closes": true,
+  "opened": "787f35ce42fe8b79bd8edcd7ae4f16b4837f8f51",
+  "landed": "e9fd429cf16a82829191feddd0876d8d4ef9b456",
+  "marker_files": [
+   "hub/coherence/plan.py",
+   "tests/test_hub_coherence_assertion_schema.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-010": {
+  "row_id": "DG02-U-010",
+  "req": "coh-assert-02",
+  "spec": "assertions-and-evaluators",
+  "closes": true,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "tests/test_hub_coherence.py",
+   "tests/test_hub_coherence_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-011": {
+  "row_id": "DG02-U-011",
+  "req": "coh-assert-03",
+  "spec": "assertions-and-evaluators",
+  "closes": true,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "hub/coherence/release_claim.py",
+   "tests/test_release_claim_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-012": {
+  "row_id": "DG02-U-012",
+  "req": "coh-assert-04",
+  "spec": "assertions-and-evaluators",
+  "closes": true,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "hub/coherence/plan.py",
+   "tests/test_evidence_completeness_qualification.py",
+   "tests/test_hub_coherence_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-013": {
+  "row_id": "DG02-U-013",
+  "req": "coh-assert-05",
+  "spec": "assertions-and-evaluators",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/adoption.py",
+   "hub/coherence/evaluate.py",
+   "hub/coherence/evaluators.py",
+   "hub/coherence/result.py",
+   "scripts/world_slice_tool.py",
+   "tests/test_hub_coherence_3d_slice.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-014": {
+  "row_id": "DG02-U-014",
+  "req": "coh-assert-06",
+  "spec": "assertions-and-evaluators",
+  "closes": true,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "tests/test_finding_key_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-015": {
+  "row_id": "DG02-U-015",
+  "req": "base-own-01",
+  "spec": "baseline-ownership",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/baseline_ownership_check.py",
+   "scripts/failure_registry_check.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-016": {
+  "row_id": "DG02-U-016",
+  "req": "base-write-01",
+  "spec": "baseline-ownership",
+  "closes": true,
+  "opened": "7d3ebc5b6f02c224acdb259191116d83b5afd4fb",
+  "landed": "bcdd682f5c1609349d0c93be3c9cf01393fdbc54",
+  "marker_files": [
+   "scripts/log_failure.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-017": {
+  "row_id": "DG02-U-017",
+  "req": "base-specs-01",
+  "spec": "baseline-ownership",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/baseline_ownership_check.py",
+   "scripts/spec_traceability.py",
+   "tests/test_spec_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-018": {
+  "row_id": "DG02-U-018",
+  "req": "coh-id-01",
+  "spec": "canonical-identity",
+  "closes": true,
+  "opened": "8549b2cf3915893365052f2b50136f02d5aaa52f",
+  "landed": "895cdfe2284e8db866352127ac84fa16053f200a",
+  "marker_files": [
+   "hub/coherence/canon.py",
+   "openspec/changes/archive/2026-10-01-devgate-spec-coherence-service/s0-independent-audit.md",
+   "openspec/changes/archive/2026-10-01-devgate-spec-coherence-service/s1-freeze-record.md",
+   "tests/fixtures/coherence/compute_golden.py",
+   "tests/test_hub_coherence.py",
+   "tests/test_hub_coherence_golden.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-019": {
+  "row_id": "DG02-U-019",
+  "req": "coh-id-02",
+  "spec": "canonical-identity",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/manifest.py",
+   "tests/test_hub_coherence.py",
+   "tests/test_hub_coherence_runtime_mutation.py",
+   "tests/test_hub_coherence_submodule_pin.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-020": {
+  "row_id": "DG02-U-020",
+  "req": "coh-id-03",
+  "spec": "canonical-identity",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/package.py",
+   "tests/test_package_identity_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-021": {
+  "row_id": "DG02-U-021",
+  "req": "coh-id-04",
+  "spec": "canonical-identity",
+  "closes": false,
+  "opened": "e9f9a14edc7e2d03ed52846bfc849fe299d0afeb",
+  "landed": "2a7a97dc1fa1abdb26a8b56049251bbc77652fc7",
+  "marker_files": [
+   "hub/coherence/container_exec.py",
+   "hub/coherence/launcher.py",
+   "hub/coherence/profiles.py",
+   "tests/fixtures/repin.py",
+   "tests/test_coherence_image_identity.py",
+   "tests/test_hub_coherence_container.py",
+   "tests/test_hub_coherence_launcher.py",
+   "tests/test_repin_operation.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-022": {
+  "row_id": "DG02-U-022",
+  "req": "coh-id-05",
+  "spec": "canonical-identity",
+  "closes": true,
+  "opened": "8549b2cf3915893365052f2b50136f02d5aaa52f",
+  "landed": "895cdfe2284e8db866352127ac84fa16053f200a",
+  "marker_files": [
+   "hub/coherence/canon.py",
+   "tests/fixtures/coherence/compute_golden.py",
+   "tests/test_domain_separation_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-023": {
+  "row_id": "DG02-U-023",
+  "req": "ci-run-01",
+  "spec": "ci-template-contract",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-024": {
+  "row_id": "DG02-U-024",
+  "req": "ci-match-01",
+  "spec": "ci-template-contract",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-025": {
+  "row_id": "DG02-U-025",
+  "req": "ci-self-01",
+  "spec": "ci-template-contract",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-026": {
+  "row_id": "DG02-U-026",
+  "req": "coh-eval-01",
+  "spec": "coherence-evaluation",
+  "closes": false,
+  "opened": "8549b2cf3915893365052f2b50136f02d5aaa52f",
+  "landed": "895cdfe2284e8db866352127ac84fa16053f200a",
+  "marker_files": [
+   "hub/coherence/canon.py",
+   "tests/test_coh_eval_qualification.py",
+   "tests/test_hub_coherence_conformance.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-027": {
+  "row_id": "DG02-U-027",
+  "req": "coh-eval-02",
+  "spec": "coherence-evaluation",
+  "closes": false,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/evaluate.py",
+   "hub/coherence/plan.py",
+   "tests/fixtures/coherence/fixtures.py",
+   "tests/test_coh_eval_qualification.py",
+   "tests/test_hub_coherence.py",
+   "tests/test_hub_coherence_assertion_schema.py",
+   "tests/test_hub_coherence_conformance.py",
+   "tests/test_hub_coherence_decision.py",
+   "tests/test_hub_coherence_exitcodes.py",
+   "tests/test_hub_coherence_schema.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-028": {
+  "row_id": "DG02-U-028",
+  "req": "coh-eval-03",
+  "spec": "coherence-evaluation",
+  "closes": false,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/result.py",
+   "tests/test_coh_eval_qualification.py",
+   "tests/test_hub_coherence_adoption_ledger.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-029": {
+  "row_id": "DG02-U-029",
+  "req": "coh-eval-04",
+  "spec": "coherence-evaluation",
+  "closes": false,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "hub/coherence/plan.py",
+   "tests/test_coh_eval_qualification.py",
+   "tests/test_hub_coherence_allowlist.py",
+   "tests/test_hub_coherence_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-030": {
+  "row_id": "DG02-U-030",
+  "req": "coh-eval-05",
+  "spec": "coherence-evaluation",
+  "closes": false,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/adoption.py",
+   "tests/test_coh_eval_qualification.py",
+   "tests/test_hub_coherence_adoption_ledger.py",
+   "tests/test_hub_coherence_adoption_policy.py",
+   "tests/test_hub_coherence_modes.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-031": {
+  "row_id": "DG02-U-031",
+  "req": "coh-eval-06",
+  "spec": "coherence-evaluation",
+  "closes": false,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/evaluate.py",
+   "hub/coherence/evaluators.py",
+   "tests/test_coh_eval_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-032": {
+  "row_id": "DG02-U-032",
+  "req": "coh-rt-01",
+  "spec": "container-runtime",
+  "closes": true,
+  "opened": "e9f9a14edc7e2d03ed52846bfc849fe299d0afeb",
+  "landed": "2a7a97dc1fa1abdb26a8b56049251bbc77652fc7",
+  "marker_files": [
+   "hub/coherence/container_exec.py",
+   "hub/coherence/invoke.py",
+   "hub/coherence/launcher.py",
+   "tests/test_coherence_image_identity.py",
+   "tests/test_hub_coherence_container.py",
+   "tests/test_hub_coherence_invoke.py",
+   "tests/test_hub_coherence_launcher.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-033": {
+  "row_id": "DG02-U-033",
+  "req": "coh-rt-02",
+  "spec": "container-runtime",
+  "closes": true,
+  "opened": "e9f9a14edc7e2d03ed52846bfc849fe299d0afeb",
+  "landed": "2a7a97dc1fa1abdb26a8b56049251bbc77652fc7",
+  "marker_files": [
+   "hub/coherence/container_exec.py",
+   "hub/coherence/launcher.py",
+   "tests/test_hub_coherence_container.py",
+   "tests/test_hub_coherence_launcher.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-034": {
+  "row_id": "DG02-U-034",
+  "req": "coh-rt-03",
+  "spec": "container-runtime",
+  "closes": false,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/evaluate.py",
+   "hub/coherence/evaluators.py",
+   "tests/test_coh_rt_qualification.py",
+   "tests/test_hub_coherence_runtime.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-035": {
+  "row_id": "DG02-U-035",
+  "req": "coh-rt-04",
+  "spec": "container-runtime",
+  "closes": false,
+  "opened": "ec001e3faecfa4b30e774d77c133b3c72c7ef814",
+  "landed": "9c46180b9f2d547c82a7c8c69629fcfed944f979",
+  "marker_files": [
+   "hub/coherence/evidence.py",
+   "tests/test_coh_rt_qualification.py",
+   "tests/test_hub_coherence_runtime.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-036": {
+  "row_id": "DG02-U-036",
+  "req": "coh-rt-05",
+  "spec": "container-runtime",
+  "closes": true,
+  "opened": "e9f9a14edc7e2d03ed52846bfc849fe299d0afeb",
+  "landed": "2a7a97dc1fa1abdb26a8b56049251bbc77652fc7",
+  "marker_files": [
+   "hub/coherence/container_exec.py",
+   "hub/coherence/evaluate.py",
+   "hub/coherence/launcher.py",
+   "tests/test_hub_coherence_container.py",
+   "tests/test_hub_coherence_launcher.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-037": {
+  "row_id": "DG02-U-037",
+  "req": "coh-rt-06",
+  "spec": "container-runtime",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/evaluate.py",
+   "hub/coherence/plan.py",
+   "tests/test_hub_coherence_allowlist.py",
+   "tests/test_hub_coherence_assertion_schema.py",
+   "tests/test_hub_coherence_compat.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-038": {
+  "row_id": "DG02-U-038",
+  "req": "coh-rt-07",
+  "spec": "container-runtime",
+  "closes": true,
+  "opened": "e9f9a14edc7e2d03ed52846bfc849fe299d0afeb",
+  "landed": "2a7a97dc1fa1abdb26a8b56049251bbc77652fc7",
+  "marker_files": [
+   "hub/coherence/container_exec.py",
+   "hub/coherence/evidence.py",
+   "hub/coherence/launcher.py",
+   "tests/test_hub_coherence_container.py",
+   "tests/test_hub_coherence_launcher.py",
+   "tests/test_hub_coherence_runtime.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-039": {
+  "row_id": "DG02-U-039",
+  "req": "coh-dec-01",
+  "spec": "decision-contract",
+  "closes": true,
+  "opened": "ccc974d3eb2f60d104e4c3a9e309bd336bb8f64c",
+  "landed": "53384aca2dbcdb84d9d1d504518f13088829a06e",
+  "marker_files": [
+   "hub/coherence/__main__.py",
+   "hub/coherence/result.py",
+   "tests/test_coh_dec_qualification.py",
+   "tests/test_hub_coherence.py",
+   "tests/test_hub_coherence_decision.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-040": {
+  "row_id": "DG02-U-040",
+  "req": "coh-dec-02",
+  "spec": "decision-contract",
+  "closes": true,
+  "opened": "ccc974d3eb2f60d104e4c3a9e309bd336bb8f64c",
+  "landed": "53384aca2dbcdb84d9d1d504518f13088829a06e",
+  "marker_files": [
+   "hub/coherence/__main__.py",
+   "tests/test_coh_dec_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-041": {
+  "row_id": "DG02-U-041",
+  "req": "coh-dec-03",
+  "spec": "decision-contract",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/result.py",
+   "hub/coherence/schemacheck.py",
+   "tests/test_coh_dec_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-042": {
+  "row_id": "DG02-U-042",
+  "req": "coh-dec-04",
+  "spec": "decision-contract",
+  "closes": true,
+  "opened": "ccc974d3eb2f60d104e4c3a9e309bd336bb8f64c",
+  "landed": "53384aca2dbcdb84d9d1d504518f13088829a06e",
+  "marker_files": [
+   "hub/coherence/__main__.py",
+   "hub/coherence/container_exec.py",
+   "hub/coherence/result.py",
+   "tests/fixtures/coherence/fixtures.py",
+   "tests/test_coh_dec_qualification.py",
+   "tests/test_hub_coherence.py",
+   "tests/test_hub_coherence_conformance.py",
+   "tests/test_hub_coherence_container.py",
+   "tests/test_hub_coherence_decision.py",
+   "tests/test_hub_coherence_exitcodes.py",
+   "tests/test_hub_coherence_ladder.py",
+   "tests/test_hub_coherence_schema.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-043": {
+  "row_id": "DG02-U-043",
+  "req": "coh-dec-05",
+  "spec": "decision-contract",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/result.py",
+   "tests/test_coh_dec_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-044": {
+  "row_id": "DG02-U-044",
+  "req": "mon-enroll-01",
+  "spec": "enrollment-and-alerting",
+  "closes": true,
+  "opened": "a5a94dd454287655b050b3cc273b028712109f82",
+  "landed": "2a6b024632c30ee178c2a7b0421b2bb702c7bc2f",
+  "marker_files": [
+   "hub/registry.py",
+   "hub/tokens.py",
+   "tests/test_mon_session_rule_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-045": {
+  "row_id": "DG02-U-045",
+  "req": "mon-alert-01",
+  "spec": "enrollment-and-alerting",
+  "closes": true,
+  "opened": "2312cebf03a385c77a5351def19b337159015add",
+  "landed": "726e065be5a9c9d9594a0ffb76381ffdedf075ca",
+  "marker_files": [
+   "hub/alerts.py",
+   "scripts/hub_alert.py",
+   "tests/test_mon_session_rule_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-046": {
+  "row_id": "DG02-U-046",
+  "req": "mon-monitor-hub-01",
+  "spec": "enrollment-and-alerting",
+  "closes": true,
+  "opened": "bfb7e9992906fbb35964cb9d4345116d62ac2bdb",
+  "landed": "fefdd36df0e7349560e985a99bbfdfaa91273c8e",
+  "marker_files": [
+   "hub/main.py",
+   "tests/test_mon_session_rule_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-047": {
+  "row_id": "DG02-U-047",
+  "req": "coh-ctx-01",
+  "spec": "evaluation-context",
+  "closes": true,
+  "opened": "252bbe076a5e1370a5e9a51eae36e82df9b0a3df",
+  "landed": "725dd1ef4c66749959dd49c5f7a37cc27b97132d",
+  "marker_files": [
+   "hub/coherence/context.py",
+   "hub/coherence/issue.py",
+   "tests/test_coh_ctx_ev_qualification.py",
+   "tests/test_hub_coherence_issue.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-048": {
+  "row_id": "DG02-U-048",
+  "req": "coh-ctx-02",
+  "spec": "evaluation-context",
+  "closes": true,
+  "opened": "252bbe076a5e1370a5e9a51eae36e82df9b0a3df",
+  "landed": "725dd1ef4c66749959dd49c5f7a37cc27b97132d",
+  "marker_files": [
+   "hub/coherence/context.py",
+   "hub/coherence/issue.py",
+   "tests/test_hub_coherence_issue.py",
+   "tests/test_hub_coherence_modes.py",
+   "tests/test_hub_coherence_modes_cli.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-049": {
+  "row_id": "DG02-U-049",
+  "req": "coh-ctx-03",
+  "spec": "evaluation-context",
+  "closes": true,
+  "opened": "252bbe076a5e1370a5e9a51eae36e82df9b0a3df",
+  "landed": "725dd1ef4c66749959dd49c5f7a37cc27b97132d",
+  "marker_files": [
+   "hub/coherence/context.py",
+   "tests/test_coh_ctx_ev_qualification.py",
+   "tests/test_hub_coherence_conformance.py",
+   "tests/test_hub_coherence_exitcodes.py",
+   "tests/test_hub_coherence_schema.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-050": {
+  "row_id": "DG02-U-050",
+  "req": "coh-ctx-04",
+  "spec": "evaluation-context",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/evaluate.py",
+   "hub/coherence/evaluators.py",
+   "tests/test_coh_ctx_ev_qualification.py",
+   "tests/test_hub_coherence_runtime.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-051": {
+  "row_id": "DG02-U-051",
+  "req": "coh-ctx-05",
+  "spec": "evaluation-context",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/cache.py",
+   "hub/coherence/store.py",
+   "tests/test_coh_ctx_ev_qualification.py",
+   "tests/test_hub_coherence_cache.py",
+   "tests/test_hub_coherence_store.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-052": {
+  "row_id": "DG02-U-052",
+  "req": "coh-ev-01",
+  "spec": "evidence-and-attestation",
+  "closes": true,
+  "opened": "ccc974d3eb2f60d104e4c3a9e309bd336bb8f64c",
+  "landed": "53384aca2dbcdb84d9d1d504518f13088829a06e",
+  "marker_files": [
+   "hub/coherence/__main__.py",
+   "hub/coherence/attest.py",
+   "hub/coherence/attest_detached.py",
+   "tests/test_hub_coherence_attest.py",
+   "tests/test_hub_coherence_attestation.py",
+   "tests/test_hub_coherence_evidence.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-053": {
+  "row_id": "DG02-U-053",
+  "req": "coh-ev-02",
+  "spec": "evidence-and-attestation",
+  "closes": false,
+  "opened": "ec001e3faecfa4b30e774d77c133b3c72c7ef814",
+  "landed": "9c46180b9f2d547c82a7c8c69629fcfed944f979",
+  "marker_files": [
+   "hub/coherence/evidence.py",
+   "hub/coherence/store.py",
+   "hub/coherence/verification.py",
+   "tests/test_coh_ctx_ev_qualification.py",
+   "tests/test_hub_coherence_evidence.py",
+   "tests/test_hub_coherence_store.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-054": {
+  "row_id": "DG02-U-054",
+  "req": "coh-ev-03",
+  "spec": "evidence-and-attestation",
+  "closes": true,
+  "opened": "ec001e3faecfa4b30e774d77c133b3c72c7ef814",
+  "landed": "9c46180b9f2d547c82a7c8c69629fcfed944f979",
+  "marker_files": [
+   "hub/coherence/evidence.py",
+   "hub/coherence/verification.py",
+   "tests/test_coh_ctx_ev_qualification.py",
+   "tests/test_hub_coherence_evidence.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-055": {
+  "row_id": "DG02-U-055",
+  "req": "coh-ev-04",
+  "spec": "evidence-and-attestation",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/retention.py",
+   "hub/coherence/store.py",
+   "tests/test_coh_ev_qualification.py",
+   "tests/test_hub_coherence_retention.py",
+   "tests/test_hub_coherence_store.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-056": {
+  "row_id": "DG02-U-056",
+  "req": "coh-ev-05",
+  "spec": "evidence-and-attestation",
+  "closes": false,
+  "opened": "ccc974d3eb2f60d104e4c3a9e309bd336bb8f64c",
+  "landed": "53384aca2dbcdb84d9d1d504518f13088829a06e",
+  "marker_files": [
+   "hub/coherence/__main__.py",
+   "hub/coherence/attest.py",
+   "hub/coherence/attest_base.py",
+   "hub/coherence/attest_detached.py",
+   "hub/coherence/cli_verify.py",
+   "tests/fixtures/coherence/fixtures.py",
+   "tests/test_coh_ev_qualification.py",
+   "tests/test_hub_coherence_attest.py",
+   "tests/test_hub_coherence_attestation.py",
+   "tests/test_hub_coherence_verify_cli.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-057": {
+  "row_id": "DG02-U-057",
+  "req": "coh-ev-06",
+  "spec": "evidence-and-attestation",
+  "closes": false,
+  "opened": "ec001e3faecfa4b30e774d77c133b3c72c7ef814",
+  "landed": "9c46180b9f2d547c82a7c8c69629fcfed944f979",
+  "marker_files": [
+   "hub/coherence/evidence.py",
+   "hub/coherence/verification.py",
+   "tests/test_coh_ev_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-058": {
+  "row_id": "DG02-U-058",
+  "req": "coh-ev-07",
+  "spec": "evidence-and-attestation",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/package.py",
+   "tests/test_coh_ev_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-059": {
+  "row_id": "DG02-U-059",
+  "req": "fw-ci-01",
+  "spec": "framework-ci",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-060": {
+  "row_id": "DG02-U-060",
+  "req": "fw-ci-02",
+  "spec": "framework-ci",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-061": {
+  "row_id": "DG02-U-061",
+  "req": "fw-ci-03",
+  "spec": "framework-ci",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-062": {
+  "row_id": "DG02-U-062",
+  "req": "game-reg-04",
+  "spec": "game-regression",
+  "closes": true,
+  "opened": "7d3ebc5b6f02c224acdb259191116d83b5afd4fb",
+  "landed": "bcdd682f5c1609349d0c93be3c9cf01393fdbc54",
+  "marker_files": [
+   "scripts/log_failure.py",
+   "tests/test_game_reg_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-063": {
+  "row_id": "DG02-U-063",
+  "req": "game-reg-05",
+  "spec": "game-regression",
+  "closes": false,
+  "opened": "5bafa54ccc00db851830f96dbb2acc09b3f75504",
+  "landed": "d743784cebe8ea2a48aa5c21659871902390bac8",
+  "marker_files": [
+   "scripts/game_regression.py",
+   "tests/test_game_reg_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-064": {
+  "row_id": "DG02-U-064",
+  "req": "game-reg-06",
+  "spec": "game-regression",
+  "closes": true,
+  "opened": "7d3ebc5b6f02c224acdb259191116d83b5afd4fb",
+  "landed": "bcdd682f5c1609349d0c93be3c9cf01393fdbc54",
+  "marker_files": [
+   "scripts/log_failure.py",
+   "tests/test_game_reg_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-065": {
+  "row_id": "DG02-U-065",
+  "req": "game-reg-01",
+  "spec": "game-regression",
+  "closes": true,
+  "opened": "5bafa54ccc00db851830f96dbb2acc09b3f75504",
+  "landed": "d743784cebe8ea2a48aa5c21659871902390bac8",
+  "marker_files": [
+   "scripts/game_regression.py",
+   "tests/test_game_reg_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-066": {
+  "row_id": "DG02-U-066",
+  "req": "game-reg-02",
+  "spec": "game-regression",
+  "closes": true,
+  "opened": "5bafa54ccc00db851830f96dbb2acc09b3f75504",
+  "landed": "d743784cebe8ea2a48aa5c21659871902390bac8",
+  "marker_files": [
+   "scripts/game_regression.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-067": {
+  "row_id": "DG02-U-067",
+  "req": "game-reg-03",
+  "spec": "game-regression",
+  "closes": true,
+  "opened": "5bafa54ccc00db851830f96dbb2acc09b3f75504",
+  "landed": "d743784cebe8ea2a48aa5c21659871902390bac8",
+  "marker_files": [
+   "scripts/game_regression.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-068": {
+  "row_id": "DG02-U-068",
+  "req": "rule-config-01",
+  "spec": "gate-configuration-contract",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/gate_overlay.py",
+   "scripts/schema-health-check.mjs",
+   "scripts/silent-success-scan.sh",
+   "tests/test_mon_session_rule_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-069": {
+  "row_id": "DG02-U-069",
+  "req": "rule-fresh-01",
+  "spec": "gate-configuration-contract",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/gate_overlay.py",
+   "scripts/silent-success-scan.sh",
+   "tests/test_mon_session_rule_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-070": {
+  "row_id": "DG02-U-070",
+  "req": "gate-root-01",
+  "spec": "gate-execution-contract",
+  "closes": false,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/gate_common.py",
+   "scripts/lib/project_root.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-071": {
+  "row_id": "DG02-U-071",
+  "req": "gate-vacuous-01",
+  "spec": "gate-execution-contract",
+  "closes": true,
+  "opened": "f40ad6b89f0352f3d3589d1e00e69431fd7d69f1",
+  "landed": "3f25b6de3b34323734569d72b305e96d81fdd6f4",
+  "marker_files": [
+   "scripts/lib/test-runner-select.mjs",
+   "tests/test_run_tests_runner.mjs"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-072": {
+  "row_id": "DG02-U-072",
+  "req": "gate-allwindow-01",
+  "spec": "gate-execution-contract",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/regression_check.py",
+   "scripts/regression_diff.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-073": {
+  "row_id": "DG02-U-073",
+  "req": "mon-hub-01",
+  "spec": "hub-architecture",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "hub/config.py",
+   "hub/main.py",
+   "hub/request_limits.py",
+   "hub/server.py",
+   "tests/test_hub_deployment_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-074": {
+  "row_id": "DG02-U-074",
+  "req": "mon-channels-01",
+  "spec": "hub-architecture",
+  "closes": true,
+  "opened": "0f9f9b66f1e010e9c7e7ca360bddc24a9f5a6a67",
+  "landed": "863681470eefd5d3322dd0eb17e4b30094671b4f",
+  "marker_files": [
+   "hub/github_client.py",
+   "hub/monitor.py",
+   "tests/test_monitor_channels_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-075": {
+  "row_id": "DG02-U-075",
+  "req": "mon-registry-01",
+  "spec": "hub-architecture",
+  "closes": false,
+  "opened": "a5a94dd454287655b050b3cc273b028712109f82",
+  "landed": "2a6b024632c30ee178c2a7b0421b2bb702c7bc2f",
+  "marker_files": [
+   "hub/registry.py",
+   "tests/test_hub_registry_schema.py",
+   "tests/test_registry_hygiene_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-076": {
+  "row_id": "DG02-U-076",
+  "req": "mon-deadman-01",
+  "spec": "hub-architecture",
+  "closes": true,
+  "opened": "a5a94dd454287655b050b3cc273b028712109f82",
+  "landed": "2a6b024632c30ee178c2a7b0421b2bb702c7bc2f",
+  "marker_files": [
+   "hub/server.py",
+   "scripts/hub-watchdog.sh",
+   "scripts/lib/runner-units.sh",
+   "tests/test_watchdog_deadman_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-077": {
+  "row_id": "DG02-U-077",
+  "req": "mon-local-01",
+  "spec": "hub-architecture",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "hub/bind_policy.py",
+   "hub/config.py",
+   "hub/server.py",
+   "tests/test_hub_local_network_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-078": {
+  "row_id": "DG02-U-078",
+  "req": "coh-int-01",
+  "spec": "integrations",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/invoke.py",
+   "scripts/coherence-local",
+   "tests/test_coherence_local_wrapper.py",
+   "tests/test_coherence_workflow_template.py",
+   "tests/test_hub_coherence_invoke.py",
+   "tests/test_integration_adapters_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-079": {
+  "row_id": "DG02-U-079",
+  "req": "coh-int-02",
+  "spec": "integrations",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "hub/coherence/report.py",
+   "hub/coherence_view.py",
+   "hub/monitor.py",
+   "tests/test_fleet_reporting_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-080": {
+  "row_id": "DG02-U-080",
+  "req": "coh-int-03",
+  "spec": "integrations",
+  "closes": true,
+  "opened": "bcdd682f5c1609349d0c93be3c9cf01393fdbc54",
+  "landed": "3bc716d93f4d4c9a4848ff87306a1a7fe0fb2df3",
+  "marker_files": [
+   "hub/coherence/attest.py",
+   "hub/coherence/consumer_policy.py",
+   "scripts/world_slice_tool.py",
+   "tests/test_consumer_policy_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-081": {
+  "row_id": "DG02-U-081",
+  "req": "coh-int-04",
+  "spec": "integrations",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "hub/coherence/attest.py",
+   "hub/coherence/consumer_policy.py",
+   "hub/coherence/oap_evidence.py",
+   "tests/test_consumer_policy_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-082": {
+  "row_id": "DG02-U-082",
+  "req": "coh-int-05",
+  "spec": "integrations",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/invoke.py",
+   "hub/coherence_view.py",
+   "hub/monitor.py",
+   "scripts/coherence-local",
+   "tests/test_coherence_local_wrapper.py",
+   "tests/test_hub_coherence_invoke.py",
+   "tests/test_hub_monitor_default_deny.py",
+   "tests/test_integration_adapters_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-083": {
+  "row_id": "DG02-U-083",
+  "req": "coh-int-06",
+  "spec": "integrations",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "hub/coherence_view.py",
+   "tests/test_coherence_workflow_template.py",
+   "tests/test_integration_adapters_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-084": {
+  "row_id": "DG02-U-084",
+  "req": "coh-int-07",
+  "spec": "integrations",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "hub/coherence_view.py",
+   "hub/monitor.py",
+   "tests/test_repo_isolation_qualification.py",
+   "tests/test_runbook_claims.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-085": {
+  "row_id": "DG02-U-085",
+  "req": "coh-pkg-01",
+  "spec": "package-resolution",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/package.py",
+   "tests/test_package_resolution_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-086": {
+  "row_id": "DG02-U-086",
+  "req": "coh-pkg-02",
+  "spec": "package-resolution",
+  "closes": true,
+  "opened": "ccc974d3eb2f60d104e4c3a9e309bd336bb8f64c",
+  "landed": "53384aca2dbcdb84d9d1d504518f13088829a06e",
+  "marker_files": [
+   "hub/coherence/__main__.py",
+   "hub/coherence/package.py",
+   "hub/coherence/package_rules.py",
+   "hub/coherence/schemacheck.py",
+   "tests/test_package_resolution_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-087": {
+  "row_id": "DG02-U-087",
+  "req": "coh-pkg-03",
+  "spec": "package-resolution",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/package.py",
+   "hub/coherence/package_rules.py",
+   "tests/test_hub_coherence_normative.py",
+   "tests/test_package_resolution_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-088": {
+  "row_id": "DG02-U-088",
+  "req": "coh-pkg-04",
+  "spec": "package-resolution",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/package.py",
+   "hub/coherence/package_rules.py",
+   "tests/test_package_resolution_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-089": {
+  "row_id": "DG02-U-089",
+  "req": "coh-pkg-05",
+  "spec": "package-resolution",
+  "closes": true,
+  "opened": "a60b479e5bc0fc533f31c08d62a32e5c70066377",
+  "landed": "88b74e9c0e6f1682f8cb2d2a76cc7c67555eb184",
+  "marker_files": [
+   "hub/coherence/package.py",
+   "hub/coherence/package_rules.py",
+   "tests/test_package_resolution_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-090": {
+  "row_id": "DG02-U-090",
+  "req": "rel-upload-01",
+  "spec": "publish-safety",
+  "closes": true,
+  "opened": "f85129deb1a895c254f1976b0b5f52caa3407c4b",
+  "landed": "d0d9868c30c093cd394fed8ee3efbab3f53b6dce",
+  "marker_files": [
+   "scripts/deploy.sh",
+   "scripts/publish_pypi.sh",
+   "tests/test_release_pipeline_qualification.py",
+   "tests/test_schema_health_exitcodes.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-091": {
+  "row_id": "DG02-U-091",
+  "req": "rel-artifact-01",
+  "spec": "publish-safety",
+  "closes": true,
+  "opened": "f85129deb1a895c254f1976b0b5f52caa3407c4b",
+  "landed": "d0d9868c30c093cd394fed8ee3efbab3f53b6dce",
+  "marker_files": [
+   "scripts/deploy.sh",
+   "tests/test_release_pipeline_qualification.py",
+   "tests/test_schema_health_exitcodes.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-092": {
+  "row_id": "DG02-U-092",
+  "req": "rel-fixcommit-01",
+  "spec": "publish-safety",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/failure_registry_check.py",
+   "tests/test_fixcommit_verification_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-093": {
+  "row_id": "DG02-U-093",
+  "req": "rel-target-01",
+  "spec": "release-gate-targeting",
+  "closes": true,
+  "opened": "f85129deb1a895c254f1976b0b5f52caa3407c4b",
+  "landed": "d0d9868c30c093cd394fed8ee3efbab3f53b6dce",
+  "marker_files": [
+   "scripts/deploy.sh",
+   "scripts/regression_check.py",
+   "tests/test_release_pipeline_qualification.py",
+   "tests/test_schema_health_exitcodes.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-094": {
+  "row_id": "DG02-U-094",
+  "req": "rel-audit-01",
+  "spec": "release-gate-targeting",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/regression_audit.py",
+   "tests/test_release_audit_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-095": {
+  "row_id": "DG02-U-095",
+  "req": "rule-truth-01",
+  "spec": "rule-coverage-truth",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/rules_check.py",
+   "tests/test_rule_enforcement_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-096": {
+  "row_id": "DG02-U-096",
+  "req": "rule-behavior-01",
+  "spec": "rule-coverage-truth",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/rules_check.py",
+   "tests/test_rule_behavior_mapping_qualification.py",
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-097": {
+  "row_id": "DG02-U-097",
+  "req": "rule-marker-01",
+  "spec": "rule-coverage-truth",
+  "closes": true,
+  "opened": "fc4d2915f8a9578be2794a4f6aa181226ab83775",
+  "landed": "f84cfc87eec4187a0bfc6c28be3c6ed3358d0b87",
+  "marker_files": [
+   "scripts/findings_to_spec.py",
+   "scripts/lib/spec_discovery.py",
+   "scripts/spec_traceability.py",
+   "tests/test_rule_marker_qualification.py",
+   "tests/test_spec_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-098": {
+  "row_id": "DG02-U-098",
+  "req": "mon-online-01",
+  "spec": "runner-monitoring",
+  "closes": true,
+  "opened": "bf3a8b5b1df6bcbb336f7fe1380e94c8f575fcd1",
+  "landed": "a43cfb649e1e07144090511cd741ffabd583ef29",
+  "marker_files": [
+   "hub/monitor.py",
+   "tests/fixtures/runner_spoke.py",
+   "tests/test_monitor_online_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-099": {
+  "row_id": "DG02-U-099",
+  "req": "mon-queue-01",
+  "spec": "runner-monitoring",
+  "closes": true,
+  "opened": "bf3a8b5b1df6bcbb336f7fe1380e94c8f575fcd1",
+  "landed": "a43cfb649e1e07144090511cd741ffabd583ef29",
+  "marker_files": [
+   "hub/monitor.py",
+   "hub/monitor_policies.py",
+   "tests/test_monitor_queue_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-100": {
+  "row_id": "DG02-U-100",
+  "req": "mon-gates-01",
+  "spec": "runner-monitoring",
+  "closes": true,
+  "opened": "bf3a8b5b1df6bcbb336f7fe1380e94c8f575fcd1",
+  "landed": "a43cfb649e1e07144090511cd741ffabd583ef29",
+  "marker_files": [
+   "hub/monitor.py",
+   "tests/test_monitor_gates_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-101": {
+  "row_id": "DG02-U-101",
+  "req": "mon-drift-01",
+  "spec": "runner-monitoring",
+  "closes": true,
+  "opened": "bf3a8b5b1df6bcbb336f7fe1380e94c8f575fcd1",
+  "landed": "a43cfb649e1e07144090511cd741ffabd583ef29",
+  "marker_files": [
+   "hub/monitor.py",
+   "hub/monitor_policies.py",
+   "tests/test_monitor_drift_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-102": {
+  "row_id": "DG02-U-102",
+  "req": "gate-tscn-01",
+  "spec": "scanner-parsing",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/scene_inventory.py",
+   "tests/test_scanner_parsing_qualification.py",
+   "tests/test_scene_inventory.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-103": {
+  "row_id": "DG02-U-103",
+  "req": "gate-rstest-01",
+  "spec": "scanner-parsing",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/guardrails-scan.mjs",
+   "tests/test_scanner_parsing_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-104": {
+  "row_id": "DG02-U-104",
+  "req": "gate-size-01",
+  "spec": "scanner-parsing",
+  "closes": true,
+  "opened": "b2dfaddfaabcc24c105863b8132c9ceef5382dcf",
+  "landed": "0cb5ee9ba29164afa4c6b512c101b513e2574b0d",
+  "marker_files": [
+   "scripts/regression_sizes.py",
+   "tests/test_scanner_parsing_qualification.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-105": {
+  "row_id": "DG02-U-105",
+  "req": "coh-sec-01",
+  "spec": "security-boundaries",
+  "closes": true,
+  "opened": "252bbe076a5e1370a5e9a51eae36e82df9b0a3df",
+  "landed": "725dd1ef4c66749959dd49c5f7a37cc27b97132d",
+  "marker_files": [
+   "hub/coherence/context.py",
+   "hub/coherence/manifest.py",
+   "hub/coherence/store.py",
+   "scripts/check_manifest_join.py",
+   "scripts/findings_to_spec.py",
+   "scripts/gate_common.py",
+   "scripts/regression_corpus.py",
+   "scripts/spec-fleet-classify.py",
+   "tests/test_coherence_security_qualification.py",
+   "tests/test_gate_containment.py",
+   "tests/test_hub_coherence_containment.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-106": {
+  "row_id": "DG02-U-106",
+  "req": "mon-sec-01",
+  "spec": "security-boundaries",
+  "closes": true,
+  "opened": "4bf7c4599eee164358664a71db9062d88d2a8db1",
+  "landed": "cb555132e583d3ce007ea875569426708d3d79b5",
+  "marker_files": [
+   "tests/test_hub_hardening.py",
+   "tests/test_hub_security_qualification.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-107": {
+  "row_id": "DG02-U-107",
+  "req": "mon-sec-02",
+  "spec": "security-boundaries",
+  "closes": true,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_hub_registry_schema.py",
+   "tests/test_hub_security_qualification.py",
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-108": {
+  "row_id": "DG02-U-108",
+  "req": "ci-sec-01",
+  "spec": "security-boundaries",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "tests/test_template_security_qualification.py",
+   "tests/test_template_supply_chain.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-109": {
+  "row_id": "DG02-U-109",
+  "req": "spec-fmt-01",
+  "spec": "spec-platform",
+  "closes": true,
+  "opened": "fc4d2915f8a9578be2794a4f6aa181226ab83775",
+  "landed": "f84cfc87eec4187a0bfc6c28be3c6ed3358d0b87",
+  "marker_files": [
+   "scripts/lib/spec_discovery.py",
+   "scripts/migrate_spec_format.py",
+   "scripts/spec_traceability.py",
+   "scripts/specs-validate-negative-control.sh",
+   "tests/test_spec_platform_qualification.py",
+   "tests/test_spec_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-110": {
+  "row_id": "DG02-U-110",
+  "req": "spec-fmt-02",
+  "spec": "spec-platform",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/spec_traceability.py",
+   "tests/test_spec_platform_qualification.py",
+   "tests/test_spec_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-111": {
+  "row_id": "DG02-U-111",
+  "req": "spec-fmt-03",
+  "spec": "spec-platform",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/spec_traceability.py",
+   "tests/test_spec_platform_qualification.py",
+   "tests/test_spec_traceability.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-112": {
+  "row_id": "DG02-U-112",
+  "req": "coh-3d-01",
+  "spec": "subjects-3d",
+  "closes": true,
+  "opened": "d9886a26e4a3a5a93acb7af5aaf04f9bcd85becd",
+  "landed": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "marker_files": [
+   "hub/coherence/manifest.py",
+   "scripts/world_slice_tool.py",
+   "tests/test_hub_coherence_3d_qualification.py",
+   "tests/test_hub_coherence_3d_slice.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-113": {
+  "row_id": "DG02-U-113",
+  "req": "coh-3d-02",
+  "spec": "subjects-3d",
+  "closes": true,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "scripts/world_slice_tool.py",
+   "tests/test_hub_coherence_3d_qualification.py",
+   "tests/test_hub_coherence_3d_slice.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-114": {
+  "row_id": "DG02-U-114",
+  "req": "coh-3d-03",
+  "spec": "subjects-3d",
+  "closes": true,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "scripts/world_slice_tool.py",
+   "tests/test_hub_coherence_3d_qualification.py",
+   "tests/test_hub_coherence_3d_slice.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-115": {
+  "row_id": "DG02-U-115",
+  "req": "coh-3d-04",
+  "spec": "subjects-3d",
+  "closes": true,
+  "opened": "550ed9d5f0888b24c1b8eae91291cbb8418d8f31",
+  "landed": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+  "marker_files": [
+   "hub/coherence/evaluators.py",
+   "hub/coherence/manifest.py",
+   "scripts/world_slice_tool.py",
+   "tests/test_hub_coherence_3d_qualification.py",
+   "tests/test_hub_coherence_3d_slice.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-116": {
+  "row_id": "DG02-U-116",
+  "req": "fleet-007-01",
+  "spec": "fleet-manager-adapter-contract",
+  "closes": false,
+  "opened": "27c49f7e8a9e55fe39e1e49d6b9fb8f1c8ce630d",
+  "landed": "9cb8b2ccca7e9ffc0e79e63cdf2648fca5bc5e13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/adapter_contract.py",
+   "fleet-manager/fleet_manager/adapters.py",
+   "fleet-manager/tests/test_adapters_qualification_v1.py",
+   "fleet-manager/tests/test_adapters_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-117": {
+  "row_id": "DG02-U-117",
+  "req": "fleet-007-02",
+  "spec": "fleet-manager-adapter-contract",
+  "closes": false,
+  "opened": "27c49f7e8a9e55fe39e1e49d6b9fb8f1c8ce630d",
+  "landed": "9cb8b2ccca7e9ffc0e79e63cdf2648fca5bc5e13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/adapter_contract.py",
+   "fleet-manager/fleet_manager/adapters.py",
+   "fleet-manager/tests/test_adapters_qualification_v1.py",
+   "fleet-manager/tests/test_adapters_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-118": {
+  "row_id": "DG02-U-118",
+  "req": "fleet-007-03",
+  "spec": "fleet-manager-adapter-contract",
+  "closes": false,
+  "opened": "27c49f7e8a9e55fe39e1e49d6b9fb8f1c8ce630d",
+  "landed": "9cb8b2ccca7e9ffc0e79e63cdf2648fca5bc5e13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/adapters.py",
+   "fleet-manager/tests/test_adapters_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-119": {
+  "row_id": "DG02-U-119",
+  "req": "fleet-007-04",
+  "spec": "fleet-manager-adapter-contract",
+  "closes": false,
+  "opened": "27c49f7e8a9e55fe39e1e49d6b9fb8f1c8ce630d",
+  "landed": "9cb8b2ccca7e9ffc0e79e63cdf2648fca5bc5e13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/adapters.py",
+   "fleet-manager/tests/test_adapters_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-120": {
+  "row_id": "DG02-U-120",
+  "req": "fleet-004-01",
+  "spec": "fleet-manager-agent-channel",
+  "closes": false,
+  "opened": "5ecf4240b448e82044bbdd172a0e7bdcedf36a58",
+  "landed": "4bf7c4599eee164358664a71db9062d88d2a8db1",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/channel.py",
+   "fleet-manager/tests/test_channel_boundary_qualification_v1.py",
+   "fleet-manager/tests/test_channel_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-121": {
+  "row_id": "DG02-U-121",
+  "req": "fleet-004-02",
+  "spec": "fleet-manager-agent-channel",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/channel.py",
+   "fleet-manager/tests/test_channel_qualification_v1.py",
+   "fleet-manager/tests/test_channel_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-122": {
+  "row_id": "DG02-U-122",
+  "req": "fleet-004-03",
+  "spec": "fleet-manager-agent-channel",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/channel.py",
+   "fleet-manager/tests/test_channel_qualification_v1.py",
+   "fleet-manager/tests/test_channel_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-123": {
+  "row_id": "DG02-U-123",
+  "req": "fleet-004-04",
+  "spec": "fleet-manager-agent-channel",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/channel.py",
+   "fleet-manager/tests/test_channel_qualification_v1.py",
+   "fleet-manager/tests/test_channel_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-124": {
+  "row_id": "DG02-U-124",
+  "req": "fleet-004-05",
+  "spec": "fleet-manager-agent-channel",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/channel.py",
+   "fleet-manager/tests/test_channel_qualification_v1.py",
+   "fleet-manager/tests/test_channel_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-125": {
+  "row_id": "DG02-U-125",
+  "req": "fleet-005-01",
+  "spec": "fleet-manager-agent-operations",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/operation_catalog.py",
+   "fleet-manager/fleet_manager/operations.py",
+   "fleet-manager/tests/test_operations_qualification_v1.py",
+   "fleet-manager/tests/test_operations_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-126": {
+  "row_id": "DG02-U-126",
+  "req": "fleet-005-02",
+  "spec": "fleet-manager-agent-operations",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/operation_catalog.py",
+   "fleet-manager/fleet_manager/operations.py",
+   "fleet-manager/tests/test_operations_qualification_v1.py",
+   "fleet-manager/tests/test_operations_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-127": {
+  "row_id": "DG02-U-127",
+  "req": "fleet-005-03",
+  "spec": "fleet-manager-agent-operations",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/operations.py",
+   "fleet-manager/tests/test_operations_qualification_v1.py",
+   "fleet-manager/tests/test_operations_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-128": {
+  "row_id": "DG02-U-128",
+  "req": "fleet-005-04",
+  "spec": "fleet-manager-agent-operations",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/operations.py",
+   "fleet-manager/tests/test_operations_qualification_v1.py",
+   "fleet-manager/tests/test_operations_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-129": {
+  "row_id": "DG02-U-129",
+  "req": "fleet-005-05",
+  "spec": "fleet-manager-agent-operations",
+  "closes": false,
+  "opened": "ee148b70e44a046fb762397b7a7bfa7ec579b90e",
+  "landed": "5a8cd35ba863f5d9c5e65a54c4f145d5169a45fc",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/operation_catalog.py",
+   "fleet-manager/fleet_manager/operations.py",
+   "fleet-manager/tests/test_operations_qualification_v1.py",
+   "fleet-manager/tests/test_operations_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-130": {
+  "row_id": "DG02-U-130",
+  "req": "repo-002-01",
+  "spec": "fleet-manager-boundary",
+  "closes": false,
+  "opened": "d5a00ee03eef819d533fa11d89c007109ab7f5c2",
+  "landed": "a596263f362662175175c792f740acca6e5ca142",
+  "marker_files": [
+   "docs/qa/2026-10-24-fleet-manager-extraction-rehearsal.md",
+   "openspec/changes/archive/2026-11-06-add-fleet-manager-extraction-rehearsal/design.md",
+   "scripts/check_boundary.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-131": {
+  "row_id": "DG02-U-131",
+  "req": "repo-002-02",
+  "spec": "fleet-manager-boundary",
+  "closes": false,
+  "opened": "f7bf16b607f569411639ea43003310eea51d88b3",
+  "landed": "6e7c2ca520fb5a6cb1d197283341a28a55da08e0",
+  "marker_files": [
+   "scripts/check_boundary.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-132": {
+  "row_id": "DG02-U-132",
+  "req": "repo-002-03",
+  "spec": "fleet-manager-boundary",
+  "closes": false,
+  "opened": "f7bf16b607f569411639ea43003310eea51d88b3",
+  "landed": "6e7c2ca520fb5a6cb1d197283341a28a55da08e0",
+  "marker_files": [
+   "scripts/check_boundary.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-133": {
+  "row_id": "DG02-U-133",
+  "req": "repo-002-04",
+  "spec": "fleet-manager-boundary",
+  "closes": false,
+  "opened": "f7bf16b607f569411639ea43003310eea51d88b3",
+  "landed": "6e7c2ca520fb5a6cb1d197283341a28a55da08e0",
+  "marker_files": [
+   "scripts/check_boundary.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-134": {
+  "row_id": "DG02-U-134",
+  "req": "repo-003-01",
+  "spec": "fleet-manager-contracts",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "docs/qa/2026-10-24-fleet-manager-contracts-v1.md",
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/contracts.py",
+   "fleet-manager/tests/test_contracts_consumer_controls_v1.py",
+   "fleet-manager/tests/test_contracts_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-135": {
+  "row_id": "DG02-U-135",
+  "req": "repo-003-02",
+  "spec": "fleet-manager-contracts",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/contracts.py",
+   "fleet-manager/tests/test_contracts_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-136": {
+  "row_id": "DG02-U-136",
+  "req": "repo-004-01",
+  "spec": "fleet-manager-contracts",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/contracts.py",
+   "fleet-manager/tests/test_contracts_consumer_controls_v1.py",
+   "fleet-manager/tests/test_contracts_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-137": {
+  "row_id": "DG02-U-137",
+  "req": "repo-004-02",
+  "spec": "fleet-manager-contracts",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/contracts.py",
+   "fleet-manager/tests/test_contracts_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-138": {
+  "row_id": "DG02-U-138",
+  "req": "repo-004-03",
+  "spec": "fleet-manager-contracts",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/contracts.py",
+   "fleet-manager/tests/test_contracts_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-139": {
+  "row_id": "DG02-U-139",
+  "req": "repo-004-04",
+  "spec": "fleet-manager-contracts",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/contracts.py",
+   "fleet-manager/tests/test_contracts_consumer_controls_v1.py",
+   "fleet-manager/tests/test_contracts_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-140": {
+  "row_id": "DG02-U-140",
+  "req": "fleet-001-01",
+  "spec": "fleet-manager-domain",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/model.py",
+   "fleet-manager/fleet_manager/observation.py",
+   "fleet-manager/tests/test_model_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-141": {
+  "row_id": "DG02-U-141",
+  "req": "fleet-001-02",
+  "spec": "fleet-manager-domain",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/documents.py",
+   "fleet-manager/fleet_manager/model.py",
+   "fleet-manager/tests/test_model_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-142": {
+  "row_id": "DG02-U-142",
+  "req": "fleet-001-03",
+  "spec": "fleet-manager-domain",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/documents.py",
+   "fleet-manager/tests/test_model_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-143": {
+  "row_id": "DG02-U-143",
+  "req": "fleet-001-04",
+  "spec": "fleet-manager-domain",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/model.py",
+   "fleet-manager/tests/test_model_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-144": {
+  "row_id": "DG02-U-144",
+  "req": "fleet-001-05",
+  "spec": "fleet-manager-domain",
+  "closes": false,
+  "opened": "be2f1ad80804c5e4c5e030c3595a555e88839075",
+  "landed": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "marker_files": [
+   "fleet-manager/fleet_manager/model.py",
+   "fleet-manager/tests/test_model_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-145": {
+  "row_id": "DG02-U-145",
+  "req": "repo-005-01",
+  "spec": "fleet-manager-extraction",
+  "closes": false,
+  "opened": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "landed": "104c45c117c93df77878e42df4a1dd893174b82d",
+  "marker_files": [
+   "fleet-manager/scripts/extraction_rehearsal.py",
+   "fleet-manager/tests/test_extraction_phase_controls_v1.py",
+   "openspec/changes/qualify-dg02-extraction-lifecycle-plan-gaps/evidence.md"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-146": {
+  "row_id": "DG02-U-146",
+  "req": "repo-005-02",
+  "spec": "fleet-manager-extraction",
+  "closes": false,
+  "opened": "97017521c7d9acd21cd9d55ff68054820588ba13",
+  "landed": "104c45c117c93df77878e42df4a1dd893174b82d",
+  "marker_files": [
+   "fleet-manager/scripts/extraction_rehearsal.py",
+   "fleet-manager/tests/test_extraction_phase_controls_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-147": {
+  "row_id": "DG02-U-147",
+  "req": "repo-005-03",
+  "spec": "fleet-manager-extraction",
+  "closes": false,
+  "opened": "f7bf16b607f569411639ea43003310eea51d88b3",
+  "landed": "6e7c2ca520fb5a6cb1d197283341a28a55da08e0",
+  "marker_files": [
+   "scripts/check_boundary.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-148": {
+  "row_id": "DG02-U-148",
+  "req": "fleet-008-01",
+  "spec": "fleet-manager-job-lifecycle",
+  "closes": false,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/lifecycle.py",
+   "fleet-manager/tests/test_lifecycle_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-149": {
+  "row_id": "DG02-U-149",
+  "req": "fleet-008-02",
+  "spec": "fleet-manager-job-lifecycle",
+  "closes": false,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/lifecycle.py",
+   "fleet-manager/tests/test_lifecycle_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-150": {
+  "row_id": "DG02-U-150",
+  "req": "fleet-008-03",
+  "spec": "fleet-manager-job-lifecycle",
+  "closes": false,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/lifecycle.py",
+   "fleet-manager/tests/test_lifecycle_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-151": {
+  "row_id": "DG02-U-151",
+  "req": "fleet-008-04",
+  "spec": "fleet-manager-job-lifecycle",
+  "closes": false,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/lifecycle.py",
+   "fleet-manager/tests/test_adapters_v1.py",
+   "fleet-manager/tests/test_lifecycle_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-152": {
+  "row_id": "DG02-U-152",
+  "req": "fleet-008-05",
+  "spec": "fleet-manager-job-lifecycle",
+  "closes": false,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/lifecycle.py",
+   "fleet-manager/tests/test_lifecycle_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-153": {
+  "row_id": "DG02-U-153",
+  "req": "fleet-002-01",
+  "spec": "fleet-manager-plan",
+  "closes": false,
+  "opened": "8d62d6415061110762893b4092cd8f2e785073a6",
+  "landed": "e807ce950158e421265d928eb7e4e5f259906521",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/plan.py",
+   "fleet-manager/tests/test_plan_apply_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-154": {
+  "row_id": "DG02-U-154",
+  "req": "fleet-002-02",
+  "spec": "fleet-manager-plan",
+  "closes": false,
+  "opened": "8d62d6415061110762893b4092cd8f2e785073a6",
+  "landed": "e807ce950158e421265d928eb7e4e5f259906521",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/apply.py",
+   "fleet-manager/fleet_manager/auth.py",
+   "fleet-manager/tests/test_plan_apply_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-155": {
+  "row_id": "DG02-U-155",
+  "req": "fleet-002-03",
+  "spec": "fleet-manager-plan",
+  "closes": false,
+  "opened": "8d62d6415061110762893b4092cd8f2e785073a6",
+  "landed": "e807ce950158e421265d928eb7e4e5f259906521",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/apply.py",
+   "fleet-manager/fleet_manager/audit.py",
+   "fleet-manager/tests/test_plan_apply_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-156": {
+  "row_id": "DG02-U-156",
+  "req": "fleet-002-04",
+  "spec": "fleet-manager-plan",
+  "closes": false,
+  "opened": "8d62d6415061110762893b4092cd8f2e785073a6",
+  "landed": "e807ce950158e421265d928eb7e4e5f259906521",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/apply.py",
+   "fleet-manager/tests/test_plan_apply_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-157": {
+  "row_id": "DG02-U-157",
+  "req": "fleet-003-01",
+  "spec": "fleet-manager-reconciliation",
+  "closes": true,
+  "opened": "ba69bc3140fd3f8aef767d148e3b95039e7fc14c",
+  "landed": "085a97b03f1beefb29e89c9e3b7a243db435289e",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/reconcile.py",
+   "fleet-manager/fleet_manager/reconcile_values.py",
+   "fleet-manager/tests/test_reconcile_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-158": {
+  "row_id": "DG02-U-158",
+  "req": "fleet-003-02",
+  "spec": "fleet-manager-reconciliation",
+  "closes": true,
+  "opened": "ba69bc3140fd3f8aef767d148e3b95039e7fc14c",
+  "landed": "085a97b03f1beefb29e89c9e3b7a243db435289e",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/reconcile.py",
+   "fleet-manager/fleet_manager/reconcile_values.py",
+   "fleet-manager/tests/test_reconcile_partition_v1.py",
+   "fleet-manager/tests/test_reconcile_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-159": {
+  "row_id": "DG02-U-159",
+  "req": "fleet-003-03",
+  "spec": "fleet-manager-reconciliation",
+  "closes": true,
+  "opened": "ba69bc3140fd3f8aef767d148e3b95039e7fc14c",
+  "landed": "085a97b03f1beefb29e89c9e3b7a243db435289e",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/reconcile.py",
+   "fleet-manager/fleet_manager/reconcile_values.py",
+   "fleet-manager/tests/test_reconcile_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-160": {
+  "row_id": "DG02-U-160",
+  "req": "fleet-003-04",
+  "spec": "fleet-manager-reconciliation",
+  "closes": true,
+  "opened": "ba69bc3140fd3f8aef767d148e3b95039e7fc14c",
+  "landed": "085a97b03f1beefb29e89c9e3b7a243db435289e",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/reconcile.py",
+   "fleet-manager/fleet_manager/reconcile_values.py",
+   "fleet-manager/tests/test_reconcile_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-161": {
+  "row_id": "DG02-U-161",
+  "req": "fleet-006-01",
+  "spec": "fleet-manager-signed-state",
+  "closes": true,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/state.py",
+   "fleet-manager/tests/test_state_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-162": {
+  "row_id": "DG02-U-162",
+  "req": "fleet-006-02",
+  "spec": "fleet-manager-signed-state",
+  "closes": true,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/state.py",
+   "fleet-manager/tests/test_state_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-163": {
+  "row_id": "DG02-U-163",
+  "req": "fleet-006-03",
+  "spec": "fleet-manager-signed-state",
+  "closes": true,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/state.py",
+   "fleet-manager/tests/test_state_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-164": {
+  "row_id": "DG02-U-164",
+  "req": "fleet-006-04",
+  "spec": "fleet-manager-signed-state",
+  "closes": true,
+  "opened": "bcbb1e8391f1f53b21a13052b21dc888c853211f",
+  "landed": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+  "marker_files": [
+   "fleet-manager/fleet_manager/__init__.py",
+   "fleet-manager/fleet_manager/state.py",
+   "fleet-manager/tests/test_two_hosts_v1.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-165": {
+  "row_id": "DG02-U-165",
+  "req": "session-01",
+  "spec": "game-session-start",
+  "closes": true,
+  "opened": "d5a00ee03eef819d533fa11d89c007109ab7f5c2",
+  "landed": "a596263f362662175175c792f740acca6e5ca142",
+  "marker_files": [
+   "engines/godot/game_session_hooks.gd",
+   "hub/sessions.py",
+   "scripts/game_session_start.py",
+   "templates/hooks/claude-code/session-start.sh",
+   "templates/hooks/codex/session-start.sh",
+   "templates/hooks/mimo/session-start.sh",
+   "templates/hooks/opencode/session-start.mjs",
+   "templates/hooks/pi-extension/session-init.ts",
+   "tests/test_game_session_start.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-166": {
+  "row_id": "DG02-U-166",
+  "req": "session-02",
+  "spec": "game-session-start",
+  "closes": true,
+  "opened": "d5a00ee03eef819d533fa11d89c007109ab7f5c2",
+  "landed": "a596263f362662175175c792f740acca6e5ca142",
+  "marker_files": [
+   "engines/godot/game_session_hooks.gd",
+   "scripts/game_session_start.py",
+   "templates/hooks/claude-code/session-start.sh",
+   "templates/hooks/codex/session-start.sh",
+   "templates/hooks/mimo/session-start.sh",
+   "templates/hooks/opencode/session-start.mjs",
+   "templates/hooks/pi-extension/session-init.ts",
+   "tests/test_game_session_start.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-167": {
+  "row_id": "DG02-U-167",
+  "req": "session-03",
+  "spec": "game-session-start",
+  "closes": true,
+  "opened": "d5a00ee03eef819d533fa11d89c007109ab7f5c2",
+  "landed": "a596263f362662175175c792f740acca6e5ca142",
+  "marker_files": [
+   "engines/godot/game_session_hooks.gd",
+   "scripts/game_session_start.py",
+   "templates/hooks/claude-code/session-start.sh",
+   "templates/hooks/codex/session-start.sh",
+   "templates/hooks/mimo/session-start.sh",
+   "templates/hooks/opencode/session-start.mjs",
+   "templates/hooks/pi-extension/session-init.ts",
+   "tests/test_game_session_start.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-168": {
+  "row_id": "DG02-U-168",
+  "req": "session-04",
+  "spec": "game-session-start",
+  "closes": true,
+  "opened": "d5a00ee03eef819d533fa11d89c007109ab7f5c2",
+  "landed": "a596263f362662175175c792f740acca6e5ca142",
+  "marker_files": [
+   "engines/godot/game_session_hooks.gd",
+   "hub/sessions.py",
+   "scripts/game_session_start.py",
+   "templates/hooks/claude-code/session-start.sh",
+   "templates/hooks/codex/session-start.sh",
+   "templates/hooks/mimo/session-start.sh",
+   "templates/hooks/opencode/session-start.mjs",
+   "templates/hooks/pi-extension/session-init.ts",
+   "tests/test_game_session_start.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-169": {
+  "row_id": "DG02-U-169",
+  "req": "session-05",
+  "spec": "game-session-start",
+  "closes": true,
+  "opened": "d5a00ee03eef819d533fa11d89c007109ab7f5c2",
+  "landed": "a596263f362662175175c792f740acca6e5ca142",
+  "marker_files": [
+   "hub/sessions.py",
+   "scripts/game_session_start.py",
+   "tests/test_game_session_start.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-170": {
+  "row_id": "DG02-U-170",
+  "req": "session-06",
+  "spec": "game-session-start",
+  "closes": true,
+  "opened": "d5a00ee03eef819d533fa11d89c007109ab7f5c2",
+  "landed": "a596263f362662175175c792f740acca6e5ca142",
+  "marker_files": [
+   "engines/godot/game_session_hooks.gd",
+   "scripts/game_session_start.py",
+   "templates/hooks/claude-code/session-start.sh",
+   "templates/hooks/codex/session-start.sh",
+   "templates/hooks/mimo/session-start.sh",
+   "templates/hooks/opencode/session-start.mjs",
+   "templates/hooks/pi-extension/session-init.ts",
+   "tests/test_game_session_start.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-171": {
+  "row_id": "DG02-U-171",
+  "req": "screen-inv-01",
+  "spec": "per-screen-tracking",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/scene_inventory.py",
+   "tests/test_scene_inventory.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-172": {
+  "row_id": "DG02-U-172",
+  "req": "screen-inv-02",
+  "spec": "per-screen-tracking",
+  "closes": true,
+  "opened": "25c3ad2f1dfddc44d364b444e988038b8b61b358",
+  "landed": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+  "marker_files": [
+   "scripts/scene_inventory.py",
+   "tests/test_scene_inventory.py"
+  ],
+  "bounds_source": "reviewed citation window"
+ },
+ "DG02-U-173": {
+  "row_id": "DG02-U-173",
+  "req": "mon-tc-01",
+  "spec": "runner-toolchain-requests",
+  "closes": false,
+  "opened": "a5a94dd454287655b050b3cc273b028712109f82",
+  "landed": "2a6b024632c30ee178c2a7b0421b2bb702c7bc2f",
+  "marker_files": [
+   "hub/registry_observations.py",
+   "hub/toolchain_evidence.py",
+   "hub/toolchain_requests.py",
+   "hub/toolchain_store.py",
+   "scripts/lib/toolchain_probe.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-174": {
+  "row_id": "DG02-U-174",
+  "req": "mon-tc-02",
+  "spec": "runner-toolchain-requests",
+  "closes": false,
+  "opened": "a5a94dd454287655b050b3cc273b028712109f82",
+  "landed": "2a6b024632c30ee178c2a7b0421b2bb702c7bc2f",
+  "marker_files": [
+   "hub/registry_observations.py",
+   "hub/toolchain_api.py",
+   "hub/toolchain_queue_read.py",
+   "hub/toolchain_registry.py",
+   "hub/toolchain_requests.py",
+   "hub/toolchain_store.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-175": {
+  "row_id": "DG02-U-175",
+  "req": "mon-tc-03",
+  "spec": "runner-toolchain-requests",
+  "closes": false,
+  "opened": "a7db194a2703676ccd1f452f5df433e98f4d746d",
+  "landed": "7b13360ed2c407e0de1bc1c6f9c77ea9408f3d50",
+  "marker_files": [
+   "hub/toolchain_api.py",
+   "hub/toolchain_creds.py",
+   "hub/toolchain_evidence.py",
+   "hub/toolchain_registry.py",
+   "hub/toolchain_transitions.py",
+   "tests/test_hub_operator_auth.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-176": {
+  "row_id": "DG02-U-176",
+  "req": "mon-tc-04",
+  "spec": "runner-toolchain-requests",
+  "closes": false,
+  "opened": "a7db194a2703676ccd1f452f5df433e98f4d746d",
+  "landed": "7b13360ed2c407e0de1bc1c6f9c77ea9408f3d50",
+  "marker_files": [
+   "hub/toolchain_api.py",
+   "hub/toolchain_creds.py",
+   "hub/toolchain_evidence.py",
+   "hub/toolchain_registry.py",
+   "hub/toolchain_transitions.py",
+   "tests/test_hub_operator_auth.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-177": {
+  "row_id": "DG02-U-177",
+  "req": "mon-tc-05",
+  "spec": "runner-toolchain-requests",
+  "closes": false,
+  "opened": "251baf5e2c5bb83b5b46b75b9463f203b6ea4d62",
+  "landed": "019f6a37f5fc4af3e53e631700da7fd496c7c8a8",
+  "marker_files": [
+   "hub/toolchain_api.py",
+   "hub/toolchain_evidence.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-178": {
+  "row_id": "DG02-U-178",
+  "req": "mon-tc-06",
+  "spec": "runner-toolchain-requests",
+  "closes": false,
+  "opened": "a5a94dd454287655b050b3cc273b028712109f82",
+  "landed": "2a6b024632c30ee178c2a7b0421b2bb702c7bc2f",
+  "marker_files": [
+   "hub/registry_observations.py",
+   "hub/toolchain_evidence.py",
+   "hub/toolchain_requests.py",
+   "hub/toolchain_store.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-179": {
+  "row_id": "DG02-U-179",
+  "req": "zig-engine-01",
+  "spec": "zig-opengl-engine",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "scripts/scene_inventory.py",
+   "tests/test_scene_inventory.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-180": {
+  "row_id": "DG02-U-180",
+  "req": "zig-ui-inv-01",
+  "spec": "zig-opengl-engine",
+  "closes": false,
+  "opened": "d357c7c19eb2289b8293bc43af1a8a941609d4f1",
+  "landed": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+  "marker_files": [
+   "scripts/scene_inventory.py",
+   "tests/test_scene_inventory.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-181": {
+  "row_id": "DG02-U-181",
+  "req": "zig-scope-01",
+  "spec": "zig-opengl-engine",
+  "closes": false,
+  "opened": "fd4d4ed6ba6a43ae7a0525677a58830a5dd58ca8",
+  "landed": "3d96e344e45f445b405b9e1ebcfde0ede5b6f8dc",
+  "marker_files": [
+   "scripts/game_regression.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ },
+ "DG02-U-182": {
+  "row_id": "DG02-U-182",
+  "req": "zig-regress-01",
+  "spec": "zig-opengl-engine",
+  "closes": false,
+  "opened": "fd4d4ed6ba6a43ae7a0525677a58830a5dd58ca8",
+  "landed": "3d96e344e45f445b405b9e1ebcfde0ede5b6f8dc",
+  "marker_files": [
+   "scripts/game_regression.py"
+  ],
+  "bounds_source": "recovered marked-file window"
+ }
+}

@@ -1,6 +1,6 @@
 # Publish leg safety
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (3 of 3 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -55,6 +55,6 @@ sentinel values are exempt.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `rel-upload-01` (Upload exactly once) | **WIRED** | `scripts/deploy.sh` | `tests/test_schema_health_exitcodes.py` |
-| `rel-artifact-01` (No vacuous artifact verify) | **WIRED** | `scripts/deploy.sh` | `tests/test_schema_health_exitcodes.py` |
-| `rel-fixcommit-01` (fix_commit verification) | **WIRED** | `scripts/failure_registry_check.py` | `tests/test_failure_registry_check.py` |
+| `rel-upload-01` (Upload exactly once) | **EXERCISED** | `scripts/deploy.sh` | `tests/test_schema_health_exitcodes.py` |
+| `rel-artifact-01` (No vacuous artifact verify) | **EXERCISED** | `scripts/deploy.sh` | `tests/test_schema_health_exitcodes.py` |
+| `rel-fixcommit-01` (fix_commit verification) | **EXERCISED** | `scripts/failure_registry_check.py` | `tests/test_failure_registry_check.py` |

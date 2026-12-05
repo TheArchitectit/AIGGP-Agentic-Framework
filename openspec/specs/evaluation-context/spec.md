@@ -1,6 +1,6 @@
 # Evaluation Context
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (5 of 5 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -92,8 +92,8 @@ Signed cached results MUST be reused only when every bound identity matches exac
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-ctx-01` (versioned evaluation context) | **WIRED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_hub_coherence_issue.py` |
-| `coh-ctx-02` (trusted context issuance) | **WIRED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_hub_coherence_issue.py`, `tests/test_hub_coherence_modes.py`, `tests/test_hub_coherence_modes_cli.py` |
-| `coh-ctx-03` (replay versus fresh promotion) | **WIRED** | `hub/coherence/context.py` | `tests/test_hub_coherence_conformance.py`, `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_schema.py` |
-| `coh-ctx-04` (bound external facts) | **WIRED** | `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_hub_coherence_runtime.py` |
-| `coh-ctx-05` (cache key completeness) | **WIRED** | `hub/coherence/cache.py`, `hub/coherence/store.py` | `tests/test_hub_coherence_cache.py`, `tests/test_hub_coherence_store.py` |
+| `coh-ctx-01` (versioned evaluation context) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_hub_coherence_issue.py` |
+| `coh-ctx-02` (trusted context issuance) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_hub_coherence_issue.py`, `tests/test_hub_coherence_modes.py`, `tests/test_hub_coherence_modes_cli.py` |
+| `coh-ctx-03` (replay versus fresh promotion) | **EXERCISED** | `hub/coherence/context.py` | `tests/test_hub_coherence_conformance.py`, `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_schema.py` |
+| `coh-ctx-04` (bound external facts) | **EXERCISED** | `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_hub_coherence_runtime.py` |
+| `coh-ctx-05` (cache key completeness) | **EXERCISED** | `hub/coherence/cache.py`, `hub/coherence/store.py` | `tests/test_hub_coherence_cache.py`, `tests/test_hub_coherence_store.py` |

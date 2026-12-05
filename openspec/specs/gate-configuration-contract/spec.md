@@ -1,6 +1,6 @@
 # Gate configuration contract
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (2 of 2 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -44,5 +44,5 @@ disabled-by-default state and exit 0 with its skip notice.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `rule-config-01` (Configuration lives in the project overlay) | **WIRED** | `scripts/gate_overlay.py`, `scripts/schema-health-check.mjs`, `scripts/silent-success-scan.sh` | `tests/test_gate_overlay.py`, `tests/test_silent_success_overlay.py`, `tests/test_silent_success_gate.py` |
-| `rule-fresh-01` (Fresh installs are green) | **WIRED** | `scripts/gate_overlay.py`, `scripts/silent-success-scan.sh` | `tests/test_gate_overlay.py`, `tests/test_silent_success_overlay.py`, `tests/test_silent_success_gate.py` |
+| `rule-config-01` (Configuration lives in the project overlay) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/schema-health-check.mjs`, `scripts/silent-success-scan.sh` | `tests/test_gate_overlay.py`, `tests/test_silent_success_overlay.py`, `tests/test_silent_success_gate.py` |
+| `rule-fresh-01` (Fresh installs are green) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/silent-success-scan.sh` | `tests/test_gate_overlay.py`, `tests/test_silent_success_overlay.py`, `tests/test_silent_success_gate.py` |
