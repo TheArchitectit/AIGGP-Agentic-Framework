@@ -8,22 +8,22 @@
     "type check and every test that only asserts 'no error', which is exactly why",
     "they reach production.",
     "",
-    "EVERY family below ships enabled:false, so a fresh DevGate install is GREEN.",
-    "These are illustrative starting points, not prescriptions \u2014 the patterns that",
+    "Four families below ship enabled:true (go_return_nil_after_ignored_error, python_pass_todo_body, python_inline_swallowed_exception, python_todo_in_shipped_service) because this repository allowlists their existing occurrences; the rest ship enabled:false, so a fresh DevGate install is GREEN.",
+    "These are illustrative starting points, not prescriptions — the patterns that",
     "matter are the ones specific to YOUR codebase. Enable a family only after you",
     "have allowlisted the existing occurrences you intend to keep (see",
     ".guardrails/silent-success-allowlist.json), otherwise the gate goes red on",
     "your first run.",
     "",
     "Entry shape:",
-    "  family    \u2014 stable id, reported on every hit",
-    "  language  \u2014 informational grouping",
-    "  regex     \u2014 Python re syntax, matched per line",
-    "  file_glob \u2014 repo-relative globs OR bare basenames; a hit outside them is",
+    "  family    — stable id, reported on every hit",
+    "  language  — informational grouping",
+    "  regex     — Python re syntax, matched per line",
+    "  file_glob — repo-relative globs OR bare basenames; a hit outside them is",
     "              ignored. Keep families narrow: a broad regex over a whole tree",
     "              produces noise that trains people to ignore the gate.",
-    "  enabled   \u2014 false by default; opt in deliberately",
-    "  note      \u2014 why this pattern is suspicious"
+    "  enabled   — false by default; opt in deliberately",
+    "  note      — why this pattern is suspicious"
   ],
   "rules": [
     {
@@ -47,7 +47,7 @@
         "*.rs"
       ],
       "enabled": false,
-      "note": "Rust stub reporting success with no effect. Legitimate in many places \u2014 scope this to the specific stub-prone modules before enabling."
+      "note": "Rust stub reporting success with no effect. Legitimate in many places — scope this to the specific stub-prone modules before enabling."
     },
     {
       "family": "rust_todo_unimplemented_in_release_path",
@@ -66,7 +66,7 @@
       "file_glob": [
         "*.go"
       ],
-"enabled": true,
+      "enabled": true,
       "note": "Error assigned to _ and then success returned: the failure is discarded and the caller is told everything worked. Ships enabled; occurrences you intend to keep belong in your project's `.guardrails/silent-success-allowlist.json` overlay with their reasons, and new ones fail CI. Test files are excluded at the family level (coh-#16: deferred conn.Close cleanup in Go tests is idiomatic; scope shared with PREVENT-009's exclude_glob).",
       "exclude_globs": [
         "*_test.go"
@@ -114,7 +114,7 @@
         "scripts/**/*"
       ],
       "enabled": true,
-"note": "An inline 'except ...: pass' swallows a failure and lets the caller proceed as if work happened \u2014 the canonical silent success in shipped Python. Multi-line handlers are not caught (line-based); pair with review."
+      "note": "An inline 'except ...: pass' swallows a failure and lets the caller proceed as if work happened — the canonical silent success in shipped Python. Multi-line handlers are not caught (line-based); pair with review."
     },
     {
       "family": "python_todo_in_shipped_service",
@@ -124,7 +124,7 @@
         "hub/**/*"
       ],
       "enabled": true,
-"note": "A TODO/FIXME inside the shipped service package is a declared incompleteness on a production path. Move it to the change package where it has an owner and a gate."
+      "note": "A TODO/FIXME inside the shipped service package is a declared incompleteness on a production path. Move it to the change package where it has an owner and a gate."
     },
     {
       "family": "zig_swallowed_error_continue",
@@ -134,7 +134,7 @@
         "*.zig"
       ],
       "enabled": false,
-      "note": "An `else |_| {}` arm discards an error and falls through as if the work happened. Some are deliberate \u2014 a parse allowed to fail, a config meant to be retried \u2014 and those belong in the project allowlist with their reasons. Ships disabled: enable it after you have allowlisted the occurrences you intend to keep.",
+      "note": "An `else |_| {}` arm discards an error and falls through as if the work happened. Some are deliberate — a parse allowed to fail, a config meant to be retried — and those belong in the project allowlist with their reasons. Ships disabled: enable it after you have allowlisted the occurrences you intend to keep.",
       "exclude_globs": [
         "*_test.zig"
       ]
@@ -147,7 +147,7 @@
         "*.zig"
       ],
       "enabled": false,
-      "note": "`catch {};` ignores an error entirely and continues. The shape that prompted this was `catch {}` on a resize in a play loop \u2014 a failed resize leaves the viewport wrong and says nothing. Ships disabled: enable it after you have allowlisted the occurrences you intend to keep.",
+      "note": "`catch {};` ignores an error entirely and continues. The shape that prompted this was `catch {}` on a resize in a play loop — a failed resize leaves the viewport wrong and says nothing. Ships disabled: enable it after you have allowlisted the occurrences you intend to keep.",
       "exclude_globs": [
         "*_test.zig"
       ]

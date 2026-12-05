@@ -16,10 +16,13 @@ Exit codes:
 a BUNDLED (baseline) entry must reference only this repository's paths and
 bugs, so a stale path or a fix_commit absent from this repo's history there is
 an ERROR ("a hygiene gate SHALL fail when a bundled entry references a path
-absent from this tree"). A project OVERLAY entry keeps the older lenient rule —
-its paths warn, and its short fix_commits are not resolved — because an overlay
-legitimately goes stale as the project renames files, and the overlay is the
-thing the project refreshes.
+absent from this tree"). A project OVERLAY entry keeps the older lenient rule
+for PATHS — its stale paths warn, because an overlay legitimately goes stale
+as the project renames files and the overlay is the thing the project
+refreshes. Fix_commit VERIFICATION is different and applies to every source
+(rel-fixcommit-01): every hex 7-40 character fix_commit is resolved against
+the repository that OWNS the entry, and an owner with no git history fails
+closed — unverifiable is not verified.
 
 Environment:
     FAILURE_REGISTRY_PATH   check this ONE file only (no bundled+overlay merge)
@@ -97,7 +100,8 @@ def _is_git_repo(repo_root: Path) -> bool:
     """True when `git rev-parse --git-dir` succeeds in repo_root.
 
     Separates "this SHA is absent from the repo" (a finding) from "there is no
-    git history here to ask" (a copy/tarball install, which may only warn).
+    git history here to ask". Both are gate failures under rel-fixcommit-01 —
+    with distinct reasons, because only the first is evidence about the SHA.
     """
     try:
         result = subprocess.run(
@@ -150,9 +154,11 @@ def check(registry_path: Path | None = None, *,
     Exit 0 means clean; exit 1 means at least one ERROR was emitted.
 
     `base-own-01` decides which findings are errors: a BUNDLED ("devgate") entry
-    with a stale affected_files path or a fix_commit absent from this repo's
-    history is an ERROR; the same findings on a project overlay entry are
-    WARNINGS, because an overlay goes stale as its project renames files.
+    with a stale affected_files path is an ERROR and the same finding on a
+    project overlay entry is a WARNING, because an overlay goes stale as its
+    project renames files. Fix_commit verification (rel-fixcommit-01) is not
+    split by source: every non-sentinel 7-40 hex fix_commit must resolve in
+    the owning repository's history, or the gate fails.
 
     Every entry is validated against the repo that OWNS it (DevGate entries
     against .devgate's git history and files, project entries against the
@@ -251,10 +257,14 @@ def check(registry_path: Path | None = None, *,
                 f"invalid status '{status}' — expected one of {sorted(VALID_STATUSES)}"
             )
 
-    # 4. fix_commit via git — in the repo that owns the entry.
-    # A bundled entry's bug must be THIS repository's bug (base-own-01), so its
-    # SHA is resolved here whether it is written long or short; an overlay entry
-    # keeps the older rule and only has a full 40-char SHA resolved.
+    # 4. fix_commit via git — in the repo that OWNS the entry (rel-fixcommit-01).
+    # EVERY hex fix_commit of 7-40 characters, bundled or overlay, is resolved
+    # against the owner repository's history; documented sentinel values are
+    # the only exemption. The old leniencies — overlay short SHAs skipped
+    # entirely, missing history only a warning — let the gate report success
+    # for an unverified claim. Verification is mandatory: an owner with no git
+    # history CANNOT verify anything, so unverifiable FAILS closed with its
+    # own reason rather than passing silently.
     for entry, owner, label, lineno in merged:
         fix = (entry.get("fix_commit") or "").strip()
         if not fix:
@@ -262,15 +272,15 @@ def check(registry_path: Path | None = None, *,
                 f"{label}:line {lineno} [{entry.get('failure_id','?')}]: empty fix_commit"
             )
         elif fix in DUMMY_COMMITS:
-            pass  # allowed dummy
+            pass  # documented sentinel — exempt from verification
         elif _looks_like_sha(fix):
-            if label != "devgate" and len(fix) != 40:
-                continue  # overlay short SHA — not resolved (documented leniency)
-            if label == "devgate" and not _is_git_repo(owner):
-                warnings.append(
+            if not _is_git_repo(owner):
+                errors.append(
                     f"{label}:line {lineno} [{entry.get('failure_id','?')}]: "
-                    f"fix_commit '{fix}' unverified — no git history at {owner}"
-                )
+                    f"fix_commit '{fix}' CANNOT BE VERIFIED — no git history "
+                    f"at {owner} (rel-fixcommit-01: verification is mandatory; "
+                    f"use a documented sentinel such as 'pending' for a fix "
+                    f"that is not landed)")
             elif not _git_cat_file_t(owner, fix):
                 errors.append(
                     f"{label}:line {lineno} [{entry.get('failure_id','?')}]: "

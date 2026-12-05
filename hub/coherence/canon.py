@@ -23,6 +23,10 @@ ROLE_TAGS = frozenset({
     # Domain separation: a signer set is its own identity — attest's
     # signer_set_digest must not be conflatable with any other role's digest.
     "signer-set/v1",
+    # Domain separation: the full archive digest (coh-pkg-03) digests the
+    # whole package tree and must not be conflatable with the normative
+    # package identity (package/v1) or any file digest (file/v1).
+    "archive/v1",
 })
 
 

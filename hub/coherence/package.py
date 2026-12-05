@@ -6,11 +6,13 @@ verification hook.
 import json
 from pathlib import Path
 
-from . import canon
+from . import canon, package_rules
+from .package_rules import PackageRuleError
 
-
-class PackageError(ValueError):
-    """Invalid package (exit-30 class)."""
+# One exception family: the structural rules in `package_rules` raise
+# PackageRuleError, and `PackageError` is the historical name callers catch —
+# both names denote the SAME invalid-package (exit-30) class.
+PackageError = PackageRuleError
 
 
 def _load_json(path: Path) -> dict:
@@ -44,13 +46,18 @@ def _contained(rel: str, root: Path) -> Path:
     return fp
 
 
-def resolve(root: str) -> dict:
+def resolve(root: str, _stack: list = None) -> dict:
     """Resolve and validate a package rooted at `root`.
 
     Expects `package.json` (the manifest) plus a `specs/` tree of assertion
     files. Enforces: schema version, unique assertion IDs, resolvable normative
     references, acyclic import closure, and the authenticated normative
-    inventory. Returns the resolved package with its normative digest.
+    inventory. Returns the resolved package with its normative digest and the
+    separately computed full archive digest (coh-pkg-03).
+
+    `_stack` is the import-resolution stack (package_ids from the outermost
+    package down); callers use `resolve(root)`, while the closure recursion in
+    `package_rules.resolve_import_closure` passes the growing stack.
     """
     root_p = Path(root).resolve()
     manifest_path = root_p / "package.json"
@@ -61,6 +68,18 @@ def resolve(root: str) -> dict:
     if manifest.get("schema_version") != "devgate.openspec.package/v1":
         raise PackageError(
             f"unsupported schema_version: {manifest.get('schema_version')!r}")
+
+    # Declared approval state (coh-pkg-02, coh-pkg-05): approval is a detached
+    # control-plane record binding the package digest (package_rules.
+    # verify_detached_approval), never repository-declared state. A manifest
+    # that declares its own approval is a structural violation — the
+    # self-referential `approved_revision` claim the design forbids.
+    for forbidden in ("approval", "approved_revision", "approval_state"):
+        if forbidden in manifest:
+            raise PackageError(
+                f"structural violation: manifest declares its own "
+                f"{forbidden!r} — approval is a detached control-plane "
+                "record, not repository-declared state (coh-pkg-02, coh-pkg-05)")
 
     inventory = manifest.get("normative_inventory") or []
     if not inventory:
@@ -87,13 +106,22 @@ def resolve(root: str) -> dict:
         if kind == "normative":
             normative_files.append(fp)
 
-    # Import closure: imports must resolve to digested content.
-    imports = manifest.get("imports") or []
-    for imp in imports:
-        if not imp.get("digest"):
-            raise PackageError(
-                f"import {imp.get('package_id')!r} has no resolved digest; "
-                "imports must be frozen before evaluation")
+    # Normative boundary classifier (coh-pkg-05): a requirement-bearing file
+    # cannot hide as informative or outside the authenticated inventory.
+    package_rules.check_normative_boundary(root_p, inventory)
+
+    # Structural validity (coh-pkg-02): unique assertion IDs across the
+    # normative closure — contradictory AND byte-identical duplicates are
+    # structural violations with distinct stable reason codes, never merges.
+    package_rules.check_duplicate_ids(normative_files)
+
+    # Frozen import closure (coh-pkg-04): every import resolves to digested
+    # content inside the closure before evaluation, mismatches record both
+    # digests, and cycles are named.
+    imports = package_rules.resolve_import_closure(
+        root_p, manifest.get("imports") or [],
+        _stack if _stack is not None else [manifest.get("package_id")],
+        resolve)
 
     # Normative digest = canonical manifest + normative closure (design:
     # "informative content digests separately"). Informative inventory
@@ -122,4 +150,9 @@ def resolve(root: str) -> dict:
         package["release_manifest"] = manifest["release_manifest"]
     package["package_digest"] = canon.digest(
         "package/v1", canon.canon(package) + normative_bytes)
+    # Full archive digest (coh-pkg-03): computed AFTER the identity digest and
+    # never part of it — the identity covers exactly the normalized manifest
+    # and the normative closure, the archive covers every file in the tree, so
+    # informative content digests separately.
+    package["archive_digest"] = package_rules.archive_digest(root_p)
     return package

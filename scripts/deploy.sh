@@ -62,12 +62,16 @@ echo "[deploy] DevGate dir: $ROOT"
 echo "[deploy] Project dir: $PROJECT_ROOT"
 
 # --- 1. clean git tree --------------------------------------------------------
-if ! git -C "$PROJECT_ROOT" diff --quiet; then
+# rel-target-01: the clean-tree check evaluates the PROJECT's own tree and
+# diff — never the DevGate submodule's state. Submodule CONTENT dirt
+# (--ignore-submodules=dirty) is the submodule's business; a moved submodule
+# pointer is still a project change and still blocks.
+if ! git -C "$PROJECT_ROOT" diff --quiet --ignore-submodules=dirty; then
 	echo "[deploy] ERROR: working tree has unstaged changes." >&2
 	git -C "$PROJECT_ROOT" diff --stat >&2 || true
 	exit 1
 fi
-if ! git -C "$PROJECT_ROOT" diff --cached --quiet; then
+if ! git -C "$PROJECT_ROOT" diff --cached --quiet --ignore-submodules=dirty; then
 	echo "[deploy] ERROR: index has staged but uncommitted changes." >&2
 	exit 1
 fi
@@ -221,7 +225,10 @@ fi
 
 # --- 5. commit + tag + push ---------------------------------------------------
 cd "$PROJECT_ROOT"
-if ! git diff --quiet; then
+# --ignore-submodules=dirty mirrors the clean-tree gate: the release commit
+# exists to capture THIS release's version bump, not a dirty submodule's
+# working content (rel-target-01).
+if ! git diff --quiet --ignore-submodules=dirty; then
 	echo "[deploy] committing version bump"
 	git add -A
 	bash scripts/release_preflight.sh
@@ -451,19 +458,11 @@ elif [ -f "Cargo.toml" ]; then
 	cargo publish
 elif [ -f "pyproject.toml" ] || [ -f "setup.py" ]; then
 	echo "[deploy] publishing to PyPI"
-	# H7 fix: the old line — `twine upload dist/* 2>/dev/null || python3 -m
-	# build && twine upload dist/*` — parsed as (A || B) && C, so a SUCCESSFUL
-	# first upload was followed by a second upload of the same files; twine
-	# rejected the duplicate and set -e aborted AFTER the immutable publish.
-	# `2>/dev/null` also hid the real error. Now: upload the just-released
-	# version's artifacts only (PyPI filenames embed the version — a stale
-	# dist/ can never be re-published); on failure, build once and retry
-	# with visible stderr; a second failure aborts the pipeline loudly.
-	if ! python3 -m twine upload "dist"/*-"$NEW_VERSION"* 2>&1; then
-		echo "[deploy] twine upload failed — building sdist/wheel and retrying once" >&2
-		python3 -m build
-		python3 -m twine upload "dist"/*-"$NEW_VERSION"*
-	fi
+	# rel-upload-01: exactly-once upload semantics live in the publish leg
+	# (split to scripts/publish_pypi.sh for the file-size gate): reversible
+	# build preparation BEFORE the one immutable upload, abort on the first
+	# failed upload with an honest unknown-remote-state report, no retry.
+	bash "$ROOT/scripts/publish_pypi.sh" "$PROJECT_ROOT" "$NEW_VERSION"
 else
 	echo "[deploy] no recognized package manager — tag v$NEW_VERSION is pushed. Publish manually if needed."
 fi

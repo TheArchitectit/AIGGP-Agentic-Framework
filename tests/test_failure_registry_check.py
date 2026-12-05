@@ -157,12 +157,15 @@ class TestRegistryHygiene(unittest.TestCase):
 
 
 class TestBaseOwn01BundledVsOverlay(unittest.TestCase):
-    """base-own-01 splits the same finding by SOURCE: a BUNDLED baseline entry
-    naming a stale path or a fix_commit absent from this repo's history is an
-    ERROR ("a hygiene gate SHALL fail when a bundled entry references a path
-    absent from this tree"), while a project overlay keeps the warning and the
-    documented short-SHA leniency. Every failing case is paired with a positive
-    control, so the gate cannot pass by refusing everything.
+    """base-own-01 splits PATH findings by SOURCE: a BUNDLED baseline entry
+    naming a stale path is an ERROR ("a hygiene gate SHALL fail when a bundled
+    entry references a path absent from this tree"), while a project overlay
+    keeps the stale-path warning. Fix_commit verification is governed by
+    rel-fixcommit-01 and is NOT split: every non-sentinel 7-40 hex fix_commit
+    resolves against the owning repository's history (see
+    test_fixcommit_verification_qualification.py for the full matrix). Every
+    failing case is paired with a positive control, so the gate cannot pass by
+    refusing everything.
     """
 
     def _check_module(self):
@@ -195,7 +198,9 @@ class TestBaseOwn01BundledVsOverlay(unittest.TestCase):
             "GIT_COMMITTER_NAME": "test", "GIT_COMMITTER_EMAIL": "test@example.invalid",
         })
         subprocess.run(["git", "init", "-q", str(root)], check=True, env=env)
-        (root / "tracked.txt").write_text("x\n")
+        # Root-specific content: two fixture repos must never share commit
+        # hashes (same content + same second produced identical SHAs).
+        (root / "tracked.txt").write_text(f"x from {root.name}\n")
         subprocess.run(["git", "-C", str(root), "add", "tracked.txt"],
                        check=True, env=env)
         subprocess.run(["git", "-C", str(root), "commit", "-qm", "init"],
@@ -254,18 +259,29 @@ class TestBaseOwn01BundledVsOverlay(unittest.TestCase):
         self.assertEqual(code, 1, findings)
         self.assertTrue(any("not found in git history" in f for f in findings), findings)
 
-    def test_bundled_short_sha_without_git_warns(self):
+    def test_bundled_short_sha_without_git_is_unverifiable_not_a_pass(self):
+        # rel-fixcommit-01: verification is mandatory, so an owner without git
+        # history FAILS closed ("unverified" used to warn and pass — the gate
+        # reported success for a claim it never verified).
         dg, proj = self._layout()  # no git history to ask
         self._write(dg, self._entry(fix_commit="0badc0d"))
         code, findings = self._check_module().check(devgate_root=dg, project_root=proj)
-        self.assertEqual(code, 0, findings)
-        self.assertTrue(any("unverified" in f for f in findings), findings)
+        self.assertEqual(code, 1, findings)
+        self.assertTrue(any("CANNOT BE VERIFIED" in f for f in findings), findings)
 
-    def test_overlay_short_sha_is_not_resolved(self):
+    def test_overlay_short_sha_is_resolved_against_the_owner_repository(self):
+        # rel-fixcommit-01: an overlay short SHA is verified against the
+        # PROJECT repository (the entry's owner). A SHA absent there errors
+        # even when some other repository contains it.
         dg, proj = self._layout()
         self._git_repo(dg)
+        short = self._git_repo(proj)
         self._write(dg, self._entry(failure_id="FAIL-base0002"))
         self._write(proj, self._entry(failure_id="FAIL-proj0002", fix_commit="0badc0d"))
+        code, findings = self._check_module().check(devgate_root=dg, project_root=proj)
+        self.assertEqual(code, 1, findings)
+        self.assertTrue(any("not found in git history" in f for f in findings), findings)
+        self._write(proj, self._entry(failure_id="FAIL-proj0002", fix_commit=short))
         code, findings = self._check_module().check(devgate_root=dg, project_root=proj)
         self.assertEqual(code, 0, findings)
 

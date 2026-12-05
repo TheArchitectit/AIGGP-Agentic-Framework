@@ -37,31 +37,60 @@ class TestNormativeBoundary(unittest.TestCase):
             self.assertEqual(before, after)
 
     def test_reclassification_changes_package_digest(self):
-        # Flipping an inventory entry normative -> informative is a manifest
-        # change: the authenticated inventory, not the caller, classifies,
-        # and reclassification changes the digest.
+        # Re-CLASSIFYING an inventory entry is a manifest change that moves the
+        # package digest (the authenticated inventory, not the caller,
+        # classifies). A requirement-bearing file cannot take this path at all
+        # — that is the classifier's rejection (coh-pkg-05, covered below) —
+        # so the digest-move claim is measured on a non-requirement-bearing
+        # normative entry.
         with tempfile.TemporaryDirectory() as td:
             root = self._package_root(td)
+            mp = Path(root) / "package.json"
+            manifest = json.loads(mp.read_text(encoding="utf-8"))
+            entry = {"path": "specs/POLICY.md", "kind": "normative",
+                     "digest": canon.digest_bytes("file/v1", b"prose policy note\n")}
+            (Path(root) / "specs" / "POLICY.md").write_bytes(b"prose policy note\n")
+            manifest["normative_inventory"].append(entry)
+            mp.write_text(json.dumps(manifest), encoding="utf-8")
             before = package.resolve(root)["package_digest"]
+            entry["kind"] = "informative"
+            mp.write_text(json.dumps(manifest), encoding="utf-8")
+            after = package.resolve(root)["package_digest"]
+            self.assertNotEqual(before, after)
+
+    def test_requirement_bearing_file_declared_informative_is_rejected(self):
+        # coh-pkg-05's scenario: a file containing normative requirements
+        # declared informative is a structural violation with the offending
+        # file named — not a quiet digest move.
+        with tempfile.TemporaryDirectory() as td:
+            root = self._package_root(td)
             mp = Path(root) / "package.json"
             manifest = json.loads(mp.read_text(encoding="utf-8"))
             manifest["normative_inventory"][0]["kind"] = "informative"
             mp.write_text(json.dumps(manifest), encoding="utf-8")
-            after = package.resolve(root)["package_digest"]
-            self.assertNotEqual(before, after)
+            with self.assertRaises(package.PackageError) as ctx:
+                package.resolve(root)
+            self.assertIn("informative", str(ctx.exception))
+            self.assertIn(manifest["normative_inventory"][0]["path"],
+                          str(ctx.exception))
 
     def test_informative_entry_content_change_leaves_digest_stable(self):
         # An informative inventory entry is load-verified but excluded from
         # the canonical identity: rewriting its content (with the recorded
         # digest honestly updated) is an informative-only change, so the
-        # normative package digest must not move. The kind flip happens
-        # before the `before` snapshot so only the content change is measured.
+        # normative package digest must not move. The entry is
+        # non-requirement-bearing prose (a requirement-bearing file may not be
+        # declared informative at all — that rejection has its own control).
         with tempfile.TemporaryDirectory() as td:
             root = self._package_root(td)
             mp = Path(root) / "package.json"
             manifest = json.loads(mp.read_text(encoding="utf-8"))
-            entry = manifest["normative_inventory"][0]
-            entry["kind"] = "informative"
+            entry = {"path": "specs/NOTES-entry.md", "kind": "informative",
+                     "digest": canon.digest_bytes(
+                         "file/v1", b"design commentary, synthetic (R9)\n")}
+            (Path(root) / "specs" / "NOTES-entry.md").write_bytes(
+                b"design commentary, synthetic (R9)\n")
+            manifest["normative_inventory"].append(entry)
             mp.write_text(json.dumps(manifest), encoding="utf-8")
             before = package.resolve(root)["package_digest"]
             content = b"informative rewrite, synthetic (R9)"
