@@ -210,9 +210,15 @@ class Spoke:
         # inheriting the host's would bake THIS machine's /run/user/1000 into
         # the generated env file and write a test's report into the real
         # runtime directory — a test that passes because of where it ran.
+        #
+        # ImageOS is scrubbed like COHERENCE_*: it is the GitHub-hosted-runner
+        # marker scripts/hub-watchdog.sh and install_watchdog refuse on
+        # (mon-deadman-01), so an ambient value — a suite run ON a hosted
+        # runner — would decide the install branch under test and turn the
+        # watchdog unit's presence into a property of the host.
         self.env = {
             **{k: v for k, v in os.environ.items()
-               if not k.startswith("COHERENCE_")},
+               if not k.startswith("COHERENCE_") and k != "ImageOS"},
             "HOME": str(self.home),
             "PATH": f"{bindir}:{os.environ['PATH']}",
             "STUB_CURL_LOG": str(self.curl_log),

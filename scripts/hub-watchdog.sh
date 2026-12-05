@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# spec: mon-deadman-01
 # hub-watchdog.sh — a spoke-side liveness check on the monitor hub.
 #
 # The inverted dead-man switch. A GitHub-scheduled workflow cannot report its
@@ -29,6 +30,19 @@ set -euo pipefail
 
 GRACE_SEC=""
 TIMEOUT=15
+
+# mon-deadman-01: "the check SHALL not run on GitHub-hosted runners". The
+# GitHub-hosted runner images export ImageOS (actions/runner-images); a
+# self-hosted spoke — including the DevGate runner container — does not. On a
+# hosted runner there is no spoke watchdog unit to keep green, so this is a
+# named NOT-APPLICABLE skip (explicit, with the reason), never a silent pass
+# and never a failure of someone else's job step.
+if [[ -n "${ImageOS:-}" ]]; then
+    echo "[hub-watchdog] NOT APPLICABLE (mon-deadman-01): GitHub-hosted runner" >&2
+    echo "[hub-watchdog] detected (ImageOS is set) — the hub dead-man check runs" >&2
+    echo "[hub-watchdog] on enrolled self-hosted spokes only; it did NOT run here." >&2
+    exit 0
+fi
 
 while [[ $# -gt 0 ]]; do
     case "$1" in

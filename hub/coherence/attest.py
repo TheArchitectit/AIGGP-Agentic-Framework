@@ -1,4 +1,4 @@
-# // spec: coh-ev-01, coh-ev-05, coh-pol-07
+# // spec: coh-ev-01, coh-ev-05, coh-pol-07, coh-int-03, coh-int-04
 """Detached attestation: sign and verify bound statements.
 
 Two cooperating chains (both load-bearing; both stay):
@@ -23,7 +23,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import canon, evidence, result, schemacheck
+from . import canon, consumer_policy, evidence, result, schemacheck
 from .attest_base import (
     SIGNER_KEYS_ENV,
     SIGNER_KEY_ENV,
@@ -175,23 +175,48 @@ def verify_run(run_dir: str, signer_set: dict) -> tuple[bool, str]:
 
 
 def verify_promotion(run_dir: str, signer_set: dict,
-                     candidate_digest: str) -> tuple[bool, str]:
+                     candidate_digest: str, *,
+                     policy_bundle: dict | None = None,
+                     stage: int | None = None) -> tuple[bool, str]:
     """Verify a sealed run AND that it binds the candidate being promoted.
 
     coh-pol-07 scenario 2: a valid PASS attestation for subject digest D1
     presented for promotion of digest D2 MUST be refused.
+
+    The decision-level gate (coh-int-03/04, hub/coherence/consumer_policy):
+    only a canonical coherence DECISION may advance at all (a signed upstream
+    artifact is rejected by name), and only PASS (or centrally accepted
+    ADVISORY at the run's stage) promotes. `stage` is the stage of the run
+    being promoted (its signed context); with no stage and no central policy
+    supplied the reading is fail-closed — PASS only.
     """
+    out = Path(run_dir)
+    try:
+        record = json.loads(
+            (out / "result.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        record = None
+    if record is not None:
+        admitted, why, _kind = consumer_policy.admit_decision_record(record)
+        if not admitted:
+            return False, why
     ok, reason = verify_run(run_dir, signer_set)
     if not ok:
         return False, reason
     try:
         attestation = json.loads(
-            (Path(run_dir) / "attestation.json").read_text(encoding="utf-8"))
+            (out / "attestation.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return False, "unparseable-artifact"
     bound = attestation.get("bound", {})
     if bound.get("subject_digest") != candidate_digest:
         return False, "candidate-digest-mismatch"
+    if record is not None:
+        may_promote, why = consumer_policy.promotion_verdict(
+            record.get("decision"), record.get("semantics"),
+            stage=stage, policy_bundle=policy_bundle)
+        if not may_promote:
+            return False, why
     return True, "ok"
 
 

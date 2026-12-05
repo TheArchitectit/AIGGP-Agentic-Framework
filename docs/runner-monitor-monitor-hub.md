@@ -72,13 +72,22 @@ That is a backstop, not a license: the token files below live outside the repo
 (`~/.config/containers/devgate-heartbeat-<name>.env`, `~/.config/systemd/user/…`)
 precisely so no `git add` can reach them.
 
-### Firewall — explicit bind, never `0.0.0.0` by default
+### Firewall — explicit bind, never `0.0.0.0` (enforced, fail-closed)
 
-`hub/config.py` defaults `bind_host` to **`127.0.0.1`**. The quadlet
-deliberately overrides this to `0.0.0.0` *inside the container* and publishes
-the port, because the container's network namespace is not the host's — the
-host firewall is what actually restricts access. Open the hub port to enrolled
-runner hosts only. Do not expose it to the internet.
+`hub/config.py` defaults `bind_host` to **`127.0.0.1`**, and the server
+boundary **enforces** the local-only contract (mon-local-01,
+`hub/bind_policy.py`): wildcard binds (`0.0.0.0`, `::`, `*`), public/global
+addresses, and unresolvable names are refused with a named reason **before
+any socket opens**. A LAN address binds only inside an explicitly configured
+`HUB_ALLOWED_LAN_RANGES`, and every DNS answer must be allowed.
+
+A containerized deployment therefore binds the hub to a **specific local
+address** — the container's tailnet/LAN address — with that address's range
+listed in `HUB_ALLOWED_LAN_RANGES`, and publishes the port from there. An
+older quadlet that sets `0.0.0.0` inside the container is refused at startup
+by this contract; update it to the specific bind (named follow-up for the
+deployed fleet quadlet). The host firewall remains the backstop: open the
+hub port to enrolled runner hosts only, never the internet.
 
 ### No TLS in-repo — bind to a private network
 

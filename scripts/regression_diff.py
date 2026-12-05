@@ -348,6 +348,17 @@ def compile_registry_patterns(entries: list[dict]) -> tuple[list[dict], list[str
                 f"({exc}): {pattern}"
             )
             continue
+        if ("\n" in pattern or "\r" in pattern
+                or r"\n" in pattern or r"\r" in pattern):
+            # The scanner matches ADDED lines one at a time: a pattern that
+            # spans lines can never fire. Say so every run rather than let a
+            # dead guard read as live protection (the behavioral control is
+            # the real guard for those shapes).
+            warnings.append(
+                f"inert regression_pattern in {entry.get('failure_id', '?')} "
+                f"(multi-line pattern; the line-based scanner can never "
+                f"match it) — the behavioral test is the guard"
+            )
         compiled.append({"entry": entry, "rx": rx,
                          "file_glob": entry.get("file_glob") or [],
                          "exclude_glob": entry.get("exclude_glob") or []})

@@ -38,7 +38,7 @@ def _run_watchdog(tmp_path: Path, health: str, *args: str) -> int:
     stub.chmod(0o755)
 
     env = {
-        **os.environ,
+        **{k: v for k, v in os.environ.items() if k != "ImageOS"},
         "PATH": f"{bindir}:{os.environ['PATH']}",
         "HUB_URL": "http://hub.invalid",
         "STUB_HEALTH": health,
@@ -50,7 +50,8 @@ def _run_watchdog(tmp_path: Path, health: str, *args: str) -> int:
 
 def test_missing_hub_url_is_a_config_error_not_a_pass(tmp_path):
     """A check that cannot run must not exit 0 — the whole point."""
-    env = {k: v for k, v in os.environ.items() if k != "HUB_URL"}
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("HUB_URL", "ImageOS")}
     proc = subprocess.run(["bash", str(SCRIPT)], env=env,
                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
     assert proc.returncode == 2, proc.stderr
