@@ -1,0 +1,71 @@
+{
+  "schema": "aiggp.consumer-delivery-replay/v1",
+  "recorded_on": "2026-12-05",
+  "framework_source_sha": "a97976181461ea7cfec61a7f859f49957f20eb85",
+  "framework_tree": "ff937c46b33337133e136f71b244b7569fc8012a",
+  "command": "python3 -m pytest -q tests/test_consumer_promotion_rehearsal.py",
+  "result": "PASS",
+  "tests_passed": 11,
+  "subtests_passed": 8,
+  "candidate_under_test": {
+    "kind": "synthetic reference-consumer fixture",
+    "consumer_head": "27e177d3525602d302008d5f7baf7ef8ed7eeda3",
+    "tested_merge": "9a60f46b879cb77a6667a81865918fba6a0aec9a",
+    "devgate_tool_sha": "bdbd450e0275a05b319ce29d83f761e8ed552e69",
+    "artifact_sha256": "d06cd121b086c9f5d1a5080c7600f2676681b1971f117757c813e34da6d13c65",
+    "recovery_fixture_sha256": "6bbc20365979e3710125f7631a5d15703d004b8582b6cf7827a64cbb5fbb2d62"
+  },
+  "coverage": [
+    "positive fixture remains FIXTURE_PASS and acceptance OPEN",
+    "reject missing source receipt",
+    "reject stale, failed, skipped or superseded source check",
+    "reject wrong candidate, subject, artifact, approval scope or signature",
+    "reject missing or expired approval",
+    "reject unavailable target readback, wrong destination, or mismatched bytes",
+    "reject changed recovery fixture",
+    "confirm deterministic artifact package bytes"
+  ],
+  "scope": "Local disposable temporary directories, synthetic test keys, synthetic artifact and recovery fixture only. No hosted workflow was dispatched and no deployment target was contacted.",
+  "approved_internal_lab_profile": {
+    "decision_date": "2026-12-05",
+    "approving_role": "internal lab scope owner",
+    "decision": "APPROVED",
+    "scope": "one operator using Codex to answer a synthetic runbook question; read-only retrieval; controlled Gateway provider; zero external spend; stop at any time",
+    "this_fixture_covers_that_profile": false,
+    "remaining": "The run above exercises AIGGP consumer promotion/readback checks, not Codex retrieval, source citation, abstention or revocation behavior."
+  },
+  "owner_decisions_remaining": [
+    {
+      "decision": "Identify and verify the consumer's approved authority and protected promotion decision for the exact artifact digest.",
+      "owner_role": "consumer release owner and repository administrator",
+      "status": "NOT_RUN"
+    },
+    {
+      "decision": "Supply artifact readback and recovery receipt from the adopting deployment path.",
+      "owner_role": "deployment and destination owners",
+      "status": "NOT_RUN"
+    },
+    {
+      "decision": "Accept a business use and support/data boundary for a named adopter profile.",
+      "owner_role": "adopter/service owner",
+      "status": "NOT_RUN"
+    }
+  ],
+  "disposition": "Engineering fixture behavior passed at the recorded framework source. It does not upgrade historical hosted receipts, authorize promotion or deployment, or establish business acceptance.",
+  "approved_integrated_lab_trial": {
+    "decision_date": "2026-12-05",
+    "approving_role": "internal lab scope owner",
+    "decision": "AUTHORIZED",
+    "duration_limit": "At most 30 minutes from the first live request",
+    "required_outcomes": [
+      "Correct answer supported by the approved synthetic source with citation",
+      "Abstain when evidence does not support an answer",
+      "Deny after revocation"
+    ],
+    "failure_action": "Stop immediately, delete disposable copies, retain a redacted receipt, and report in the task chat",
+    "on_call_or_scheduled_owner_time": "None",
+    "execution_status": "NOT_RUN",
+    "coverage_by_current_replay": false,
+    "scope_boundary": "This authorization is for one synthetic, read-only internal lab evaluation using a controlled Gateway provider at zero external spend; it does not authorize customer or production effects."
+  }
+}

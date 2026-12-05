@@ -53,6 +53,10 @@ operator-owned work.
 | Customer acceptance and service ownership | The bank fit package maps a technical plan to owning functions and next receipts. | No customer, named service owner, support/on-call SLA, contractual terms, live runtime integration, or production change approval is evidenced here. The adopter's business, security, platform, data, and service owners must supply these; source maintainers cannot sign for them. See [bank fit tasks](../openspec/changes/audit-bank-ai-tooling-platform-fit/tasks.md). |
 | Optional integrations | GitLab forge and fleet-manager paths have fixture-based contracts and explicit adoption boundaries. | Optional integrations require their own pinned live instance, authorization, parity, operations, recovery, and owner acceptance when adopted. They do not gate a narrow hosted engineering-governance evaluation. |
 
+## Bounded internal S0 disposition — 2026-12-05
+
+The owner approved an internal-only profile for the Guardrails MCP consumer using Codex, a synthetic runbook, read-only retrieval, a controlled Gateway provider, $0 external spend, and stop-at-any-time / cleanup-on-failure limits. The exact selected app/client/environment, synthetic identity boundary, required outcomes and remaining provider setup are in the [current top-level handoff](../HANDOFF-AIGGP-Agentic-Framework.md) and the separately maintained Guardrails producer handoff. This satisfies profile selection only for the bounded internal engineering evaluation. It does not select an external adopter or establish adopter release authority, customer data scope, deployment/service profile, or business acceptance; those S0 items stay open.
+
 ## Ordered business qualification sprints
 
 These are gates and handoffs, not promises of duration. Sprints S1–S4 require

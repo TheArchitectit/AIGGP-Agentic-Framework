@@ -26,6 +26,40 @@ for its distinct active follow-up.
 
 For sprint pickup, select the published capability or active change in the [OpenSpec index](openspec/INDEX.md) and use its plan for role assignments, dependencies and acceptance receipts. [Sprint sequence and agent queues](openspec/SPRINTS.md).
 
+## First readiness sprint replay — 2026-12-05
+
+Fresh candidate: main@a97976181461ea7cfec61a7f859f49957f20eb85
+(tree ff937c46b33337133e136f71b244b7569fc8012a). The consumer delivery
+rehearsal replays at this source: `python3 -m pytest -q
+tests/test_consumer_promotion_rehearsal.py` passed 11 tests and 8 subtests.
+The revision-bound receipt and limits are recorded in
+[the consumer package replay receipt](openspec/changes/qualify-consumer-delivery-evidence/receipts/current-source-replay-2026-12-05.json)
+and its [lab handoff](openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md).
+This is synthetic fixture evidence only; it is not a new hosted consumer run,
+protected-path proof, adopter readback, Codex retrieval profile, or business
+acceptance.
+
+The bounded internal S0 profile is the Agent Guardrails MCP consumer using a
+Codex client to answer one synthetic runbook question with read-only retrieval
+through a controlled Gateway provider. The evidence environment used so far is
+the disposable local Guardrails image/protocol harness; it does not run Codex
+or retrieval. No customer/personal/operationally sensitive source or real user
+identity is selected. External spend and external effects are zero. A synthetic
+identity is required for the eventual Codex test. AIGGP supplies evidence
+validation only and is not itself a deployed or Codex-hosted consumer.
+
+A second owner approval on 2026-12-05 authorizes one agent-run integrated lab
+session of at most 30 minutes from its first live request. Acceptance requires
+a correct answer cited to the approved synthetic source, abstention without
+evidence, and denial after revocation. If any outcome fails, stop immediately,
+delete disposable copies, retain a redacted receipt, and report in this chat;
+no on-call or scheduled owner time is involved. These outcomes are `NOT_RUN`:
+the current AIGGP replay covers none of Codex hosting, retrieval, citation,
+unsupported-evidence abstention, or revocation denial. The Codex controlled
+provider endpoint and synthetic identity setup remain open. This S0 approval
+is limited to the bounded internal evaluation; external adopter/service
+acceptance and customer/production S0 remain open. Repository checks are being
+rerun after receipt documentation changes.
 ## Identity
 
 | Field | Value |
