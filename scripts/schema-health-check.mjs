@@ -8,8 +8,12 @@
  * constraint is violated, or integrity check fails.
  *
  * This script does NOT assume any specific database engine. Select one via
- * <project>/.guardrails/schema-health.json ({"adapter": "..."}) — never by
- * editing this file (README overlay contract: "Don't modify DevGate scripts").
+ * <project>/.guardrails/schema-contract.json (the gate-configuration-contract
+ * scenario's specified name) or <project>/.guardrails/schema-health.json (the
+ * documented overlay name) — both declare {"adapter": "...",
+ * "expected_columns": [...]} and are honored identically; two disagreeing
+ * declarations fail closed. Never configure by editing this file (README
+ * overlay contract: "Don't modify DevGate scripts").
  *
  * Supported adapters (selected by name; implementations are always available):
  *   - "sqlite"   — Node 22.5+ built-in `node:sqlite` (no external deps)
@@ -64,16 +68,41 @@ function loadProjectConfig() {
 		: basename(devgateRoot) === ".devgate"
 			? resolve(devgateRoot, "..")
 			: devgateRoot;
-	const cfgPath = join(projectRoot, ".guardrails", "schema-health.json");
-	if (!existsSync(cfgPath)) return null;
-	try {
-		const cfg = JSON.parse(readFileSync(cfgPath, "utf-8"));
-		if (typeof cfg !== "object" || cfg === null) return null;
-		return cfg;
-	} catch (err) {
-		console.error(`[schema-health-check] ERROR: config file ${cfgPath} is not valid JSON: ${err?.message ?? err}`);
-		process.exit(1);
+	// rule-config-01: the gate-configuration-contract scenario specifies
+	// <project>/.guardrails/schema-contract.json as the file whose adapter +
+	// expected_columns declaration ACTIVATES validation; AGENTS.md and the
+	// shipped overlay tests document <project>/.guardrails/schema-health.json.
+	// Both are honored so a project that followed either published contract
+	// gets real validation and never silently runs with none. Two files that
+	// declare DIFFERENT contracts fail closed (a silent pick would validate
+	// against a contract nobody wrote); two byte-equivalent declarations are
+	// one contract stated twice.
+	const cfgDir = join(projectRoot, ".guardrails");
+	const cfgPaths = ["schema-contract.json", "schema-health.json"]
+		.map((name) => join(cfgDir, name))
+		.filter((p) => existsSync(p));
+	if (cfgPaths.length === 0) return null;
+	const parsed = [];
+	for (const p of cfgPaths) {
+		try {
+			const cfg = JSON.parse(readFileSync(p, "utf-8"));
+			if (typeof cfg !== "object" || cfg === null) continue;
+			parsed.push({ path: p, cfg });
+		} catch (err) {
+			console.error(`[schema-health-check] ERROR: config file ${p} is not valid JSON: ${err?.message ?? err}`);
+			process.exit(1);
+		}
 	}
+	if (parsed.length === 0) return null;
+	if (parsed.length === 2) {
+		const canon = (o) => JSON.stringify(
+			Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b))));
+		if (canon(parsed[0].cfg) !== canon(parsed[1].cfg)) {
+			console.error(`[schema-health-check] ERROR: ${parsed[0].path} and ${parsed[1].path} both declare the schema contract and disagree — keep one (rule-config-01)`);
+			process.exit(1);
+		}
+	}
+	return parsed[0].cfg;
 }
 
 const projectConfig = loadProjectConfig();
@@ -221,7 +250,7 @@ for (let i = 0; i < args.length; i++) {
 // defaults as fallback), not just the module constants.
 if (ADAPTER === "none" && COLUMNS.length === 0) {
 	console.log("[schema-health-check] No database configured — SKIPPED (exit 2, not a pass).");
-	console.log('[schema-health-check] To enable: create <project>/.guardrails/schema-health.json with {"adapter": "...", "expected_columns": [...]}');
+	console.log('[schema-health-check] To enable: create <project>/.guardrails/schema-contract.json (or schema-health.json) with {"adapter": "...", "expected_columns": [...]}');
 	process.exit(2);
 }
 if (ADAPTER !== "none" && COLUMNS.length === 0) {
