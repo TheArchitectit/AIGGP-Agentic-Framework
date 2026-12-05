@@ -64,6 +64,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from hub.safe_redirects import urlopen as _safe_urlopen  # noqa: E402
+
 EXIT_OK = 0
 EXIT_FINDINGS = 1
 EXIT_USAGE = 2
@@ -247,7 +250,7 @@ def _api(url: str, bearer: str, method: str = "GET") -> tuple[int, dict]:
     req.add_header("Accept", "application/vnd.github+json")
     req.add_header("X-GitHub-Api-Version", "2022-11-28")
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with _safe_urlopen(req, timeout=30) as r:
             body = r.read().decode("utf-8", "replace")
             return r.status, (json.loads(body) if body else {})
     except urllib.error.HTTPError as e:

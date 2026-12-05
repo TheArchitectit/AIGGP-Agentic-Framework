@@ -28,6 +28,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from .github_client import GitHubClient
+from .safe_redirects import urlopen as _safe_urlopen
 
 from .config import Config
 
@@ -172,7 +173,7 @@ class GitHubIssueNotifier(AlertSink):
         url = f"{self.api_base}/search/issues?q={urllib.parse.quote(query)}&per_page=1"
         req = urllib.request.Request(url, headers=self._headers())
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with _safe_urlopen(req, timeout=30) as resp:
                 body = json.loads(resp.read().decode())
                 items = body.get("items", [])
                 if items:
@@ -209,7 +210,7 @@ class GitHubIssueNotifier(AlertSink):
         }).encode()
         req = urllib.request.Request(url, data=payload, headers=self._headers(), method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with _safe_urlopen(req, timeout=30) as resp:
                 issue = json.loads(resp.read().decode())
                 return issue.get("number")
         except urllib.error.HTTPError as e:
@@ -229,7 +230,7 @@ class GitHubIssueNotifier(AlertSink):
         payload = json.dumps({"body": body}).encode()
         req = urllib.request.Request(url, data=payload, headers=self._headers(), method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with _safe_urlopen(req, timeout=30) as resp:
                 resp.read()
             return True
         except urllib.error.HTTPError as e:

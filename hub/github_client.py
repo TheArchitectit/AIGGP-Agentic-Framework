@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Callable
 from .auth import CredentialError, read_credential
+from .safe_redirects import urlopen as _safe_urlopen
 
 log = logging.getLogger("hub.github_client")
 PRIMARY, SECONDARY, UNKNOWN = "PRIMARY", "SECONDARY", "UNKNOWN"
@@ -231,7 +232,7 @@ class GitHubClient:
         req = urllib.request.Request(
             f"{self.api_base}{path}", data=data, headers=headers, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=30) as response:
+            with _safe_urlopen(req, timeout=30) as response:
                 raw = response.read().decode()
                 response_headers = dict(response.headers)
                 return response.status, json.loads(raw) if raw else {}, response_headers

@@ -1,0 +1,3 @@
+pre-fix enroll transport: status=200 body={"ok": true}
+pre-fix target observed Authorization: 'Bearer secret-token'
+RED CONFIRMED: the pre-fix enroll transport forwarded the bearer cross-origin

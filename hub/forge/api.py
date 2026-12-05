@@ -20,6 +20,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from ..safe_redirects import urlopen as _safe_urlopen
+
 DEFAULT_PER_PAGE = 100
 MAX_PAGES = 1000
 
@@ -65,7 +67,7 @@ class GitLabClient:
         self._token = auth_token.strip()
         self._per_page = per_page
         self._timeout = timeout
-        self._open = opener or urllib.request.urlopen
+        self._open = opener or _safe_urlopen
 
     def _get(self, path: str, params: dict[str, str]) -> tuple[bytes, dict[str, str]]:
         query = urllib.parse.urlencode(params)
