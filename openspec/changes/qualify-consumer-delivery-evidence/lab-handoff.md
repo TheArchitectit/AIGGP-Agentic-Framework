@@ -1,5 +1,40 @@
 # Resume consumer delivery qualification in the lab
 
+## First-sprint replay — 2026-12-05
+
+Fresh source pin: framework `main` at
+`a97976181461ea7cfec61a7f859f49957f20eb85` (tree
+`ff937c46b33337133e136f71b244b7569fc8012a`). The targeted local replay
+[`current-source-replay-2026-12-05.json`](receipts/current-source-replay-2026-12-05.json)
+passed 11 tests and 8 subtests for the existing synthetic promotion/readback
+fixture. The positive result remains `FIXTURE_PASS` / acceptance `OPEN`; the
+negative controls reject missing, stale, failed, skipped, mismatched, or
+unavailable evidence. The full local AIGGP regression check completed with
+exit 0, no hard size blocker or scope gap; pre-existing pattern findings and
+soft size warnings were reported. `openspec validate --all --strict` passed
+105/105. No hosted workflow was dispatched and no deployment target was
+contacted.
+
+The internal lab owner approved, on 2026-12-05, one operator using Codex to
+answer a synthetic runbook question with read-only retrieval and a controlled
+Gateway provider, at zero external spend, with stop-at-any-time scope. A second
+approval authorizes one agent-run integrated session of at most 30 minutes from
+its first live request. The required outcomes are a correct answer cited to the
+approved synthetic source, abstention when evidence does not support an answer,
+and denial after revocation. On any failure: stop immediately, delete
+disposable copies, retain a redacted receipt, and report in this chat. No
+on-call or scheduled owner time is involved. This internal authorization grants
+no customer, service, or production effect. All three integrated outcomes are
+`NOT_RUN`. The AIGGP promotion fixture above does **not** exercise Codex
+retrieval, citations, abstention, or revocation and does not satisfy that
+acceptance profile.
+
+Still open: connect the consumer-approved authority to the protected promotion
+decision for a selected digest; obtain target readback through the adopting
+deployment path; and receive adopter/service-owner acceptance. Those decisions
+remain `NOT_RUN` pending their actual owners. No hosted branch-protection or
+deployment action was taken in this replay.
+
 **Checkpoint, December 1, 2026.** The November hosted pilot and the local artifact promotion rehearsal have receipts. Resume with the consumer release owner's approval interface and the deployment owner's target readback for tasks 2.2 and 4.1. Task 3.2 covers acceptance and archival. The six bank qualification tasks still require evidence from the bank's chosen environment. [Hosted pilot](hosted-pilot.md), [delivery tasks](tasks.md) and [bank qualification tasks](../audit-bank-ai-tooling-platform-fit/tasks.md).
 
 ## Fresh checkout
