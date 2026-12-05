@@ -96,7 +96,13 @@ unreproducible from the sealed tree.
 
 Fix: provision both pinned tools together (`npm install --no-save
 @fission-ai/openspec@1.14.3 typescript@5`) with the provisioning documented
-in every bundle's closure record; re-run the node green with
+in every bundle's closure record. NOTE — the same transient-prune behavior
+bit twice today: a later bare `npm install --no-save <pkg>` silently prunes
+the previously installed ones, so the complete provisioning for this tree is
+the single command `npm install --no-save @fission-ai/openspec@1.14.3
+typescript@5 tsx@4.23.15` (the three pinned tools the suites need: the
+OpenSpec CLI for the spec-platform controls, the typescript compiler API for
+the semantic-checker control, tsx for the pi-adapter control); re-run the node green with
 `DEVGATE_TYPESCRIPT_NODE_MODULES` explicitly unset; re-seal all 26 bundles;
 clear the acceptor's three non-fatal anomalies (override rows' bare preserved
 segments, duplicate classifier keys, `ANSW` label).
