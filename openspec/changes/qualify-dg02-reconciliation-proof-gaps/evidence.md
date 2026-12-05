@@ -177,3 +177,19 @@ changed one finding in a temporary copy, then tested a second copy with a
 matching recalculated object digest in its manifest. The validator rejected
 all 30 copies against the original expected seals. The four historical
 requirements retain their `UNPROVEN` dispositions.
+
+## Acceptance (2026-12-04)
+
+An independent adversarial reviewer accepted the requirement-specific closure
+bundles for DG02-U-157..160: seal `sha256:ab73b2c3…` validated (and rejected a
+tamper probe), every named qualification gap closed by the sealed content,
+digest bindings recomputed and matched, and the original-citation chain
+(source_record_sha256 → state-unproven.jsonl rows) verified at head. The
+acceptance record and 36 fresh passed test records are sealed in
+[openspec/evidence/fleet-manager-reconciliation](../../evidence/fleet-manager-reconciliation/)
+(digest `sha256:b508fbf4…`). Three acceptance conditions are honored here: the
+binding-test evidence is the pytest run (2 passed), never the vacuous
+unittest invocation; the task-1.5 duplicate/partition follow-up is tracked in
+[qualify-dg02-duplicate-partition-gaps](../qualify-dg02-duplicate-partition-gaps/proposal.md)
+and is not closed by these transitions; and the published spec's identity-list
+wording is not claimed fixed (the reconciliation lives in this change's delta).
