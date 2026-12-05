@@ -52,3 +52,41 @@ work batches by package, not by row.
 7. `qualify-dg02-hub-integration-gaps` (0/12).
 8. `qualify-dg02-duplicate-partition-gaps` — the durable follow-up tracker
    (task-1.5 class), separate from row closure.
+
+---
+
+## Outcome (2026-12-05) — the sealing ceremony
+
+The campaign closed mechanically and honestly. `ceremony/CEREMONY.md` is the
+lead record; `ceremony/classification.jsonl` carries the ruling and reason for
+every one of the 182 rows' distinct conjuncts.
+
+- **103 rows closed** (`OPEN`/`WIRED` -> `EXERCISED`, two reconciled commits
+  `b2873bf` + `fa64669`): every conjunct closed by named passing receipts at
+  the ceremony base (all 1,126 cited nodes run; 700 sealed records re-run and
+  re-accepted independently), by an on-platform answer, or by the sealed
+  per-capability bundles and the proposed lifecycle transitions.
+- **75 rows end UNPROVEN** with their absent conjuncts named verbatim —
+  historical provenance no test can create, out-of-repo enforcement this
+  campaign cannot inspect, and two normative contract questions (the frozen
+  policy-bundle schema's S6 stage-policy receipt; unregistered-text redaction
+  vs the pinned `test_no_redact_values_unchanged`) this ceremony deliberately
+  did not invent answers for. Two rows are preserved against their packages'
+  verdicts on requirement-text grounds: `coh-id-04` (its cross-architecture
+  replay `GIVEN` cannot be met on this single-architecture host) and
+  `mon-registry-01` (routed live-fleet findings remain in historical
+  append-only content).
+- **Independent acceptance (writer != acceptor)** rejected the first seal over
+  one environment-dependent receipt (a semantic-checker control sealed
+  `passed` that skipped without the typescript parser — the writer's run had
+  inherited a pruned-then-present tool install) and accepted the re-sealed
+  bundles after full re-verification: 700/700 nodes green with no env
+  overrides, every digest recomputed, tamper probes rejected. The rejection
+  and its fix are recorded in the sealing commit `fa64669`.
+- **Index truth**: `CLOSED 20 · UNPROVEN 23` (was `CLOSED 1 · UNPROVEN 42`).
+  The unbacked claims were demoted `EXERCISED` -> `WIRED` first (the frozen
+  ledger schema forbids `from == to`; a claim typed before the ledger existed
+  can only be backed through a real two-step transition) — see CEREMONY.md.
+
+Preserved non-goal honored: no bulk promotion, no invented history, no prose
+edit promoted any row.
