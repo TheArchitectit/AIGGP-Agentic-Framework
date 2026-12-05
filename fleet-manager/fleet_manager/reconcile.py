@@ -317,6 +317,7 @@ def _validated_candidates(candidates: Sequence[Change]) -> tuple[Change, ...]:
     if isinstance(candidates, (str, bytes)) or not isinstance(candidates, Sequence):
         raise ReconcileError("bound_candidates.candidates: must be a list of Change values")
     checked = []
+    seen: dict[Change, int] = {}
     for index, change in enumerate(candidates):
         if not isinstance(change, Change):
             raise ReconcileError(
@@ -329,6 +330,12 @@ def _validated_candidates(candidates: Sequence[Change]) -> tuple[Change, ...]:
                     f"bound_candidates.candidates[{index}]: "
                     f"{change.kind.value} needs {name}"
                 )
+        if change in seen:
+            raise ReconcileError(
+                f"bound_candidates.candidates[{index}]: duplicates "
+                f"candidates[{seen[change]}] (one batch proposes each change once)"
+            )
+        seen[change] = index
         checked.append(change)
     return tuple(sorted(checked, key=_candidate_key))
 
