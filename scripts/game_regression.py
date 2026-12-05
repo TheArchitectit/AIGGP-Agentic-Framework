@@ -342,6 +342,12 @@ def scan_failure_registry_patterns(file_path, entries, root):
     Honors each entry's file_glob (basename OR relative path, matching the
     pattern-rules semantics) — without this a "*.go" entry is checked against
     docs and comments in unrelated files, over-reporting.
+
+    game-reg-04 "duplicate append is honest": a failure logged twice is two
+    append-only registry entries but ONE pattern. The scanner therefore
+    reports each (line, pattern) once, citing the first registered entry —
+    the registry keeps the duplicate rows; the scan must not double-report
+    them (measured: the default path reported one matching line twice).
     """
     issues = []
     try:
@@ -353,6 +359,7 @@ def scan_failure_registry_patterns(file_path, entries, root):
         rel = os.path.relpath(file_path, root)
     except ValueError:
         rel = str(file_path)
+    reported = set()
     for entry in entries:
         pattern = entry.get("regression_pattern")
         if not pattern:
@@ -368,7 +375,10 @@ def scan_failure_registry_patterns(file_path, entries, root):
                     continue
                 if line_has_allow(line, failure_id, prevention_rule):
                     continue
+                if (line_num, pattern) in reported:
+                    continue
                 if re.search(pattern, line):
+                    reported.add((line_num, pattern))
                     issues.append({
                         "file": file_path,
                         "line": line_num,

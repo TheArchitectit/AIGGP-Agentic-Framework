@@ -225,8 +225,9 @@ _NAMED_TREE_FINDINGS = {
 #   * tests/ — test fixtures deliberately plant host-shaped values (classifier
 #     inputs, redaction fixtures, negative controls); the shipped-surface
 #     control above covers every shipped file exhaustively;
-#   * the audit trail — the failure registry and this package's own evidence
-#     NAME the findings they report, so they must quote the values.
+#   * the audit trail — the failure registry and every qualification
+#     package's evidence NAME the findings they report (disposition records
+#     quote the classified values), so they must quote the values.
 # The scan still walks every other tracked file (the runner-monitor scenario:
 # "the repo is scanned for secrets/host detail").
 # The boundary's own test fixtures are excluded via the gate's name for the
@@ -237,7 +238,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from check_boundary import BOUNDARY_DIRNAME  # noqa: E402
 
 _TREE_SCAN_EXCLUDES = ("tests/", f"{BOUNDARY_DIRNAME}/tests/",
-                       "openspec/changes/qualify-dg02-hub-integration-gaps/",
+                       "openspec/changes/qualify-dg02-",
                        ".guardrails/failure-registry.jsonl")
 
 
