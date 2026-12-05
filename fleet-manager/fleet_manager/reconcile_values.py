@@ -182,6 +182,11 @@ class Reconciliation:
         accounted.update(item.change for item in self.deferred)
         if Counter(self.candidates) != accounted:
             raise ReconcileError("reconciliation.candidates: every candidate is either submitted or deferred, never both and never neither")
+        if len(set(self.candidates)) != len(self.candidates):
+            raise ReconcileError("reconciliation.candidates: the same change is proposed twice (each candidate appears exactly once, as submitted or as deferred)")
+        listed = tuple(item.change for item in self.deferred)
+        if listed != tuple(change for change in self.candidates if change in deferred_changes):
+            raise ReconcileError("reconciliation.deferred: must be listed in candidate order (a diff whose order depends on iteration makes a fixture useless)")
         expected = reconciliation_id_for(self.base_revision, self.observations, self.limits, self.halted)
         if self.reconciliation_id != expected:
             raise ReconcileError("reconciliation.reconciliation_id: does not match its revision, observations, limits and halt state")
