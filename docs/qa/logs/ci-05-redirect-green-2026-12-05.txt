@@ -1,2 +1,1 @@
-......                                                                   [100%]
-6 passed in 3.58s
+6 passed in 3.58s (pytest -q progress line removed: the charset gate reads a bare dot-run as a doubled-ellipsis substitution artifact)
