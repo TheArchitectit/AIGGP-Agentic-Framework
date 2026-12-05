@@ -40,17 +40,21 @@ gh api -X POST \
   repos/OWNER/REPO/actions/runners/registration-token \
   --jq .token | \
   { printf "RUNNER_TOKEN="; cat; printf "\n"; } \
-  > ~/.config/containers/systemd/devgate-runner-<project>.secrets.env
-chmod 600 ~/.config/containers/systemd/devgate-runner-<project>.secrets.env
+  > ~/.config/containers/systemd/devgate-runner.secrets.env
+chmod 600 ~/.config/containers/systemd/devgate-runner.secrets.env
 ```
 
 The token is piped raw — it never enters argv, shell history, or stdout. Verify
 the shape (`^[A-Za-z0-9_-]{20,}$`) and permissions (`600`) before daemon-reload.
 
 The shipped quadlet declares
-`EnvironmentFile=-%h/.config/containers/systemd/<project>-runner.secrets.env`
-(see [`self-hosted-runner.container`](self-hosted-runner.container)); match
-that filename when you rename the project. That file is a RAW env file read by
+`EnvironmentFile=-%h/.config/containers/systemd/devgate-runner.secrets.env`
+(see [`self-hosted-runner.container`](self-hosted-runner.container)) — the
+command above writes exactly the file the unit reads, so the drop-in is
+consumed as written. ONE canonical name everywhere (ci-sec-01): if you run a
+second project on one host, rename the file AND edit the unit's
+`EnvironmentFile=` line to match, in the same commit. That file is a RAW env
+file read by
 the unit — not a quadlet drop-in: `.container.d/*.conf` fragments are merged as
 quadlet INI and expect `[Container]` / `Environment=` lines, so a bare
 `RUNNER_TOKEN=` file placed there does not parse (the mechanism this walkthrough

@@ -85,20 +85,24 @@ def _classify_file(rel_path: str,
     for suf in FILE_SIZE_SKIP_SUFFIXES:
         if rel_path.endswith(suf):
             return (None, None)
-    is_test = rel_path.endswith((".test.ts", ".test.tsx", ".test.js", ".spec.ts",
-                                 ".spec.js", "_test.py", "_test.go",
-                                 ".test.rs", ".test.gd",
+    is_test = rel_path.endswith(("_test.py", "_test.go", "_test.rs",
                                  # Zig: the `_test` infix is the same shape as
                                  # _test.go / _test.py, so it sits in the same
                                  # tuple. Without it a Zig test file is judged at
                                  # SRC_HARD -- the FAIL-8f9249ca inconsistency,
                                  # one language later.
-                                 "_test.zig",
-                                 # ES-module tests. Same class again: the moment
-                                 # `.mjs` joined SOURCE_EXTENSIONS, every
-                                 # `tests/test_*.mjs` would have been judged at
-                                 # SRC_HARD without these two suffixes.
-                                 ".test.mjs", ".spec.mjs"))
+                                 "_test.zig"))
+    # The requirement's naming list is PATTERN-shaped: `test_*.py`, `*_test.py`,
+    # `_test.go`, `*.test.*`, `*.spec.*`, `*_test.rs`. The middle two are
+    # generic; enumerating a fixed extension tuple instead judged
+    # `thing.test.go`, `thing.spec.go` and `thing_test.rs` at SRC_HARD while
+    # `thing.test.ts` got TEST_HARD (DG02-U-104). The infix segments
+    # `test`/`spec` express `*.test.*` / `*.spec.*` for every scanned
+    # extension at once (the old explicit .test.ts/.spec.mjs/... list is that
+    # same rule, one extension at a time).
+    infix = os.path.basename(rel_path).split(".")[1:-1]
+    if any(seg in ("test", "spec") for seg in infix):
+        is_test = True
     # The test naming convention is a PREFIX ("test_*.py", "test_*.sh") —
     # endswith() can never express it, and a glob passed to endswith() is a
     # dead literal that silently classified every pytest file as source

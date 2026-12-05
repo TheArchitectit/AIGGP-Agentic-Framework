@@ -24,6 +24,8 @@
 # Rotation: podman pull ghcr.io/actions/actions-runner:latest; podman image  # guardrails-allow FAIL-2026091912: the rotation procedure names :latest as the pull target; the Image= pin below is the digest that ships
 # inspect --format '{{index .RepoDigests 0}}' ghcr.io/actions/actions-runner
 # and update the digest + date comment together.
+# Version record (ci-sec-01): human-readable tag `latest`, resolved 2026-09-19
+# (recorded for humans only — the digest below is authoritative).
 Image=ghcr.io/actions/actions-runner@sha256:e5496277be5d09bc968b3d64911b74e219ac4a3f2edce956a3ecf9271bea1ef4
 
 # Friendly container name shown in `podman ps`.

@@ -36,14 +36,15 @@ online since 2026-09-03, executing that repo's full gate suite on every push).
 2. Edit `REPO_URL`, `RUNNER_NAME`, and `RUNNER_LABELS` for your project.
 3. Create the secrets env file (one-time registration token from your repo's
    **Settings → Actions → Runners → New self-hosted runner**). The shipped
-   quadlet declares `EnvironmentFile=-%h/.config/containers/systemd/<project>-runner.secrets.env`
+   quadlet declares `EnvironmentFile=-%h/.config/containers/systemd/devgate-runner.secrets.env`
    — a RAW env file read by the unit (not a quadlet drop-in, which is an INI
-   fragment and would not parse):
+   fragment and would not parse). ONE canonical name (ci-sec-01): the command
+   below writes exactly the file the unit reads:
 
    ```bash
    printf 'RUNNER_TOKEN=%s\n' "<TOKEN>" \
-     > ~/.config/containers/systemd/<project>-runner.secrets.env
-   chmod 600 ~/.config/containers/systemd/<project>-runner.secrets.env
+     > ~/.config/containers/systemd/devgate-runner.secrets.env
+   chmod 600 ~/.config/containers/systemd/devgate-runner.secrets.env
    ```
 
 4. `systemctl --user daemon-reload && systemctl --user start <project>-runner`

@@ -114,6 +114,23 @@ def scan_findings(stdin_text: str) -> list[dict]:
     return list(seen.values())
 
 
+def comment_syntax(path: str) -> str:
+    """The comment token of the target file's own language (rule-marker-01).
+
+    The requirement's mapping: `#` for Python/Ruby/shell, `--` for SQL/Lua,
+    `//` for C-family/JS and everything else in that family. An unknown
+    extension is instructed in `//` — the scaffolder's own note below records
+    that all three count, so nothing is lost to an exotic suffix.
+    """
+    ext = "." + path.rsplit(".", 1)[-1].lower() if "." in path else ""
+    if ext in (".py", ".rb", ".sh", ".bash", ".zsh", ".ps1", ".pl", ".r",
+               ".yml", ".yaml", ".toml", ".cfg", ".ini"):
+        return "#"
+    if ext in (".sql", ".lua", ".hs"):
+        return "--"
+    return "//"
+
+
 def render_requirement(f: dict, req_id: str) -> str:
     shall = f["title"].rstrip(".")
     if not shall.lower().startswith("the "):
@@ -139,10 +156,20 @@ def render_requirement(f: dict, req_id: str) -> str:
         "- **WHEN** the pattern behind this requirement is reintroduced",
         "- **THEN** the guardrails/registry gate fails the commit",
         "",
-        f"> Implement, then mark the enforcing source with a spec marker:"
-        f" `// spec: {req_id}` in C-family/JS files, `# spec: {req_id}` in"
-        f" Python/Ruby/shell, or `-- spec: {req_id}` in SQL/Lua — all"
-        "> count — so spec_traceability.py counts it covered.",
+    ]
+    # Instruct in the TARGET FILE's own syntax (rule-marker-01): one line per
+    # affected file carrying the exact marker line that file must gain. The
+    # old single generic blurb named all three syntaxes for every file, which
+    # is not "the target file's own syntax" — a multi-language finding got one
+    # instruction no single file could follow.
+    for p in f["files"]:
+        body.append(f"> `{p}`: add `{comment_syntax(p)} spec: {req_id}` — "
+                    "this file's own comment syntax.")
+    body += [
+        "",
+        f"> Any of the three comment styles counts for spec_traceability.py"
+        f" (`// spec: {req_id}`, `# spec: {req_id}`, `-- spec: {req_id}`) —"
+        "> the lines above name the one each file's language uses.",
         "",
     ]
     return "\n".join(body) + "\n"
@@ -254,7 +281,9 @@ def main() -> int:
         print(f"findings-to-spec: {len(new_blocks)} requirement(s) -> {rel}")
 
     if total_new:
-        print(f"Next: implement each fix, add `// spec: <id>` to the enforcing source, "
+        print(f"Next: implement each fix, add the spec marker in the enforcing "
+              f"source's OWN comment syntax (each scaffolded block names the "
+              f"exact line for its file: `// spec:`, `# spec:`, `-- spec:`), "
               f"and update status via log_failure.py. Check coverage with spec_traceability.py --report.")
     else:
         print("findings-to-spec: every finding already has a requirement — specs are in sync.")

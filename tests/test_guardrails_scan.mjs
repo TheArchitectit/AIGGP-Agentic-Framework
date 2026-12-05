@@ -275,6 +275,11 @@ check("8b: no unwrap finding from the test module", !r.err.includes("model_resol
 check("8b: no Mock finding from the test module", !r.err.includes("model_resolve.rs:7"));
 cleanup(dir8b);
 
+// The single-line opener (`#[cfg(test)] mod tests {`) and the out-of-line
+// `mod tests;` declaration cases are pinned in
+// tests/test_scanner_parsing_qualification.py — this suite is at the 600-line
+// test hard limit and growing it here would break the gate it exists to serve.
+
 // --- 9. whole test FILES: blocking rules skip, warnings still apply ----------
 const dir9 = mkdtempSync(join(tmpdir(), "devgate-scan-"));
 makeProject(dir9, {

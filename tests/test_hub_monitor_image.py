@@ -238,11 +238,17 @@ def test_queue_stall_uses_run_id_field(tmp_path):
                 {"id": 111, "created_at": old, "name": "ci"},
                 {"id": 222, "created_at": old, "name": "deploy"},
             ]}),
+        "/repos/owner/repo/actions/runs/111/jobs?per_page=100": lambda: (200, {
+            "jobs": [{"id": 1, "labels": ["devgate"]}]}),
+        "/repos/owner/repo/actions/runs/222/jobs?per_page=100": lambda: (200, {
+            "jobs": [{"id": 2, "labels": ["devgate"]}]}),
     })
     try:
         monitor = MonitorLoop(state, alert_sink=CollectSink())
         monitor.client.api_base = f"http://127.0.0.1:{port}"
-        monitor._check_queue_drain("owner/repo", [])
+        # Registered labels, as the requirement matches them (DG02-U-099):
+        # only runs for a registered label may alert at all.
+        monitor._check_queue_drain("owner/repo", [{"name": "r1", "labels": ["devgate"]}])
         # The alert's runner field is a name string keyed on run `id`; two
         # distinct ids must stay two distinct keys.
         assert keys == ["111", "222"], f"distinct run ids expected, got {keys}"
