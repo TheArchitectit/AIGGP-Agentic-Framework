@@ -224,7 +224,14 @@ _NAMED_TREE_FINDINGS = {
 #     NAME the findings they report, so they must quote the values.
 # The scan still walks every other tracked file (the runner-monitor scenario:
 # "the repo is scanned for secrets/host detail").
-_TREE_SCAN_EXCLUDES = ("tests/", "fleet-manager/tests/",
+# The boundary's own test fixtures are excluded via the gate's name for the
+# boundary, imported from the one exempt file allowed to name it — the
+# boundary contract forbids open-core code from carrying the name itself, and
+# the exempt list is pinned so it cannot grow quietly.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from check_boundary import BOUNDARY_DIRNAME  # noqa: E402
+
+_TREE_SCAN_EXCLUDES = ("tests/", f"{BOUNDARY_DIRNAME}/tests/",
                        "openspec/changes/qualify-dg02-hub-integration-gaps/",
                        ".guardrails/failure-registry.jsonl")
 
