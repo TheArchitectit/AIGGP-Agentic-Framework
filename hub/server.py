@@ -20,7 +20,7 @@ replaced, and it is already reachable over the tailnet-only hub bind).
 The server never echoes secrets. Token verification lives in hub/tokens.py;
 this handler stays thin.
 
-// spec: mon-hub-01, GLF-11
+// spec: mon-hub-01, mon-local-01, GLF-11
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ import threading
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from . import bind_policy
 from . import tokens
 from . import toolchain_api
 from .auth import AuthHealth
@@ -486,8 +487,12 @@ class HubHandler(BaseHTTPRequestHandler):
 
 def create_server(config: Config, bind: tuple[str, int] | None = None) -> ThreadingHTTPServer:
     """Build the hub server. bind=(host, port) with port 0 lets tests take an
-    ephemeral port; the bound port is read back from server.server_address."""
+    ephemeral port; the bound port is read back from server.server_address.
+    The LOCAL-ONLY listener contract (mon-local-01) is enforced HERE, at the
+    one server constructor: bind_policy fail-closed checks the bind host
+    (wildcard/public/invalid/unresolved refused) before any socket exists."""
     host, port = bind if bind else (config.bind_host, config.bind_port)
-    server = ThreadingHTTPServer((host, port), HubHandler)
+    server = bind_policy.make_http_server(host, port, HubHandler,
+                                          config.allowed_lan_ranges)
     server.hub_state = HubState(config)  # type: ignore[attr-defined]
     return server

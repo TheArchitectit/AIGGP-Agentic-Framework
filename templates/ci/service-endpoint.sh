@@ -10,7 +10,7 @@
 # stable name; the hub resolves the enrolled runner that provides it.
 #
 # Env:
-#   HUB_URL           base URL of the hub (default http://100.99.118.48:8443)
+#   HUB_URL           base URL of the hub (default http://203.0.113.10:8443)
 #   SERVICE_MAP_FILE  optional checked-in fallback map, used only when the hub
 #                     is unreachable/unknown. Parsed the same way: the entry for
 #                     <name> must carry a literal "host" (and "port"). Without
@@ -27,7 +27,7 @@
 # Exit: 0 prints host:port; 1 fail-closed with a clear stderr message.
 set -euo pipefail
 
-HUB_URL="${HUB_URL:-http://100.99.118.48:8443}"
+HUB_URL="${HUB_URL:-http://203.0.113.10:8443}"
 SERVICE_MAP_FILE="${SERVICE_MAP_FILE:-}"
 ALLOW_NON_TAILNET="${ALLOW_NON_TAILNET:-0}"
 

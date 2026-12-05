@@ -1,4 +1,4 @@
-# // spec: coh-pol-03, coh-pol-06
+# // spec: coh-pol-03, coh-pol-06, coh-int-02
 """Advisory-age and exception-expiry reporting (coh-pol-03, coh-pol-06).
 
 Reporting is derived, never ambient: ages are computed against a supplied
@@ -132,18 +132,42 @@ def summarize(result: dict, context: dict, repo_record: dict,
     Advisory age comes from the CONTEXT's evaluation_time (coh-ctx-01),
     never from when the report is generated — the same sealed result always
     reports the same age.
+
+    coh-int-02: fleet reporting PRESERVES what it ingests — the violation
+    (findings), every assertion outcome and its enforcement state, the
+    advisory age and exception-expiry derivations, and every immutable
+    identity. The finding and ledger rows are passed through verbatim (sorted
+    as the canonical result carries them); nothing about them is recomputed.
     """
     from . import context as _ctx
+    from . import canon as _canon
+    ctx_digest = (context.get("context_digest")
+                  or _canon.digest_obj("context/v1", context))
     return {
         # Derived label only (coh-ctx-02): the mode IS the authoritative
         # stage's name; nothing in the pipeline reads it for behavior.
         "mode": _ctx.mode_for_stage(context.get("stage")),
         "decision": result.get("decision"),
+        # The violation and its enforcement state (coh-int-02's first two
+        # fields): verbatim from the canonical result.
+        "findings": result.get("findings") or [],
+        "assertion_results": result.get("assertion_results") or [],
+        # Immutable identities (coh-int-02's fifth field).
+        "identities": {
+            "subject_digest": result.get("subject_digest"),
+            "openspec_digest": result.get("openspec_digest"),
+            "policy_digest": result.get("policy_digest"),
+            "context_digest": ctx_digest,
+            "evaluator_image_digest": result.get("evaluator_image_digest"),
+            "evidence_manifest_digest": result.get("evidence_manifest_digest"),
+        },
         "subject_digest": result.get("subject_digest"),
-        "context_digest": context.get("context_digest"),
+        "context_digest": ctx_digest,
         "promotion_authorizing": context.get("semantics",
                                              "fresh-promotion")
         == "fresh-promotion",
+        # Advisory age and exception expiry (coh-int-02's third and fourth
+        # fields): derived against the trusted reference time only.
         "advisory": advisory_status(repo_record, max_advisory_age_days,
                                     context["evaluation_time"]),
         "exceptions": exception_status(exceptions or [],

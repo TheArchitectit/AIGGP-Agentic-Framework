@@ -1,22 +1,60 @@
 # Tasks
 
+All behavioral work is complete; see [evidence.md](evidence.md) for exact
+commands, node IDs, red-first outputs, digests, gates and per-row conjuncts,
+and [evidence-nodes.txt](evidence-nodes.txt) for the cited-node selection run
+(59 node IDs). No ledger rows, no spec `Status:` edits, no commits.
+
 ## 1. Enforce local network posture
 
-- [ ] 1.1 Define allowed loopback and explicitly configured LAN address ranges, DNS resolution and change handling, IPv4 and IPv6, and fail-closed startup behavior for wildcard, public, invalid and unresolved addresses.
-- [ ] 1.2 Implement the contract at the server boundary and test direct, environment and resolved-address inputs, including rejected wildcard and public addresses and accepted local addresses.
-- [ ] 1.3 Update deployment instructions and independently verify the running listener and required firewall and outbound-only assumptions in a controlled environment.
+- [x] 1.1 Define allowed loopback and explicitly configured LAN address ranges, DNS resolution and change handling, IPv4 and IPv6, and fail-closed startup behavior for wildcard, public, invalid and unresolved addresses. (`hub/bind_policy.py`, new: loopback always allowed; LAN addresses only inside explicitly configured `HUB_ALLOWED_LAN_RANGES` — a range covering non-local space is refused as misconfiguration; wildcard/public/invalid/unresolved fail closed with a named reason; every DNS answer is checked (no smuggling), the listener binds the resolved LITERAL (pinned) and every restart re-resolves and re-checks; v4-mapped v6 judged as v4; IPv6 binds an AF_INET6 listener.)
+- [x] 1.2 Implement the contract at the server boundary and test direct, environment and resolved-address inputs, including rejected wildcard and public addresses and accepted local addresses. **Red-first fix landed** (`FAIL-6f7ed5a9`): enforcement at the one server constructor (`hub/server.py::create_server` → `bind_policy.make_http_server`), the env path (`Config.from_env` / `HUB_ALLOWED_LAN_RANGES`) and fail-closed `hub.main` startup (named refusal, exit 1, no listener). 14 controls in `tests/test_hub_local_network_qualification.py` (direct `bind=`, environment, resolved-name, DNS-answer and DNS-change inputs; real sockets and real `/health`).
+- [x] 1.3 Update deployment instructions and independently verify the running listener and required firewall and outbound-only assumptions in a controlled environment. **Partially NOT_RUN / routed**: the controlled-environment verification (running listener, host-firewall rule, outbound-only) is deployment evidence and was not run here; the deployment-instruction update is routed to the lead — the hub quadlet and `docs/runner-monitor-monitor-hub.md` still describe the pre-enforcement `0.0.0.0` container bind, which the enforced boundary now refuses (evidence.md "Routed to the lead" items 5).
 
 ## 2. Qualify hub behavior
 
-- [ ] 2.1 Exercise the one-hub deployment and runner template endpoint and no-peer configuration (`mon-hub-01`).
-- [ ] 2.2 Prove API checks for a registered repository runner that has never sent a heartbeat and independently verify heartbeat-only stale detection (`mon-channels-01`).
-- [ ] 2.3 Verify persistent registry placement and committed runner-monitor data hygiene with negative controls (`mon-registry-01`).
-- [ ] 2.4 Verify watchdog systemd failure and hosted-runner exclusion with disabled-polling and failure controls (`mon-deadman-01`).
+- [x] 2.1 Exercise the one-hub deployment and runner template endpoint and no-peer configuration (`mon-hub-01`). One shipped hub service unit (one container, one port); a runner deployed from `templates/runner/` carries no monitoring endpoint until enrollment, and after enrollment EVERY runner's configuration carries the hub URL as its only monitoring endpoint (two real enrollments, real `scripts/runner-enroll.sh`). Nodes: `tests/test_hub_deployment_qualification.py` (3).
+- [x] 2.2 Prove API checks for a registered repository runner that has never sent a heartbeat and independently establish heartbeat-only stale detection (`mon-channels-01`). Real registry record with NO heartbeat: online, queue, gates and drift all run and alert; heartbeat-only staleness alerts with the API saying online; API-only detection with a fresh heartbeat; healthy negative control. Nodes: `tests/test_monitor_channels_qualification.py` (5).
+- [x] 2.3 Verify persistent registry placement and committed runner-monitor data hygiene with negative controls (`mon-registry-01`). **Red-first fix landed** (`FAIL-e35dc2c7`): the shipped example carried the live fleet alias `ucs03` and a CGNAT address while declaring "placeholder values only"; `scripts/runner-enroll.ps1` and `templates/ci/service-endpoint.sh` baked the live-usable `100.99.118.48`. Persistent-volume placement proven through the real `/enroll` intake; hygiene scan (tokens, non-placeholder host IPs, credentialed URLs) with planted-violation negative controls; complete-tree scan pinned to named findings. **Named residual (row is PROVABLE-but-gap-remains):** live fleet host data remains in the archived design doc and in one failure-registry description — routed, see evidence.md.
+- [x] 2.4 Verify watchdog systemd failure and hosted-runner exclusion with disabled-polling and failure controls (`mon-deadman-01`). **Red-first fix landed** (`FAIL-ce1e1ff1`): the check refuses to run and `install_watchdog` refuses to install on a GitHub-hosted runner (named NOT-APPLICABLE). Real installed systemd units (generated by the real `install_watchdog`, installed into the real user manager): dead hub → `ActiveState=failed` with the exit status; polling-disabled (real hub `/health`) → success with a warning; unperformable check → failed with status 2. Named NOT_RUN: the `ImageOS` marker's presence on a live GitHub-hosted image (no hosted runner here). Nodes: `tests/test_watchdog_deadman_qualification.py` (7).
 
 ## 3. Qualify integration behavior
 
-- [ ] 3.1 Compare local and CI canonical outputs for identical immutable inputs and exercise full fleet metadata preservation (`coh-int-01`, `coh-int-02`).
-- [ ] 3.2 Exercise actual consumer promotion and central advisory policy, changed candidate invalidation, and signed-but-unevaluated rejection (`coh-int-03`, `coh-int-04`).
-- [ ] 3.3 Exercise timeout and malformed-result error semantics and skipped gate propagation from CI to hub (`coh-int-05`, `coh-int-06`).
-- [ ] 3.4 Exercise two independent repositories, watched-branch filtering and empty watched branches (`coh-int-07`).
-- [ ] 3.5 Record row-specific results and historical provenance, seal and independently validate accepted evidence bundles, and submit only supported transitions to the state gate.
+- [x] 3.1 Compare local and CI canonical outputs for identical immutable inputs and exercise full fleet metadata preservation (`coh-int-01`, `coh-int-02`). Both ACTUAL adapters (real `scripts/coherence-local`; the template's own builder + driver commands extracted verbatim and replayed) on identical inputs through the real containerized service on the PINNED image: byte-identical canonical results. Fleet reporting: **red-first fix landed** (`FAIL-307bc0ae`) — the reporting join now preserves all five fields (violation, enforcement state, advisory age, exception expiry, immutable identities). Nodes: `tests/test_integration_adapters_qualification.py::TestCohInt01EndToEndEquivalence` (1) + `tests/test_fleet_reporting_qualification.py` (4).
+- [x] 3.2 Exercise actual consumer promotion and central advisory policy, changed candidate invalidation, and signed-but-unevaluated rejection (`coh-int-03`, `coh-int-04`). **Red-first fix landed** (`FAIL-3d156231`): `hub/coherence/consumer_policy.py` + the `verify_promotion` decision gate — only PASS (fresh-promotion) advances; ADVISORY only under explicit CENTRAL stage-scoped acceptance (fail-closed under the frozen v1 policy schema — recorded as established behavior); a changed candidate invalidates the previous result and only a new run promotes; a REAL signed upstream artifact (valid Ed25519) is rejected BY NAME at the decision level while remaining legal as an explicit assertion input. Nodes: `tests/test_consumer_policy_qualification.py` (6) + the cited vision nodes in `tests/test_hub_coherence_3d_slice.py` (3).
+- [x] 3.3 Exercise timeout and malformed-result error semantics and skipped gate propagation from CI to hub (`coh-int-05`, `coh-int-06`). The template's OWN verdict code (extracted verbatim) over the timeout and malformed shapes reports failed/error — never a pass; the real wrapper surfaces ERROR semantics (exit 30) for invalid input. The entire CI-to-hub path: the template's REAL gate block (GitHub expressions substituted) cannot run → `SKIPPED (…reason…)` + non-zero → the REAL hub monitor records non-passing (`coherence_failure` / `coherence_skipped` / `coherence_absent` — absence never green). Named NOT_RUN: a CI-platform timeout that creates the shape. Nodes: `tests/test_integration_adapters_qualification.py` (7 + 2 subtests).
+- [x] 3.4 Exercise two independent repositories, watched-branch filtering and empty watched branches (`coh-int-07`). Two real registered repos polled through the real iteration: A's failure alerts under A only; unwatched-branch failures do not alert; empty watched branches record an explicit no-op ("not a pass"); the real alert channel honors the `(repo, check-class, runner)` dedupe key. Nodes: `tests/test_repo_isolation_qualification.py` (4).
+- [x] 3.5 Record row-specific results and historical provenance, seal and independently validate accepted evidence bundles, and submit only supported transitions to the state gate. Row-specific results and provenance recorded in evidence.md ("Row map and classification", "Historical evidence assessment"). None of rows 073–084 is an accepted requirement-specific historical bundle with an expected digest — the second sealed conjunct on every row is preserved verbatim. The sealing/acceptance/state-gate ceremony is the lead's after independent acceptance: **no transition submitted, no history invented**.
+
+## Verification receipts
+
+See [evidence.md](evidence.md) for exact commands, node IDs, red-first output,
+file SHA-256 values, gate results and per-row absent conjuncts. Summary:
+
+```text
+python3 -m pytest tests/test_hub_local_network_qualification.py -q          14 passed
+python3 -m pytest tests/test_hub_deployment_qualification.py -q               3 passed
+python3 -m pytest tests/test_monitor_channels_qualification.py -q             5 passed
+python3 -m pytest tests/test_registry_hygiene_qualification.py -q             5 passed
+python3 -m pytest tests/test_watchdog_deadman_qualification.py -q             7 passed
+python3 -m pytest tests/test_fleet_reporting_qualification.py -q              4 passed
+python3 -m pytest tests/test_consumer_policy_qualification.py -q              6 passed
+python3 -m pytest tests/test_repo_isolation_qualification.py -q               4 passed
+python3 -m pytest tests/test_integration_adapters_qualification.py -q         8 passed, 2 subtests
+
+PYTHONPATH=.:tests python3 -m pytest $(tr '\n' ' ' < evidence-nodes.txt) -q  59 passed, 2 subtests
+
+python3 -m pytest tests -p no:cacheprovider -q                              (see evidence.md)
+PYTHONPATH=.:fleet-manager python3 -m pytest fleet-manager/tests -p no:cacheprovider -q
+                                                                            490 passed, 622 subtests
+```
+
+Five failure-registry entries carry `fix_commit: "pending"` (lead stamps).
+`CHECKSUMS.sha256` is regenerated (173 entries, VERIFY OK); the lead re-runs
+`python3 scripts/gen-checksums.py generate` and commits the manifest.
+`tests/expected-counts.json` gained 9 floor rows (no existing row touched).
+Seven lead actions (stamp, checksums, archived-design-doc host data, registry
+description quoting the removed literal, deployment instructions for the
+enforced bind, two inert regression patterns, service-endpoint default
+endpoint policy) are listed at the end of evidence.md. No commits, no pushes,
+no ledger rows, no spec `Status:` edits.

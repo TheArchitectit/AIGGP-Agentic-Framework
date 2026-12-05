@@ -14,7 +14,7 @@
     podman. That is the platform difference, stated rather than faked.
 
 .PARAMETER HubUrl
-    Base URL of the monitor hub, e.g. http://100.99.118.48:8443
+    Base URL of the monitor hub, e.g. http://203.0.113.10:8443
 
 .PARAMETER EnrollmentToken
     One-time enrollment token from HUB_ENROLLMENT_TOKENS on the hub.
@@ -32,7 +32,7 @@
     Heartbeat interval seconds; defaults to 300, matching HUB_HEARTBEAT_INTERVAL_SEC.
 
 .EXAMPLE
-    .\runner-enroll.ps1 -HubUrl http://100.99.118.48:8443 `
+    .\runner-enroll.ps1 -HubUrl http://203.0.113.10:8443 `
         -EnrollmentToken $tok -Repo TheArchitectit/oldfilefinder-private `
         -Labels windows,wpf
 #>

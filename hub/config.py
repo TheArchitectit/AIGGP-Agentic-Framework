@@ -58,6 +58,11 @@ class Config:
     # --- network ---------------------------------------------------------
     bind_host: str = "127.0.0.1"          # never 0.0.0.0 by default (D7 firewall step)
     bind_port: int = 8443
+    # mon-local-01: loopback is always allowed; a LAN bind address is allowed
+    # only inside one of these EXPLICITLY configured ranges
+    # (HUB_ALLOWED_LAN_RANGES="192.168.0.0/16,10.0.0.0/8,fd00::/8"). Enforced
+    # fail-closed at the server boundary by hub/bind_policy.py.
+    allowed_lan_ranges: list = field(default_factory=list)
 
     # --- instance state (hub volume on monitor-hub, never committed) --------------
     data_dir: str = "/data"               # runners.json + alerts/*.jsonl live here
@@ -132,6 +137,8 @@ class Config:
             cfg.bind_host = v
         if v := os.environ.get("HUB_BIND_PORT"):
             cfg.bind_port = int(v)
+        if v := os.environ.get("HUB_ALLOWED_LAN_RANGES"):
+            cfg.allowed_lan_ranges = [s.strip() for s in v.split(",") if s.strip()]
         if v := os.environ.get("HUB_DATA_DIR"):
             cfg.data_dir = v
         if v := os.environ.get("HUB_ALERT_CHANNEL"):
@@ -188,5 +195,10 @@ class Config:
                     or not isinstance(v, (int, float)) or v <= 0
                     for k, v in mapping.items()):
                 raise ValueError(f"{map_name} must map names to positive minutes")
+        if not isinstance(self.allowed_lan_ranges, list) or any(
+                not isinstance(r, str) or not r.strip()
+                for r in self.allowed_lan_ranges):
+            raise ValueError(
+                "allowed_lan_ranges must be a list of address/CIDR strings")
         if self.bind_port < 1 or self.bind_port > 65535:
             raise ValueError("HUB_BIND_PORT must be 1-65535, got %d" % self.bind_port)

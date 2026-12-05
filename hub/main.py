@@ -109,7 +109,15 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _shutdown)
     signal.signal(signal.SIGINT, _shutdown)
 
-    server = create_server(config)
+    server = None
+    try:
+        server = create_server(config)
+    except ValueError as exc:
+        # Fail-closed startup (mon-local-01): a bind the local-only listener
+        # contract refuses must exit 1 with the named reason and NO listener —
+        # never a half-started hub on a public interface.
+        print(f"[hub] FATAL: {exc}", file=sys.stderr)
+        return 1
     state = server.hub_state  # type: ignore[attr-defined]
 
     # Load one-time enrollment tokens from the env drop-in (never committed),

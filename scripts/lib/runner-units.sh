@@ -1,3 +1,4 @@
+# spec: mon-deadman-01
 # runner-units.sh — the systemd user units and helper/env files that
 # runner-enroll.sh installs on a host. SOURCED, never executed: it defines
 # functions and has no entry point, so running it directly would exit 0 having
@@ -432,6 +433,16 @@ install_watchdog() {
     local watchdog="$REPO_ROOT/scripts/hub-watchdog.sh"
     if [[ ! -x "$watchdog" ]]; then
         log "WARNING: $watchdog not found/executable — skipping hub watchdog install"
+        return 0
+    fi
+
+    # mon-deadman-01: the check SHALL not run on GitHub-hosted runners — so it
+    # is not INSTALLED there either (the same ImageOS marker the script itself
+    # refuses on). A named skip, never a silent one.
+    if [[ -n "${ImageOS:-}" ]]; then
+        log "NOT installing hub watchdog: this host is a GitHub-hosted runner"
+        log "  (ImageOS is set) — the dead-man check runs on enrolled self-hosted"
+        log "  spokes only (mon-deadman-01)."
         return 0
     fi
 
