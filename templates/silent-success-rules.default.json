@@ -1,0 +1,158 @@
+{
+  "note": [
+    "Silent-success detector families — the SHIPPED DEFAULT (rule-fresh-01).",
+    "",
+    "Every family ships enabled:false, so a fresh DevGate install is GREEN:",
+    "with no families enabled the scan prints its skip notice and exits 0,",
+    "and this gate imposes nothing until a project opts in. Opt in through the",
+    "project overlay — <project>/.guardrails/prevention-rules/silent-success-",
+    "rules.json — whose family entries merge over this baseline by id",
+    "(gate_overlay.py contract: overlay wins on collision, new ids append).",
+    "",
+    "A 'silent success' is code that REPORTS a successful production operation",
+    "without doing the work: a stub that returns OK, a handler that swallows an",
+    "error and returns nil, a function whose body is a TODO. These pass every",
+    "type check and every test that only asserts 'no error', which is exactly why",
+    "they reach production. The patterns that matter are the ones specific to",
+    "YOUR codebase; enable a family only after allowlisting the existing",
+    "occurrences you intend to keep (.guardrails/silent-success-allowlist.json).",
+    "",
+    "Entry shape:",
+    "  family    — stable id, reported on every hit",
+    "  language  — informational grouping",
+    "  regex     — Python re syntax, matched per line",
+    "  file_glob — repo-relative globs OR bare basenames; a hit outside them is",
+    "              ignored. Keep families narrow: a broad regex over a whole tree",
+    "              produces noise that trains people to ignore the gate.",
+    "  enabled   — false by default; opt in deliberately",
+    "  note      — why this pattern is suspicious"
+  ],
+  "rules": [
+    {
+      "family": "simulated_completion_message",
+      "language": "any",
+      "regex": "(?i)(compaction|migration|sync|upload|backup|export)\\s+complete",
+      "file_glob": [
+        "src/**/*",
+        "crates/**/*",
+        "lib/**/*",
+        "app/**/*"
+      ],
+      "enabled": false,
+      "note": "Announces a finished production operation. Verify the work is real and not a placeholder log line."
+    },
+    {
+      "family": "rust_noop_ok_return",
+      "language": "rust",
+      "regex": "Ok\\(0\\)|Ok\\(None\\)|Ok\\(\\(\\)\\)",
+      "file_glob": [
+        "*.rs"
+      ],
+      "enabled": false,
+      "note": "Rust stub reporting success with no effect. Legitimate in many places — scope this to the specific stub-prone modules before enabling."
+    },
+    {
+      "family": "rust_todo_unimplemented_in_release_path",
+      "language": "rust",
+      "regex": "todo!\\(\\)|unimplemented!\\(\\)",
+      "file_glob": [
+        "*.rs"
+      ],
+      "enabled": false,
+      "note": "A todo!/unimplemented! on a shipped code path panics in production instead of doing the work."
+    },
+    {
+      "family": "go_return_nil_after_ignored_error",
+      "language": "go",
+      "regex": "_\\s*[,:]?=\\s*[A-Za-z_][A-Za-z0-9_.]*\\(|_\\s*=\\s*err\\b",
+      "file_glob": [
+        "*.go"
+      ],
+      "enabled": false,
+      "note": "Error assigned to _ and then success returned: the failure is discarded and the caller is told everything worked. Ships enabled; occurrences you intend to keep belong in your project's `.guardrails/silent-success-allowlist.json` overlay with their reasons, and new ones fail CI. Test files are excluded at the family level (coh-#16: deferred conn.Close cleanup in Go tests is idiomatic; scope shared with PREVENT-009's exclude_glob).",
+      "exclude_globs": [
+        "*_test.go"
+      ]
+    },
+    {
+      "family": "ts_hardcoded_success_object",
+      "language": "typescript",
+      "regex": "return\\s*\\{\\s*success:\\s*true",
+      "file_glob": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.jsx"
+      ],
+      "enabled": false,
+      "note": "A literal success envelope. Confirm it reflects a real result rather than a stubbed handler."
+    },
+    {
+      "family": "python_pass_todo_body",
+      "language": "python",
+      "regex": "^\\s*pass\\s*#\\s*TODO|^\\s*\\.\\.\\.\\s*#\\s*TODO",
+      "file_glob": [
+        "*.py"
+      ],
+      "enabled": false,
+      "note": "A function body that is a TODO returns None and reads as success to every caller. Ships enabled; keep deliberate occurrences in your project's `.guardrails/silent-success-allowlist.json` overlay with their reasons."
+    },
+    {
+      "family": "gdscript_empty_signal_handler",
+      "language": "gdscript",
+      "regex": "^\\s*func\\s+_on_[A-Za-z0-9_]+\\s*\\([^)]*\\)\\s*(->\\s*\\w+\\s*)?:\\s*$",
+      "file_glob": [
+        "*.gd"
+      ],
+      "enabled": false,
+      "note": "Signal handler declared with no body. The UI reacts as if wired up while nothing happens. (Check the following line is not the real body.)"
+    },
+    {
+      "family": "python_inline_swallowed_exception",
+      "language": "python",
+      "regex": "except\\s+[^:\\n]+:\\s*pass\\b",
+      "file_glob": [
+        "hub/**/*",
+        "scripts/**/*"
+      ],
+      "enabled": false,
+      "note": "An inline 'except ...: pass' swallows a failure and lets the caller proceed as if work happened — the canonical silent success in shipped Python. Multi-line handlers are not caught (line-based); pair with review."
+    },
+    {
+      "family": "python_todo_in_shipped_service",
+      "language": "python",
+      "regex": "#\\s*(TODO|FIXME|XXX)\\b",
+      "file_glob": [
+        "hub/**/*"
+      ],
+      "enabled": false,
+      "note": "A TODO/FIXME inside the shipped service package is a declared incompleteness on a production path. Move it to the change package where it has an owner and a gate."
+    },
+    {
+      "family": "zig_swallowed_error_continue",
+      "language": "zig",
+      "regex": "else \\|[_a-zA-Z]*\\| \\{\\}",
+      "file_glob": [
+        "*.zig"
+      ],
+      "enabled": false,
+      "note": "An `else |_| {}` arm discards an error and falls through as if the work happened. Some are deliberate — a parse allowed to fail, a config meant to be retried — and those belong in the project allowlist with their reasons. Ships disabled: enable it after you have allowlisted the occurrences you intend to keep.",
+      "exclude_globs": [
+        "*_test.zig"
+      ]
+    },
+    {
+      "family": "zig_ignored_error_catch",
+      "language": "zig",
+      "regex": "catch \\{\\};",
+      "file_glob": [
+        "*.zig"
+      ],
+      "enabled": false,
+      "note": "`catch {};` ignores an error entirely and continues. The shape that prompted this was `catch {}` on a resize in a play loop — a failed resize leaves the viewport wrong and says nothing. Ships disabled: enable it after you have allowlisted the occurrences you intend to keep.",
+      "exclude_globs": [
+        "*_test.zig"
+      ]
+    }
+  ]
+}

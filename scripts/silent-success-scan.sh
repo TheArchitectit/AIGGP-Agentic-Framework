@@ -10,16 +10,20 @@
 # production and why a dedicated gate is worth having.
 #
 # How it works:
-#   Detector families live in DATA, not in this script:
-#     .guardrails/prevention-rules/silent-success-rules.json
-#   The families in effect are the DevGate BASELINE merged with the consuming
-#   project's overlay of the same path — <project>/.guardrails/prevention-rules/
-#   silent-success-rules.json — so a repo can retune a family (scope it, change
-#   its severity) or add one WITHOUT forking the submodule baseline. Overlay wins
-#   on a matching "family" id (replaced in place), new families append; a project
-#   with no overlay gets byte-identical baseline behaviour. This is the same
-#   bundled-baseline + project-overlay convention as gate_overlay.py /
-#   guardrails-scan.mjs.
+#   Detector families live in DATA, not in this script. The SHIPPED DEFAULT is
+#     templates/silent-success-rules.default.json
+#   (every family enabled:false — rule-fresh-01: a fresh install is GREEN and
+#   this gate imposes nothing until a project opts in). The families in effect
+#   are that default merged with the consuming project's overlay —
+#     <project>/.guardrails/prevention-rules/silent-success-rules.json
+#   — so a repo can enable a family, retune one (scope it, change its severity)
+#   or add one WITHOUT forking the submodule baseline. Overlay wins on a
+#   matching "family" id (replaced in place), new families append; a project
+#   with no overlay gets the disabled default and the skip notice below.
+#   (A pin from before the split falls back to the legacy rules path
+#   .guardrails/prevention-rules/silent-success-rules.json as the baseline.)
+#   This is the same bundled-baseline + project-overlay convention as
+#   gate_overlay.py / guardrails-scan.mjs.
 #   The ALLOWLIST follows that convention too (base-own-01): the bundled
 #   .guardrails/silent-success-allowlist.json may name only paths of the
 #   repository that ships it, so a consuming project's entries live in
@@ -40,9 +44,10 @@
 #   That keeps known markers green while still failing on a NEW occurrence — a
 #   different file, or a different marker in the same file.
 #
-#   EVERY family ships enabled:false, so a fresh DevGate install is GREEN and
-#   this gate imposes nothing until you opt in. With no families enabled the
-#   scan exits 0 immediately.
+#   The SHIPPED DEFAULT ships EVERY family enabled:false (rule-fresh-01), so
+#   a fresh DevGate install is GREEN and this gate imposes nothing until a
+#   project opts in through its overlay. With no families enabled the scan
+#   prints its skip notice and exits 0 immediately.
 #
 # Usage:
 #   bash scripts/silent-success-scan.sh
@@ -55,10 +60,12 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-RULES=".guardrails/prevention-rules/silent-success-rules.json"
+RULES="templates/silent-success-rules.default.json"
+RULES_LEGACY=".guardrails/prevention-rules/silent-success-rules.json"
+OVERLAY=".guardrails/prevention-rules/silent-success-rules.json"
 ALLOWLIST=".guardrails/silent-success-allowlist.json"
 
-if [ ! -f "$RULES" ]; then
+if [ ! -f "$RULES" ] && [ ! -f "$RULES_LEGACY" ]; then
 	echo "silent-success-scan: no rules file ($RULES) — nothing to scan"
 	exit 0
 fi
@@ -67,7 +74,7 @@ if [ ! -f "$ALLOWLIST" ]; then
 	exit 1
 fi
 
-python3 - "$RULES" "$ALLOWLIST" <<'PY'
+python3 - "$RULES" "$OVERLAY" "$RULES_LEGACY" "$ALLOWLIST" <<'PY'
 import json
 import os
 import re
@@ -86,7 +93,7 @@ from gate_common import (  # noqa: E402
     load_skip_dirs,
 )
 
-rules_path, allowlist_path = sys.argv[1], sys.argv[2]
+rules_path, overlay_rules_path, rules_legacy_path, allowlist_path = sys.argv[1:5]
 
 # DevGate lives at <project>/.devgate, so the scan target is the PROJECT root
 # (the parent) when that is where the source lives; fall back to the DevGate root
@@ -108,10 +115,14 @@ project_root = Path(os.environ["SILENT_SUCCESS_SCAN_ROOT"]) \
 # the exact marker-walk defect the shared contract replaced for every other
 # gate.
 
+# The shipped default is the baseline; a pin from before the split carries the
+# legacy rules path instead (same role, one release earlier).
+baseline_path = rules_path if (devgate_root / rules_path).exists() \
+    else rules_legacy_path
 try:
-    rules_doc = json.loads((devgate_root / rules_path).read_text(encoding="utf-8"))
+    rules_doc = json.loads((devgate_root / baseline_path).read_text(encoding="utf-8"))
 except (OSError, json.JSONDecodeError) as exc:
-    print(f"silent-success-scan: cannot read {rules_path}: {exc}", file=sys.stderr)
+    print(f"silent-success-scan: cannot read {baseline_path}: {exc}", file=sys.stderr)
     sys.exit(1)
 
 # Bundled baseline + project overlay (gate_overlay.py's merge contract, keyed by
@@ -122,8 +133,8 @@ except (OSError, json.JSONDecodeError) as exc:
 # drop the project's rules, which is the failure mode this whole class of gates
 # exists to refuse.
 rules = rules_doc.get("rules", [])
-overlay_path = project_root / rules_path
-if overlay_path.exists() and overlay_path.resolve() != (devgate_root / rules_path).resolve():
+overlay_path = project_root / overlay_rules_path
+if overlay_path.exists() and overlay_path.resolve() != (devgate_root / baseline_path).resolve():
     try:
         sys.path.insert(0, str(devgate_root / "scripts"))
         import gate_overlay

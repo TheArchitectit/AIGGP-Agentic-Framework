@@ -17,8 +17,10 @@ fixture trees:
      enabled set EXACTLY: a newly enabled rule with no fixture fails this
      test, so enforcement coverage cannot silently rot.
   3. semantic checkers EXECUTE (SEMANTIC-001/005 fire on fixture code), and
-     the silent-success ruleset ships with every family disabled — the file's
-     own documented contract (nothing enabled without an opted-in gate).
+     the shipped silent-success DEFAULT (templates/silent-success-rules.
+     default.json) ships with every family disabled — rule-fresh-01, the
+     documented fresh-install contract (nothing enabled without an opted-in
+     gate); this repo's enablement is its project overlay.
 """
 import json
 import os
@@ -315,21 +317,27 @@ class TestSemanticCheckersExecute(unittest.TestCase):
             self.assertIn("tooling error", combined)
 
     def test_every_shipped_enabled_silent_success_family_executes(self):
-        # The silent-success ruleset is the third shipped prevention-rules
-        # file: every family it ships enabled:true must have an executing
-        # enforcement path in silent-success-scan.sh — proven by planting a
-        # violation per family and requiring the gate to name each one. (The
-        # file's header claims every family ships disabled; four ship
-        # enabled — the stale header note is recorded in evidence.md for the
-        # lead, the enforcement claim is what this row needs.)
+        # Silent-success enablement is a PROJECT OVERLAY decision (rule-fresh-01:
+        # the shipped default ships every family disabled). The "shipped
+        # enabled" set for this repository is its opt-in overlay
+        # (.guardrails/prevention-rules/silent-success-rules.json): every
+        # family it enables must have an executing enforcement path in
+        # silent-success-scan.sh — proven by planting a violation per family
+        # and requiring the gate to name each one, in a consumer that opts in
+        # with the same overlay (the enablement a real consumer writes).
         doc = json.loads(
             (RULES_DIR / "silent-success-rules.json").read_text())
         enabled = [r["family"] for r in doc["rules"] if r.get("enabled")]
-        self.assertTrue(enabled, "expected the shipped enabled families")
+        self.assertTrue(enabled, "expected the repository's opted-in families")
         with tempfile.TemporaryDirectory() as td:
             target = Path(td) / "target"
             (target / "hub").mkdir(parents=True)
             (target / "work").mkdir()
+            # the consumer's own opt-in overlay — where enablement lives now
+            (target / ".guardrails" / "prevention-rules").mkdir(parents=True)
+            (target / ".guardrails" / "prevention-rules" /
+             "silent-success-rules.json").write_text(
+                json.dumps(doc), encoding="utf-8")
             (target / "work" / "x.go").write_text("_, _ = doWork()\n")
             (target / "work" / "y.py").write_text("def f():\n    pass  # TODO later\n")
             (target / "hub" / "evil.py").write_text(

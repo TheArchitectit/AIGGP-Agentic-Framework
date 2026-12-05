@@ -20,11 +20,13 @@ The sealed disposition gaps these controls answer, verbatim:
                   filename now activates real validation.
   rule-fresh-01  "The specified disabled-by-default skip notice did not
                   appear. A successful scan of enabled families does not
-                  satisfy the fresh-install scenario." — reproduced red
-                  (xfail, named blocker below): the shipped baseline ships
-                  four families enabled, so the scenario cannot hold without a
-                  fix that collides with tests/test_silent_success_gate.py's
-                  premise — routed to the lead, not edited here.
+                  satisfy the fresh-install scenario." — reproduced red as a
+                  named xfail 2026-12-05; the lead adjudicated (Option A: the
+                  scenario's promise is the contract) and landed the fix with
+                  the wave-2 package: the SHIPPED DEFAULT
+                  (templates/silent-success-rules.default.json) ships every
+                  family enabled:false, DevGate's own opt-in lives in its
+                  project overlay, and the control below is green.
   fleet-add-01   "fleet walkthrough unit test passes, but its contract test
                   does not independently verify every operational walkthrough
                   requirement" — an independent contract control of EVERY
@@ -361,7 +363,8 @@ def test_two_disagreeing_schema_contract_files_fail_closed(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# rule-fresh-01 — the fresh-install skip notice (reproduced red; routed)
+# rule-fresh-01 — the fresh-install skip notice (lead-adjudicated Option A;
+# the shipped default now ships every family enabled:false)
 # ---------------------------------------------------------------------------
 def _stage_silent_scan(dest: Path) -> None:
     (dest / "scripts" / "lib").mkdir(parents=True, exist_ok=True)
@@ -373,17 +376,6 @@ def _stage_silent_scan(dest: Path) -> None:
                           encoding="utf-8")
 
 
-@pytest.mark.xfail(
-    reason="DG02-U-069 sealed gap reproduced red 2026-12-05: the shipped "
-           "baseline ships four families enabled:true, so a fresh consumer "
-           "never sees the no-families-enabled skip notice. The forced fix "
-           "(baseline ships enabled:false) collides with the premise of "
-           "tests/test_silent_success_gate.py (3 nodes pin '4 enabled "
-           "family(ies)' and the planted-violation canary copies the shipped "
-           "rules) — shared test file, routed to the lead 2026-12-05. Until "
-           "the lead adjudicates baseline-vs-canary, this control stays "
-           "red and the row stays UNPROVEN.",
-    strict=False)
 def test_a_fresh_consumer_with_no_overlay_gets_the_skip_notice(tmp_path):
     """rule-fresh-01 scenario: silent-success-scan on a fresh consumer with
     no overlay prints the no-families-enabled skip notice and exits 0."""
@@ -394,7 +386,15 @@ def test_a_fresh_consumer_with_no_overlay_gets_the_skip_notice(tmp_path):
     (dg / ".guardrails" / "scope.json").write_text(
         (REPO / ".guardrails" / "scope.json").read_text(encoding="utf-8"),
         encoding="utf-8")
-    # the SHIPPED baseline, byte-identical — what a consumer installs
+    # what a consumer's pin actually carries: the SHIPPED DEFAULT (every
+    # family enabled:false — rule-fresh-01) at the pin's templates/ path,
+    # plus this repo's own opt-in overlay under .devgate/ — which is inert
+    # for the consumer (the project overlay lives at the PROJECT root).
+    (dg / "templates").mkdir()
+    (dg / "templates" / "silent-success-rules.default.json").write_text(
+        (REPO / "templates" /
+         "silent-success-rules.default.json").read_text(encoding="utf-8"),
+        encoding="utf-8")
     (dg / ".guardrails" / "prevention-rules" / "silent-success-rules.json").write_text(
         (REPO / ".guardrails" / "prevention-rules" /
          "silent-success-rules.json").read_text(encoding="utf-8"), encoding="utf-8")

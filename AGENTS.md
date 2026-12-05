@@ -238,8 +238,10 @@ When a file hits the soft limit, split it. Don't squeeze toward the hard limit.
 ## Database Configuration (Optional)
 
 If your project uses a database, configure the adapter via the project
-config file — `<project>/.guardrails/schema-health.json` (create it; never
-edit files inside `.devgate/`):
+config file — `<project>/.guardrails/schema-contract.json` (the spec-named
+spelling) or its documented alias `<project>/.guardrails/schema-health.json`
+(create either; never edit files inside `.devgate/` — identical declarations
+in both files are one contract stated twice, disagreeing ones fail closed):
 
 ```json
 {
