@@ -208,6 +208,103 @@ class TestPoolDeclaresItsContract(unittest.TestCase):
         self.assertIn("must be one of", str(caught.exception))
 
 
+class TestPoolFieldInventoryMeasurement(unittest.TestCase):
+    """fleet-001-02 — the named inventory, measured field by field.
+
+    The requirement names the complete required-field inventory in prose
+    ("identity and revision, trust class, ..."). This control measures it:
+    every named field is dropped from a valid pool document in turn, and the
+    refusal must name exactly that field and no other — binding the prose
+    inventory to what the model actually enforces. The two shaped entries the
+    prose states as alternatives ("allowed repositories or runner group") and
+    the Phase-1 const ("ephemeral mode") are measured in their own controls.
+    """
+
+    INVENTORY = {
+        "identity and revision": ("pool_id", "revision"),
+        "trust class": ("trust_class",),
+        "required labels": ("required_labels",),
+        "runtime adapter": ("runtime",),
+        "pinned image digest": ("image_digest",),
+        "architectures": ("architectures",),
+        "warm and scale bounds": ("warm_min", "warm_max", "scale_ceiling"),
+        "the three timeouts": ("idle_timeout_seconds", "job_timeout_seconds",
+                               "cleanup_timeout_seconds"),
+        "network and filesystem profiles": ("network_profile",
+                                            "filesystem_profile"),
+        "secret profile reference": ("secret_profile",),
+        "update channel and rollback image": ("update_channel",
+                                              "rollback_image_digest"),
+        "maintenance window": ("maintenance_window",),
+        "disruption budget": ("disruption_budget",),
+        "owner and escalation route": ("owner", "escalation"),
+    }
+
+    def _every_field(self) -> tuple:
+        return tuple(key for fields in self.INVENTORY.values() for key in fields)
+
+    def test_the_named_inventory_is_exactly_the_model_inventory(self):
+        self.assertEqual(set(self._every_field()), set(documents._POOL_REQUIRED),
+                         "the prose inventory and the model's required fields "
+                         "have drifted apart — measure again before trusting "
+                         "either side")
+
+    def test_every_named_field_is_refused_when_absent_and_only_it_is_named(self):
+        for group, fields in self.INVENTORY.items():
+            for field in fields:
+                with self.subTest(group=group, field=field):
+                    doc = _pool_doc()
+                    del doc[field]
+                    with self.assertRaises(ModelError) as caught:
+                        documents.pool_from_document(doc)
+                    message = str(caught.exception)
+                    marker = "missing required field(s): "
+                    self.assertIn(f"{marker}{field}", message)
+                    named = message.split(marker, 1)[1].split(": ")[0]
+                    self.assertEqual(
+                        [name.strip() for name in named.split(",")], [field],
+                        f"absent {field} must be named and no other field, "
+                        f"but the refusal named {named!r}")
+
+    def test_the_scope_or_is_enforced_by_presence(self):
+        # "allowed repositories or runner group": exactly one is declared.
+        neither = _pool_doc()
+        del neither["allowed_repositories"]       # runner_group stays absent
+        with self.assertRaises(ModelError) as caught:
+            documents.pool_from_document(neither)
+        self.assertIn("exactly one of allowed_repositories or runner_group",
+                      str(caught.exception))
+        del neither["runner_group"]               # both absent
+        with self.assertRaises(ModelError):
+            documents.pool_from_document(neither)
+        only_repositories = _pool_doc()
+        del only_repositories["runner_group"]
+        self.assertEqual(
+            documents.pool_from_document(only_repositories).allowed_repositories,
+            ("TheArchitectit/AIGGP-Agentic-Framework",))
+
+    def test_ephemeral_mode_is_declared_or_defaulted_and_always_true(self):
+        # Recorded decision (evidence.md, 2026-12-04): "ephemeral mode" is
+        # enforced as the v1 const-true rule, not as key presence. A document
+        # that omits it describes the only fleet the v1 capacity contract can
+        # request (demand.ephemeral is const true); declaring it false is
+        # refused. The model carries the same default (Pool.ephemeral = True).
+        omitted = _pool_doc()
+        del omitted["ephemeral"]
+        self.assertTrue(documents.pool_from_document(omitted).ephemeral)
+        with self.assertRaises(ModelError) as caught:
+            documents.pool_from_document(_pool_doc(ephemeral=False))
+        self.assertIn("const true", str(caught.exception))
+
+    def test_the_disruption_budget_names_its_missing_field(self):
+        doc = _pool_doc()
+        doc["disruption_budget"] = {}
+        with self.assertRaises(ModelError) as caught:
+            documents.pool_from_document(doc)
+        self.assertIn("disruption_budget: missing required field(s): max_parallel",
+                      str(caught.exception))
+
+
 class TestSecretsAreReferencedNeverCarried(unittest.TestCase):
     """fleet-001-03 — and a refusal never repeats the value."""
 

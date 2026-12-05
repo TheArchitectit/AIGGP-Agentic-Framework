@@ -1,16 +1,32 @@
 # Tasks
 
+Row disposition (2026-12-05): all twelve rows DG02-U-133..144 carry the sealed
+provenance conjuncts and therefore stay **UNPROVEN permanently** (campaign
+historical-provenance class). The checked boxes below record qualified,
+executed behavioral evidence at a SHA — never a row transition. Full receipts,
+node IDs and named absent conjuncts: [evidence.md](evidence.md).
+
 ## 1. Boundary and contract qualification
 
-- [ ] 1.1 Qualify the boundary gate's clean, violation and unusable-input exits and retain a push CI receipt covering the intended change range (`repo-002-04`).
-- [ ] 1.2 Bind the closed v1 schemas, version refusal diagnostics and versioned shape-change policy to implementation and test evidence (`repo-003-01`, `repo-003-02`).
-- [ ] 1.3 Verify every consumer-required reason against the producer. Run the contract suite from an extracted package with its declared build inputs. Require missing-path and unsupported-reason fixture changes to fail for the intended reason (`repo-004-01`).
-- [ ] 1.4 Qualify validated decisions and echoed requests, evidence-bearing receipts, the closed reason enum and absence of commercial fields (`repo-004-02`, `repo-004-03`).
-- [ ] 1.5 Demonstrate that an undeclared open-core import fails the package dependency check and that the extraction build-input list agrees with the declared module set (`repo-004-04`).
+- [ ] 1.1 Qualify the boundary gate's clean, violation and unusable-input exits and retain a push CI receipt covering the intended change range (`repo-002-04`). **PARTIAL**: exits qualified — `tests/test_check_boundary.py` 14 passed at this SHA (clean→0, violations→1, unusable manifest/args→2), and `python3 scripts/check_boundary.py --repo .` exits 0 on the clean tree (46/46 declared); gate wired as the required CI step "Package boundary (fleet-manager, REPO-002)". A **push CI receipt covering the change range cannot exist before the lead pushes** (`NOT_RUN`, retained for the ceremony). The row's named conjunct is a historical binding and stays absent.
+- [x] 1.2 Bind the closed v1 schemas, version refusal diagnostics and versioned shape-change policy to implementation and test evidence (`repo-003-01`, `repo-003-02`). Closed schemas + version-first refusal re-run green (`TestEntitlementIsolation`, `TestVersionDispatch`); versioned shape-change policy now has real evidence: the frozen-v1 pin `TestV1SurfaceIsFrozen::test_the_v1_schemas_are_frozen_at_their_published_bytes` plus the measured in-place-edit rejection `test_an_in_place_v1_shape_change_fails_the_suite_naming_the_frozen_file`. The row's historical half ("recover historical schema and test provenance") is UNPROVABLE; the row stays UNPROVEN.
+- [x] 1.3 Verify every consumer-required reason against the producer. Run the contract suite from an extracted package with its declared build inputs. Require missing-path and unsupported-reason fixture changes to fail for the intended reason (`repo-004-01`). **Red-first fix landed**: at `be2f1ad` the unsupported-reason mutation left all 27 tests passing (batch-012 script repro, retained); `TestFleetProducerAgainstCoreConsumer::test_every_consumer_required_reason_code_is_satisfiable_by_the_producer` builds every required code for real and names an unsatisfiable one; the battery (`test_a_consumer_required_path_…`, `test_a_consumer_reason_code_outside_the_producer_enum_fails_the_suite`) measures both fixture changes failing for the intended reason from an extracted copy (5 passed).
+- [x] 1.4 Qualify validated decisions and echoed requests, evidence-bearing receipts, the closed reason enum and absence of commercial fields (`repo-004-02`, `repo-004-03`). Re-run green at this SHA: request-echo validation, grant+excuse refusal, reason-required refusal, assignment-conditional refusal, evidence-conditional receipts, sha256-only evidence digests, closed schemas and the OD-001 tier-field walk (node IDs in evidence.md). Historical half UNPROVABLE; rows stay UNPROVEN.
+- [x] 1.5 Demonstrate that an undeclared open-core import fails the package dependency check and that the extraction build-input list agrees with the declared module set (`repo-004-04`). Measured rejection: `test_an_added_undeclared_core_import_fails_the_suite_naming_the_import` adds a real probe core module to an extracted copy and requires the suite to fail naming `hub.coherence.probe_module` (it does); the pin diagnostic now names added imports explicitly. Build-input agreement re-run: `TestRehearsalDeclaresTheSameBuildInputs::test_the_declared_build_inputs_are_the_pinned_import_surface`. "With the historical qualification" is UNPROVABLE; the row stays UNPROVEN.
 
 ## 2. Domain and historical proof
 
-- [ ] 2.1 Bind immutable revision transitions and separation of observation and desired state to evidence from both accepted and rejected operations (`fleet-001-01`).
-- [ ] 2.2 Qualify the complete pool-field contract and secret-reference diagnostics, including the path and absence of a rejected synthetic value in output (`fleet-001-02`, `fleet-001-03`).
-- [ ] 2.3 Qualify host eligibility, capacity accounting, drain transitions and rollout/rollback behavior against the model requirements (`fleet-001-04`, `fleet-001-05`).
-- [ ] 2.4 For rows 133-144, recover reviewable implementation and test provenance, identify a requirement-specific bundle and expected digest, and record independent validator acceptance for each proposed transition. Keep outstanding rows UNPROVEN.
+- [x] 2.1 Bind immutable revision transitions and separation of observation and desired state to evidence from both accepted and rejected operations (`fleet-001-01`). Accepted (assignment/drain → new revision, input unchanged, snapshot survives) and rejected (Observation refused as Host; module-separation source check) re-run green — `TestDesiredStateIsTheManagersAlone`, 4 node IDs. The row's conjunct asks for a historical binding and stays absent; UNPROVEN.
+- [x] 2.2 Qualify the complete pool-field contract and secret-reference diagnostics, including the path and absence of a rejected synthetic value in output (`fleet-001-02`, `fleet-001-03`). Complete inventory **measured** field-by-field (`TestPoolFieldInventoryMeasurement`, 5 controls: prose-inventory↔model binding, per-field named refusals, the scope "or", the recorded ephemeral decision, nested `disruption_budget.max_parallel`); secret controls re-run (path named, value never echoed). "Recover accepted historical evidence" UNPROVABLE; rows stay UNPROVEN.
+- [x] 2.3 Qualify host eligibility, capacity accounting, drain transitions and rollout/rollback behavior against the model requirements (`fleet-001-04`, `fleet-001-05`). Re-run green: `TestHostEligibility` (5 node IDs — architecture/runtime/allow-list/state refusals each name the failing condition) and `TestCapacityDrainAndRollout` (8 node IDs — over-capacity names `free 0`, drain completion names the outstanding assignment count, rollout-to-current-image refused, rollout moves image + keeps rollback). Historical halves UNPROVABLE; rows stay UNPROVEN.
+- [x] 2.4 For rows 133-144, recover reviewable implementation and test provenance, identify a requirement-specific bundle and expected digest, and record independent validator acceptance for each proposed transition. Keep outstanding rows UNPROVEN. **Disposition: recovery is impossible and nothing was invented.** No requirement-specific historical bundle or expected digest exists to discover (named absent conjuncts recorded per row in evidence.md); no citation is filled; there is no proposed transition and no independent acceptance to record. All twelve rows are kept UNPROVEN permanently and the ledger ceremony does not apply to this package.
+
+## Verification receipts
+
+[evidence.md](evidence.md) records the red-first defect repro at `be2f1ad`,
+the file SHAs, every command and node ID, the boundary-gate receipt, the two
+named interpretive decisions (fleet-001-02 `ephemeral` semantics; the sealed
+batch-012 script superseded but not edited), and the per-row absent conjuncts.
+Suite totals at the delta: 71 passed + 46 subtests (contracts+model), 5 passed
+(mutation battery), 457 passed + 420 subtests (whole `fleet-manager/tests`),
+14 passed (boundary gate tests), boundary gate exit 0.
