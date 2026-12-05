@@ -125,10 +125,16 @@ class TestConcurrentEnroll(unittest.TestCase):
             t.join(timeout=10)
 
         statuses = sorted(r[0] for r in results)
-        # One enroll wins (200); the loser must be 409 (already enrolled) or
-        # 401 (the one-time token was consumed) — never a second 200.
-        self.assertEqual(statuses, [200, 409]) if 409 in statuses else \
-            self.assertEqual(statuses, [200, 401])
+        # The sealed contract (mon-sec-01) is exact: one enroll wins (200) and
+        # the loser receives 409 already_enrolled. The previous assertion here
+        # accepted 401 as well ("or 401: the one-time token was consumed"),
+        # which is precisely the gap DG02-U-106 recorded — a loser answered
+        # with a token error is a different (wrong) decision path. The strict
+        # form is qualified over repeated races in
+        # tests/test_hub_security_qualification.py.
+        self.assertEqual(statuses, [200, 409])
+        loser = [d for s, d in results if s == 409][0]
+        self.assertEqual(loser, {"ok": False, "error": "already_enrolled"})
         runners = self.state.registry.runners()
         self.assertEqual(len([r for r in runners if r["name"] == "dup"]), 1,
                          "duplicate enrollment must register exactly one runner")

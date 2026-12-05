@@ -34,6 +34,7 @@ from . import registry
 from .alerts import AlertSink
 from .auth import default_token_file
 from . import coherence_view
+from . import monitor_policies
 from .github_client import GitHubClient, parse_iso
 from .sweep import RateLimited, ResumableSweep
 from .scan_view import scan_alerts
@@ -80,6 +81,10 @@ class MonitorLoop:
             os.path.join(self.config.data_dir, "github-sweep-checkpoint.json"),
             os.path.join(self.config.data_dir, "github-sweep-report.json"),
         )
+        # Derived drift-schedule periods, cached per workflow file: the cron
+        # window scan is pure, so one derivation per workflow identity serves
+        # every later cycle until the loop restarts.
+        self._schedule_cache: dict = {}
 
     def run(self, stop_event) -> None:
         """Main poll loop. Blocks until stop_event is set."""
@@ -342,38 +347,13 @@ class MonitorLoop:
                 self._raise_alert(repo, check_class, runner["name"], detail)
 
     def _check_queue_drain(self, repo: str, runners: list[dict]) -> None:
-        """Check for queued workflow runs older than threshold (mon-queue-01)."""
-        # Get recent workflow runs.
-        result = self.client.get_with_backoff(
-            f"/repos/{repo}/actions/runs?per_page=50&status=queued")
-        if result is None:
-            return
-        status, body = result
-        if status != 200:
-            return
+        """Check queued workflow runs against REGISTERED runner labels (mon-queue-01).
 
-        threshold_sec = self.config.queue_threshold_min * 60
-        now = datetime.now(timezone.utc)
-
-        for run in body.get("workflow_runs", []):
-            created = parse_iso(run.get("created_at"))
-            if created is None:
-                continue
-            age_sec = (now - created).total_seconds()
-            if age_sec < threshold_sec:
-                continue
-
-            # Check if this run targets a registered label.
-            # The API doesn't expose labels directly on runs; we check the
-            # run's runner group or just alert on any long-queued run for now.
-            # (Refinement: match by run name or job labels in Sprint 4.)
-            # The runs API field is `id`, not `run_id`: the wrong key made
-            # every queue-stall alert runner="?" so all stalls deduped into
-            # one issue and the cooldown then hid distinct stalls for an hour.
-            self._raise_alert(
-                repo, "queue_stall", str(run.get("id", "?")),
-                detail=f"queued {age_sec / 60:.0f}m (threshold {self.config.queue_threshold_min:.0f}m), "
-                       f"run: {run.get('name', '?')}")
+        The policy — label matching, the per-repository threshold and the
+        alert's four named details — lives in monitor_policies.queue_drain.
+        """
+        monitor_policies.queue_drain(
+            self.client, self.config, repo, runners, self._raise_alert, parse_iso)
 
     def _check_gate_results(self, repo: str, owner: str = "") -> None:
         """Check latest check-run conclusions on watched branches (mon-gates-01)."""
@@ -399,76 +379,35 @@ class MonitorLoop:
             if status != 200:
                 continue
 
+            # mon-gates-01 tracks the LATEST conclusion per check name: a
+            # check that failed and was then re-run green is not a red gate.
+            # (The runs API returns every attempt for the commit; alerting on
+            # any non-passing attempt reports stale failures as current.)
+            latest_by_name: dict = {}
             for check in body.get("check_runs", []):
+                name = check.get("name", "?")
+                prior = latest_by_name.get(name)
+                if prior is None or (check.get("id") or 0) >= (prior.get("id") or 0):
+                    latest_by_name[name] = check
+            for name, check in latest_by_name.items():
                 conclusion = check.get("conclusion")
                 if conclusion in NON_PASSING_CONCLUSIONS:
+                    # Unambiguous commit identification: the FULL SHA. An
+                    # eight-character prefix was a guess the alert asked its
+                    # reader to resolve (DG02-U-100).
                     self._raise_alert(
-                        repo, "gate_failure", check.get("name", "?"),
-                        detail=f"conclusion={conclusion}, branch={branch}, sha={sha[:8]}")
-
+                        repo, "gate_failure", name,
+                        detail=f"conclusion={conclusion}, branch={branch}, sha={sha}")
     def _check_drift_scan(self, repo: str, owner: str = "") -> None:
-        """Check scheduled drift-scan presence/recency (mon-drift-01)."""
-        # Find the drift-scan workflow by name pattern.
-        match = self.config.drift_workflow_match
-        result = self.client.get_with_backoff(f"/repos/{repo}/actions/workflows?per_page=100")
-        if result is None:
-            return
-        status, body = result
-        if status != 200:
-            return
+        """Check scheduled drift-scan presence/recency (mon-drift-01).
 
-        drift_wf = None
-        for wf in body.get("workflows", []):
-            if match.lower() in wf.get("name", "").lower():
-                drift_wf = wf
-                break
-
-        if drift_wf is None:
-            # No drift-scan workflow found — alert (mon-drift-01: "no scan has completed").
-            self._raise_alert(repo, "drift_overdue", "?",
-                              detail=f"no workflow matching '{match}' found")
-            return
-
-        # Get the latest run of the drift-scan workflow.
-        result = self.client.get_with_backoff(
-            f"/repos/{repo}/actions/workflows/{drift_wf['id']}/runs?per_page=1")
-        if result is None:
-            return
-        status, body = result
-        if status != 200:
-            return
-
-        runs = body.get("workflow_runs", [])
-        if not runs:
-            self._raise_alert(repo, "drift_overdue", "?",
-                              detail=f"no completed runs for workflow '{drift_wf['name']}'")
-            return
-
-        latest = runs[0]
-        # Any non-passing conclusion alerts (coh-int-05 fleet half).
-        if latest.get("conclusion") in NON_PASSING_CONCLUSIONS:
-            self._raise_alert(
-                repo, "drift_failed", "?",
-                detail=f"latest drift scan did not pass "
-                       f"(conclusion={latest.get('conclusion')}): "
-                       f"{latest.get('html_url', '')}")
-            return
-
-        # Check recency: must have completed within one period + grace.
-        completed_at = parse_iso(latest.get("completed_at"))
-        if completed_at is None:
-            self._raise_alert(repo, "drift_overdue", "?",
-                              detail="latest drift scan has no completion timestamp")
-            return
-
-        # We don't know the exact schedule period from the API alone;
-        # use a conservative default of 24h + grace (configurable).
-        max_age_sec = 24 * 3600 + self.config.drift_grace_min * 60
-        age_sec = (datetime.now(timezone.utc) - completed_at).total_seconds()
-        if age_sec > max_age_sec:
-            self._raise_alert(
-                repo, "drift_overdue", "?",
-                detail=f"last drift scan {age_sec / 3600:.1f}h ago (max {max_age_sec / 3600:.1f}h)")
+        The policy — per-workflow period derivation/configuration, the grace
+        window and the honest drift_schedule_unknown class — lives in
+        monitor_policies.drift_scan.
+        """
+        monitor_policies.drift_scan(
+            self.client, self.config, repo, self._raise_alert, parse_iso,
+            NON_PASSING_CONCLUSIONS, self._schedule_cache)
 
     def _check_spec_coherence(self, repo: str, owner: str = "") -> None:
         """Check the coherence gate on two independent channels (union).

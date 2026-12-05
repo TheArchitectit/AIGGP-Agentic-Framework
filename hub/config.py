@@ -21,6 +21,36 @@ def _env_bool(name: str, default: bool) -> bool:
     return raw.strip().lower() in ("1", "true", "yes", "on")
 
 
+def _env_minutes_map(name: str) -> dict:
+    """Parse a `key=minutes,key=minutes` env var into a dict.
+
+    A malformed entry raises rather than silently dropping the override: a
+    per-repo threshold or per-workflow period that vanishes on a typo turns
+    back into the default window, which is exactly the invented-schedule
+    silence mon-queue-01/mon-drift-01 forbid.
+    """
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return {}
+    out: dict = {}
+    for entry in raw.split(","):
+        entry = entry.strip()
+        if not entry:
+            continue
+        if "=" not in entry:
+            raise ValueError(f"{name} entries must be NAME=MINUTES, got {entry!r}")
+        key, _, value = entry.partition("=")
+        key = key.strip()
+        try:
+            minutes = float(value)
+        except ValueError:
+            raise ValueError(f"{name} entry {entry!r} must be NAME=MINUTES") from None
+        if not key or minutes <= 0:
+            raise ValueError(f"{name} entry {entry!r} needs a name and positive minutes")
+        out[key] = minutes
+    return out
+
+
 @dataclass
 class Config:
     """All hub configuration. Every field has an env-var override (HUB_*)."""
@@ -38,9 +68,21 @@ class Config:
     monitor_only: bool = True             # Q3: hub does not register as a job runner
 
     # --- monitoring thresholds --------------------------------------------
-    queue_threshold_min: float = 30.0     # mon-queue-01 default, per-runner override
-    drift_grace_min: float = 10.0         # mon-drift-01 grace window
+    queue_threshold_min: float = 30.0     # mon-queue-01 default, per-repo override below
+    # mon-queue-01: "default 30 minutes, per-repo override". Keyed by
+    # OWNER/REPO; a repo with an entry uses its own threshold instead of the
+    # global default (HUB_QUEUE_THRESHOLD_MIN_BY_REPO="owner/repo=45,...").
+    queue_threshold_min_by_repo: dict = field(default_factory=dict)
+    drift_grace_min: float = 10.0         # mon-drift-01 default grace window
     drift_workflow_match: str = "drift"   # config-provided name pattern (spec does not name it)
+    # mon-drift-01: "one scheduled period plus a grace window" is PER
+    # SCHEDULED WORKFLOW. Explicit configuration (workflow name -> minutes)
+    # wins over derivation from the workflow file's own cron schedule; the
+    # grace is likewise per workflow with drift_grace_min as the default. An
+    # absent or unknown schedule is never replaced by an invented window —
+    # the monitor surfaces it as drift_schedule_unknown.
+    drift_periods_min: dict = field(default_factory=dict)   # HUB_DRIFT_PERIODS_MIN="name=60,..."
+    drift_graces_min: dict = field(default_factory=dict)    # HUB_DRIFT_GRACES_MIN="name=5,..."
     # Coherence gate workflow name pattern (coh-int-02, S6): check-runs whose
     # name matches this are the coherence evidence channel on watched
     # branches; a failing conclusion raises "coherence_failure" and ABSENCE
@@ -99,8 +141,11 @@ class Config:
         cfg.monitor_only = _env_bool("HUB_MONITOR_ONLY", cfg.monitor_only)
         if v := os.environ.get("HUB_QUEUE_THRESHOLD_MIN"):
             cfg.queue_threshold_min = float(v)
+        cfg.queue_threshold_min_by_repo = _env_minutes_map("HUB_QUEUE_THRESHOLD_MIN_BY_REPO")
         if v := os.environ.get("HUB_DRIFT_GRACE_MIN"):
             cfg.drift_grace_min = float(v)
+        cfg.drift_periods_min = _env_minutes_map("HUB_DRIFT_PERIODS_MIN")
+        cfg.drift_graces_min = _env_minutes_map("HUB_DRIFT_GRACES_MIN")
         if v := os.environ.get("HUB_DRIFT_WORKFLOW_MATCH"):
             cfg.drift_workflow_match = v
         if v := os.environ.get("HUB_COHERENCE_WORKFLOW_MATCH"):
@@ -131,5 +176,17 @@ class Config:
             sec = getattr(self, sec_name)
             if sec < 0:
                 raise ValueError(f"{sec_name} must be non-negative, got {sec}")
+        for minutes_name in ("queue_threshold_min", "drift_grace_min"):
+            minutes = getattr(self, minutes_name)
+            if minutes <= 0:
+                raise ValueError(f"{minutes_name} must be positive, got {minutes}")
+        for map_name in ("queue_threshold_min_by_repo", "drift_periods_min",
+                         "drift_graces_min"):
+            mapping = getattr(self, map_name)
+            if not isinstance(mapping, dict) or any(
+                    not isinstance(k, str) or not k
+                    or not isinstance(v, (int, float)) or v <= 0
+                    for k, v in mapping.items()):
+                raise ValueError(f"{map_name} must map names to positive minutes")
         if self.bind_port < 1 or self.bind_port > 65535:
             raise ValueError("HUB_BIND_PORT must be 1-65535, got %d" % self.bind_port)

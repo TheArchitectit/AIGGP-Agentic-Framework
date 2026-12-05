@@ -144,13 +144,40 @@ function blankTestModulesRust(lines) {
 	let started = false;
 	for (const line of lines) {
 		if (!inBlock && /#\[cfg\(test\)\]/.test(line)) {
-			inBlock = true;
-			depth = 0;
-			started = false;
+			// The module can open ON the attribute line (`#[cfg(test)] mod
+			// tests {`), so that line's braces count too — ignoring them left
+			// the region open forever and blanked every production line after
+			// the module (measured: line 5 of a 5-line file vanished).
+			const open = (line.match(/\{/g) || []).length;
+			const close = (line.match(/\}/g) || []).length;
 			out.push("");
+			if (open > 0) {
+				depth = open - close;
+				started = depth > 0;
+				// A fully inline module (`#[cfg(test)] mod t { … }`) opened
+				// and closed on this line: the region is already complete.
+				inBlock = started;
+			} else if (/mod\s+[A-Za-z0-9_]+\s*;/.test(line)) {
+				// `#[cfg(test)] mod tests;` — declaration and attribute on
+				// one line: no body follows, the region is already complete.
+				inBlock = false;
+			} else {
+				inBlock = true;
+				started = false;
+				depth = 0;
+			}
 			continue;
 		}
 		if (inBlock) {
+			// An out-of-line declaration (`mod tests;`) has no body to blank:
+			// the attribute qualified a module defined in its own file, and
+			// everything after the declaration is production again. Without
+			// this exit the whole rest of the file was blanked.
+			if (!started && /^\s*(pub(\([^)]*\))?\s+)?mod\s+[A-Za-z0-9_]+\s*;/.test(line)) {
+				out.push("");
+				inBlock = false;
+				continue;
+			}
 			depth += (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length;
 			if (depth > 0) started = true;
 			out.push("");

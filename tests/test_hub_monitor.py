@@ -187,7 +187,11 @@ def test_check_runner_status_no_alert_when_healthy(tmp_path):
         server.shutdown()
 
 def test_check_queue_drain_alerts_on_stalled_run(tmp_path):
-    """A queued run older than the threshold raises an alert (mon-queue-01)."""
+    """A queued run older than the threshold raises an alert (mon-queue-01).
+
+    The fixture's run carries its job labels through the jobs endpoint — the
+    label matching the requirement demands is what makes the run attributable
+    to the registered runner below (DG02-U-099)."""
     config = Config()
     config.data_dir = str(tmp_path / "hubdata")
     config.queue_threshold_min = 30.0
@@ -198,8 +202,10 @@ def test_check_queue_drain_alerts_on_stalled_run(tmp_path):
     server, port = _start_fake_gh({
         "/repos/owner/repo/actions/runs?per_page=50&status=queued": lambda: (200, {
             "workflow_runs": [
-                {"run_id": 12345, "name": "CI", "created_at": _iso(old_time)}
-            ]})
+                {"id": 12345, "name": "CI", "created_at": _iso(old_time)}
+            ]}),
+        "/repos/owner/repo/actions/runs/12345/jobs?per_page=100": lambda: (200, {
+            "jobs": [{"id": 7, "labels": ["devgate"]}]}),
     })
     try:
         sink = _CollectSink()
@@ -223,7 +229,7 @@ def test_check_queue_drain_no_alert_for_fresh_run(tmp_path):
     server, port = _start_fake_gh({
         "/repos/owner/repo/actions/runs?per_page=50&status=queued": lambda: (200, {
             "workflow_runs": [
-                {"run_id": 12345, "name": "CI", "created_at": _iso(fresh_time)}
+                {"id": 12345, "name": "CI", "created_at": _iso(fresh_time)}
             ]})
     })
     try:
@@ -285,11 +291,16 @@ def test_check_gate_results_no_alert_on_success(tmp_path):
         server.shutdown()
 
 def test_check_drift_scan_alerts_on_overdue(tmp_path):
-    """A drift scan older than 24h+grace raises an alert (mon-drift-01)."""
+    """A drift scan older than one period+grace raises an alert (mon-drift-01).
+
+    The 24h period is now EXPLICIT configuration, not an invented constant:
+    per-workflow schedule handling (derivation from the workflow's own cron,
+    or an explicit period) replaced the hardcoded window (DG02-U-101)."""
     config = Config()
     config.data_dir = str(tmp_path / "hubdata")
     config.drift_grace_min = 10.0
     config.drift_workflow_match = "drift"
+    config.drift_periods_min = {"drift-scan": 24.0 * 60}
     state = HubState(config)
 
     # Last drift scan completed 30 hours ago (exceeds 24h + 10min grace).

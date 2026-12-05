@@ -5,6 +5,9 @@ include:
   - local: '/templates/gitlab-ci/includes/devgate-bootstrap.yml'
 
 default:
+  # Version record (ci-sec-01): DevGate runner image — digest pinned
+  # 2026-11-02; the digest is authoritative. Update this comment and the
+  # digest together when re-pinning.
   image: ghcr.io/aiggp/devgate-runner@sha256:4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b
   tags:
     - aiggp-self-hosted

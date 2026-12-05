@@ -54,6 +54,12 @@ def _monitor(tmp_path, routes):
     config.data_dir = str(tmp_path / "hubdata")
     config.watched_branches = ["main"]
     config.drift_grace_min = 10.0
+    # Explicit period for the drift workflow: this file pins CONCLUSION
+    # classification, not schedule derivation (which is mon-drift-01's
+    # qualification surface). Without a period the honest drift-schedule
+    # handling surfaces `drift_schedule_unknown` and the success-silence law
+    # below would be measuring the wrong thing.
+    config.drift_periods_min = {"drift-scan": 24.0 * 60}
     state = HubState(config)
     alerts = []
 
