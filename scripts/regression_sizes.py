@@ -191,6 +191,25 @@ def check_file_sizes(repo_root: Path, source_dirs: list[str],
                     continue
                 _size_file(abs_path, rel_path)
 
+    # Root-level FILES are a walk root of their own (FAIL-3619d624): the
+    # candidate list names directories, so a single-file artifact at
+    # <root>/index.html was invisible while the gate reported "0 over hard
+    # limit" — the vacuous-green class. Directories outside the walk are
+    # scope-gap errors below; only top-level files need this pass, and only
+    # when the walk is not already the root (no double counting).
+    if "." not in {d.replace(os.sep, "/") for d in source_dirs}:
+        try:
+            root_entries = sorted(repo_root.iterdir())
+        except OSError:
+            root_entries = []
+        for abs_path in root_entries:
+            if not abs_path.is_file():
+                continue
+            name = abs_path.name
+            if name.startswith(".") or not name.endswith(SOURCE_EXTENSIONS):
+                continue
+            _size_file(abs_path, name)
+
     warnings.extend(check_scope_coverage(repo_root, source_dirs))
     violations.sort(key=lambda d: d["lines"], reverse=True)
     warnings.sort(key=lambda d: d.get("lines", 0), reverse=True)
