@@ -319,7 +319,11 @@ def test_a_wedged_poll_loop_is_a_failure_and_polling_disabled_is_a_warning(tmp_p
 
 def test_unperformable_and_unparseable_checks_never_pass(tmp_path):
     """Failure controls: no HUB_URL exits 2; unparseable health exits 1."""
-    env = {k: v for k, v in os.environ.items() if k != "HUB_URL"}
+    # ImageOS is scrubbed like _run_script does: the hosted-runner exclusion
+    # (mon-deadman-01) would otherwise turn this failure-semantics control
+    # into "NOT APPLICABLE" on a runner that exports the marker.
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("HUB_URL", "ImageOS")}
     proc = subprocess.run(["bash", str(WATCHDOG)], env=env,
                           capture_output=True, text=True, encoding="utf-8",
                           errors="replace", timeout=60)
