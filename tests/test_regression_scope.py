@@ -291,3 +291,127 @@ class TestRealRepoEndToEnd(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# === DG02-U-072 — gate-allwindow-01, the CLI scenario =======================
+#
+# The sealed DG-02 disposition recorded: "The prevention-rule and registry
+# scans used different windows. The specified post-tag critical pattern was
+# missed by the prevention-rule scan." Reproduced against the reviewed tree
+# (666cbed7): get_changed_files had no --all channel, so on a clean tree the
+# per-file pattern arm evaluated NOTHING while the registry arm scanned the
+# tag window. The window unification (74731bf) closed it; this control locks
+# the requirement's own scenario end to end through the real CLI:
+#   "WHEN a critical pattern violation was committed after the last tag and
+#    the working tree is clean THEN regression_check.py --all --pre-commit
+#    reports the violation and exits 1" — and every scan arm sees the SAME
+#    window (the pre-tag violation stays outside it for all of them).
+
+import json  # noqa: E402
+import shutil  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+_STAGE = (
+    "regression_check.py", "regression_diff.py", "regression_patterns.py",
+    "regression_sizes.py", "regression_audit.py", "gate_overlay.py",
+    "gate_common.py",
+)
+
+_FIXTURE_REGISTRY = json.dumps({
+    "failure_id": "FAIL-WINDOW01",
+    "timestamp": "2026-12-05T00:00:00Z",
+    "category": "regression",
+    "severity": "high",
+    "error_message": "the fixture bug signature",
+    "root_cause": "fixture only",
+    "affected_files": ["src/app.py"],
+    "prevention_rule": "do not reintroduce dangerous_call(",
+    "regression_pattern": r"dangerous_call\(",
+    "status": "resolved",
+}) + "\n"
+
+
+def _fixture_repo(td: Path) -> Path:
+    """A real git repo carrying the REAL gate scripts and rule data.
+
+    The layout contract anchors every scan to the SCRIPT's own tree, so the
+    CLI control stages the shipped scripts into the fixture — the same way
+    tests/test_scanner_root_anchor.mjs and tests/test_run_tests_runner.mjs
+    stage them — and runs the real entry point against the fixture's git.
+    """
+    repo = td / "repo"
+    (repo / "src").mkdir(parents=True)
+    (repo / "scripts" / "lib").mkdir(parents=True)
+    src_scripts = REPO_ROOT / "scripts"
+    for name in _STAGE:
+        shutil.copy2(src_scripts / name, repo / "scripts" / name)
+    shutil.copy2(src_scripts / "lib" / "project_root.py",
+                 repo / "scripts" / "lib" / "project_root.py")
+    shutil.copytree(REPO_ROOT / ".guardrails", repo / ".guardrails")
+    (repo / ".guardrails" / "failure-registry.jsonl").write_text(
+        _FIXTURE_REGISTRY, encoding="utf-8")
+
+    # PRE-TAG violation: outside the --all window for EVERY arm.
+    (repo / "src" / "app.py").write_text("value = 1\n", encoding="utf-8")
+    (repo / "src" / "legacy.py").write_text(
+        'password = "committed-before-the-tag"\n', encoding="utf-8")
+    assert _git(repo, "init", "-q", "-b", "main")[0] == 0
+    _git(repo, "config", "user.email", "t@t")
+    _git(repo, "config", "user.name", "t")
+    _git(repo, "add", ".")
+    assert _git(repo, "commit", "-qm", "pre-tag baseline")[0] == 0
+    assert _git(repo, "tag", "v0.1.0")[0] == 0
+
+    # POST-TAG violation on a clean tree: a critical prevention-rule hit
+    # (PREVENT-003, hardcoded credential) and a registry regression pattern
+    # in the same window.
+    (repo / "src" / "app.py").write_text(
+        'value = 1\npassword = "hunter2"\nresult = dangerous_call(x)\n',
+        encoding="utf-8")
+    _git(repo, "add", ".")
+    assert _git(repo, "commit", "-qm", "post-tag violations")[0] == 0
+    return repo
+
+
+def _run_all(repo: Path):
+    proc = subprocess.run(
+        [sys.executable, str(repo / "scripts" / "regression_check.py"),
+         "--all", "--pre-commit", "--json", "--no-audit"],
+        cwd=str(repo), capture_output=True, text=True)
+    doc = json.loads(proc.stdout)
+    return proc.returncode, doc, proc.stdout + proc.stderr
+
+
+class TestAllWindowCliContract(unittest.TestCase):
+    def test_a_post_tag_critical_pattern_on_a_clean_tree_fails_pre_commit(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = _fixture_repo(Path(td))
+            self.assertEqual(_git(repo, "status", "--porcelain"), (0, "", ""),
+                             "the scenario demands a clean working tree")
+            rc, doc, out = _run_all(repo)
+        self.assertEqual(rc, 1, out)
+        hits = [v for issue in doc["issues"] for v in issue["violations"]]
+        self.assertIn("PREVENT-003", [v["rule_id"] for v in hits],
+                      "the prevention-rule arm must report the post-tag "
+                      "critical pattern: " + out)
+
+    def test_every_scan_arm_evaluates_the_same_window(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = _fixture_repo(Path(td))
+            rc, doc, out = _run_all(repo)
+        self.assertEqual(rc, 1, out)
+        # Pattern arm: the post-tag file is reported, the pre-tag file is not.
+        by_file = {issue["file"]: issue for issue in doc["issues"]}
+        self.assertIn("src/app.py", by_file, out)
+        self.assertNotIn("src/legacy.py", by_file,
+                         "the pre-tag violation is outside the window for the "
+                         "prevention-rule arm too: " + out)
+        # Registry arm: same window — the post-tag re-added signature fires...
+        reg_files = [v.get("file") or v.get("path") for v in doc["registry_violations"]]
+        self.assertTrue(doc["registry_violations"], out)
+        self.assertNotIn("src/legacy.py", reg_files,
+                         "the pre-tag violation is outside the window for the "
+                         "registry arm too: " + out)
+        self.assertIn("FAIL-WINDOW01",
+                      [v.get("failure_id") for v in doc["registry_violations"]], out)

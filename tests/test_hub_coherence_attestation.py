@@ -24,6 +24,14 @@ REPO = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = REPO / "hub" / "coherence" / "schemas"
 
 
+def setUpModule():
+    # Every node here signs. Node-subset runs (row-bound evidence selections)
+    # must not depend on a sibling test having mutated os.environ on the way
+    # (DG02-U-008): the key is set once for the module and restored by the
+    # nodes that deliberately exercise its absence.
+    os.environ["HUB_COHERENCE_SIGNER_KEY"] = "a" * 64
+
+
 def _load_schema(name: str) -> dict:
     return json.loads((SCHEMA_DIR / name).read_text(encoding="utf-8"))
 
@@ -84,10 +92,15 @@ class TestSignAndVerify(unittest.TestCase):
         self.assertEqual(a["statement_digest"], expected)
 
     def test_sign_missing_key_raises(self):
-        os.environ.pop("HUB_COHERENCE_SIGNER_KEY", None)
-        with self.assertRaises(attest.AttestationError) as c:
-            attest.sign(b"d", self._make_identities(), "2026-09-17T00:00:00Z")
-        self.assertIn("signer-key-not-configured", str(c.exception))
+        saved = os.environ.pop("HUB_COHERENCE_SIGNER_KEY", None)
+        try:
+            with self.assertRaises(attest.AttestationError) as c:
+                attest.sign(b"d", self._make_identities(), "2026-09-17T00:00:00Z")
+            self.assertIn("signer-key-not-configured", str(c.exception))
+        finally:
+            # Restore so this node's neighbors are order-independent.
+            if saved is not None:
+                os.environ["HUB_COHERENCE_SIGNER_KEY"] = saved
 
     def test_sign_no_evaluator_digest_raises(self):
         os.environ["HUB_COHERENCE_SIGNER_KEY"] = "a" * 64

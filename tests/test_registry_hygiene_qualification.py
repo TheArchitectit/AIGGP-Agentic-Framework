@@ -214,6 +214,11 @@ def test_the_host_data_scan_catches_each_class_it_claims(tmp_path):
 _NAMED_TREE_FINDINGS = {
     "openspec/changes/archive/2026-10-01-devgate-spec-coherence-service/design.md":
         ["100.107.9.85", "100.85.128.54"],   # ROUTED: live fleet addresses
+    # Not fleet host data: the slirp4netns container-internal address, named
+    # in the runbook as the hub's enforced bind target (mon-local-01). It is
+    # documentation of the container's own interface, never a fleet host.
+    "docs/runner-monitor-monitor-hub.md":
+        ["10.0.2.100"],
 }
 
 # Classes excluded from the complete-tree EQUALITY, each by design:

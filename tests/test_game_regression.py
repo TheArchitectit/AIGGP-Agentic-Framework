@@ -344,3 +344,68 @@ def test_zero_files_is_nothing_scanned_not_pass(tmp_path, capsys):
         env=env)
     assert r.returncode == 2, (r.stdout, r.stderr)
     assert "NOTHING SCANNED" in r.stdout
+
+
+# === DG02-U-182 — zig-regress-01: the Zig classes block staged changes =======
+#
+# The sealed selection cited scan-machinery nodes (registry scoping, allow
+# semantics, comment exclusion) but none asserted the requirement's own
+# scenario: "WHEN a staged .zig change matches a ZIG_COMPILE pattern THEN the
+# scanner exits nonzero and cites the match." These are the row-bound
+# selectors: the SHIPPED ZIG_PATTERNS table (not an inline copy) and the real
+# CLI's staged/pre-commit verdict.
+
+from game_regression import ZIG_PATTERNS  # noqa: E402
+
+
+def _cli_env(tmp_path):
+    # Minimal env so ambient DevGate configuration cannot leak into the run,
+    # but keep the interpreter's own loader vars (see the sibling fixture in
+    # test_zero_files_is_nothing_scanned_not_pass).
+    import os
+    env = {"DEVGATE_PROJECT_ROOT": str(tmp_path), "PATH": "/usr/bin:/bin"}
+    for loader_var in ("LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH",
+                       "DYLD_FALLBACK_LIBRARY_PATH"):
+        if os.environ.get(loader_var):
+            env[loader_var] = os.environ[loader_var]
+    return env
+
+
+def test_every_named_zig_pattern_class_fires_on_its_own_shape(tmp_path):
+    cases = {
+        "ZIG_COMPILE": "std.debug.print(\"compile error in module\", .{});\n",
+        "ZIG_MEMORY": "const s = std.mem.alloc(u8, 8);\n",
+        "OPENGL_CTX": "if (glGetError() != 0) {}\n",
+        "SHADER_FAIL": "glCompileShader(shader);\n",
+        "INPUT_CAPTURE": "glfwSetKeyCallback(win, cb);\n",
+    }
+    for cls, text in cases.items():
+        path = _write(tmp_path, f"src/f_{cls}.zig", text)
+        hits = scan_file_for_patterns(path, ZIG_PATTERNS)
+        assert {h["pattern"] for h in hits} == {cls}, (cls, hits)
+
+
+def test_a_staged_zig_change_matching_a_zig_pattern_exits_nonzero_and_cites_the_match(tmp_path):
+    import json, subprocess, sys
+    script = Path(__file__).resolve().parent.parent / "scripts" / "game_regression.py"
+    (tmp_path / "src").mkdir()
+    (tmp_path / "game-manifest.json").write_text(
+        json.dumps({"engine": "Zig + OpenGL"}), encoding="utf-8")
+    (tmp_path / "src" / "engine.zig").write_text("const x = 1;\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "t@t"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "t"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "baseline"], check=True)
+    (tmp_path / "src" / "engine.zig").write_text(
+        "const x = 1;\nstd.debug.print(\"compile error in module\", .{});\n",
+        encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "."], check=True)
+
+    r = subprocess.run(
+        [sys.executable, str(script), "--staged", "--pre-commit"],
+        capture_output=True, text=True, env=_cli_env(tmp_path))
+    out = r.stdout + r.stderr
+    assert r.returncode == 1, out
+    assert "ZIG_COMPILE" in out, "the blocking pattern must be named: " + out
+    assert "src/engine.zig" in out, "the offending file must be cited: " + out

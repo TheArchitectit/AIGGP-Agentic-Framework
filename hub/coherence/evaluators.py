@@ -105,21 +105,14 @@ def _source_markers(subject_root: str) -> set:
 
 
 # Release-claim: bind manifest to inner payload digest, forbid self-reference
-# (coh-assert-03).
+# (coh-assert-03). The binding logic lives in release_claim.py (this module is
+# held under the 500-line hard limit) and reuses the finding seam below; the
+# import is lazy so release_claim can import this module without a cycle.
 def release_claim_consistency(assertion: dict, package: dict, subject_root: str,
                               facts: dict = None) -> list:
-    findings = []
-    manifest = package.get("release_manifest")
-    if manifest is None:
-        return [_mk(assertion, "selector-empty", expected="release manifest",
-                    observed="none in package")]
-    inner = manifest.get("payload_digest")
-    outer = manifest.get("subject_digest")
-    if outer and outer == inner:
-        findings.append(_mk(assertion, "self-referential-release",
-                            expected="inner payload digest distinct from subject",
-                            observed="manifest claims digest of bundle containing it"))
-    return findings
+    from . import release_claim
+    return release_claim.release_claim_consistency(assertion, package,
+                                                   subject_root, facts)
 
 
 # Captured-fact consistency (coh-rt-03, coh-ctx-04): the approved external

@@ -28,7 +28,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
@@ -405,6 +405,73 @@ test("run-tests children run top-level even when the runner sits under node --te
 		assert.equal(status, 0, out);
 		assert.match(out, /1 pass \/ 0 fail/);
 		assert.doesNotMatch(out, /ran zero tests/, out);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+// --- gate-vacuous-01 (DG02-U-071): discovery LOSING a documented test file ----
+//
+// The sealed DG-02 review rejected the earlier empty-discovery fixture: "The
+// empty-discovery fixture used an empty selected root. No run in this receipt
+// demonstrates discovery losing an eligible, documented test file already
+// present in that root." The requirement's WHEN is exactly that shape —
+// discovery reports zero in a project that CONTAINS files matching its
+// documented test patterns — and its THEN is a non-zero exit naming the
+// searched roots. The loss mechanism demonstrated here is the scope
+// contract's documented prune (gate_common.mjs walk() never descends into the
+// SKIP_DIRS of .guardrails/scope.json — `vendor/` is one): a file whose name
+// matches the documented patterns is present in the root and silently
+// invisible to discovery. Whatever the mechanism, zero discovery over a
+// project that has an eligible file is a configuration error and must never
+// read green. (The historical loss — the root-anchor escape discovering zero
+// of the checkout's own tests and exiting 0 — is pinned in
+// tests/test_scanner_root_anchor.mjs.)
+
+function fixtureLosingConsumer() {
+	const root = mkdtempSync(join(tmpdir(), "dg-run-tests-lose-"));
+	const scripts = join(root, "scripts");
+	mkdirSync(join(scripts, "lib"), { recursive: true });
+	copyFileSync(join(SCRIPTS, "run-tests.mjs"), join(scripts, "run-tests.mjs"));
+	for (const f of ["gate_common.mjs", "project-root.mjs", "test-runner-select.mjs"]) {
+		copyFileSync(join(SCRIPTS, "lib", f), join(scripts, "lib", f));
+	}
+	mkdirSync(join(root, ".guardrails"), { recursive: true });
+	copyFileSync(join(SCRIPTS, "..", ".guardrails", "scope.json"),
+		join(root, ".guardrails", "scope.json"));
+	// The eligible file: real passing content, documented-pattern name, present
+	// in the root — but under a directory the scope contract prunes, so
+	// discovery loses it.
+	mkdirSync(join(root, "vendor"));
+	writeFileSync(join(root, "vendor", "lost.test.mjs"),
+		"import { test } from 'node:test';\ntest('the lost test runs', () => {});\n");
+	return root;
+}
+
+test("run-tests fails closed naming the searched root when discovery loses an eligible documented test file present in the root", () => {
+	const root = fixtureLosingConsumer();
+	try {
+		const { status, out } = runRealRunner(root);
+		assert.notEqual(status, 0, out);
+		assert.match(out, /no test files discovered under/, out);
+		assert.ok(out.includes(root), `the searched root must be named in the message: ${out}`);
+		assert.doesNotMatch(out, /1 pass \/ 0 fail/, out);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("the same documented test file placed at a searched path directly is discovered and run", () => {
+	const root = fixtureLosingConsumer();
+	try {
+		mkdirSync(join(root, "tests"));
+		copyFileSync(join(root, "vendor", "lost.test.mjs"),
+			join(root, "tests", "lost.test.mjs"));
+		const { status, out } = runRealRunner(root);
+		assert.equal(status, 0, out);
+		assert.match(out, /1 pass \/ 0 fail/);
+		assert.ok(out.includes("lost.test.mjs"), out);
+		assert.doesNotMatch(out, /no test files discovered/, out);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}
