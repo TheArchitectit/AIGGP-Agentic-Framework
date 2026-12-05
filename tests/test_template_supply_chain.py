@@ -139,6 +139,194 @@ class TestCiTemplateAndFrameworkContracts(unittest.TestCase):
             self.assertIn(needle, ci, f"ci.yml missing {needle}")
 
 
+# === DG02-U-023 / DG02-U-024 — ci-run-01 and ci-match-01, behavioral ========
+#
+# The sealed DG-02 disposition recorded for both rows: "current templates and
+# shared test file exist, but the invalid citation does not connect them to
+# this row" (citation provenance — the lead's closure bundle) and "aggregate
+# test result is not isolated row-specific behavior proof". The shared test
+# file's earlier nodes are presence checks; these controls execute the SHIPPED
+# template step bodies against fixture trees, so the row's clauses rest on
+# behavior, not substrings.
+
+import os  # noqa: E402
+import tempfile  # noqa: E402
+
+
+def _step_run_block(template: Path, step_name: str) -> str:
+    """Extract one step's `run: |` body verbatim from a workflow template."""
+    lines = template.read_text(encoding="utf-8").splitlines()
+    for index, line in enumerate(lines):
+        if line.strip() == f"- name: {step_name}":
+            for run_index in range(index, len(lines)):
+                if lines[run_index].strip() == "run: |":
+                    indent = len(lines[run_index]) - len(lines[run_index].lstrip()) + 2
+                    body = []
+                    for raw in lines[run_index + 1:]:
+                        if raw.strip() and len(raw) - len(raw.lstrip()) < indent:
+                            break
+                        body.append(raw[indent:] if raw.strip() else "")
+                    return "\n".join(body)
+            break
+    raise AssertionError(f"no run: | block for step {step_name!r} in {template}")
+
+
+def _bash(body: str, cwd: Path, extra_env: dict | None = None):
+    from tests.platform_caps import require_bash
+    require_bash("the shipped template step bodies are bash blocks")
+    env = os.environ.copy()
+    env.update(extra_env or {})
+    return subprocess.run(["bash", "-c", body], cwd=str(cwd),
+                          capture_output=True, text=True, env=env, timeout=60)
+
+
+def _git_fixture(root: Path, files: dict[str, str]) -> Path:
+    """A committed git repo (caller owns the directory) holding the given
+    path->content files."""
+    for rel, content in files.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content, encoding="utf-8")
+    subprocess.run(["git", "init", "-q", "-b", "main", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "config", "user.email", "t@t"], check=True)
+    subprocess.run(["git", "-C", str(root), "config", "user.name", "t"], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(root), "commit", "-qm", "baseline"], check=True)
+    return root
+
+
+FORBIDDEN_STEP = _step_run_block(
+    TEMPLATES / "github-workflows" / "guardrails-compliance.yml",
+    "Check for forbidden file changes")
+GATE_SUITE_STEP = _step_run_block(
+    TEMPLATES / "github-workflows" / "drift-scan.yml",
+    "Run gate suite (full tree)")
+
+
+class TestCiMatchForbiddenFilesBehavior(unittest.TestCase):
+    """ci-match-01 (DG02-U-024): the blocking check matches what it describes,
+    executed through the SHIPPED step body in templates/github-workflows/
+    guardrails-compliance.yml — exact names and extensions, the documented
+    exception files allowed, and unrelated paths never matched."""
+
+    def _commit_over(self, root: Path, files: dict[str, str]):
+        for rel, content in files.items():
+            p = root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(content, encoding="utf-8")
+        subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(root), "commit", "-qm", "change"],
+                       check=True)
+
+    def test_environment_yml_is_not_env_and_does_not_fire(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _git_fixture(Path(td), {"README.md": "fixture\n"})
+            self._commit_over(root, {"config/environment.yml": "name: conda\n"})
+            result = _bash(FORBIDDEN_STEP, root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("No forbidden files in changes.", result.stdout)
+            self.assertNotIn("FORBIDDEN FILES DETECTED", result.stdout)
+
+    def test_a_tracked_env_file_fails_the_job(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _git_fixture(Path(td), {"README.md": "fixture\n"})
+            self._commit_over(root, {".env": "SECRET=hunter2\n"})
+            result = _bash(FORBIDDEN_STEP, root)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("FORBIDDEN FILES DETECTED", result.stdout)
+            self.assertIn(".env", result.stdout)
+
+    def test_the_documented_exception_files_are_allowed(self):
+        for name in (".env.example", ".env.template", ".env.sample"):
+            with self.subTest(name=name):
+                with tempfile.TemporaryDirectory() as td:
+                    root = _git_fixture(Path(td), {"README.md": "fixture\n"})
+                    self._commit_over(root, {name: "KEY=value\n"})
+                    result = _bash(FORBIDDEN_STEP, root)
+                    self.assertEqual(result.returncode, 0,
+                                     f"{name} is a documented exception: "
+                                     + result.stdout + result.stderr)
+
+    def test_the_real_name_in_a_nested_directory_still_fires(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _git_fixture(Path(td), {"README.md": "fixture\n"})
+            self._commit_over(root, {"config/.env": "SECRET=hunter2\n"})
+            result = _bash(FORBIDDEN_STEP, root)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("config/.env", result.stdout)
+
+
+class TestCiRunGateSuiteBehavior(unittest.TestCase):
+    """ci-run-01 (DG02-U-023): every gate the template names actually runs and
+    reports in the summary, and a failing gate fails the job — executed through
+    the SHIPPED drift-scan.yml step body with stub gate scripts."""
+
+    def _fixture(self, tmp: Path) -> Path:
+        (tmp / ".devgate" / "scripts").mkdir(parents=True)
+        (tmp / ".devgate" / "scripts" / "guardrails-scan.mjs").write_text(
+            "process.exit(process.env.DG_STUB_FAIL === 'guardrails' ? 1 : 0);\n")
+        (tmp / ".devgate" / "scripts" / "semantic-scan.mjs").write_text(
+            "process.exit(process.env.DG_STUB_FAIL === 'semantic' ? 1 : 0);\n")
+        (tmp / ".devgate" / "scripts" / "regression_check.py").write_text(
+            "import os, sys\n"
+            "sys.exit(1 if os.environ.get('DG_STUB_FAIL') == 'regression' else 0)\n")
+        (tmp / ".devgate" / "scripts" / "silent-success-scan.sh").write_text(
+            '[ "$DG_STUB_FAIL" = "silent-success" ] && exit 1\nexit 0\n')
+        return tmp
+
+    def test_every_named_gate_reports_in_the_summary_and_a_failure_fails_the_job(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = self._fixture(Path(td))
+            summary = root / "summary.md"
+            ok = _bash(GATE_SUITE_STEP, root,
+                       {"GITHUB_STEP_SUMMARY": str(summary),
+                        "NEEDS_CRONS": ""})
+            ok_summary = summary.read_text(encoding="utf-8")
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+        for gate in ("guardrails", "semantic", "regression", "silent-success"):
+            self.assertRegex(ok_summary, rf"\| {gate} \| (PASS|FAIL|NOT_RUN) \|",
+                             f"every named gate must report a state in the "
+                             f"summary (ci-run-01): {ok_summary}")
+
+        with tempfile.TemporaryDirectory() as td:
+            root = self._fixture(Path(td))
+            summary = root / "summary.md"
+            bad = _bash(GATE_SUITE_STEP, root,
+                        {"GITHUB_STEP_SUMMARY": str(summary),
+                         "NEEDS_CRONS": "",
+                         "DG_STUB_FAIL": "semantic"})
+            bad_summary = summary.read_text(encoding="utf-8")
+        self.assertEqual(bad.returncode, 1,
+                         "a failing named gate must fail the job: "
+                         + bad.stdout + bad.stderr)
+        self.assertIn("| semantic | FAIL |", bad_summary)
+        self.assertIn("| guardrails | PASS |", bad_summary)
+        self.assertIn("| regression | PASS |", bad_summary)
+        self.assertIn("| silent-success | PASS |", bad_summary)
+
+    def test_the_scan_job_fetches_full_history_and_installs_the_parser_before_the_gates(self):
+        """Structural-semantic (parsed YAML, not substrings): the checkout
+        requests the full history the real tag-window diff needs, and the
+        typescript@5 install step precedes the gate-suite step."""
+        try:
+            import yaml
+        except ImportError:  # pragma: no cover - named, never silent
+            self.skipTest("NOT_RUN: PyYAML unavailable for the structural parse")
+        doc = yaml.safe_load(
+            (TEMPLATES / "github-workflows" / "drift-scan.yml").read_text(encoding="utf-8"))
+        steps = doc["jobs"]["drift-scan"]["steps"]
+        names = [s.get("name", "") for s in steps]
+        checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
+        self.assertEqual(checkout.get("with", {}).get("fetch-depth"), 0,
+                         "the regression arm diffs the real tag window")
+        install_idx = next(i for i, n in enumerate(names)
+                           if "typescript@5" in n)
+        gates_idx = next(i for i, n in enumerate(names)
+                         if "Run gate suite" in n)
+        self.assertLess(install_idx, gates_idx,
+                        "the semantic arm's parser is installed before the gates run")
+
+
 class TestDocTruthAndBehaviorRuleContracts(unittest.TestCase):
     """doc-version-01, doc-overlay-01, rule-behavior-01."""
 

@@ -37,6 +37,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from project_root import project_root_for  # noqa: E402  # guardrails-allow PREVENT-024: shared root-contract module defined in scripts/lib/project_root.py, not an external package
 
 PROJECT_ROOT = project_root_for(Path(__file__).resolve().parent.parent)
+
+# zig-engine-01: engines the gate can name. Kept in parity with
+# scene_inventory.detect_engine — an unrecognized manifest `engine` is
+# `unknown`, never a guess.
+KNOWN_ENGINES = ("Godot", "Zig + OpenGL")
 DEFAULT_REPORT_REL = Path(".guardrails") / "scene-inventory-report.json"
 
 
@@ -53,12 +58,17 @@ def detect_engine(root):
 
     Manifest `engine` wins; otherwise project/build markers are consulted. Kept
     in parity with game_regression.detect_engine so both game gates agree.
+    An engine name the gates cannot act on is `unknown`, never a guess
+    (zig-engine-01): the manifest may name engines from other toolchains, and
+    passing the raw name through made the two gates report an engine neither
+    has a pattern set for.
     """
     root = Path(root)
     manifest_path = root / "game-manifest.json"
     if manifest_path.exists():
         try:
-            return json.loads(manifest_path.read_text()).get("engine", "unknown")
+            engine = json.loads(manifest_path.read_text()).get("engine", "unknown")
+            return engine if engine in KNOWN_ENGINES else "unknown"
         except Exception:
             pass
     if (root / "project.godot").exists():

@@ -204,12 +204,15 @@ def detect_engine(root):
     Mirrors the detection in scene_inventory.py so both game gates agree on the
     engine. A manifest `engine` value wins; otherwise project/build markers are
     consulted; anything else is `unknown` (callers fall back to Godot patterns).
+    An engine name with no pattern table is `unknown`, never a guess
+    (zig-engine-01) — kept in parity with scene_inventory.detect_engine.
     """
     root = Path(root)
     manifest_path = root / "game-manifest.json"
     if manifest_path.exists():
         try:
-            return json.loads(manifest_path.read_text()).get("engine", "unknown")
+            engine = json.loads(manifest_path.read_text()).get("engine", "unknown")
+            return engine if engine in ENGINE_PATTERNS else "unknown"
         except Exception:
             pass
     if (root / "project.godot").exists():

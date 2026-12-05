@@ -16,6 +16,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts import scene_inventory as si  # noqa: E402
 
+# spec: zig-engine-01, zig-ui-inv-01, screen-inv-01, screen-inv-02, gate-tscn-01
+# (the behavioral self-test of scripts/scene_inventory.py; the two zig rows'
+# named selectors live at the bottom of this file — DG02-U-179/180)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from game_regression import (  # noqa: E402
+    ENGINE_PATTERNS,
+    GAME_PATTERNS,
+    detect_engine as gr_detect_engine,
+    scan_file_for_patterns,
+)
+
 VALID_SCENE = """[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
@@ -247,6 +258,188 @@ class TestNoVacuousGreen(unittest.TestCase):
             doc = json.loads(report_path.read_text(encoding="utf-8"))
             self.assertEqual(doc["summary"], {"scenes": 1, "failures": 0, "orphans": 0})
 
+
+# === DG02-U-179 / DG02-U-180 — the row-bound selectors ======================
+#
+# The sealed DG-02 disposition recorded "No named behavioral selector for this
+# requirement was established in the reviewed source" for zig-engine-01 and
+# zig-ui-inv-01: scripts/scene_inventory.py carried the spec markers but no
+# test node exercised engine detection or the Zig UI inventory. These classes
+# are those selectors. They call the real gate functions (and the real CLI with
+# an explicit --root) on fixture trees — no copies of any logic.
+
+SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "scene_inventory.py"
+
+ZIG_WIRED_SCREEN = """\
+const std = @import("std");
+
+const Button = struct { label: []const u8, handler: []const u8 };
+
+const menu_buttons = [_]Button{
+    .{ .label = "Play", .handler = "onPlay" },
+    .{ .label = "Quit", .handler = "onQuit" },
+};
+
+pub fn init() void {}
+pub fn render() void {}
+pub fn deinit() void {}
+
+pub fn onPlay() void {
+    _ = menu_buttons[0];
+}
+
+pub fn onQuit() void {
+    _ = menu_buttons[1];
+}
+"""
+
+ZIG_ORPHAN_SCREEN = """\
+const Button = struct { label: []const u8, handler: []const u8 };
+
+const menu_buttons = [_]Button{
+    .{ .label = "Play", .handler = "onPlay" },
+};
+
+pub fn init() void {}
+
+pub fn onPlay() void {}
+
+pub fn onAbandonedHandler() void {}
+"""
+
+ZIG_INTERNALS_ONLY = """\
+pub fn init() void {}
+pub fn update() void {}
+pub fn render() void {}
+pub fn handle_input() void {}
+pub fn deinit() void {}
+"""
+
+ZIG_CONTAINER = """\
+pub fn mountScreens() void {}
+"""
+
+
+def write_file(root: Path, rel: str, content: str) -> Path:
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+    return p
+
+
+class TestZigEngineDetection(unittest.TestCase):
+    """zig-engine-01 (DG02-U-179): manifest engine first, then project
+    markers, unknown never guessed — and BOTH game gates agree."""
+
+    def test_a_zig_project_without_a_manifest_is_zig_opengl_in_both_gates(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "build.zig", 'const std = @import("std");\n')
+            write_file(root, "src/ui/menu.zig", ZIG_WIRED_SCREEN)
+            self.assertEqual(si.detect_engine(root), "Zig + OpenGL")
+            self.assertEqual(gr_detect_engine(root), "Zig + OpenGL",
+                             "both game gates must agree (zig-engine-01)")
+            # And the scene gate really dispatches the Zig UI scanner for it.
+            r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(root)],
+                               capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("detected engine: Zig + OpenGL", r.stdout)
+        self.assertIn("src/ui/menu.zig", r.stdout,
+                      "the Zig scanner must discover the src/ui screen")
+
+    def test_the_manifest_engine_field_wins_over_project_markers(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "game-manifest.json", '{"engine": "Godot"}')
+            write_file(root, "build.zig", 'const std = @import("std");\n')
+            self.assertEqual(si.detect_engine(root), "Godot")
+            self.assertEqual(gr_detect_engine(root), "Godot")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "game-manifest.json", '{"engine": "Zig + OpenGL"}')
+            write_file(root, "project.godot", "[application]\n")
+            self.assertEqual(si.detect_engine(root), "Zig + OpenGL")
+            self.assertEqual(gr_detect_engine(root), "Zig + OpenGL")
+
+    def test_an_unrecognized_engine_is_unknown_not_a_guess_in_both_gates(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "game-manifest.json", '{"engine": "Flax Engine 9"}')
+            self.assertEqual(si.detect_engine(root), "unknown",
+                             "an unrecognized engine is treated as unknown, "
+                             "never guessed (zig-engine-01)")
+            self.assertEqual(gr_detect_engine(root), "unknown",
+                             "both game gates must agree (zig-engine-01)")
+
+    def test_the_zig_pattern_set_is_what_a_build_zig_project_gets(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "build.zig", 'const std = @import("std");\n')
+            src = write_file(root, "src/engine/main.zig",
+                             "const s = std.mem.alloc(u8, 8);\n")
+            engine = gr_detect_engine(root)
+            patterns = ENGINE_PATTERNS.get(engine, GAME_PATTERNS)
+            self.assertIs(patterns, ENGINE_PATTERNS["Zig + OpenGL"],
+                          "a build.zig project must get the Zig pattern set")
+            hits = scan_file_for_patterns(str(src), patterns)
+        self.assertEqual([h["pattern"] for h in hits], ["ZIG_MEMORY"],
+                         "the Zig pattern set must actually fire on a Zig hit")
+
+
+class TestZigUiInventory(unittest.TestCase):
+    """zig-ui-inv-01 (DG02-U-180): .zig screens under src/ui/, .label/.handler
+    buttons, and a non-internal function no button references is an orphaned
+    handler that fails the gate, naming the screen and the handler."""
+
+    def test_discovery_is_confined_to_src_ui_and_honors_non_screen_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "build.zig", 'const std = @import("std");\n')
+            write_file(root, "src/ui/menu.zig", ZIG_WIRED_SCREEN)
+            write_file(root, "src/ui/dispatch.zig", ZIG_CONTAINER)
+            write_file(root, "src/engine/main.zig", ZIG_CONTAINER)
+            screens = si.discover_zig_screens(root)
+            self.assertEqual(screens, ["src/ui/dispatch.zig", "src/ui/menu.zig"])
+            # The manifest exemption removes the container from screen duty.
+            write_file(root, "game-manifest.json",
+                       '{"engine": "Zig + OpenGL", '
+                       '"scan": {"non_screen_files": ["src/ui/dispatch.zig"]}}')
+            self.assertEqual(si.discover_zig_screens(root), ["src/ui/menu.zig"])
+
+    def test_label_buttons_bind_their_adjacent_handlers(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            screen = write_file(root, "src/ui/menu.zig", ZIG_WIRED_SCREEN)
+            buttons, handlers, orphans = si.parse_zig_handlers(str(screen))
+        self.assertEqual({(b["label"], b["handler"]) for b in buttons},
+                         {("Play", "onPlay"), ("Quit", "onQuit")})
+        self.assertEqual(sorted(handlers), ["onPlay", "onQuit"],
+                         "internal fns (init/render/deinit) are never handlers")
+        self.assertEqual(orphans, [])
+
+    def test_a_handler_with_no_connecting_button_fails_naming_screen_and_handler(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "build.zig", 'const std = @import("std");\n')
+            write_file(root, "src/ui/menu.zig", ZIG_ORPHAN_SCREEN)
+            r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(root)],
+                               capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1,
+                         "an orphaned handler must fail the gate: "
+                         + r.stdout + r.stderr)
+        self.assertIn("src/ui/menu.zig", r.stdout, "the screen must be named")
+        self.assertIn("onAbandonedHandler", r.stdout,
+                      "the orphaned handler must be named")
+
+    def test_internal_functions_alone_never_fail_the_gate(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            write_file(root, "build.zig", 'const std = @import("std");\n')
+            write_file(root, "src/ui/hud.zig", ZIG_INTERNALS_ONLY)
+            r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(root)],
+                               capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("ORPHAN", r.stdout)
 
 
 if __name__ == "__main__":
