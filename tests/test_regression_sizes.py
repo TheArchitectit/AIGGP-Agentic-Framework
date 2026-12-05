@@ -555,3 +555,32 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def test_root_level_source_files_are_sized_even_when_the_walk_is_scoped():
+    """FAIL-3619d624: the walk covers SOURCE_DIRS, never the repo ROOT.
+
+    A single-file game at <root>/index.html was invisible while the gate
+    reported "0 over hard limit" — the same vacuous-green class as the
+    extension gaps (gate-vacuous-01). Directories outside the walk were
+    already scope-gap errors; root-level FILES were the remaining blind spot
+    (the class fix named in the .html test's NOTE)."""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _write_html_fixture(root, "src/ok.html", 10)
+        _write_html_fixture(root, "index.html", SRC_HARD + 1)
+        issues = check_file_sizes(root, ["src"])
+        hard = [i for i in issues if i["kind"] == "hard"]
+        assert [h["file"] for h in hard] == ["index.html"], issues
+        assert hard[0]["lines"] == SRC_HARD + 1
+        assert hard[0]["severity"] == "error"
+
+
+def test_root_level_files_are_not_double_counted_when_the_walk_is_root():
+    """With source_dirs ['.'] the root is already walked: exactly one finding."""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _write_html_fixture(root, "index.html", SRC_HARD + 1)
+        issues = check_file_sizes(root, ["."])
+        hard = [i for i in issues if i["kind"] == "hard"]
+        assert [h["file"] for h in hard] == ["index.html"], issues
