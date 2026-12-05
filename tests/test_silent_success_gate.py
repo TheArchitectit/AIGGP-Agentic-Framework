@@ -1,12 +1,18 @@
 # fw-* audit infrastructure: the silent-success gate must be able to FAIL.
 """A gate that cannot fail is decoration. The silent-success scan shipped
 with every detector family disabled, so DevGate's own CI ran it vacuously
-(green while testing nothing). Two families are now live for the shipped
-service tree; this canary proves both directions against a REAL scan run:
+(green while testing nothing). DevGate's own tree now opts into four families
+through its project overlay (the shipped default stays all-disabled so a
+fresh consumer is GREEN — rule-fresh-01); this canary proves both directions
+against a REAL scan run:
 
   - a planted 'except ...: pass' in a hub-scoped path is DETECTED (exit 1)
   - a planted violation OUTSIDE every family's glob is NOT (scope honored)
-  - the DevGate tree itself passes with the families live
+  - the DevGate tree itself passes with the overlay's families live
+
+The synthetic consumer OPTS IN with a synthesized overlay enabling the family
+under test (built from the shipped default's own definition) — it does not
+copy DevGate's overlay, because a consumer's opt-in is the consumer's own.
 """
 import json
 import os
@@ -36,15 +42,23 @@ def run_scan(root: Path, allowlist: Path = None) -> subprocess.CompletedProcess:
 
 
 def make_project(tmp: Path) -> Path:
-    """A minimal project layout the scan accepts: rules + (empty) allowlist
-    + a src tree, mirroring a DevGate submodule consumer."""
+    """A minimal project layout the scan accepts: an OPTED-IN consumer's
+    overlay + (empty) allowlist + a src tree. The overlay is synthesized from
+    the shipped default's own family definition (enabled:true) — the fixture
+    expresses 'this consumer chose to enable the family under test', never
+    DevGate's own opt-in set."""
     proj = tmp / "proj"
     (proj / ".guardrails" / "prevention-rules").mkdir(parents=True)
-    rules = json.loads(
-        (REPO / ".guardrails" / "prevention-rules" /
-         "silent-success-rules.json").read_text(encoding="utf-8"))
+    default = json.loads(
+        (REPO / "templates" / "silent-success-rules.default.json").read_text(
+            encoding="utf-8"))
+    opted_in = [dict(r, enabled=True) for r in default["rules"]
+                if r["family"] == "python_inline_swallowed_exception"]
+    assert opted_in, "shipped default must declare python_inline_swallowed_exception"
     (proj / ".guardrails" / "prevention-rules" /
-     "silent-success-rules.json").write_text(json.dumps(rules), encoding="utf-8")
+     "silent-success-rules.json").write_text(
+        json.dumps({"note": ["synthesized opt-in overlay (test fixture)"],
+                    "rules": opted_in}), encoding="utf-8")
     allowlist = {"entries": []}
     (proj / ".guardrails" / "silent-success-allowlist.json").write_text(
         json.dumps(allowlist), encoding="utf-8")

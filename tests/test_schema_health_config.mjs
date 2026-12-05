@@ -1,8 +1,11 @@
 // Behavioral tests for schema-health-check.mjs project-overlay configuration
-// (docs-and-data-truth-pass): the gate's only configuration surface is
-// <project>/.guardrails/schema-health.json — consumers never edit the
-// submodule. A half-configured gate (adapter without columns, or columns
-// without an adapter) asserts nothing and must FAIL, not skip green.
+// (docs-and-data-truth-pass): the gate resolves its configuration from the
+// project overlay — the spec-named <project>/.guardrails/schema-contract.json
+// and the documented alias <project>/.guardrails/schema-health.json (one
+// contract stated twice; disagreeing declarations FAIL closed). Consumers
+// never edit the submodule. A half-configured gate (adapter without columns,
+// or columns without an adapter) asserts nothing and must FAIL, not skip
+// green.
 //
 // Run: node tests/test_schema_health_config.mjs
 import { spawnSync } from "node:child_process";
