@@ -45,6 +45,10 @@
 #   --host-alias ALIAS    Human-readable host identifier (default: hostname)
 #   --interval SEC        Heartbeat interval seconds (default: 300)
 #   --revoke              Revoke mode: POST /enroll with revoke semantics
+#   --address ADDRESS     Advertised host address (default: tailnet IPv4)
+#   --forge github|gitlab Forge this runner serves (default: github)
+#   --runner-image REF    Digest-pinned runner image (@sha256:<64-hex>)
+#   --help                Show usage (the -h alias is the same option)
 #
 # Exit codes:
 #   0 success
@@ -153,6 +157,10 @@ Options:
   --host-alias ALIAS    Human-readable host identifier (default: hostname)
   --interval SEC        Heartbeat interval seconds (default: 300)
   --revoke              Revoke this runner's heartbeat token
+  --address ADDRESS     Advertised host address (default: tailnet IPv4)
+  --forge github|gitlab Forge this runner serves (default: github)
+  --runner-image REF    Digest-pinned runner image (@sha256:<64-hex>)
+  -h, --help            Show this usage
 
   Units and env are named per runner (devgate-hb-<name>, devgate-watchdog-<name>,
   devgate-imgcycle-<name>, devgate-secretscan-<name>,

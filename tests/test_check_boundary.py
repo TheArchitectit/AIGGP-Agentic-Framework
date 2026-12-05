@@ -105,6 +105,14 @@ def test_malformed_manifest_exits_two_not_clean(tmp_path):
     assert "not JSON" in res.stderr
 
 
+def test_missing_manifest_exits_two_not_clean(tmp_path):
+    root = make_repo(tmp_path)
+    (root / "fleet-manager" / "manifest.json").unlink()
+    res = run_gate(root)
+    assert res.returncode == 2
+    assert "manifest missing" in res.stderr
+
+
 def test_separate_license_grant_exits_two(tmp_path):
     """OD-001: Phase 1 ships BSD 3-Clause with no separate grant."""
     bad = dict(MANIFEST)
@@ -113,6 +121,24 @@ def test_separate_license_grant_exits_two(tmp_path):
     res = run_gate(make_repo(tmp_path, bad))
     assert res.returncode == 2
     assert "separate license grant" in res.stderr
+
+
+def test_a_license_other_than_bsd_3_clause_exits_two(tmp_path):
+    bad = dict(MANIFEST)
+    bad["license"] = {"spdx": "MIT", "file": "LICENSE",
+                      "separate_grant": False}
+    res = run_gate(make_repo(tmp_path, bad))
+    assert res.returncode == 2
+    assert "BSD-3-Clause" in res.stderr
+
+
+def test_a_manifest_without_a_license_file_exits_two(tmp_path):
+    bad = dict(MANIFEST)
+    bad["license"] = {"spdx": "BSD-3-Clause", "file": "",
+                      "separate_grant": False}
+    res = run_gate(make_repo(tmp_path, bad))
+    assert res.returncode == 2
+    assert "license.file is empty" in res.stderr
 
 
 def test_manifest_path_outside_the_root_exits_two(tmp_path):
@@ -194,3 +220,21 @@ def test_an_invocation_site_inside_the_boundary_is_a_manifest_error(tmp_path):
     res = run_gate(root)
     assert res.returncode == 2
     assert "inside the boundary" in res.stderr
+
+
+def test_ci_runs_the_boundary_gate_on_the_change_range():
+    """repo-002-03: CI enforces the dependency direction on every push."""
+    workflow = (REPO / ".github" / "workflows" / "ci.yml").read_text(
+        encoding="utf-8"
+    )
+    assert "python3 scripts/check_boundary.py --repo ." in workflow
+    assert "python3 scripts/check_boundary.py --repo . --changed-base origin/main" in workflow
+
+
+def test_the_boundary_readme_states_the_license_and_dependency_rules():
+    """repo-002-02: the README carries the license and one-way rule."""
+    readme = (REPO / "fleet-manager" / "README.md").read_text(encoding="utf-8")
+    assert "BSD 3-Clause" in readme
+    assert "no separate grant" in readme
+    assert "may" in readme and "import open-core code" in readme
+    assert "must not" in readme and "fleet-manager/" in readme
