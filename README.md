@@ -561,8 +561,8 @@ present only where someone installed it into a running container by hand —
 which is why the release publisher talks to the REST API with `curl` instead,
 and why `secret-fleet.yml` guards its `gh` calls behind `command -v gh`.
 
-Five skills ship in `templates/skills/`: four-laws, scope-validator,
-halt-conditions, production-first, and commit-validator. Agent directions are
+Six skills ship in `templates/skills/`: four-laws, scope-validator,
+halt-conditions, production-first, commit-validator, and three-strikes. Agent directions are
 in [AGENTS.md](AGENTS.md); template usage is in
 [templates/README.md](templates/README.md).
 

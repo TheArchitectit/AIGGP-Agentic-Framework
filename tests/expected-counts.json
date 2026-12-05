@@ -26,6 +26,7 @@
   "test_evidence_integrity": 18,
   "test_failure_registry_check": 14,
   "test_findings_to_spec": 4,
+  "test_fixcommit_verification_qualification": 8,
   "test_fleet_app_enroll": 16,
   "test_fleet_app_enroll_workflow": 5,
   "test_fork_guard": 7,
@@ -126,6 +127,7 @@
   "test_oap_trust_store": 16,
   "test_oap_v2_conformance": 7,
   "test_open_item_gates": 32,
+  "test_package_resolution_qualification": 23,
   "test_pi_extension_adapter": 1,
   "test_publish_trigger": 8,
   "test_python_root_anchor": 6,
@@ -137,8 +139,12 @@
   "test_regression_corpus": 12,
   "test_regression_scope": 12,
   "test_regression_sizes": 18,
+  "test_release_audit_qualification": 4,
+  "test_release_pipeline_qualification": 14,
   "test_repin_operation": 18,
   "test_resource_governance": 16,
+  "test_rule_behavior_mapping_qualification": 4,
+  "test_rule_enforcement_qualification": 9,
   "test_rule_marker_qualification": 8,
   "test_rule_scoping": 1,
   "test_runbook_claims": 4,
@@ -175,5 +181,5 @@
   "test_template_supply_chain": 9,
   "test_workflow_read": 15
  },
- "total_floor": 2062
+ "total_floor": 2196
 }

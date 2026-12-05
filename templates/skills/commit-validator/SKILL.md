@@ -28,7 +28,9 @@ Every commit message MUST include AI attribution: `Co-Authored-By: <AI Name> <no
 
 ### 3. No Secrets in Diff
 
-Scan for API keys, tokens, passwords, private keys, .env contents, DB connection strings. Block immediately if found.
+Scan for API keys, tokens, passwords, private keys, .env contents, DB
+connection strings. Block immediately if found (former `PREVENT-SEC-001`,
+No Secrets in Code).
 
 ### 4. Pre-Commit Requirements
 
@@ -38,9 +40,12 @@ Scan for API keys, tokens, passwords, private keys, .env contents, DB connection
 
 ### 5. Git Safety Rules (MUST NOT)
 
-Prohibitions carried from the former `extracted-rules.json` behavior rules
-(`PREVENT-GIT-001`…`006`): a file scanner cannot enforce agent behavior, so
-they live in this skill instead of dead JSON:
+Prohibitions carried from the former `extracted-rules.json` behavior rules —
+`PREVENT-GIT-001`, `PREVENT-GIT-002`, `PREVENT-GIT-003`, `PREVENT-GIT-004`,
+`PREVENT-GIT-005`, `PREVENT-GIT-006` (named per rule so the mapping from each
+former rule to this covering skill template stays verifiable): a file scanner
+cannot enforce agent behavior, so they live in this skill instead of dead
+JSON:
 
 - **No force push** — `git push --force` (anything short of
   `--force-with-lease` on a branch you own alone) is prohibited; it can cause

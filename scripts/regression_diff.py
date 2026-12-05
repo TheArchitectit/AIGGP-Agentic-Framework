@@ -230,7 +230,8 @@ def get_added_lines(run_git, staged: bool = True, unstaged: bool = False,
 
 def get_changed_files(run_git, staged: bool = True, unstaged: bool = False,
                       git_range: str | None = None,
-                      base: str | None = None) -> list[str]:
+                      base: str | None = None,
+                      all_scope: bool = False) -> list[str]:
     """Names of files the requested scope's diff touches.
 
     Same fail-loud contract as get_added_lines (shared _collect_git_scope), so
@@ -256,7 +257,7 @@ def get_changed_files(run_git, staged: bool = True, unstaged: bool = False,
     """
     names: set[str] = set()
     for blob in _collect_git_scope(run_git, staged=staged, unstaged=unstaged,
-                                   all_scope=False, base=base,
+                                   all_scope=all_scope, base=base,
                                    git_range=git_range):
         for raw in blob.split("\n"):
             if raw.startswith("+++ "):
@@ -291,20 +292,33 @@ def _diff_or_raise(run_git, cmd: list[str]) -> str:
 def get_diff_content(run_git, file_path: str, staged: bool = True,
                      unstaged: bool = False,
                      git_range: str | None = None,
-                     base: str | None = None) -> str:
+                     base: str | None = None,
+                     all_scope: bool = False) -> str:
     """One file's diff text for the selected scope ('' if it has none).
 
     Scopes are additive, matching _collect_git_scope: with --base a file can
     differ in the base range, the index, and the worktree, and the pattern
-    check must see every hunk. Under --all (staged=True AND unstaged=True)
-    both the index and the worktree hunks are collected — the old binary
-    choice (--cached OR worktree) let a file's unstaged violations pass the
-    per-file scan that its staged ones failed, in the same run.
+    check must see every hunk. Under --all the same "every change since the
+    last tag" range the added-lines collector scans is collected too — the
+    per-file channels (prevention patterns, known-bug paths) used to see only
+    the index and worktree hunks, so a COMMITTED release diff (the diff
+    deploy.sh's `--all --pre-commit` gate exists to evaluate) was scanned by
+    nothing while the run printed a clean pass (rel-target-01: every gate
+    SHALL evaluate the consumer's diff). Index and worktree hunks are
+    collected as well — the old binary choice (--cached OR worktree) let a
+    file's unstaged violations pass the per-file scan that its staged ones
+    failed, in the same run.
     """
     blobs: list[str] = []
     if git_range:
         blobs.append(_diff_or_raise(run_git, ["diff", git_range, "--", file_path]))
     else:
+        if all_scope:
+            all_base = resolve_all_base(run_git)
+            rng = (f"{all_base}...HEAD" if all_base != EMPTY_TREE
+                   else f"{all_base} HEAD")
+            blobs.append(_diff_or_raise(run_git, ["diff"] + rng.split() +
+                                        ["--", file_path]))
         if staged:
             blobs.append(_diff_or_raise(run_git, ["diff", "--cached", "--", file_path]))
         if unstaged or not staged:
