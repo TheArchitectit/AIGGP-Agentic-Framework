@@ -124,6 +124,7 @@
   "test_python_root_anchor": 6,
   "test_quickstart_init": 5,
   "test_ratchet_demo": 6,
+  "test_redirect_credentials": 5,
   "test_regression_audit": 8,
   "test_regression_check": 31,
   "test_regression_corpus": 12,
