@@ -82,3 +82,30 @@ The sealed dispositions' verdicts stand. Where a row closes, the closure is the
 accepted bundle's per-row conjunct accounting plus the cited passing nodes —
 never the prose. Where a row does not close, nothing here says anything about
 it beyond the named absent conjunct, preserved verbatim.
+
+## Independent acceptance record (2026-12-05)
+
+First seal: **REJECTED** by the independent acceptor — one node sealed
+`passed` (`TestSemanticCheckersExecute::test_the_shipped_semantic_checkers_fire_on_fixture_code`)
+deterministically skipped without the `typescript@5` compiler API, and the
+owning qualification package's own evidence recorded that receipt as
+"NOT_RUN without the parser — never claimed green". The writer's run had
+inherited a tool install that a later `npm install --no-save` pruned (the
+repo's transient-prune behavior) — an environment-dependent receipt,
+unreproducible from the sealed tree.
+
+Fix: provision both pinned tools together (`npm install --no-save
+@fission-ai/openspec@1.14.3 typescript@5`) with the provisioning documented
+in every bundle's closure record; re-run the node green with
+`DEVGATE_TYPESCRIPT_NODE_MODULES` explicitly unset; re-seal all 26 bundles;
+clear the acceptor's three non-fatal anomalies (override rows' bare preserved
+segments, duplicate classifier keys, `ANSW` label).
+
+Re-verification: **ACCEPTED** — 700/700 cited nodes re-run from scratch green
+under the documented provisioning with no environment overrides; all 26
+manifest and 52 object digests recomputed against the pinned values; tamper
+probes (flipped tests.json byte, flipped manifest byte, rewritten object
+digest) each rejected with exit 1 while untampered bundles validated; the
+classifier reproduced `classification.jsonl` byte-identically; 103/103 rows
+verified ledger-ready. The acceptance paragraph is transcribed verbatim into
+the sealing commit `fa64669`.
