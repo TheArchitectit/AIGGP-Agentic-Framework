@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-05T19:59:40Z
+# DevGate release checksums — generated 2026-12-05T20:51:17Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 78ae1cb0b3f35ed7bb4add84ead7d895b962ad4f7ed56586cae930cd02f54abe  hub/alerts.py
@@ -163,7 +163,7 @@ a2179fe169783ea8b75b6d70d02f5f5c00b3a6571e6d6a33fc192307fac14c87  scripts/spec-f
 9826b875623b57a9270f6d24eea75ec1708cc5f65876fd2b15b1f054876f8593  scripts/spec-state-validate-negative-control.sh
 e749818781011cb5a8b597fdb2877a935e83feac23f31510e2e2800362d4b1e2  scripts/spec_gap_scan.py
 13c45b372550b6787c23519c67d2650dd580b74282a0bbb2c311ab3a486a35ba  scripts/spec_id_inventory.py
-45226d124a94c83715ce45f019d93d2d02b42db4b8e0f895830aa297797df10e  scripts/spec_index.py
+ad392c615e178e75cd32e60b521168579d4565aaa97c742ccc0e99ae64904476  scripts/spec_index.py
 d40b75e2dee140b71882042109c2aac0bd418a26ddfd3813933c26fcf34cd187  scripts/spec_state_backfill.py
 5a08442284ca1502f6ee2eb28ddcfb82bdc1e9bf09b6d19708bab41ad0e32d16  scripts/spec_state_gate.py
 3e404123e1d09b00d1991aec593161682185a8b0874fc1016fb8ee60717214a2  scripts/spec_traceability.py

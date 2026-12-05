@@ -183,7 +183,12 @@ def classify(cap: str, cells: dict, status: str | None, reqs: list[str],
     for req in reqs:
         proved = (claimed.get(req) == "EXERCISED"
                   and rows.get((cap, req)) == "EXERCISED")
-        if (cap, req) in markers or (claimed.get(req) == "EXERCISED" and not proved):
+        # A proving ledger row supersedes its migration marker (design 9.1:
+        # "a later proof is a new ledger row, never a deletion"). The marker
+        # still carries the rollup for an unproved claim: it records WHY, and
+        # keeps a demoted-but-unprovable requirement visible as UNPROVEN.
+        if not proved and ((cap, req) in markers
+                           or claimed.get(req) == "EXERCISED"):
             unproven.append(req)
     if unproven:
         waived = sum(1 for req in unproven

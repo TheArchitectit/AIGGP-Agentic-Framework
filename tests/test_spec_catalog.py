@@ -176,3 +176,25 @@ def test_catalog_markdown_links_use_case_sensitive_path_order(tmp_path):
     readme_link = "changes/mixed-case-order/README.md"
     acceptance_link = "changes/mixed-case-order/acceptance.md"
     assert rendered.index(readme_link) < rendered.index(acceptance_link)
+
+
+def test_a_proving_ledger_row_supersedes_a_migration_marker():
+    """Design section 9.1: "a later proof is a new ledger row, never a
+    deletion" — the append-only marker records WHY a claim was unproven, and a
+    proving ledger row closes it without editing the marker. A marker that
+    outlived its proof would make every DG-02 closure invisible forever."""
+    marker = {("demo", "demo-01"): {"provenance": "rejected", "claim": "EXERCISED"}}
+    proved_rows = {("demo", "demo-01"): "EXERCISED"}
+    status, detail = spec_index.classify(
+        "demo", {"demo-01": "EXERCISED"}, "CLOSED (EXERCISED 1)",
+        ["demo-01"], proved_rows, marker)
+    assert status == "CLOSED", f"a proved claim must read proved, got {status}: {detail}"
+
+
+def test_an_unproved_claim_stays_unproven_with_its_marker_why_visible():
+    marker = {("demo", "demo-01"): {"provenance": "accepted", "claim": "EXERCISED"}}
+    status, detail = spec_index.classify(
+        "demo", {"demo-01": "EXERCISED"}, "CLOSED (EXERCISED 1)",
+        ["demo-01"], {}, marker)
+    assert status == "UNPROVEN"
+    assert "provenance-accepted" in detail  # the marker's WHY stays visible
