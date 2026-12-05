@@ -1,23 +1,32 @@
-# Audit AIGGP future readiness
+# Audit AIGGP business readiness
 
 ## Why
 
-The September roadmap and later item audits document earlier work at different
-revisions. The project needs a current coverage map for consumer delivery,
-cross-product evidence, and deployment readiness, with links to the owning
-OpenSpec changes and clear evidence criteria.
+The earlier readiness note is pinned to November 25 and its catalog, DG-02
+frontier, and linked workstream receipts have since moved. Business use also
+requires more than a green upstream CI run: the adopter owns identity, data,
+deployment, recovery, legal/service, and effect authorization decisions.
+Refresh the assessment from first-party repository evidence and route every
+remaining gap to its existing OpenSpec owner.
 
 ## What Changes
 
-- Document the audited baseline, current capabilities, ownership boundaries,
-  and remaining work in `docs/AIGGP-FUTURE-READINESS.md`.
-- Align the handoff and project context with the generated status index and
-  current consumer tooling installation contract.
-- Link focused proposed changes from the audit and define a repeatable
-  acceptance sequence for future adoption.
+- Update `docs/AIGGP-FUTURE-READINESS.md` with a current source pin, generated
+  spec and DG-02 state, a bounded readiness decision, and a business gap
+  register.
+- Define an ordered adopter qualification sequence with dependencies, exit
+  evidence, owners, and explicit writer/auditor/lead handoffs.
+- Add a change-local normative contract requiring revision-bound evidence,
+  distinct evidence classes, explicit routing for unknown owner decisions,
+  and a blocked decision whenever a required claim is missing or stale.
+- Keep unknown, unproven, skipped, and external-owner evidence visible. Link
+  existing work rather than duplicate or close its tasks.
 
 ## Impact
 
-Documentation and planning only. Product behavior is specified by the linked
-changes. Existing requirement IDs, lifecycle states, release artifacts, and
-consumer deployment settings remain governed by their owning changes.
+Documentation and planning only. This change does not implement product
+features, certify the framework, provide customer acceptance, authorize
+production actions, change capability lifecycle states, or claim evidence
+that is not present at the pinned revision. Capability behavior and the
+adopter's authority remain governed by the owning OpenSpec packages and the
+adopting organization.
