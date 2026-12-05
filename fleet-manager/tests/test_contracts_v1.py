@@ -19,6 +19,7 @@ No network, no clock coupling, no core test tree: these run from the boundary
 package alone (which is also what the extraction rehearsal in 1.3 needs).
 """
 import copy
+import hashlib
 import json
 import os
 import re
@@ -41,7 +42,7 @@ FIXTURES = PKG_ROOT / "contracts" / "v1" / "fixtures"
 # This suite keeps its own floor instead of joining tests/expected-counts.json:
 # that file is generated from the open-core tests/ tree, and this package has to
 # survive being extracted (REPO-005) with its tests intact. Bump deliberately.
-EXPECTED_TEST_COUNT = 24
+EXPECTED_TEST_COUNT = 30
 
 
 def _fixture(name: str) -> dict:
@@ -231,6 +232,25 @@ class TestFleetProducerAgainstCoreConsumer(unittest.TestCase):
         # degradation path and the explicit document mean the same thing.
         self.assertEqual(self.expectations["decision"]
                          ["absent_decision_means"], "unavailable")
+
+    def test_every_consumer_required_reason_code_is_satisfiable_by_the_producer(self):
+        # The consumer declares, as data, the reason codes the core side
+        # branches on. A code the producer cannot emit is a minimum the
+        # boundary cannot satisfy — and before this control the suite read
+        # green with one (DG-02 batch 012: adding `batch_probe_reason` to the
+        # fixture left all tests passing). This is the outstanding check the
+        # contracts README names: every required reason, built for real.
+        for code in self.expectations["decision"]["required_reason_codes"]:
+            with self.subTest(code=code):
+                try:
+                    decision = contracts.build_capacity_decision(
+                        _request(), "refused", reason=_refusal(code))
+                except contracts.ContractError as exc:
+                    self.fail(
+                        f"the core consumer requires reason code {code!r}, "
+                        f"which the producer cannot emit: {exc}")
+                self.assertEqual(decision["outcome"], "refused")
+                self.assertEqual(decision["reason"]["code"], code)
 
     def test_a_grant_and_an_excuse_in_one_document_is_refused(self):
         with self.assertRaises(contracts.ContractInvalid) as ctx:
@@ -429,6 +449,40 @@ class TestRehearsalDeclaresTheSameBuildInputs(unittest.TestCase):
         self.assertIn("[rehearsal] FAIL", output)
 
 
+class TestV1SurfaceIsFrozen(unittest.TestCase):
+    """repo-003-01: a shape change lands in `contracts/v2/`, never in place.
+
+    The schemas are closed, so even an "optional" added field is a shape
+    change that v1 consumers must refuse — which means the only compliant
+    shape change is a new version directory. Nothing in the schema language
+    enforces "v1 is not edited in place"; this pin does. The mutation control
+    in ``test_contracts_consumer_controls_v1.py`` measures the rejection on an
+    extracted copy, so the pin is demonstrated to fail for its own reason.
+    """
+
+    FROZEN_SCHEMA_DIGESTS = {
+        "capacity-decision.schema.json":
+            "sha256:447a5f22a6256091bce94bc65a93e436dc9c854bd27fa7581e702454f60b2368",
+        "capacity-request.schema.json":
+            "sha256:76ab249d2a7a4c7a468eae4e4a0eb7942d0d2784f392304b8ed1a10d7f5c70f6",
+        "operation-receipt.schema.json":
+            "sha256:7ade662067d983dde1fddc96093510aa6cc0d95765f602ccb3f2146c6944e313",
+    }
+
+    def test_the_v1_schemas_are_frozen_at_their_published_bytes(self):
+        changed = []
+        for name, expected in sorted(self.FROZEN_SCHEMA_DIGESTS.items()):
+            path = PKG_ROOT / "contracts" / "v1" / name
+            actual = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+            if actual != expected:
+                changed.append(f"{name} is {actual}, expected {expected}")
+        self.assertEqual(
+            changed, [],
+            "a v1 schema changed in place — a shape change lands as a new "
+            "contracts/v2/ directory with its own fixtures and tests, and "
+            f"contracts/v1/ stays unchanged: {changed}")
+
+
 class TestCoreImportSurfacePinned(unittest.TestCase):
     """Extraction needs a bounded dependency, not a discovered one (REPO-005)."""
 
@@ -451,7 +505,22 @@ class TestCoreImportSurfacePinned(unittest.TestCase):
                     imports.add(stripped.split()[1].split(" as ")[0])
         self.assertEqual(imports, self.ALLOWED,
                          "the package's open-core import surface changed — "
-                         "extraction (REPO-005) has to carry exactly this")
+                         "extraction (REPO-005) has to carry exactly this; "
+                         "added or removed imports: "
+                         f"{sorted(imports ^ self.ALLOWED)}")
+
+
+class TestSuiteFloor(unittest.TestCase):
+    def test_the_suite_still_has_its_expected_tests(self):
+        # Count this module, not the directory: a floor on the directory could
+        # pass on a neighbour's tests while this file had shrunk.
+        discovered = unittest.defaultTestLoader.loadTestsFromModule(
+            sys.modules[__name__]
+        )
+        count = discovered.countTestCases()
+        self.assertGreaterEqual(
+            count, EXPECTED_TEST_COUNT, f"suite shrank: {count} < {EXPECTED_TEST_COUNT}"
+        )
 
 
 if __name__ == "__main__":
