@@ -1,6 +1,6 @@
 # Gate execution contract
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -66,6 +66,6 @@ where base is the most recent tag or the documented fallback.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `gate-root-01` (Project-root resolution) | **EXERCISED** | `scripts/gate_common.py`, `scripts/lib/project_root.py` | `tests/test_gate_common.py`, `tests/test_python_root_anchor.py` |
-| `gate-vacuous-01` (No vacuous green) | **EXERCISED** | `scripts/lib/test-runner-select.mjs` | `tests/test_run_tests_runner.mjs` |
-| `gate-allwindow-01` (--all diff window) | **EXERCISED** | `scripts/regression_check.py`, `scripts/regression_diff.py` | `tests/test_regression_check.py` |
+| `gate-root-01` (Project-root resolution) | **WIRED** | `scripts/gate_common.py`, `scripts/lib/project_root.py` | `tests/test_gate_common.py`, `tests/test_python_root_anchor.py` |
+| `gate-vacuous-01` (No vacuous green) | **WIRED** | `scripts/lib/test-runner-select.mjs` | `tests/test_run_tests_runner.mjs` |
+| `gate-allwindow-01` (--all diff window) | **WIRED** | `scripts/regression_check.py`, `scripts/regression_diff.py` | `tests/test_regression_check.py` |

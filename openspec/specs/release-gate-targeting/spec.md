@@ -1,6 +1,6 @@
 # Release gate targeting and audit classification
 
-Status: CLOSED (EXERCISED 2)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -49,5 +49,5 @@ dependency; otherwise it SHALL warn.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `rel-target-01` (Gates evaluate the project being deployed) | **EXERCISED** | `scripts/deploy.sh`, `scripts/regression_check.py` | `tests/test_schema_health_exitcodes.py` |
-| `rel-audit-01` (Runtime vulnerability classification) | **EXERCISED** | `scripts/regression_audit.py` | `tests/test_regression_audit.py` |
+| `rel-target-01` (Gates evaluate the project being deployed) | **WIRED** | `scripts/deploy.sh`, `scripts/regression_check.py` | `tests/test_schema_health_exitcodes.py` |
+| `rel-audit-01` (Runtime vulnerability classification) | **WIRED** | `scripts/regression_audit.py` | `tests/test_regression_audit.py` |

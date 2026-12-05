@@ -1,6 +1,6 @@
 # Baseline data ownership
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -69,6 +69,6 @@ here permanently.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `base-own-01` (Baseline contains only this repo's data) | **EXERCISED** | `scripts/baseline_ownership_check.py`, `scripts/failure_registry_check.py` | `tests/test_baseline_ownership_check.py`, `tests/test_failure_registry_check.py` |
-| `base-write-01` (Project bugs land in the project overlay) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
-| `base-specs-01` (Game-dev gates and specs live in this framework) | **EXERCISED** | `scripts/baseline_ownership_check.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
+| `base-own-01` (Baseline contains only this repo's data) | **WIRED** | `scripts/baseline_ownership_check.py`, `scripts/failure_registry_check.py` | `tests/test_baseline_ownership_check.py`, `tests/test_failure_registry_check.py` |
+| `base-write-01` (Project bugs land in the project overlay) | **WIRED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
+| `base-specs-01` (Game-dev gates and specs live in this framework) | **WIRED** | `scripts/baseline_ownership_check.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |

@@ -1,6 +1,6 @@
 # Decision Contract
 
-Status: CLOSED (EXERCISED 5)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -94,8 +94,8 @@ Findings MUST be sorted by assertion ID, then subject location under a defined p
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-dec-01` (single decision precedence matrix) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/result.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_decision.py` |
-| `coh-dec-02` (structured error envelopes) | **EXERCISED** | `hub/coherence/__main__.py` | `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_decision.py` |
-| `coh-dec-03` (canonical versus envelope separation) | **EXERCISED** | `hub/coherence/result.py`, `hub/coherence/schemacheck.py` | `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence.py` |
-| `coh-dec-04` (exit code contract) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/container_exec.py`, `hub/coherence/result.py` | `tests/fixtures/coherence/fixtures.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_conformance.py` |
-| `coh-dec-05` (finding sort order and stability) | **EXERCISED** | `hub/coherence/result.py` | `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence.py` |
+| `coh-dec-01` (single decision precedence matrix) | **WIRED** | `hub/coherence/__main__.py`, `hub/coherence/result.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_decision.py` |
+| `coh-dec-02` (structured error envelopes) | **WIRED** | `hub/coherence/__main__.py` | `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_decision.py` |
+| `coh-dec-03` (canonical versus envelope separation) | **WIRED** | `hub/coherence/result.py`, `hub/coherence/schemacheck.py` | `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence.py` |
+| `coh-dec-04` (exit code contract) | **WIRED** | `hub/coherence/__main__.py`, `hub/coherence/container_exec.py`, `hub/coherence/result.py` | `tests/fixtures/coherence/fixtures.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_conformance.py` |
+| `coh-dec-05` (finding sort order and stability) | **WIRED** | `hub/coherence/result.py` | `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence.py` |

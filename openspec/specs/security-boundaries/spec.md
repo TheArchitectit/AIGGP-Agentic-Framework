@@ -1,6 +1,6 @@
 # Security boundaries
 
-Status: CLOSED (EXERCISED 4)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -86,7 +86,7 @@ SHALL be a single canonical form that the shipped unit files actually parse.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-sec-01` (Repository-supplied paths are contained) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/manifest.py`, `hub/coherence/store.py` | `tests/test_gate_containment.py`, `tests/test_hub_coherence_containment.py` |
-| `mon-sec-01` (Hub request and shutdown contracts) | **EXERCISED** | `hub/server.py`, `hub/tokens.py`, `hub/schema/runners.schema.json` | `tests/test_hub_hardening.py` |
-| `mon-sec-02` (Tokens are not stored or logged in plaintext) | **EXERCISED** | `hub/server.py`, `hub/tokens.py`, `hub/schema/runners.schema.json` | `tests/test_hub_registry_schema.py`, `tests/test_template_supply_chain.py` |
-| `ci-sec-01` (Template actions and images are immutably referenced) | **EXERCISED** | `templates/github-workflows/`, `.github/workflows/` | `tests/test_template_supply_chain.py` |
+| `coh-sec-01` (Repository-supplied paths are contained) | **WIRED** | `hub/coherence/context.py`, `hub/coherence/manifest.py`, `hub/coherence/store.py` | `tests/test_gate_containment.py`, `tests/test_hub_coherence_containment.py` |
+| `mon-sec-01` (Hub request and shutdown contracts) | **WIRED** | `hub/server.py`, `hub/tokens.py`, `hub/schema/runners.schema.json` | `tests/test_hub_hardening.py` |
+| `mon-sec-02` (Tokens are not stored or logged in plaintext) | **WIRED** | `hub/server.py`, `hub/tokens.py`, `hub/schema/runners.schema.json` | `tests/test_hub_registry_schema.py`, `tests/test_template_supply_chain.py` |
+| `ci-sec-01` (Template actions and images are immutably referenced) | **WIRED** | `templates/github-workflows/`, `.github/workflows/` | `tests/test_template_supply_chain.py` |

@@ -1,6 +1,6 @@
 # 3D Subjects
 
-Status: CLOSED (EXERCISED 4)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -68,7 +68,7 @@ Render captures or sensor outputs used by assertions MUST be produced under a de
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-3d-01` (3D subject manifest) | **EXERCISED** | `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-02` (repair invalidates prior results) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-03` (pipeline consumes the common contract) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-04` (captures are declared inputs) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-01` (3D subject manifest) | **WIRED** | `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-02` (repair invalidates prior results) | **WIRED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-03` (pipeline consumes the common contract) | **WIRED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-04` (captures are declared inputs) | **WIRED** | `hub/coherence/evaluators.py`, `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
