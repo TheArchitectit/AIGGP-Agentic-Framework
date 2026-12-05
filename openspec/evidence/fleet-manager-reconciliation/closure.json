@@ -1,0 +1,7 @@
+{
+ "assertion_id": "fleet-manager-reconciliation-closure",
+ "expected": "Each of fleet-003-01..04 has an independently accepted requirement-specific evidence bundle and trusted expected digest linked to the original empty citation.",
+ "finding_key": "dg02-requirement-closure-acceptance",
+ "observed": "Independent acceptance 2026-12-04 (separate reviewer, adversarial) of the four sealed DG-02 batch-014 row findings and their shared test receipt (seal sha256:ab73b2c36af2eb2ce8055502ff202f22d7717ea85b67436b358e950dca6939f9): ACCEPTED for all four rows. Seal validated; per-row content closed each named qualification gap (halt-identity wording + constructor ownership; deferred-list ownership; silent-drain safety decision + no-mutation control; full-document replay vs four pinned fixture fields); digest bindings recomputed and matched; tamper probe rejected. The 36 tests recorded in tests.json were run at HEAD 2026-12-04: 36 passed, 32 subtests. Binding-test evidence is the pytest run (2 passed) of tests/test_dg02_batch_014_integrity.py \u2014 never the vacuous unittest invocation. Preserved follow-up (NOT closed here): duplicate-candidate partition corruption (task 1.5) \u2014 the specific (A,A)+(A,B) repro is refused but arbitrary partition corruption remains open and must move to a durable tracker before the change archives.",
+ "verdict": "ACCEPTED"
+}

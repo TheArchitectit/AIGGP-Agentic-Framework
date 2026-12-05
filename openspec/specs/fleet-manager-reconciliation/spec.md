@@ -1,6 +1,6 @@
 # fleet-manager-reconciliation Specification
 
-Status: CLOSED (EXERCISED 4)
+Status: CLOSED (4 of 4 requirements terminal 2026-12-04; ledger rows opened `40cf0f37`, landed `c98554e`).
 
 ## Purpose
 
