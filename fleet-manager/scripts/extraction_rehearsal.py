@@ -91,7 +91,7 @@ def phase_a(source: Path, workspace: Path) -> list:
             "phase A workspace holds files beyond the declared build inputs: "
             f"{unexpected}")
 
-    env = dict(os.environ)
+    env = dict(os.environ)  # guardrails-allow FAIL-91c481cd: phase A overwrites PYTHONPATH with the extracted workspace on the next line
     env["PYTHONPATH"] = os.pathsep.join(
         [str(target), str(workspace)])
     env["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -117,21 +117,23 @@ def phase_b(source: Path, workspace: Path) -> list:
     if (workspace / BOUNDARY_ROOT).exists():
         failures.append("phase B: the boundary is still present")
 
-    env = dict(os.environ)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    # The boundary-absent proof must not borrow the boundary from outside:
+    # pin the import search path to the workspace and nothing else.
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1",
+               PYTHONPATH=str(workspace))
     rc, out = _run([sys.executable, "-m", "pytest", "tests/",
                     "--collect-only", "-q"], workspace, env)
     print(f"[rehearsal] phase B: core suite collection -> exit {rc}")
-    if rc != 0:
-        failures.append("phase B: the core test suite cannot be collected "
-                        "without the boundary\n" + out.strip()[-2000:])
+    collected = [line for line in out.splitlines() if "::" in line]
+    if rc == 5 or (rc == 0 and not collected):
+        failures.append("phase B: collection reported no tests — a green "
+                        "step that collected nothing proves nothing")
+    elif rc != 0:
+        failures.append(f"phase B: the core test suite cannot be collected "
+                        f"without the boundary in {workspace}\n"
+                        + out.strip()[-2000:])
     else:
-        collected = [line for line in out.splitlines() if "::" in line]
-        if not collected:
-            failures.append("phase B: collection reported no tests — a green "
-                            "step that collected nothing proves nothing")
-        else:
-            print(f"[rehearsal] phase B: {len(collected)} core tests collect")
+        print(f"[rehearsal] phase B: {len(collected)} core tests collect")
 
     failures.extend(run_required_guardrails_scan(workspace, env))
     return failures
