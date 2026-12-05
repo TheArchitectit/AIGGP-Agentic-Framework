@@ -1,6 +1,6 @@
 # Enrollment, heartbeat, and alerting
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -68,6 +68,6 @@ any committed credential, token, or host detail.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `mon-enroll-01` (Talk-home enrollment over the local network) | **EXERCISED** | `hub/registry.py`, `hub/tokens.py` | `tests/test_hub_registry.py`, `tests/test_hub_enroll_heartbeat.py` |
-| `mon-alert-01` (Deduplicated failure alerts, outbound-only) | **EXERCISED** | `hub/alerts.py`, `scripts/hub_alert.py` | `tests/test_hub_alerts.py`, `tests/test_hub_alert.py` |
-| `mon-monitor-hub-01` (monitor-hub machine duties stay off-repo) | **EXERCISED** | `hub/main.py` | `tests/test_hub_main.py`, `tests/test_hub_services.py` |
+| `mon-enroll-01` (Talk-home enrollment over the local network) | **WIRED** | `hub/registry.py`, `hub/tokens.py` | `tests/test_hub_registry.py`, `tests/test_hub_enroll_heartbeat.py` |
+| `mon-alert-01` (Deduplicated failure alerts, outbound-only) | **WIRED** | `hub/alerts.py`, `scripts/hub_alert.py` | `tests/test_hub_alerts.py`, `tests/test_hub_alert.py` |
+| `mon-monitor-hub-01` (monitor-hub machine duties stay off-repo) | **WIRED** | `hub/main.py` | `tests/test_hub_main.py`, `tests/test_hub_services.py` |

@@ -1,6 +1,6 @@
 # Rule coverage truth
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
 
 ## Purpose
 
@@ -53,6 +53,6 @@ instruct implementers in the target file's own syntax.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `rule-truth-01` (Enabled means enforced) | **EXERCISED** | `scripts/rules_check.py` | `tests/test_rule_scoping.py` |
-| `rule-behavior-01` (Behavior rules live in skills) | **EXERCISED** | `scripts/rules_check.py` | `tests/test_template_supply_chain.py` |
-| `rule-marker-01` (Language-aware spec markers) | **EXERCISED** | `scripts/findings_to_spec.py`, `scripts/lib/spec_discovery.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
+| `rule-truth-01` (Enabled means enforced) | **WIRED** | `scripts/rules_check.py` | `tests/test_rule_scoping.py` |
+| `rule-behavior-01` (Behavior rules live in skills) | **WIRED** | `scripts/rules_check.py` | `tests/test_template_supply_chain.py` |
+| `rule-marker-01` (Language-aware spec markers) | **WIRED** | `scripts/findings_to_spec.py`, `scripts/lib/spec_discovery.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
