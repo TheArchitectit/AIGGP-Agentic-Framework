@@ -88,8 +88,8 @@ initiated by the hub.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `mon-hub-01` (Single hub on monitor-hub) | **WIRED** | `hub/config.py`, `hub/main.py`, `hub/server.py` | `tests/test_hub_config_and_deadcode.py`, `tests/test_hub_main.py`, `tests/test_hub_services.py` |
-| `mon-channels-01` (Dual evidence channels) | **WIRED** | `hub/github_client.py`, `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |
+| `mon-hub-01` (Single hub on monitor-hub) | **EXERCISED** | `hub/config.py`, `hub/main.py`, `hub/server.py` | `tests/test_hub_config_and_deadcode.py`, `tests/test_hub_main.py`, `tests/test_hub_services.py` |
+| `mon-channels-01` (Dual evidence channels) | **EXERCISED** | `hub/github_client.py`, `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |
 | `mon-registry-01` (Registry is instance state, never committed) | **WIRED** | `hub/registry.py` | `tests/test_hub_registry_schema.py` |
-| `mon-deadman-01` (Hub death is detected by a spoke) | **WIRED** | `hub/server.py` | `tests/test_hub_server_smoke.py`, `tests/test_hub_watchdog.py` |
-| `mon-local-01` (Local-only network posture) | **WIRED** | `hub/config.py` | `tests/test_hub_config_and_deadcode.py` |
+| `mon-deadman-01` (Hub death is detected by a spoke) | **EXERCISED** | `hub/server.py` | `tests/test_hub_server_smoke.py`, `tests/test_hub_watchdog.py` |
+| `mon-local-01` (Local-only network posture) | **EXERCISED** | `hub/config.py` | `tests/test_hub_config_and_deadcode.py` |

@@ -1,6 +1,6 @@
 # fleet-manager-signed-state Specification
 
-Status: CLOSED (EXERCISED 4)
+Status: CLOSED (4 of 4 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 

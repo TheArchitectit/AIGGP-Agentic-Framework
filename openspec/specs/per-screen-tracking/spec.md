@@ -1,6 +1,6 @@
 # Per-screen feature tracking
 
-Status: Closed (2 of 2 requirements terminal 2026-10-19). `screen-inv-01`:
+Status: CLOSED (2 of 2 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 the gate in `scripts/scene_inventory.py` discovers `.tscn` scenes under
 `src/`, `scenes/` and the project root, parses them as Godot text scenes (per
 gate-tscn-01), reports every Button and `pressed` connection, and exits 1

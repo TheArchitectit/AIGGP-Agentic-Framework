@@ -1,6 +1,6 @@
 # Spec platform
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (3 of 3 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -60,6 +60,6 @@ own design notes, so main-spec/change-delta divergence is never read as drift.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `spec-fmt-01` (Main specs are CLI-valid and marker-parseable) | **WIRED** | `scripts/lib/spec_discovery.py`, `scripts/migrate_spec_format.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
-| `spec-fmt-02` (Completed changes are archived) | **WIRED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
-| `spec-fmt-03` (Change-local authority policy is documented) | **WIRED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
+| `spec-fmt-01` (Main specs are CLI-valid and marker-parseable) | **EXERCISED** | `scripts/lib/spec_discovery.py`, `scripts/migrate_spec_format.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
+| `spec-fmt-02` (Completed changes are archived) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
+| `spec-fmt-03` (Change-local authority policy is documented) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |

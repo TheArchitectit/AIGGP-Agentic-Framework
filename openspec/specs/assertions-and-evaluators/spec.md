@@ -1,6 +1,6 @@
 # Assertions and Evaluators
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (6 of 6 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -110,9 +110,9 @@ Each finding MUST carry a stable finding key derived from deterministic content 
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-assert-01` (assertion schema is operational) | **WIRED** | `hub/coherence/plan.py` | `tests/test_hub_coherence_assertion_schema.py` |
-| `coh-assert-02` (identity assertions compare against approved values) | **WIRED** | `hub/coherence/evaluators.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_traceability.py` |
-| `coh-assert-03` (release-claim binding order) | **WIRED** | `hub/coherence/evaluators.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_traceability.py` |
-| `coh-assert-04` (traceability checks are separated by phase) | **WIRED** | `hub/coherence/evaluators.py`, `hub/coherence/plan.py` | `tests/test_hub_coherence_traceability.py` |
-| `coh-assert-05` (model-generated advice is non-canonical) | **WIRED** | `hub/coherence/adoption.py`, `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-assert-06` (finding key stability) | **WIRED** | `hub/coherence/evaluators.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_traceability.py` |
+| `coh-assert-01` (assertion schema is operational) | **EXERCISED** | `hub/coherence/plan.py` | `tests/test_hub_coherence_assertion_schema.py` |
+| `coh-assert-02` (identity assertions compare against approved values) | **EXERCISED** | `hub/coherence/evaluators.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_traceability.py` |
+| `coh-assert-03` (release-claim binding order) | **EXERCISED** | `hub/coherence/evaluators.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_traceability.py` |
+| `coh-assert-04` (traceability checks are separated by phase) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/plan.py` | `tests/test_hub_coherence_traceability.py` |
+| `coh-assert-05` (model-generated advice is non-canonical) | **EXERCISED** | `hub/coherence/adoption.py`, `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_hub_coherence_3d_slice.py` |
+| `coh-assert-06` (finding key stability) | **EXERCISED** | `hub/coherence/evaluators.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_traceability.py` |

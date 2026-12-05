@@ -116,10 +116,10 @@ A package approval record MUST be detached from the normative bytes it approves:
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-ev-01` (acyclic sealing order) | **WIRED** | `hub/coherence/__main__.py`, `hub/coherence/attest.py`, `hub/coherence/attest_detached.py` | `tests/test_hub_coherence_attest.py`, `tests/test_hub_coherence_attestation.py`, `tests/test_hub_coherence_evidence.py` |
+| `coh-ev-01` (acyclic sealing order) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/attest.py`, `hub/coherence/attest_detached.py` | `tests/test_hub_coherence_attest.py`, `tests/test_hub_coherence_attestation.py`, `tests/test_hub_coherence_evidence.py` |
 | `coh-ev-02` (complete evidence manifest) | **WIRED** | `hub/coherence/evidence.py`, `hub/coherence/store.py`, `hub/coherence/verification.py` | `tests/test_hub_coherence_evidence.py`, `tests/test_hub_coherence_store.py` |
-| `coh-ev-03` (reproducible findings) | **WIRED** | `hub/coherence/evidence.py`, `hub/coherence/verification.py` | `tests/test_hub_coherence_evidence.py` |
-| `coh-ev-04` (authorized input retention) | **WIRED** | `hub/coherence/retention.py`, `hub/coherence/store.py` | `tests/test_hub_coherence_retention.py`, `tests/test_hub_coherence_store.py` |
+| `coh-ev-03` (reproducible findings) | **EXERCISED** | `hub/coherence/evidence.py`, `hub/coherence/verification.py` | `tests/test_hub_coherence_evidence.py` |
+| `coh-ev-04` (authorized input retention) | **EXERCISED** | `hub/coherence/retention.py`, `hub/coherence/store.py` | `tests/test_hub_coherence_retention.py`, `tests/test_hub_coherence_store.py` |
 | `coh-ev-05` (attestation binding) | **WIRED** | `hub/coherence/__main__.py`, `hub/coherence/attest.py`, `hub/coherence/attest_base.py` | `tests/fixtures/coherence/fixtures.py`, `tests/test_hub_coherence_attest.py`, `tests/test_hub_coherence_attestation.py` |
 | `coh-ev-06` (minimal disclosure) | **WIRED** | `hub/coherence/evidence.py`, `hub/coherence/verification.py` | `tests/test_hub_coherence_evidence.py`, `tests/test_evidence_integrity.py` |
-| `coh-ev-07` (approval records are detached) | **WIRED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
+| `coh-ev-07` (approval records are detached) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |

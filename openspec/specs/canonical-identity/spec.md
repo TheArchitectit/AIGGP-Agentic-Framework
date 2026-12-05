@@ -91,8 +91,8 @@ Distinct artifact kinds (subject manifest, package, policy bundle, evaluation co
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `coh-id-01` (digest and canonicalization profile) | **WIRED** | `hub/coherence/canon.py` | `tests/fixtures/coherence/compute_golden.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_golden.py` |
-| `coh-id-02` (subject manifest) | **WIRED** | `hub/coherence/manifest.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_runtime_mutation.py`, `tests/test_hub_coherence_submodule_pin.py` |
-| `coh-id-03` (package normative digest) | **WIRED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
+| `coh-id-01` (digest and canonicalization profile) | **EXERCISED** | `hub/coherence/canon.py` | `tests/fixtures/coherence/compute_golden.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_golden.py` |
+| `coh-id-02` (subject manifest) | **EXERCISED** | `hub/coherence/manifest.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_runtime_mutation.py`, `tests/test_hub_coherence_submodule_pin.py` |
+| `coh-id-03` (package normative digest) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
 | `coh-id-04` (image and platform identity) | **WIRED** | `hub/coherence/container_exec.py`, `hub/coherence/launcher.py`, `hub/coherence/profiles.py` | `tests/fixtures/repin.py`, `tests/test_coherence_image_identity.py`, `tests/test_hub_coherence_container.py` |
-| `coh-id-05` (domain-separated digests) | **WIRED** | `hub/coherence/canon.py` | `tests/fixtures/coherence/compute_golden.py` |
+| `coh-id-05` (domain-separated digests) | **EXERCISED** | `hub/coherence/canon.py` | `tests/fixtures/coherence/compute_golden.py` |

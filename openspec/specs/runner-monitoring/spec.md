@@ -1,6 +1,6 @@
 # Runner health monitoring
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (4 of 4 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -59,7 +59,7 @@ or when the latest completed scan failed.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `mon-online-01` (Runner online detection) | **WIRED** | `hub/monitor.py` | `tests/fixtures/runner_spoke.py` |
-| `mon-queue-01` (Queue-drain detection) | **WIRED** | `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |
-| `mon-gates-01` (Gate-result tracking) | **WIRED** | `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |
-| `mon-drift-01` (Drift-scan recency) | **WIRED** | `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |
+| `mon-online-01` (Runner online detection) | **EXERCISED** | `hub/monitor.py` | `tests/fixtures/runner_spoke.py` |
+| `mon-queue-01` (Queue-drain detection) | **EXERCISED** | `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |
+| `mon-gates-01` (Gate-result tracking) | **EXERCISED** | `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |
+| `mon-drift-01` (Drift-scan recency) | **EXERCISED** | `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py` |

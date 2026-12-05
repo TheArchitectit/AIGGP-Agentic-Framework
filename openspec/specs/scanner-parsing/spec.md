@@ -1,6 +1,6 @@
 # Scanner parsing correctness
 
-Status: OPEN (DG-02 2026-12-05: the unproven `EXERCISED` claims are demoted to `WIRED` pending sealed proof; the absent conjuncts are named in openspec/state-unproven.jsonl and the sealed dispositions)
+Status: CLOSED (3 of 3 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 
@@ -62,6 +62,6 @@ directories and SHALL apply TEST_HARD to files matching test naming
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `gate-tscn-01` (Godot scene parsing) | **WIRED** | `scripts/scene_inventory.py` | `tests/test_scene_inventory.py` |
-| `gate-rstest-01` (Rust test-scope exemption) | **WIRED** | `scripts/guardrails-scan.mjs` | `tests/test_guardrails_scan_node.py`, `tests/test_guardrails_scan.mjs` |
-| `gate-size-01` (Test file sizing) | **WIRED** | `scripts/regression_sizes.py` | `tests/test_regression_sizes.py` |
+| `gate-tscn-01` (Godot scene parsing) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_scene_inventory.py` |
+| `gate-rstest-01` (Rust test-scope exemption) | **EXERCISED** | `scripts/guardrails-scan.mjs` | `tests/test_guardrails_scan_node.py`, `tests/test_guardrails_scan.mjs` |
+| `gate-size-01` (Test file sizing) | **EXERCISED** | `scripts/regression_sizes.py` | `tests/test_regression_sizes.py` |

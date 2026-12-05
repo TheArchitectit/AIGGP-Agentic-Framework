@@ -1,6 +1,6 @@
 # game-session-start Specification
 
-Status: CLOSED (EXERCISED 6)
+Status: CLOSED (6 of 6 requirements terminal 2026-12-05; ledger rows opened `383eb4dc`, landed per row in openspec/state-ledger.jsonl).
 
 ## Purpose
 

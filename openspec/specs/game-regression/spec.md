@@ -126,9 +126,9 @@ SHALL remain 0 so non-game consumers are not blocked.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `game-reg-01` (Game-class pattern scan) | **WIRED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-02` (Registry patterns honor scoping and annotations) | **WIRED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-03` (Empty scope is not a pass) | **WIRED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-04` (failure registry is append-only) | **WIRED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
+| `game-reg-01` (Game-class pattern scan) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
+| `game-reg-02` (Registry patterns honor scoping and annotations) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
+| `game-reg-03` (Empty scope is not a pass) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
+| `game-reg-04` (failure registry is append-only) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
 | `game-reg-05` (registered patterns block staged changes) | **WIRED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-06` (determinism evidence for gameplay crashes) | **WIRED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
+| `game-reg-06` (determinism evidence for gameplay crashes) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
