@@ -66,6 +66,10 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, sys.argv[1])
+# The package __init__ pulls in modules that import `hub` from the
+# repo root; the child gets both roots explicitly so it does not
+# depend on the parent's PYTHONPATH.
+sys.path.insert(0, sys.argv[2])
 
 events = []
 def _hook(event, args):
@@ -189,7 +193,7 @@ class TestRuntimeBoundary(unittest.TestCase):
             probe = Path(td) / "probe.py"
             probe.write_text(PROBE, encoding="utf-8")
             run = subprocess.run(
-                [sys.executable, str(probe), str(PKG_ROOT)],
+                [sys.executable, str(probe), str(PKG_ROOT), str(REPO_ROOT)],
                 capture_output=True, text=True, encoding="utf-8",
                 errors="replace", timeout=120,
             )
