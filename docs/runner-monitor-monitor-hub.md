@@ -83,11 +83,14 @@ any socket opens**. A LAN address binds only inside an explicitly configured
 
 A containerized deployment therefore binds the hub to a **specific local
 address** — the container's tailnet/LAN address — with that address's range
-listed in `HUB_ALLOWED_LAN_RANGES`, and publishes the port from there. An
-older quadlet that sets `0.0.0.0` inside the container is refused at startup
-by this contract; update it to the specific bind (named follow-up for the
-deployed fleet quadlet). The host firewall remains the backstop: open the
-hub port to enrolled runner hosts only, never the internet.
+listed in `HUB_ALLOWED_LAN_RANGES`, and publishes the port from there. The
+deployed fleet quadlet was updated to exactly this shape on 2026-12-05
+(`HUB_BIND_HOST=10.0.2.100` — slirp4netns' deterministic container address —
+with `HUB_ALLOWED_LAN_RANGES=10.0.2.0/24`; PublishPort unchanged), verified
+live: `/health` serves 200 through both the loopback and tailscale published
+paths and the in-container listener is the specific address, not a wildcard.
+The host firewall remains the backstop: open the hub port to enrolled runner
+hosts only, never the internet.
 
 ### No TLS in-repo — bind to a private network
 
