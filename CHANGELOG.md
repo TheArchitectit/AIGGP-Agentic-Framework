@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.6] - 2026-12-05
+
 - Fixed the ci-05 credential boundary: authenticated transports no longer forward `Authorization`/`PRIVATE-TOKEN` to cross-origin redirect targets. New `hub/safe_redirects.py` strips credential headers when a redirect leaves the original origin (scheme, host, effective port) while still returning the body; same-origin redirects keep the credential. Wired into `hub/github_client.py`, `hub/alerts.py`, `hub/forge/api.py`, `scripts/fleet-app-enroll.py`, and `scripts/artifact_hygiene.py`. Red-first evidence in `docs/qa/ci-05-redirect-boundary-2026-12-05.md`; failure registry `FAIL-ff7a00e6`.
 
 ## [1.4.5] - 2026-12-04
