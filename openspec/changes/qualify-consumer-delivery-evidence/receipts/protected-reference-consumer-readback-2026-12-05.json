@@ -1,0 +1,62 @@
+{
+ "receipt": "protected-reference-consumer-readback",
+ "recorded_at_local": "2026-12-05",
+ "collection_time_utc": "2026-12-06T03:38:01Z",
+ "framework_source": {
+  "sha": "2a6614f92209ac9ca45765f37e2d1c841dfb6a45",
+  "tree": "780ff6c1a93f8022e07a3b7d1f4db62be578ce19",
+  "remote": "TheArchitectit/AIGGP-Agentic-Framework",
+  "default_branch": "main"
+ },
+ "promotion_path": {
+  "branch": "codex/reference-promotion",
+  "head_sha": "e4c6f33647d54d6c7925eb898f20c6b1bcf3395f",
+  "protected": true,
+  "strict": true,
+  "enforce_admins": true,
+  "required_status_checks": [
+   "AIGGP reference / Text integrity (charset / encoding / corruption)",
+   "AIGGP reference / Synthetic source behavior"
+  ]
+ },
+ "exact_head_checks": {
+  "total_count": 0,
+  "check_runs": [],
+  "required_check_comparison": {
+   "AIGGP reference / Text integrity (charset / encoding / corruption)": "missing",
+   "AIGGP reference / Synthetic source behavior": "missing"
+  },
+  "disposition": "NOT_RUN",
+  "reason": "zero check runs exist on the exact promotion branch head; required contexts cannot be satisfied on this head as observed"
+ },
+ "prior_receipt_comparison": {
+  "prior_receipt": "openspec/changes/qualify-consumer-delivery-evidence/receipts/protected-branch.json",
+  "relation": "unchanged merge-blocking condition",
+  "detail": "The prior receipt recorded branch head e4c6f336 with required checks missing on the first merge attempt and failing on the second (PR 61, app-issued 'AIGGP reference /' contexts). The current observation is the same branch head: protection and required contexts are unchanged, and no check runs exist at that head. No open pull request currently names the branch (PR 61 and PR 65 are closed). PR 65 was recorded CLEAN at 27e177d3525602d302008d5f7baf7ef8ed7eeda3; that historical head does not establish checks for e4c6f336."
+ },
+ "commands": [
+  "git ls-remote origin refs/heads/codex/reference-promotion",
+  "gh api 'repos/TheArchitectit/AIGGP-Agentic-Framework/branches/codex%2Freference-promotion' --jq '{name, commit: .commit.sha, protected}'",
+  "gh api 'repos/TheArchitectit/AIGGP-Agentic-Framework/branches/codex%2Freference-promotion/protection' --jq '{strict, contexts, enforce_admins}'",
+  "gh api 'repos/TheArchitectit/AIGGP-Agentic-Framework/commits/<promotion_sha>/check-runs' --jq '{total_count, check_runs}'",
+  "gh pr list -R TheArchitectit/AIGGP-Agentic-Framework --head codex/reference-promotion --state all --json number,state,headRefName,headRefOid,baseRefName,url",
+  "gh api 'repos/TheArchitectit/AIGGP-Agentic-Framework/pulls/61|65' --jq '{number,state,head,head_sha,base,mergeable_state,merged}'"
+ ],
+ "tool_version": {
+  "gh": "2.106.0",
+  "git": "2.56.1"
+ },
+ "redaction": {
+  "headers_captured": false,
+  "auth_state_recorded": false,
+  "account_names_recorded": false,
+  "raw_api_bodies_retained": false
+ },
+ "evidence_limits": [
+  "Read-only GitHub metadata observation; no workflow was dispatched.",
+  "Establishes only protection configuration and check presence for the synthetic promotion branch head.",
+  "Does not identify a consumer-approved signer, record an authorized decision for a selected artifact digest, verify detached deployment approval, or read back an adopting target.",
+  "Tasks 2.2 and 4.1 remain open until their distinct owner evidence exists.",
+  "No claim is made about main, another branch, or historical PR 65 for the current head."
+ ]
+}
