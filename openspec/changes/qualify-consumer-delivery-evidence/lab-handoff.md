@@ -104,3 +104,23 @@ python3 scripts/spec_traceability.py --root . --ratchet
 ```
 
 For the next integration, use one Luna agent to implement the owner interface and another to verify decisions and destination observations independently. The lead reconciles findings, stages the intended changes, runs the pre-commit gates in `AGENTS.md`, then commits and pushes. Run staged regression with `--fail-if-empty` while there is a staged diff. For committed changes, use `--base origin/main` on the feature branch. Record the exact head SHA and wait for the applicable GitHub checks before merging. Verify the merged files on upstream `main`. Update the linked OpenSpec tasks with the receipts and archive only when their acceptance criteria are met.
+
+## 2026-12-05 — protected promotion-path readback refresh
+
+Fresh read-only observation of the synthetic protected consumer path at
+framework source `2a6614f9` (tree `780ff6c1`). The promotion branch
+`codex/reference-promotion` is protected (`strict`, `enforce_admins`) with two
+required contexts: `AIGGP reference / Text integrity (charset / encoding /
+corruption)` and `AIGGP reference / Synthetic source behavior`.
+
+**Result: `NOT_RUN` for exact-head checks.** The branch head
+`e4c6f336` has **zero check runs**, so neither required context is present at
+that head. No open pull request names the branch; PR 61 and PR 65 are closed.
+This is unchanged from the prior receipt's merge-blocking condition at the same
+head — PR 65's historical CLEAN state at `27e177d3` does not establish checks
+for `e4c6f336`.
+
+Receipt: [protected-reference-consumer-readback-2026-12-05.json](receipts/protected-reference-consumer-readback-2026-12-05.json).
+Limits: read-only metadata only; it does not establish an artifact approval,
+detached deployment approval, or adopter acceptance. Tasks 2.2 and 4.1 remain
+open.
