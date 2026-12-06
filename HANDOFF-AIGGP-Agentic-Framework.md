@@ -15,6 +15,10 @@
 >
 > **Continuing in the lab?** The [consumer delivery handoff](openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md)
 > links the hosted pilot, synthetic promotion receipt and the remaining owner approval, deployment readback and bank acceptance work.
+>
+> **Cheaper-agent pickup:** use the bounded [protected consumer readback packet](docs/handoffs/protected-consumer-readback-2026-12-05.md).
+> It refreshes the synthetic promotion branch state with read-only requests;
+> it cannot establish adopter approval or deployment acceptance.
 
 DG-02 now has 17 reviewed batches for rows 001–182. Every baseline row
 remains UNPROVEN because no row has an accepted requirement-specific evidence
