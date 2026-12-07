@@ -68,3 +68,4 @@ tests/test_guardrails_scan.mjs
 tests/test_diff_pattern_allow.py
 tests/test_oap_replay_guard.py
 tests/platform_caps.py
+templates/silent-success-rules.default.json
