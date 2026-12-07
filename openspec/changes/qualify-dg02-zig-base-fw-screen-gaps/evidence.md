@@ -114,7 +114,7 @@ The four new selectors against the unmodified gates:
 
 ```text
 python3 -m pytest tests/test_scene_inventory.py -p no:cacheprovider -q
-.................F......                                                     [100%]
+pytest progress summarized: 1 failure, 23 passes (100% complete)
 FAILED tests/test_scene_inventory.py::TestZigEngineDetection::test_an_unrecognized_engine_is_unknown_not_a_guess_in_both_gates
 E   AssertionError: 'Flax Engine 9' != 'unknown'
 1 failed, 23 passed in 0.26s
