@@ -1,10 +1,15 @@
 # evidence-claim allowlist — declared exemptions for scripts/evidence_claim_check.py
-# (--allow). One gitignore-style glob per line; matched against the repo-relative
-# path and the basename. Lines starting with # are comments.
+# (--allow). Ordinary entries are gitignore-style path globs. A narrowly reviewed
+# exact-line entry uses: line-sha256 OWNER/REPO path:line SHA256_OF_LINE. The exact
+# form exempts only that repository-relative line with identical bytes; stale or
+# cross-repository entries fail closed. Exact entries use GITHUB_REPOSITORY in CI,
+# otherwise the canonical GitHub origin; --repository-id can supply it explicitly.
+# Lines starting with # are comments.
 #
 # Rule (evidence-claims spec): exemptions come from THIS file, never from
-# inference. Every entry below was reviewed on 2026-11-15 against the gate's
-# measured findings; each class is named with its reason. A new bare marker
+# inference. The glob groups below were reviewed on 2026-11-15 against the
+# gate's measured findings; the exact-line record at the end was reviewed on
+# 2026-12-06. Each entry has a stated reason. A new bare marker
 # outside these paths is a finding on purpose.
 
 # Vendored dependency trees — third-party code, not program source.
@@ -68,3 +73,6 @@ tests/test_guardrails_scan.mjs
 tests/test_diff_pattern_allow.py
 tests/test_oap_replay_guard.py
 tests/platform_caps.py
+
+# Detector regex literal is not a live TODO marker; exact path, line, bytes, and repo.
+line-sha256 TheArchitectit/AIGGP-Agentic-Framework templates/silent-success-rules.default.json:124 64d363b60dba29737401a9b641f21548886802b48edb7dcc8d220d0379109d92
