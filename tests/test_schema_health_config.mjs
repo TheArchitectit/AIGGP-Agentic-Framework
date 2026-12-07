@@ -9,13 +9,14 @@
 //
 // Run: node tests/test_schema_health_config.mjs
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const gate = join(repoRoot, "scripts", "schema-health-check.mjs");
+const ciWorkflow = join(repoRoot, ".github", "workflows", "ci.yml");
 
 let failures = 0;
 function check(name, cond, detail = "") {
@@ -23,7 +24,7 @@ function check(name, cond, detail = "") {
 	else { failures++; console.error(`FAIL - ${name}${detail ? `: ${detail}` : ""}`); }
 }
 
-// node:sqlite is Node 22.5+; the fleet's minimum runtime is Node 20 (ci.yml).
+// node:sqlite is Node 22.5+; the CI test and self-gate jobs install Node 22.
 // The cold-install skip path below needs the engine to LOAD first — on a
 // runtime without it the gate correctly fails loud ("adapter not usable",
 // exit 1) instead of skipping, so the assertion would measure the runtime,
@@ -35,6 +36,22 @@ try {
 	await import("node:sqlite");
 	HAS_NODE_SQLITE = true;
 } catch { /* runtime cannot load it */ }
+
+const workflowText = readFileSync(ciWorkflow, "utf8");
+function jobNodeMajor(jobName) {
+	const start = workflowText.indexOf(`  ${jobName}:`);
+	if (start < 0) return null;
+	const jobText = workflowText.slice(start).split(/\n  [A-Za-z0-9_-]+:\s*\n/, 2)[0];
+	const version = jobText.match(/^\s+node-version:\s*["'](\d+)/m);
+	return version ? Number(version[1]) : null;
+}
+const schemaCheckJobVersions = {
+	tests: jobNodeMajor("tests"),
+	selfGates: jobNodeMajor("self-gates"),
+};
+check("CI test and self-gate jobs provide Node 22 for node:sqlite",
+	Object.values(schemaCheckJobVersions).every((major) => major !== null && major >= 22),
+	JSON.stringify(schemaCheckJobVersions));
 
 function runWith(cfg) {
 	const tmp = mkdtempSync(join(tmpdir(), "dg-schema-"));

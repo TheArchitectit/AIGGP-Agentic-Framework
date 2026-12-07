@@ -643,7 +643,7 @@ or a unit-level signature pass are not OAP integration.
 
 The framework is a stdlib-first Python tree with a pytest suite and a Node
 scanner lane. There is no package manifest; dependencies are pinned in CI
-(Python 3.12, Node 20, TypeScript 5):
+(Python 3.12, Node 22, TypeScript 5):
 
 ```bash
 # pip

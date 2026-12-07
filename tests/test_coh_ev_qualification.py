@@ -25,6 +25,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from secrets import token_hex
 from pathlib import Path
 
 import pytest
@@ -39,6 +40,11 @@ REPO = Path(__file__).resolve().parent.parent
 
 MONTH_OLD = "2026-11-01T00:00:00Z"
 PROMOTION_CHECK_TIME = "2026-12-05T00:00:00Z"
+
+
+def _fresh_test_secret() -> str:
+    """Create a per-run synthetic secret for the evidence redaction control."""
+    return "synthetic-secret-" + token_hex(32)
 
 
 def _run_cli(req, env=None):
@@ -216,15 +222,17 @@ def test_assertion_input_secrets_and_unrelated_source_never_enter_sealed_evidenc
     unrelated source. A granted secret already present inside the allowed
     excerpt value is redacted at the seal (and an unredacted one is an
     evidence ERROR, never a silent seal)."""
-    secret = "hunter2-LEAK-ME-987"
+    secret = _fresh_test_secret()
     unrelated = "def unrelated_secretary(): return 'not-the-finding'"
     with tempfile.TemporaryDirectory() as td:
         base = Path(td)
+        subject = f"# product: other\nTOKEN={secret}\n{unrelated}\n"
         req, out = fx.build_root(
-            base / "f", stage=2, declared_name="other", approved_name="widget",
-            subject_files={"README.md":
-                           f"# product: other\nTOKEN={secret}\n"
-                           f"{unrelated}\n"})
+            base / "f", stage=2, declared_name="widget", approved_name="widget",
+            subject_files={"README.md": subject})
+        on_disk_subject = (base / "f" / "subject" / "README.md").read_text(encoding="utf-8")
+        assert secret in on_disk_subject, "the real fixture input must contain the generated secret"
+        assert unrelated in on_disk_subject, "the unrelated-source control must be present"
         p = _run_cli(req)
         assert p.returncode == result.EXIT_FAIL, p.stderr
 
