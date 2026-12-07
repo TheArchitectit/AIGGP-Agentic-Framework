@@ -1,9 +1,9 @@
 {
   "api_version": "devgate.corruption-range-review/v1",
-  "base_commit": "341b3e4515e3808bd5314379e72f9e2c55b3cd77",
-  "target_tree": "2c0bce3a4ecc4e2b61bb879677394f3e3aff1e58",
+  "base_commit": "9002ddc1a8e2765711b2ea20e8f69fae2090e68a",
+  "target_tree": "d80b23b3423d954fec85a987a45e4e260e701842",
   "repository": "TheArchitectit/rad-gateway",
-  "review_id": "radgw-dec06-replay-2c0bce3a4ecc",
+  "review_id": "radgw-dec06-replay-d80b23b3423d",
   "inventory": {
     "flips": [
       "internal/provider/vertex/config.go:46: substitution flip (74% of characters changed, length within 2%)"
