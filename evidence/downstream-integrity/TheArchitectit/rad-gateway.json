@@ -1,9 +1,9 @@
 {
   "api_version": "devgate.corruption-range-review/v1",
   "base_commit": "9002ddc1a8e2765711b2ea20e8f69fae2090e68a",
-  "target_tree": "3002d66d1aa1754e27a3a3360dbfb9dcf12e2972",
+  "target_tree": "6b162b13e0293c71369b874ba3d8359d13286b86",
   "repository": "TheArchitectit/rad-gateway",
-  "review_id": "radgw-dec06-replay-3002d66d1aa1",
+  "review_id": "radgw-dec06-replay-6b162b13e029",
   "inventory": {
     "flips": [
       "internal/provider/vertex/config.go:46: substitution flip (74% of characters changed, length within 2%)"
@@ -63,15 +63,20 @@
         "path": "internal/provider/vertex/token.go",
         "added": 17,
         "removed": 8
+      },
+      {
+        "path": "internal/streaming/openai_responses_codec.go",
+        "added": 90,
+        "removed": 11
       }
     ],
     "strict_mass_rewrite": false,
     "bulk_mutation": {
-      "files": 11,
+      "files": 12,
       "threshold": 10
     },
     "failures": [
-      "BULK MUTATION - 11 whole files rewritten in one change (ransomware / runaway-script shape)",
+      "BULK MUTATION - 12 whole files rewritten in one change (ransomware / runaway-script shape)",
       "internal/provider/vertex/config.go:46: substitution flip (74% of characters changed, length within 2%)"
     ],
     "warnings": [
@@ -85,7 +90,8 @@
       "internal/pipeline/pipeline.go: MASS REWRITE - 16 added / 8 removed line(s) in one change",
       "internal/provider/factory/factory.go: MASS REWRITE - 23 added / 11 removed line(s) in one change",
       "internal/provider/vertex/client.go: MASS REWRITE - 153 added / 35 removed line(s) in one change",
-      "internal/provider/vertex/token.go: MASS REWRITE - 17 added / 8 removed line(s) in one change"
+      "internal/provider/vertex/token.go: MASS REWRITE - 17 added / 8 removed line(s) in one change",
+      "internal/streaming/openai_responses_codec.go: MASS REWRITE - 90 added / 11 removed line(s) in one change"
     ]
   }
 }
