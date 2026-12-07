@@ -70,7 +70,7 @@ capability bundles.
 
 `scripts/spec_index.py` OR-ed migration-marker membership into its UNPROVEN
 rollup, so a marker outlived its proof and the fleet-manager-reconciliation
-exemplar's four CLOSED rows were invisible as CLOSED. Design §9.1 is explicit
+exemplar's four CLOSED rows were invisible as CLOSED. Design Sec. 9.1 is explicit
 that a later proof is a ledger row and the marker records *why* only; the fix
 makes a proving row supersede its marker while the marker keeps unproved claims
 visible as UNPROVEN. Red-first: `test_a_proving_ledger_row_supersedes_a_migration_marker`
