@@ -132,8 +132,8 @@ class EvidenceClaim(unittest.TestCase):
         self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
         self.root = Path(d)
 
-    def _run(self) -> subprocess.CompletedProcess:
-        return run("evidence_claim_check.py", "--root", self.root)
+    def _run(self, *args: object) -> subprocess.CompletedProcess:
+        return run("evidence_claim_check.py", "--root", self.root, *args)
 
     def _write(self, body: str) -> None:
         (self.root / "work.py").write_text(body, encoding="utf-8")
@@ -144,6 +144,56 @@ class EvidenceClaim(unittest.TestCase):
         self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
         self.assertIn("work.py", r.stdout)
         self.assertIn("no evidence annotation", r.stdout)
+
+    def test_exact_rule_line_exception_is_bound_to_repo_path_line_and_fingerprint(self) -> None:
+        import hashlib
+        target = "templates/silent-success-rules.default.json"
+        exact = '      "regex": "#\\s*(TODO|FIXME|XXX)\\b",'
+        target_path = self.root / target
+        target_path.parent.mkdir(parents=True)
+        target_path.write_text("\n" * 123 + exact + "\n", encoding="utf-8")
+        allow = self.root / "evidence-allow.txt"
+        digest = hashlib.sha256(exact.encode("utf-8")).hexdigest()
+        allow.write_text(
+            f"line-sha256 TheArchitectit/AIGGP-Agentic-Framework {target}:124 {digest}\n",
+            encoding="utf-8",
+        )
+
+        result = self._run("--allow", allow, "--repository-id", "TheArchitectit/AIGGP-Agentic-Framework")
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout + result.stderr)
+
+        # A content change at the exact location invalidates the fingerprint.
+        target_path.write_text("\n" * 123 + exact + " \n", encoding="utf-8")
+        result = self._run("--allow", allow, "--repository-id", "TheArchitectit/AIGGP-Agentic-Framework")
+        self.assertEqual(result.returncode, EXIT_VIOLATION, result.stdout + result.stderr)
+        self.assertIn("exact-line exemption is stale", result.stdout)
+
+        # A same-file unrelated regex line remains an active marker finding.
+        target_path.write_text("\n" * 123 + exact + '\n      "regex": "TODO:",\n', encoding="utf-8")
+        result = self._run("--allow", allow, "--repository-id", "TheArchitectit/AIGGP-Agentic-Framework")
+        self.assertEqual(result.returncode, EXIT_VIOLATION, result.stdout + result.stderr)
+        self.assertIn("templates/silent-success-rules.default.json:125", result.stdout)
+
+    def test_exact_rule_line_exception_does_not_apply_to_sibling_or_other_repository(self) -> None:
+        import hashlib
+        target = "templates/silent-success-rules.default.json"
+        exact = '      "regex": "#\\s*(TODO|FIXME|XXX)\\b",'
+        target_path = self.root / target
+        target_path.parent.mkdir(parents=True)
+        target_path.write_text("\n" * 123 + exact + "\n", encoding="utf-8")
+        note = self.root / "notes.json"
+        note.write_text('{"note": "TODO: unfinished"}\n', encoding="utf-8")
+        allow = self.root / "evidence-allow-other.txt"
+        digest = hashlib.sha256(exact.encode("utf-8")).hexdigest()
+        allow.write_text(
+            f"line-sha256 TheArchitectit/AIGGP-Agentic-Framework {target}:124 {digest}\n",
+            encoding="utf-8",
+        )
+
+        result = self._run("--allow", allow, "--repository-id", "Example/Other")
+        self.assertEqual(result.returncode, EXIT_VIOLATION, result.stdout + result.stderr)
+        self.assertIn("notes.json", result.stdout)
+        self.assertIn("repository identity did not match", result.stdout)
 
     def test_annotation_missing_a_required_field_fails(self) -> None:
         self._write('# DEFERRED(owner="roger", reason="window")\n')

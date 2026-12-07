@@ -46,10 +46,14 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
+import os
 import re
+import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 EXIT_OK, EXIT_VIOLATION, EXIT_USAGE, EXIT_EMPTY = 0, 1, 2, 3
 
@@ -77,6 +81,11 @@ BARE_RE = re.compile(
     r"|\bNotImplementedError\b"                                # a real raise
 )
 FIELD_RE = re.compile(r'(\w+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^,\s)]+))')
+EXACT_LINE_RE = re.compile(
+    r"^line-sha256 ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) "
+    r"([^:\s]+):([1-9][0-9]*) ([0-9a-f]{64})$"
+)
+REPOSITORY_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".zip", ".gz",
                ".woff", ".woff2", ".ttf", ".ico", ".mp3", ".wav", ".ogg", ".mp4"}
@@ -90,15 +99,61 @@ def parse_fields(body: str) -> dict:
     return out
 
 
-def load_allow(path: Path | None) -> list[str]:
+def load_allow(path: Path | None) -> tuple[list[str], dict[tuple[str, str, int], str]]:
     if path is None or not path.exists():
-        return []
-    return [l.strip() for l in path.read_text().splitlines()
-            if l.strip() and not l.strip().startswith("#")]
+        return [], {}
+    globs, exact = [], {}
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("line-sha256 "):
+            match = EXACT_LINE_RE.fullmatch(line)
+            if match is None:
+                raise ValueError("malformed exact-line exemption")
+            repository, rel, number, digest = match.groups()
+            pure = PurePosixPath(rel)
+            if pure.is_absolute() or ".." in pure.parts or str(pure) != rel:
+                raise ValueError("exact-line exemption path must be normalized and relative")
+            key = (repository.casefold(), rel, int(number))
+            if key in exact:
+                raise ValueError("duplicate exact-line exemption")
+            exact[key] = digest
+        else:
+            globs.append(line)
+    return globs, exact
 
 
-def scan(root: Path, allow_globs: list[str]) -> tuple[list[dict], int]:
+def repository_id(root: Path) -> str | None:
+    configured = os.environ.get("GITHUB_REPOSITORY", "")
+    if configured:
+        return configured if REPOSITORY_RE.fullmatch(configured) else None
+    result = subprocess.run(
+        ["git", "-C", str(root), "remote", "get-url", "origin"],
+        capture_output=True, text=True, check=False,
+    )
+    if result.returncode:
+        return None
+    remote = result.stdout.strip()
+    if "://" in remote:
+        parsed = urlsplit(remote)
+        if parsed.hostname != "github.com" or parsed.query or parsed.fragment:
+            return None
+        rel = parsed.path.strip("/").removesuffix(".git")
+    else:
+        match = re.fullmatch(r"(?:[^@/]+@)?github\.com:([^?]+)", remote)
+        if match is None:
+            return None
+        rel = match.group(1).strip("/").removesuffix(".git")
+    return rel if REPOSITORY_RE.fullmatch(rel) else None
+
+
+def scan(root: Path, allow_globs: list[str],
+         exact_lines: dict[tuple[str, str, int], str] | None = None,
+         current_repository: str | None = None) -> tuple[list[dict], int]:
     import fnmatch
+    exact_lines = exact_lines or {}
+    used_exact = set()
     findings, files = [], 0
     for p in root.rglob("*"):
         if not p.is_file() or p.suffix.lower() in SKIP_SUFFIX:
@@ -115,6 +170,11 @@ def scan(root: Path, allow_globs: list[str]) -> tuple[list[dict], int]:
             continue
         files += 1
         for lineno, line in enumerate(text.splitlines(), 1):
+            exact_key = ((current_repository or "").casefold(), rel, lineno)
+            expected = exact_lines.get(exact_key)
+            if expected is not None and hashlib.sha256(line.encode("utf-8")).hexdigest() == expected:
+                used_exact.add(exact_key)
+                continue
             # annotated markers
             for m in ANNOT_RE.finditer(line):
                 kind = m.group(1)
@@ -178,6 +238,12 @@ def scan(root: Path, allow_globs: list[str]) -> tuple[list[dict], int]:
                     "problem": "marker with no evidence annotation",
                     "text": line.strip()[:100],
                 })
+    for repository, rel, lineno in sorted(set(exact_lines) - used_exact):
+        findings.append({
+            "file": rel, "line": lineno, "kind": "allowlist",
+            "problem": "exact-line exemption is stale or repository identity did not match",
+            "text": "<configured exact-line exemption>",
+        })
     return findings, files
 
 
@@ -186,7 +252,8 @@ def main() -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--root", type=Path, default=Path.cwd())
     p.add_argument("--allow", type=Path, default=None,
-                   help="glob list of paths exempt (fixtures with real backing files)")
+                   help="declared path-glob and repository/path/line/fingerprint exemptions")
+    p.add_argument("--repository-id", help="OWNER/REPO identity for exact-line exemptions")
     p.add_argument("--json", action="store_true")
     args = p.parse_args()
 
@@ -194,8 +261,18 @@ def main() -> int:
         print(f"FATAL: root not found: {args.root}", file=sys.stderr)
         return EXIT_USAGE
 
-    allow = load_allow(args.allow)
-    findings, files = scan(args.root, allow)
+    try:
+        allow_globs, exact_lines = load_allow(args.allow)
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(f"FATAL: invalid evidence-claim allowlist: {exc}", file=sys.stderr)
+        return EXIT_USAGE
+    if args.repository_id and not REPOSITORY_RE.fullmatch(args.repository_id):
+        print("FATAL: repository identity must be OWNER/REPO", file=sys.stderr)
+        return EXIT_USAGE
+    current_repository = None
+    if exact_lines:
+        current_repository = args.repository_id or repository_id(args.root)
+    findings, files = scan(args.root, allow_globs, exact_lines, current_repository)
 
     if files == 0:
         print("FATAL: no files scanned — refusing a vacuous pass", file=sys.stderr)
