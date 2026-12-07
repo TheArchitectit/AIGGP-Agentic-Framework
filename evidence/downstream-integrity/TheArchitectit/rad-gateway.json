@@ -1,23 +1,91 @@
 {
- "api_version": "devgate.corruption-range-review/v1",
- "base_commit": "c4d9a997d35432637b5426b76455fb066868800d",
- "target_tree": "f76ab92f1f6345741f9324461254ba46701dc600",
- "repository": "TheArchitectit/rad-gateway",
- "review_id": "radgw-daemon-gap-closure-20261204-f76ab92f1f63",
- "inventory": {
- "flips": [
-  "docs/sprints/openspec/changes/2026-12-02-gap-daemon-03.md:12: substitution flip (70% of characters changed, length within 9%)",
-  "openspec/changes/2026-12-02-gap-daemon-03/tasks.md:26: substitution flip (98% of characters changed, length within 6%)",
-  "openspec/changes/2026-12-02-gap-daemon-04/tasks.md:28: substitution flip (99% of characters changed, length within 13%)"
- ],
- "mass_rewrites": [],
- "strict_mass_rewrite": false,
- "bulk_mutation": null,
- "failures": [
-  "docs/sprints/openspec/changes/2026-12-02-gap-daemon-03.md:12: substitution flip (70% of characters changed, length within 9%)",
-  "openspec/changes/2026-12-02-gap-daemon-03/tasks.md:26: substitution flip (98% of characters changed, length within 6%)",
-  "openspec/changes/2026-12-02-gap-daemon-04/tasks.md:28: substitution flip (99% of characters changed, length within 13%)"
- ],
- "warnings": []
-}
+  "api_version": "devgate.corruption-range-review/v1",
+  "base_commit": "341b3e4515e3808bd5314379e72f9e2c55b3cd77",
+  "target_tree": "2c0bce3a4ecc4e2b61bb879677394f3e3aff1e58",
+  "repository": "TheArchitectit/rad-gateway",
+  "review_id": "radgw-dec06-replay-2c0bce3a4ecc",
+  "inventory": {
+    "flips": [
+      "internal/provider/vertex/config.go:46: substitution flip (74% of characters changed, length within 2%)"
+    ],
+    "mass_rewrites": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "added": 8,
+        "removed": 11
+      },
+      {
+        "path": "internal/admin/rekey.go",
+        "added": 78,
+        "removed": 41
+      },
+      {
+        "path": "internal/api/endpoint_error_formats_test.go",
+        "added": 23,
+        "removed": 19
+      },
+      {
+        "path": "internal/api/pipeline_endpoints.go",
+        "added": 43,
+        "removed": 19
+      },
+      {
+        "path": "internal/api/pipeline_streaming.go",
+        "added": 230,
+        "removed": 27
+      },
+      {
+        "path": "internal/api/responses_store.go",
+        "added": 93,
+        "removed": 23
+      },
+      {
+        "path": "internal/api/stream_persistence_test.go",
+        "added": 98,
+        "removed": 17
+      },
+      {
+        "path": "internal/pipeline/pipeline.go",
+        "added": 16,
+        "removed": 8
+      },
+      {
+        "path": "internal/provider/factory/factory.go",
+        "added": 23,
+        "removed": 11
+      },
+      {
+        "path": "internal/provider/vertex/client.go",
+        "added": 153,
+        "removed": 35
+      },
+      {
+        "path": "internal/provider/vertex/token.go",
+        "added": 17,
+        "removed": 8
+      }
+    ],
+    "strict_mass_rewrite": false,
+    "bulk_mutation": {
+      "files": 11,
+      "threshold": 10
+    },
+    "failures": [
+      "BULK MUTATION - 11 whole files rewritten in one change (ransomware / runaway-script shape)",
+      "internal/provider/vertex/config.go:46: substitution flip (74% of characters changed, length within 2%)"
+    ],
+    "warnings": [
+      ".github/workflows/ci.yml: MASS REWRITE - 8 added / 11 removed line(s) in one change",
+      "internal/admin/rekey.go: MASS REWRITE - 78 added / 41 removed line(s) in one change",
+      "internal/api/endpoint_error_formats_test.go: MASS REWRITE - 23 added / 19 removed line(s) in one change",
+      "internal/api/pipeline_endpoints.go: MASS REWRITE - 43 added / 19 removed line(s) in one change",
+      "internal/api/pipeline_streaming.go: MASS REWRITE - 230 added / 27 removed line(s) in one change",
+      "internal/api/responses_store.go: MASS REWRITE - 93 added / 23 removed line(s) in one change",
+      "internal/api/stream_persistence_test.go: MASS REWRITE - 98 added / 17 removed line(s) in one change",
+      "internal/pipeline/pipeline.go: MASS REWRITE - 16 added / 8 removed line(s) in one change",
+      "internal/provider/factory/factory.go: MASS REWRITE - 23 added / 11 removed line(s) in one change",
+      "internal/provider/vertex/client.go: MASS REWRITE - 153 added / 35 removed line(s) in one change",
+      "internal/provider/vertex/token.go: MASS REWRITE - 17 added / 8 removed line(s) in one change"
+    ]
+  }
 }
