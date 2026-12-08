@@ -177,6 +177,7 @@
   "test_runner_toolchain_probe": 13,
   "test_scanner_parsing_qualification": 6,
   "test_scene_inventory": 14,
+  "test_schema_eol_guard": 3,
   "test_schema_health_exitcodes": 6,
   "test_scope_contract": 5,
   "test_secret_allowlist_review": 5,
