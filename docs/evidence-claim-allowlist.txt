@@ -73,7 +73,6 @@ tests/test_guardrails_scan.mjs
 tests/test_diff_pattern_allow.py
 tests/test_oap_replay_guard.py
 tests/platform_caps.py
-templates/silent-success-rules.default.json
 
 # Detector regex literal is not a live TODO marker; exact path, line, bytes, and repo.
 line-sha256 TheArchitectit/AIGGP-Agentic-Framework templates/silent-success-rules.default.json:124 64d363b60dba29737401a9b641f21548886802b48edb7dcc8d220d0379109d92
