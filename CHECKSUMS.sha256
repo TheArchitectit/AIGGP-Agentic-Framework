@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-05T20:51:17Z
+# DevGate release checksums — generated 2026-12-07T00:43:50Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 78ae1cb0b3f35ed7bb4add84ead7d895b962ad4f7ed56586cae930cd02f54abe  hub/alerts.py
@@ -102,7 +102,7 @@ a29917efd4d46fa08cbef7f0663288b26c03bf7b55c2a0acced862114e0db5c3  scripts/corrup
 21f3b51175d1c1bc667923f183665cf2e033d1eba46d594e4a972fca3c69a3ec  scripts/detect-host-ci.py
 46212d2afbf8a9d33cdba25b9ea3bc99afe878cb00608a9b1ea05a4661dcce43  scripts/determinism_drill.py
 9d6adce43d3826ccbe9d2a57bf8d3595ada859238c749b06505f25f8b7b5846b  scripts/evidence-validate.py
-fc8c4e8999bcba343b0c88bf424752d6227839de54e7021ac320ebdb73f0cafe  scripts/evidence_claim_check.py
+d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4  scripts/evidence_claim_check.py
 4151d649b14dea63206181253340ca53bea4e967ca1c45fde409fb511ff4c419  scripts/failure_registry_check.py
 47fd92c707e047dd243651daecca89627b153f7d9d1380548c3b818bcac70b5b  scripts/findings_to_spec.py
 cc7958403f8589eb2c1c6f28ccc76b396713a522cfc41abeff052fead592612d  scripts/fleet-app-enroll.py

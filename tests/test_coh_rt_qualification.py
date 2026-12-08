@@ -27,6 +27,7 @@ All fixtures synthetic (R9).
 import sys
 import tempfile
 import unittest
+from secrets import token_hex
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -37,7 +38,11 @@ PACKAGE = {"product": {"identity": {"name": "widget"}}}
 SHA = "sha256:" + "a" * 64
 SHA_B = "sha256:" + "b" * 64
 PROFILES = ["linux-amd64-v1", "linux-arm64-v1"]
-SECRET = "granted-secret-451"
+
+
+def _fresh_test_secret() -> str:
+    """Create a per-run synthetic secret for the redaction behavior tests."""
+    return "synthetic-secret-" + token_hex(32)
 
 
 def _base_cfg():
@@ -113,12 +118,13 @@ class TestCohRt04LeastPrivilegeSecrets(unittest.TestCase):
     is inaccessible to a non-grantee and absent from its evidence."""
 
     def test_a_granted_secret_is_absent_from_a_non_grantee_s_rows_and_evidence(self):
+        secret = _fresh_test_secret()
         grantee = _fact_assertion("grantee", "fact.secret")
         other = _fact_assertion("non-grantee", "fact.other")
         out = evaluate.run(
             [grantee, other],
             {"product": {"identity": {"name": "widget"}}}, ".",
-            captured_facts={"fact.secret": {"value": SECRET}})
+            captured_facts={"fact.secret": {"value": secret}})
         by_id = {r["assertion_id"]: r for r in out["ledger"]}
         # Non-vacuity: the granted value was genuinely exercised in this run
         # (the grantee's RAW finding carries it — the seal-time redaction
@@ -126,23 +132,23 @@ class TestCohRt04LeastPrivilegeSecrets(unittest.TestCase):
         # tests/test_hub_coherence_runtime.py redaction nodes).
         self.assertEqual(by_id["grantee"]["outcome"], "VIOLATED",
                          "the grantee's check ran against its granted fact")
-        self.assertIn(SECRET, out["findings"][0]["observed"])
+        self.assertIn(secret, out["findings"][0]["observed"])
         # ...and the real redaction path keeps it out of SEALED evidence.
         grantee_findings = [f for f in out["findings"]
                             if f["assertion_id"] == "grantee"]
         with tempfile.TemporaryDirectory() as td:
-            digest = evidence.seal(grantee_findings, td, redact=[SECRET])
+            digest = evidence.seal(grantee_findings, td, redact=[secret])
             sealed = "".join(
                 p.read_text(encoding="utf-8")
                 for p in Path(td).rglob("*.json"))
-        self.assertNotIn(SECRET, sealed)
+        self.assertNotIn(secret, sealed)
         # The non-grantee cannot access the other capability's secret: its
         # own undeclared fact stays UNRESOLVED and its record carries no
         # secret material.
         row = by_id["non-grantee"]
         self.assertEqual(row["outcome"], "UNRESOLVED")
         self.assertEqual(row["reason"], "captured-fact-missing:fact.other")
-        self.assertNotIn(SECRET, repr(row))
+        self.assertNotIn(secret, repr(row))
         non_grantee_findings = [f for f in out["findings"]
                                 if f["assertion_id"] == "non-grantee"]
         self.assertEqual(non_grantee_findings, [])
@@ -152,7 +158,7 @@ class TestCohRt04LeastPrivilegeSecrets(unittest.TestCase):
             sealed = "".join(
                 p.read_text(encoding="utf-8")
                 for p in Path(td).rglob("*.json"))
-        self.assertNotIn(SECRET, sealed,
+        self.assertNotIn(secret, sealed,
                          "a non-grantee's sealed evidence must not carry "
                          "another capability's secret")
 
