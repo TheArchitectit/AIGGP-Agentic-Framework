@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-06
+
+### Added
+
+- Added fleet-manager operation and adapter contracts for provider capabilities, reconciliation, duplicate partitions and operation handling.
+- Added hub bind and monitoring policies and expanded the coherence service's packaging, consumer policy, attestation and release-claim checks.
+- Recorded independent acceptance of 103 DG-02 rows moving from WIRED to EXERCISED. With four earlier closures, the ledger now has 107 closed rows and 75 UNPROVEN. The reviewers reran 700 cited test nodes and verified 26 bundles and 52 object digests.
+
+### Changed
+
+- Shipped silent-success rules take effect when a project overlay enables them. The qualification suites now exercise package releases, monitor scanners, hub integration, fleet operations and the registry.
+- Updated the OpenSpec index, sprint routing, README and maintainer handoff to link requirements to their qualification records.
+
+### Fixed
+
+- Corrected evidence-ledger precedence in the spec index, root-level file-size traversal, CI test-count registration, runtime-probe root selection and test-fixture portability.
+- Bound the shipped detector's regex exemption to its repository, path, line number and content digest. The evidence-claim scanner rejects a stale exemption and continues to inspect adjacent lines.
+- Switched schema-health CI to Node 22 for `node:sqlite`, selected the CI jobs by name in the version assertion and corrected a charset finding in a ledger summary. Generated fresh redaction-test values and recorded two historic findings at their exact file, line, commit and rule.
+
+### Qualification
+
+The DG-02 counts describe the evidence ledger. Future-readiness acceptance remains `NOT_RUN`. Fleet snapshots identify the source and date of each observation.
+
 ## [1.4.6] - 2026-12-05
 
 - Fixed the ci-05 credential boundary: authenticated transports no longer forward `Authorization`/`PRIVATE-TOKEN` to cross-origin redirect targets. New `hub/safe_redirects.py` strips credential headers when a redirect leaves the original origin (scheme, host, effective port) while still returning the body; same-origin redirects keep the credential. Wired into `hub/github_client.py`, `hub/alerts.py`, `hub/forge/api.py`, `scripts/fleet-app-enroll.py`, and `scripts/artifact_hygiene.py`. Red-first evidence in `docs/qa/ci-05-redirect-boundary-2026-12-05.md`; failure registry `FAIL-ff7a00e6`.
