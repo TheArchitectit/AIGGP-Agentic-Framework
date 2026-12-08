@@ -179,6 +179,7 @@
   "test_scene_inventory": 14,
   "test_schema_health_exitcodes": 6,
   "test_scope_contract": 5,
+  "test_secret_allowlist_review": 5,
   "test_secret_scan": 21,
   "test_secret_scan_declared": 10,
   "test_secret_scan_fleet": 16,
