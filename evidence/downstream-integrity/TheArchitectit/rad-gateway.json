@@ -1,9 +1,9 @@
 {
   "api_version": "devgate.corruption-range-review/v1",
   "base_commit": "b549837048994bd5d3da87f4dc13911d4da36ec9",
-  "target_tree": "9b686f77a8718b8f6f75e2e190614f3b26bbe52a",
+  "target_tree": "fb09a28e2c5cc6f9a8b93c844b39f715f336c6e7",
   "repository": "TheArchitectit/rad-gateway",
-  "review_id": "radgw-dec06-replay-9b686f77a871",
+  "review_id": "radgw-dec06-replay-fb09a28e2c5c",
   "inventory": {
     "flips": [
       "internal/provider/vertex/config.go:46: substitution flip (74% of characters changed, length within 2%)"
@@ -71,7 +71,7 @@
       },
       {
         "path": "internal/streaming/openai_responses_codec.go",
-        "added": 252,
+        "added": 255,
         "removed": 12
       },
       {
@@ -81,7 +81,7 @@
       },
       {
         "path": "internal/streaming/responses.go",
-        "added": 105,
+        "added": 107,
         "removed": 8
       }
     ],
@@ -107,9 +107,9 @@
       "internal/provider/factory/factory.go: MASS REWRITE - 23 added / 11 removed line(s) in one change",
       "internal/provider/vertex/client.go: MASS REWRITE - 153 added / 35 removed line(s) in one change",
       "internal/provider/vertex/token.go: MASS REWRITE - 17 added / 8 removed line(s) in one change",
-      "internal/streaming/openai_responses_codec.go: MASS REWRITE - 252 added / 12 removed line(s) in one change",
+      "internal/streaming/openai_responses_codec.go: MASS REWRITE - 255 added / 12 removed line(s) in one change",
       "internal/streaming/openai_responses_events.go: MASS REWRITE - 74 added / 85 removed line(s) in one change",
-      "internal/streaming/responses.go: MASS REWRITE - 105 added / 8 removed line(s) in one change"
+      "internal/streaming/responses.go: MASS REWRITE - 107 added / 8 removed line(s) in one change"
     ]
   }
 }
