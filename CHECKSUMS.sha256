@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-07T00:43:50Z
+# DevGate release checksums — generated 2026-12-08T22:49:47Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 78ae1cb0b3f35ed7bb4add84ead7d895b962ad4f7ed56586cae930cd02f54abe  hub/alerts.py
@@ -152,6 +152,7 @@ a8801827950f46770022f8070d45c487ed768b3081c37a50155c45587fd85b18  scripts/run-te
 d3343622996e52d68ed2796f7bf6c179088e8c0ecf16942214b603570cb14c52  scripts/runner-image-cycle.sh
 0d108dde12791b63cb3e3efbd451e0960dd3891a432a19f079536026c5ccb0fc  scripts/scene_inventory.py
 3457acd841552844814b2b20afbfeb418c9cb47371660016900ddba9928810a6  scripts/schema-health-check.mjs
+f1de04b16e3745dfd2cab5dc1b8c42bddbf1aa4a02733253723388975fd599a6  scripts/secret-allowlist-review.py
 aeabab26a0c4a4216257a9a3740019b7e97ecb7ceeb5fa9399313b885f31868e  scripts/secret-scan-declared.sh
 6e0c44f16eb981f9c88be6021a0525b74f8fca5cd7ff5778c4902d0afdea72c3  scripts/secret-scan-fleet.sh
 bae7fbdc95f1cae4bfe2e4d6b6195199bf5fd945697f376d6e0343cf412ed5ad  scripts/secret-scan.sh
