@@ -5,10 +5,10 @@
     {
       "label": "linux-amd64-v1",
       "platform": "linux/amd64",
-      "image_manifest_digest": "sha256:eb158e06c8848b070c0f9db3c0a3edee6b1d5bb4f167db074793da7ffdf32e24",
+      "image_manifest_digest": "sha256:ebfd043ff7809b56b43ef86afe3053d9a94c0b395f6105e0d68fe2de6b04a7d9",
       "base_image": "docker.io/library/python@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea",
       "semantic_equivalence_group": "default",
-      "built": "2026-12-02"
+      "built": "2026-12-08"
     }
   ]
 }
