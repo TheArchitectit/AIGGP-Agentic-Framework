@@ -375,7 +375,8 @@ def line_has_allow(line: str, *ids: str) -> bool:
     Keys on the rule/failure id so one id's allow cannot silence another
     pattern. Reason text is required (``:\\s*\\S``) — a trailing colon with no
     justification is not an exemption. Identical semantics intended for
-    every scanner (FAIL-9231181d).
+    every scanner (FAIL-9231181d). Convention:
+    docs/standards/ALLOW-MARK-CONVENTION.md.
     """
     return any(
         re.search(rf"guardrails-allow\s+{re.escape(i)}\s*:\s*\S", line)
