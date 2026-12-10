@@ -64,11 +64,14 @@ YAML_PREAMBLE_MARKER = re.compile(
 
 
 def find_spec_files(root: Path) -> list[Path]:
-    """All spec files in both standard OpenSpec layouts.
+    """All spec files in the standard OpenSpec layouts (SGA-05).
 
     openspec/specs/<capability>/spec.md plus openspec/changes/<change>/specs/**/*.md,
     skipping archived changes (their requirements already live, or are being
-    moved, under openspec/specs/).
+    moved, under openspec/specs/). The docs/openspec/ layout (radicalopenmcp-
+    platform's docs-tree OpenSpec) is discovered the same way: named
+    docs/openspec/specs/<capability>/spec.md plus flat
+    docs/openspec/specs/<file>.md packages (capability = file stem).
     """
     files = sorted((root / "openspec" / "specs").glob("*/spec.md"))
     changes = root / "openspec" / "changes"
@@ -76,6 +79,10 @@ def find_spec_files(root: Path) -> list[Path]:
         for spec in sorted(changes.glob("*/specs/**/*.md")):
             if "archive" not in spec.relative_to(changes).parts:
                 files.append(spec)
+    docs_specs = root / "docs" / "openspec" / "specs"
+    if docs_specs.is_dir():
+        files.extend(sorted(docs_specs.glob("*/spec.md")))
+        files.extend(sorted(docs_specs.glob("*.md")))
     return files
 
 
