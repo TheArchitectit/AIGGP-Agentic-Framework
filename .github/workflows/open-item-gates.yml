@@ -97,11 +97,9 @@ jobs:
 
       - name: Verdict summary
         if: always()
-        run: |
-          echo "open_item_aging   ${{ steps.open_item_aging.outcome }}"
-          echo "secret_rotation   ${{ steps.secret_rotation.outcome }}"
-          echo "surface_reach     ${{ steps.surface_reach.outcome }}"
-          echo "evidence_claim    ${{ steps.evidence_claim.outcome }}"
-          echo "These gates DETECT violations that have already landed on this"
-          echo "branch. They do not block a push. Local hooks block in the moment"
-          echo "(scripts/hooks/, install: git config core.hooksPath scripts/hooks)."
+        env:
+          OPEN_ITEM_AGING_OUTCOME: ${{ steps.open_item_aging.outcome }}
+          SECRET_ROTATION_OUTCOME: ${{ steps.secret_rotation.outcome }}
+          SURFACE_REACH_OUTCOME: ${{ steps.surface_reach.outcome }}
+          EVIDENCE_CLAIM_OUTCOME: ${{ steps.evidence_claim.outcome }}
+        run: bash scripts/lane/verdict-summary.sh

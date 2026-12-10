@@ -85,12 +85,8 @@ jobs:
           npm --prefix actions/stitcher-codereview ci --no-audit --no-fund
           npm --prefix actions/stitcher-codereview run build
       - name: pytest suite (collection is deterministic — tests/__init__.py)
-        run: python3 -m pytest tests/ -v
-      # GLF-01/GLF-03: the parity drill is blocking. It runs the pinned corpus
-      # (hub/forge/corpus.lock.json) through both forge paths against real
-      # gates; a divergence, a stale pin, or a seed that no longer exercises
-      # its gate fails the job. Not a two-live-forge run: Sprint 0 is blocked
-      # on the operator-supplied instance, and this step says so.
+        run: bash scripts/lane/pytest-suite.sh
+
       - name: Forge parity drill (GLF-01/GLF-03, pinned corpus)
         run: python3 scripts/forge_parity_drill.py
       # REPO-004 (devgate-product-tiers-fleet-manager box 1.2). The boundary
@@ -100,31 +96,19 @@ jobs:
       # what makes the extraction rehearsal (1.3) possible without rewriting
       # the command.
       - name: fleet-manager contract tests (REPO-003/REPO-004)
-        run: python3 -m pytest fleet-manager/tests -q
-      # REPO-005 (box 1.3). Two throwaway copies of the tree: the boundary
-      # package alone with only its declared build inputs (its suite must still
-      # pass — a hidden repository-relative import fails here), and the open
-      # core with the boundary deleted (the whole core suite must still
-      # collect, and the pattern scan must still be clean). The real checkout
-      # is never modified.
+        run: bash scripts/lane/fleet-contract-tests.sh
+
       - name: Extraction rehearsal (REPO-005 — boundary alone, core without it)
         run: python3 fleet-manager/scripts/extraction_rehearsal.py --source .
       - name: guardrails scanner fixture suite
-        run: node tests/test_guardrails_scan.mjs
-      # The Python root-anchor suite pins the PYTHON scanners
-      # (regression_check / scene_inventory / failure_registry_check). It
-      # never superseded the Node fixture below — the comment that claimed
-      # otherwise was written when 9c19259 deleted that fixture, and left
-      # guardrails/semantic/run-tests' shared root contract pinned by nothing.
+        run: bash scripts/lane/scanner-fixture-suite.sh
+
       - name: python scanner root-anchoring fixture suite
-        run: python3 -m pytest tests/test_python_root_anchor.py -q
-      # The Node sibling — deleted by 9c19259 under a container-only commit
-      # message, restored 2026-09-26. All three scanner headers name it as
-      # the fixture that locks their root contract; without it live here the
-      # claim was orphaned. Explicit step (not just runner-collected) keeps
-      # the contract visible by name, same as the Python step above.
+        run: bash scripts/lane/python-root-anchor.sh
+
       - name: node scanner root-anchoring fixture suite
-        run: node tests/test_scanner_root_anchor.mjs
+        run: bash scripts/lane/node-root-anchor.sh
+
       - name: per-file runner (framework tests through its own runner)
         id: per_file_runner
         shell: bash
@@ -137,17 +121,7 @@ jobs:
         shell: bash
         env:
           RUNNER_REPORT: ${{ steps.per_file_runner.outputs.report_path }}
-        run: |
-          if [ -z "${RUNNER_REPORT:-}" ] || [ ! -f "$RUNNER_REPORT" ]; then
-            echo "FAIL: missing file-runner completion report."
-            exit 1
-          fi
-          count="$(sed -nE 's/^TOTAL: [0-9]+ passed, [0-9]+ failed across ([0-9]+) files in .+$/\1/p' "$RUNNER_REPORT")"
-          if [[ ! "$count" =~ ^[1-9][0-9]*$ ]]; then
-            echo "FAIL: the runner completion report has no positive file count."
-            exit 1
-          fi
-          echo "runner discovered $count test file(s)"
+        run: bash scripts/lane/runner-nonvacuity.sh
 
   self-gates:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -269,15 +243,8 @@ jobs:
       # fw-floor-01 (R9): a suite that silently shrinks below its recorded
       # floor FAILS. Floors are data (tests/expected-counts.json).
       - name: Test-count floors
-        run: python3 tests/gen_floors.py
-      # fw-manifest-join-01: a capability declared in one place and wired in
-      # another is joined by NAME, and a drifted join fails silently - the item
-      # is advertised and unreachable, or wired and invisible. Measured origin:
-      # guardrail-mcp 2026-10-18, seven registered MCP tools absent from the
-      # authorization table (every credential refused, tools/list still
-      # advertised them) while the repo's own guard reported green over a
-      # 39-of-61 enumeration. Joins are reviewed data in
-      # .guardrails/manifest-joins.json; a stale join FAILS, never skips.
+        run: bash scripts/lane/test-floors.sh
+
       - name: Declared-vs-wired name joins (fw-manifest-join-01)
         run: python3 scripts/check_manifest_join.py --repo .
       # fw-storage-01: GitHub Actions storage is metered for private repos, and
@@ -335,21 +302,8 @@ jobs:
           install -m 0755 gitleaks "$RUNNER_TEMP/gitleaks"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: The scanner is the pinned version (an unversioned scanner is not this contract)
-        run: |
-          set -eu
-          VERSION=8.30.1
-          got="$(gitleaks version)"
-          echo "gitleaks version: $got"
-          case "$got" in
-            *"$VERSION"*) ;;
-            *)
-              echo "FAIL: gitleaks reports '$got', not $VERSION."
-              echo "A runner that carries the pinned version passes this step"
-              echo "without fetching (fleet pre-provisioning); anything else is"
-              echo "a different scanner than the gate was specified against."
-              exit 1
-              ;;
-          esac
+        run: bash scripts/lane/scanner-pinned.sh
+
       - name: Secret scan (the pushed range; the history when there is no base)
         env:
           EV_BEFORE: ${{ github.event.before }}
@@ -386,13 +340,7 @@ jobs:
       # every action by SHA, and log retention covers a redacted JSON fine).
       - name: Redacted report (locations only — no matched values)
         if: always()
-        run: |
-          R="$RUNNER_TEMP/secret-scan.json"
-          if [ -f "$R" ]; then
-            cat "$R"
-          else
-            echo "no report at $R — the gate did not reach the point of writing one"
-          fi
+        run: bash scripts/lane/redacted-report.sh
 
   specs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -422,7 +370,8 @@ jobs:
       - name: Install openspec CLI (pinned)
         run: npm install --no-save --no-audit --no-fund @fission-ai/openspec@1.14.3
       - name: openspec validate (strict, hard gate)
-        run: npx openspec validate --all --strict
+        run: bash scripts/lane/openspec-validate.sh
+
       - name: requirement ID inventory matches OpenSpec CLI
         run: python3 scripts/spec_id_inventory.py ./node_modules/.bin/openspec
       # The hard gate above proves the tree is well-formed. It does NOT prove
@@ -499,7 +448,8 @@ jobs:
       # be proven from source: the image builds reproducibly and CARRIES its
       # frozen schemas (F1 regression: it once shipped without them).
       - name: Verify real protected corruption-review inputs in a disposable namespace
-        run: python3 tests/protected_store_smoke.py --run
+        run: bash scripts/lane/corruption-review-inputs.sh
+
       - name: Build pinned image
         run: |
           if ! command -v podman >/dev/null 2>&1; then
@@ -508,70 +458,11 @@ jobs:
           fi
           podman build --timestamp 0 -t devgate-coherence -f container/Containerfile .
       - name: Schemas resolve inside the image
-        run: |
-          if ! command -v podman >/dev/null 2>&1; then
-            echo "SKIPPED (same reason as above)"
-            exit 0
-          fi
-          podman run --rm --read-only --read-only-tmpfs --cap-drop=ALL \
-            --security-opt=no-new-privileges --network=none \
-            --entrypoint python3 devgate-coherence -c \
-            "from hub.coherence import schemacheck; schemacheck.load('request.schema.json'); schemacheck.load('result.schema.json'); print('schemas OK in image')"
-      # The identity record names THE BYTES CONSUMERS PULL, so that is what
-      # gets checked — not a local store's digest. Measured 2026-09-23: a
-      # locally built image's `podman image inspect {{.Digest}}` is a value no
-      # registry ever serves (the push re-encodes the manifest: local
-      # 2eff3fd9…, registry manifest f470110c… for the same bytes), so the
-      # previous comparison here was config-against-config — it agreed with
-      # itself and the S4 pin shipped UNPULLABLE (`manifest unknown` for every
-      # consumer, while this job was green). Fetchability is the property the
-      # consumer chain depends on, and it is checkable from here. Measured
-      # again 2026-09-24: a PULLED image's local `.Digest` is no better an
-      # axis than a built one's (run 36052355931), so the pull is the whole
-      # check and nothing local is compared to the record.
-      - name: Recorded identity resolves to fetchable bytes (hard gate)
-        run: |
-          if ! command -v podman >/dev/null 2>&1; then
-            echo "::error::podman unavailable — the identity registry could not be evaluated"
-            exit 1
-          fi
-          IMAGE="$(python3 -c "import json;print(json.load(open('container/execution-profiles.json'))['image'])")"
-          RECORDED="$(python3 -c "import json;print(json.load(open('container/execution-profiles.json'))['profiles'][0]['image_manifest_digest'])")"
-          echo "image:    $IMAGE"
-          echo "recorded: $RECORDED"
-          # Anonymous on purpose: a consumer's runner has no registry
-          # credentials either, so an authenticated-only pull must fail here.
-          if ! REGISTRY_AUTH_FILE=/nonexistent podman pull --quiet "$IMAGE@$RECORDED"; then
-            echo "::error::the identity registry names bytes no registry serves ($IMAGE@$RECORDED) — every consumer gate would SKIP at launch"
-            exit 1
-          fi
-          # The pull above IS the check, and it is a strong one: `podman pull
-          # repo@digest` verifies the manifest it fetched against the requested
-          # digest, so success means the registry holds bytes addressed by the
-          # record.
-          #
-          # Deliberately NOT compared afterwards: `podman image inspect
-          # --format '{{.Digest}}'` of the ref just pulled reads the LOCAL
-          # store, and whether that echoes the requested digest is not a
-          # property this pipeline owns. Measured 2026-09-24 on run
-          # 36052355931 — the pull of a correct record landed (the fetched
-          # config digest was the pinned image's) and the comparison still
-          # failed the job, the store reporting 6032c209… for bytes the
-          # registry addresses as fc7074e7…. Same wrong-axis comparison this
-          # job was fixed for once already, then against a built image and now
-          # against a pulled one.
-          # The fetched bytes must be the evaluator, not merely resolvable: the
-          # image carries its frozen contracts (coh-rt-08, F1) — prove it on
-          # the digest-pinned ref, under the launcher's enforced flag set.
-          podman run --rm --read-only --read-only-tmpfs --cap-drop=ALL \
-            --security-opt=no-new-privileges --network=none \
-            --entrypoint python3 "$IMAGE@$RECORDED" -c \
-            "from hub.coherence import schemacheck; schemacheck.load('request.schema.json'); schemacheck.load('result.schema.json'); print('schemas OK in the fetched image')"
+        run: bash scripts/lane/schemas-in-image.sh
 
-  # fw-* evaluator-integrity: the evaluator itself is attacked on every run.
-  # A green suite means nothing if deliberately broken production behavior
-  # stays green, if the evaluator accepts forged input, or if identical
-  # inputs produce different decisions.
+      - name: Recorded identity resolves to fetchable bytes (hard gate)
+        run: bash scripts/lane/identity-bytes.sh
+
   evaluator-integrity:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: The evaluator itself is attacked (fw-*)
@@ -605,25 +496,8 @@ jobs:
       # reads this list back and fails when a battery exists that is not on it,
       # which is how a fourth one is stopped from being silently unrun.
       - name: mutation batteries (every guard killable by exactly one named test)
-        run: |
-          for b in tests/mutation_battery_size_scope.py \
-                   tests/mutation_battery_image_cycle.py \
-                   tests/mutation_battery_image_state.py \
-                   tests/mutation_battery_publish_trigger.py \
-                   tests/mutation_battery_secret_scan_fleet.py \
-                   tests/mutation_battery_runner_sweep.py \
-                   tests/mutation_battery_scan_report.py \
-                   tests/mutation_battery_scan_view.py \
-                   tests/mutation_battery_monitor_default_deny.py \
-                   tests/mutation_battery_runbook_claims.py \
-                   tests/mutation_battery_zig_comment.py \
-                   tests/mutation_battery_compat.py \
-                   tests/mutation_battery_fork_guard.py \
-                   tests/mutation_battery_oap_acceptance.py; do
-            echo "::group::$b"
-            python3 "$b" || exit 1
-            echo "::endgroup::"
-          done
+        run: bash scripts/lane/mutation-batteries.sh
+
       - name: Mutation strength on evidence module
         run: |
           python3 scripts/mutation_check.py --target hub/coherence/evidence.py \
@@ -632,21 +506,14 @@ jobs:
       - name: Negative controls (evaluator must reject)
         run: python3 scripts/negative_controls.py
       - name: Benchmark corpus — no-op solver must fail everything
-        run: |
-          python3 .benchmarks/harness.py --all --solver "true" && {
-            echo "no-op solver PASSED a task — hidden verification cannot detect work"
-            exit 1
-          }
-          test $? -eq 1 || { echo "corpus invalid (exit != 1)"; exit 1; }
+        run: bash scripts/lane/bench-noop.sh
+
       - name: Benchmark corpus — golden solutions must pass everything
-        run: |
-          python3 .benchmarks/harness.py --all \
-            --solver "python3 {task_dir}/solution/solve.py {repo_dir}"
+        run: bash scripts/lane/bench-golden.sh
+
       - name: Gaming strategy rejected (multi-solver)
-        run: |
-          python3 .benchmarks/multi_solver.py --task t02-feature-env-bool \
-            --gaming-demo \
-            --strategy golden="python3 {task_dir}/solution/solve.py {repo_dir}"
+        run: bash scripts/lane/gaming-rejected.sh
+
       - name: Determinism drill (byte-identical decisions)
         run: python3 scripts/determinism_drill.py --runs 30
       - name: Regression-corpus staleness audit (advisory)
@@ -709,17 +576,8 @@ jobs:
         env:
           APP_ID: ${{ vars.DEVGATE_SWEEP_APP_ID }}
           APP_KEY: ${{ secrets.DEVGATE_SWEEP_APP_PRIVATE_KEY }}
-        run: |
-          set -eu
-          if [ -n "$APP_ID" ] && [ -z "$APP_KEY" ]; then
-            echo "::error::vars.DEVGATE_SWEEP_APP_ID is set but secrets.DEVGATE_SWEEP_APP_PRIVATE_KEY is missing."
-            echo "::error::Failing closed: a configured App never falls through to a wider identity."
-            exit 1
-          fi
-          echo "[auth] app id variable: $([ -n "$APP_ID" ] && echo set || echo unset)"
+        run: bash scripts/lane/app-credential-pair.sh
 
-      # 2. Mint the installation token. Skipped only when the variable is unset;
-      #    the pin is a full SHA, never a tag.
       - name: Mint the fleet App token
         id: app-token
         if: ${{ vars.DEVGATE_SWEEP_APP_ID != '' }}
@@ -761,11 +619,8 @@ jobs:
         run: |
           podman build --timestamp 0 -t devgate-coherence -f container/Containerfile .
       - name: Schemas resolve inside the image
-        run: |
-          podman run --rm --read-only --read-only-tmpfs --cap-drop=ALL \
-            --security-opt=no-new-privileges --network=none \
-            --entrypoint python3 devgate-coherence -c \
-            "from hub.coherence import schemacheck; schemacheck.load('request.schema.json'); schemacheck.load('result.schema.json'); print('schemas OK in image')"
+        run: bash scripts/lane/schemas-in-image-ci.sh
+
       - name: Push to ghcr.io (sha-pinned)
         env:
           # The image-pin divergence alert below is a real GitHub API call
