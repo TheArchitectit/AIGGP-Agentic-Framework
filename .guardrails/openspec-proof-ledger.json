@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T17:02:01Z",
+ "generated": "2026-12-10T17:02:57Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -6184,7 +6184,7 @@
     ]
    },
    "rule-proof-05": {
-    "spec": "openspec/changes/add-proof-gate-truth-bindings/specs/openspec-proof-gate/spec.md",
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
     "sources": [
      {
       "path": "scripts/openspec_proof_gate.py",
@@ -6196,7 +6196,7 @@
     ]
    },
    "rule-proof-06": {
-    "spec": "openspec/changes/add-proof-gate-truth-bindings/specs/openspec-proof-gate/spec.md",
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
     "sources": [
      {
       "path": "scripts/openspec_proof_gate.py",

@@ -1,0 +1,1 @@
+{"tests":{"tests/test_openspec_proof_gate.py::test_missing_acceptance_voids_every_proof":"passed","tests/test_openspec_proof_gate.py::test_self_certified_acceptance_is_rejected":"passed","tests/test_openspec_proof_gate.py::test_stale_acceptance_is_rejected":"passed"}}
