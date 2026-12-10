@@ -1,15 +1,31 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T05:28:51Z",
+ "generated": "2026-12-10T07:46:38Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
     "spec": "openspec/specs/adapters-and-loops/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "hub/adapters.py",
+      "sha256": "3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07",
+      "lines": [
+       22
+      ]
+     }
+    ]
    },
    "adapter-02": {
     "spec": "openspec/specs/adapters-and-loops/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "hub/adapters.py",
+      "sha256": "3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07",
+      "lines": [
+       22
+      ]
+     }
+    ]
    }
   },
   "add-runner-to-fleet": {
@@ -429,17 +445,17 @@
   },
   "aiggp-main-release-coverage": {
    "release-main-coverage-01": {
-    "spec": "openspec/changes/dg22-prepare-approved-main-release/specs/aiggp-main-release-coverage/spec.md",
+    "spec": "openspec/specs/aiggp-main-release-coverage/spec.md",
     "sources": []
    }
   },
   "archive-task-disposition": {
    "spec-state-13": {
-    "spec": "openspec/changes/dg-04-archive-task-reconciliation/specs/archive-task-disposition/spec.md",
+    "spec": "openspec/specs/archive-task-disposition/spec.md",
     "sources": []
    },
    "spec-state-14": {
-    "spec": "openspec/changes/dg-04-archive-task-reconciliation/specs/archive-task-disposition/spec.md",
+    "spec": "openspec/specs/archive-task-disposition/spec.md",
     "sources": []
    }
   },
@@ -800,7 +816,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
        1
       ]
@@ -1453,49 +1469,49 @@
   },
   "consumer-delivery-evidence": {
    "ci-consumer-qual-01": {
-    "spec": "openspec/changes/qualify-consumer-delivery-evidence/specs/consumer-delivery-evidence/spec.md",
+    "spec": "openspec/specs/consumer-delivery-evidence/spec.md",
     "sources": []
    },
    "ci-consumer-qual-02": {
-    "spec": "openspec/changes/qualify-consumer-delivery-evidence/specs/consumer-delivery-evidence/spec.md",
+    "spec": "openspec/specs/consumer-delivery-evidence/spec.md",
     "sources": []
    },
    "ci-consumer-qual-03": {
-    "spec": "openspec/changes/qualify-consumer-delivery-evidence/specs/consumer-delivery-evidence/spec.md",
+    "spec": "openspec/specs/consumer-delivery-evidence/spec.md",
     "sources": []
    },
    "ci-consumer-qual-04": {
-    "spec": "openspec/changes/qualify-consumer-delivery-evidence/specs/consumer-delivery-evidence/spec.md",
+    "spec": "openspec/specs/consumer-delivery-evidence/spec.md",
     "sources": []
    }
   },
   "consumer-evidence-boundary": {
    "coh-consumer-evidence-01": {
-    "spec": "openspec/changes/define-consumer-evidence-boundary/specs/consumer-evidence-boundary/spec.md",
+    "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
     "sources": []
    },
    "coh-consumer-evidence-02": {
-    "spec": "openspec/changes/define-consumer-evidence-boundary/specs/consumer-evidence-boundary/spec.md",
+    "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
     "sources": []
    },
    "coh-consumer-evidence-03": {
-    "spec": "openspec/changes/define-consumer-evidence-boundary/specs/consumer-evidence-boundary/spec.md",
+    "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
     "sources": []
    },
    "coh-consumer-evidence-04": {
-    "spec": "openspec/changes/define-consumer-evidence-boundary/specs/consumer-evidence-boundary/spec.md",
+    "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
     "sources": []
    },
    "coh-consumer-evidence-05": {
-    "spec": "openspec/changes/define-consumer-evidence-boundary/specs/consumer-evidence-boundary/spec.md",
+    "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
     "sources": []
    },
    "coh-consumer-evidence-06": {
-    "spec": "openspec/changes/define-consumer-evidence-boundary/specs/consumer-evidence-boundary/spec.md",
+    "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
     "sources": []
    },
    "coh-consumer-evidence-07": {
-    "spec": "openspec/changes/define-consumer-evidence-boundary/specs/consumer-evidence-boundary/spec.md",
+    "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
     "sources": []
    }
   },
@@ -2882,11 +2898,11 @@
   },
   "fleet-app-enrollment-evidence": {
    "fleet-app-10": {
-    "spec": "openspec/changes/dg-05-fleet-app-enrollment-traceability/specs/fleet-app-enrollment-evidence/spec.md",
+    "spec": "openspec/specs/fleet-app-enrollment-evidence/spec.md",
     "sources": []
    },
    "fleet-app-11": {
-    "spec": "openspec/changes/dg-05-fleet-app-enrollment-traceability/specs/fleet-app-enrollment-evidence/spec.md",
+    "spec": "openspec/specs/fleet-app-enrollment-evidence/spec.md",
     "sources": []
    }
   },
@@ -4306,7 +4322,7 @@
      },
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
+      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
       "lines": [
        23
       ]
@@ -4405,10 +4421,10 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
-       225,
-       235
+       252,
+       262
       ]
      }
     ]
@@ -4481,9 +4497,9 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
-       235
+       262
       ]
      }
     ]
@@ -5038,20 +5054,44 @@
   "game-type-phase-matrix": {
    "game-matrix-01": {
     "spec": "openspec/specs/game-type-phase-matrix/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/game_phase_gate.py",
+      "sha256": "b3706d1e1cac757e3d61c78604ca462258f6a40de4e7db65b57505daab446db6",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "game-matrix-02": {
     "spec": "openspec/specs/game-type-phase-matrix/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/game_phase_gate.py",
+      "sha256": "b3706d1e1cac757e3d61c78604ca462258f6a40de4e7db65b57505daab446db6",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "game-matrix-03": {
     "spec": "openspec/specs/game-type-phase-matrix/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/game_phase_gate.py",
+      "sha256": "b3706d1e1cac757e3d61c78604ca462258f6a40de4e7db65b57505daab446db6",
+      "lines": [
+       2
+      ]
+     }
+    ]
    }
   },
   "gate-configuration-contract": {
    "gate-anchor-scope-01": {
-    "spec": "openspec/changes/gate-scope-honesty/specs/gate-configuration-contract/spec.md",
+    "spec": "openspec/specs/gate-configuration-contract/spec.md",
     "sources": [
      {
       "path": "scripts/spec_gap_scan.py",
@@ -5162,7 +5202,7 @@
     ]
    },
    "gate-scope-line-01": {
-    "spec": "openspec/changes/gate-scope-honesty/specs/gate-execution-contract/spec.md",
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
       "path": "scripts/failure_registry_check.py",
@@ -5213,12 +5253,30 @@
   },
   "gitlab-runner-image-provenance": {
    "glf-image-prov-01": {
-    "spec": "openspec/changes/dg10-gitlab-runner-image-provenance/specs/gitlab-runner-image-provenance/spec.md",
-    "sources": []
+    "spec": "openspec/specs/gitlab-runner-image-provenance/spec.md",
+    "sources": [
+     {
+      "path": "scripts/runner_image_provenance.py",
+      "sha256": "3e721acda19bd8f1917855188333607d93ef231caba46e1b4fe747ce667a9ba6",
+      "lines": [
+       2,
+       23
+      ]
+     }
+    ]
    },
    "glf-image-prov-02": {
-    "spec": "openspec/changes/dg10-gitlab-runner-image-provenance/specs/gitlab-runner-image-provenance/spec.md",
-    "sources": []
+    "spec": "openspec/specs/gitlab-runner-image-provenance/spec.md",
+    "sources": [
+     {
+      "path": "scripts/runner_image_provenance.py",
+      "sha256": "3e721acda19bd8f1917855188333607d93ef231caba46e1b4fe747ce667a9ba6",
+      "lines": [
+       2,
+       23
+      ]
+     }
+    ]
    }
   },
   "gitlab-template-bootstrap": {
@@ -5428,28 +5486,76 @@
     ]
    },
    "mon-local-02": {
-    "spec": "openspec/changes/qualify-dg02-hub-integration-gaps/specs/hub-architecture/spec.md",
-    "sources": []
+    "spec": "openspec/specs/hub-architecture/spec.md",
+    "sources": [
+     {
+      "path": "hub/monitor_recovery.py",
+      "sha256": "20da62430d48b50651371f03c2c50f3082eaf4d3f9d37b7af55f9cb1f53efd57",
+      "lines": [
+       39
+      ]
+     }
+    ]
    },
    "mon-recovery-01": {
-    "spec": "openspec/changes/qualify-monitor-recovery/specs/hub-architecture/spec.md",
-    "sources": []
+    "spec": "openspec/specs/hub-architecture/spec.md",
+    "sources": [
+     {
+      "path": "hub/monitor_recovery.py",
+      "sha256": "20da62430d48b50651371f03c2c50f3082eaf4d3f9d37b7af55f9cb1f53efd57",
+      "lines": [
+       39
+      ]
+     }
+    ]
    },
    "mon-recovery-02": {
-    "spec": "openspec/changes/qualify-monitor-recovery/specs/hub-architecture/spec.md",
-    "sources": []
+    "spec": "openspec/specs/hub-architecture/spec.md",
+    "sources": [
+     {
+      "path": "hub/monitor_recovery.py",
+      "sha256": "20da62430d48b50651371f03c2c50f3082eaf4d3f9d37b7af55f9cb1f53efd57",
+      "lines": [
+       39
+      ]
+     }
+    ]
    },
    "mon-recovery-03": {
-    "spec": "openspec/changes/qualify-monitor-recovery/specs/hub-architecture/spec.md",
-    "sources": []
+    "spec": "openspec/specs/hub-architecture/spec.md",
+    "sources": [
+     {
+      "path": "hub/monitor_recovery.py",
+      "sha256": "20da62430d48b50651371f03c2c50f3082eaf4d3f9d37b7af55f9cb1f53efd57",
+      "lines": [
+       39
+      ]
+     }
+    ]
    },
    "mon-recovery-04": {
-    "spec": "openspec/changes/qualify-monitor-recovery/specs/hub-architecture/spec.md",
-    "sources": []
+    "spec": "openspec/specs/hub-architecture/spec.md",
+    "sources": [
+     {
+      "path": "hub/monitor_recovery.py",
+      "sha256": "20da62430d48b50651371f03c2c50f3082eaf4d3f9d37b7af55f9cb1f53efd57",
+      "lines": [
+       40
+      ]
+     }
+    ]
    },
    "mon-recovery-05": {
-    "spec": "openspec/changes/qualify-monitor-recovery/specs/hub-architecture/spec.md",
-    "sources": []
+    "spec": "openspec/specs/hub-architecture/spec.md",
+    "sources": [
+     {
+      "path": "hub/monitor_recovery.py",
+      "sha256": "20da62430d48b50651371f03c2c50f3082eaf4d3f9d37b7af55f9cb1f53efd57",
+      "lines": [
+       40
+      ]
+     }
+    ]
    },
    "mon-registry-01": {
     "spec": "openspec/specs/hub-architecture/spec.md",
@@ -6480,7 +6586,7 @@
     "sources": [
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
+      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
       "lines": [
        17
       ]
@@ -6492,9 +6598,9 @@
     "sources": [
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
-       51
+       78
       ]
      }
     ]
@@ -6600,22 +6706,42 @@
   "reviewer-surfaces": {
    "reviewer-01": {
     "spec": "openspec/specs/reviewer-surfaces/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "hub/reviewer_sarif.py",
+      "sha256": "bae9ff4a0a375c531657f6a668d87a0a64127620e637b1c58e0d5e1bbc554142",
+      "lines": [
+       21
+      ]
+     }
+    ]
    },
    "reviewer-02": {
     "spec": "openspec/specs/reviewer-surfaces/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "hub/reviewer_sarif.py",
+      "sha256": "bae9ff4a0a375c531657f6a668d87a0a64127620e637b1c58e0d5e1bbc554142",
+      "lines": [
+       21
+      ]
+     }
+    ]
    },
    "reviewer-03": {
     "spec": "openspec/specs/reviewer-surfaces/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "hub/reviewer_sarif.py",
+      "sha256": "bae9ff4a0a375c531657f6a668d87a0a64127620e637b1c58e0d5e1bbc554142",
+      "lines": [
+       21
+      ]
+     }
+    ]
    }
   },
   "rule-coverage-truth": {
-   "game-daily-04": {
-    "spec": "openspec/changes/gate-scope-honesty/specs/rule-coverage-truth/spec.md",
-    "sources": []
-   },
    "rule-behavior-01": {
     "spec": "openspec/specs/rule-coverage-truth/spec.md",
     "sources": [
@@ -6643,7 +6769,7 @@
     ]
    },
    "rule-denominator-01": {
-    "spec": "openspec/changes/gate-scope-honesty/specs/rule-coverage-truth/spec.md",
+    "spec": "openspec/specs/rule-coverage-truth/spec.md",
     "sources": [
      {
       "path": "scripts/spec_traceability.py",
@@ -6666,7 +6792,7 @@
      },
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
+      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
       "lines": [
        17
       ]
@@ -6687,7 +6813,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
        1
       ]
@@ -7143,7 +7269,15 @@
   "secret-allowlist-review": {
    "allowlist-review-01": {
     "spec": "openspec/changes/2026-12-07-digest-followups/specs/secret-allowlist-review/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/secret_allowlist_review.py",
+      "sha256": "695c263b05736119bf067746e602b964800563a14559ab9695086bf747e1eb0e",
+      "lines": [
+       2
+      ]
+     }
+    ]
    }
   },
   "secret-history-dispositions": {
@@ -7391,7 +7525,7 @@
     "sources": [
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
+      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
       "lines": [
        17
       ]
@@ -7426,7 +7560,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
        1
       ]
@@ -7452,7 +7586,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
        1
       ]
@@ -7478,7 +7612,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "1cac46dda241706ab2606f0a2a5f4aabe79fe20b0e42af03eb447251937ef1db",
+      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
       "lines": [
        1
       ]
@@ -7595,7 +7729,7 @@
     "sources": []
    },
    "spec-state-12": {
-    "spec": "openspec/changes/dg-02-evidence-ledger-reconciliation/specs/spec-state-ledger/spec.md",
+    "spec": "openspec/specs/spec-state-ledger/spec.md",
     "sources": []
    }
   },
@@ -8067,8 +8201,8 @@
   }
  },
  "summary": {
-  "total": 333,
-  "proven": 288,
-  "unproven": 45
+  "total": 332,
+  "proven": 305,
+  "unproven": 27
  }
 }

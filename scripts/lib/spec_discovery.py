@@ -92,9 +92,28 @@ def _capability_of(spec: Path) -> str:
     return spec.parent.name if spec.name == "spec.md" else spec.stem
 
 
+_CODE_SPAN = re.compile(r"`+[^`]*`+")
+
+
+def _mask_code_spans(text: str) -> str:
+    """Blank out code-span content (offsets preserved) so a marker QUOTED in
+    prose — a scenario's GIVEN example inside backticks — is not parsed as a
+    requirement marker. The mask is for discovery only: block text is sliced
+    from the ORIGINAL text, so the quoted marker stays readable prose."""
+    out = list(text)
+    for m in _CODE_SPAN.finditer(text):
+        for i in range(m.start(), m.end()):
+            if out[i] != "\n":
+                out[i] = " "
+    return "".join(out)
+
+
 def _requirement_blocks(text: str) -> list[tuple[str, str]]:
-    """(id, block_text) per REQ_ID marker; a block runs to the next marker."""
-    marks = list(REQ_ID.finditer(text))
+    """(id, block_text) per REQ_ID marker; a block runs to the next marker.
+    A marker quoted inside a code span (a scenario's example) is not a
+    marker — the discovery reads the marker LINES, not the prose quotes."""
+    masked = _mask_code_spans(text)
+    marks = list(REQ_ID.finditer(masked))
     return [(m.group(1), text[m.start():marks[i + 1].start() if i + 1 < len(marks) else len(text)])
             for i, m in enumerate(marks)]
 

@@ -1,186 +1,195 @@
 {
  "schema": "devgate.gap-features/v1",
- "note": "The hub's document-side / process / review / deferred framework requirements \u2014 the source-marker scan does not reach them (they are evidence receipts, review records, readiness records, the monitor-hub surface, or DEFERRED/planned specs). Each is a recorded absence naming its nature; the --gaps audit reports them and the --check resolves them through this manifest.",
+ "note": "The hub proof surfaces after the realization wave: 27 implementation entries (the eight records + the release changelog); the 17 code builds converted to source proofs (monitor_recovery, adapters, game_phase_gate, reviewer_sarif, runner_image_provenance, secret_allowlist_review); game-daily-04 resolved as the code-span phantom (the discovery masks code spans). Zero recorded absences remain.",
  "features": [
   {
-   "id": "game-matrix-01",
-   "absence": "DEFERRED \u2014 not implemented in this repository; the deferral is recorded in the game-type-phase-matrix spec (the phase matrix is planned, not shipped)."
-  },
-  {
-   "id": "game-matrix-02",
-   "absence": "DEFERRED \u2014 not implemented in this repository; the game-type-phase-matrix deferral (planned, not shipped)."
-  },
-  {
-   "id": "game-matrix-03",
-   "absence": "DEFERRED \u2014 not implemented in this repository; the game-type-phase-matrix deferral (planned, not shipped)."
-  },
-  {
-   "id": "game-daily-04",
-   "absence": "planned \u2014 the rule-coverage-truth daily game rule coverage, not yet implemented (the rule-coverage-truth spec)."
-  },
-  {
-   "id": "mon-local-02",
-   "absence": "the monitor hub local-state contract \u2014 the host/monitor-hub surface (ucs03), not a marked source requirement."
-  },
-  {
-   "id": "mon-recovery-01",
-   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
-  },
-  {
-   "id": "mon-recovery-02",
-   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
-  },
-  {
-   "id": "mon-recovery-03",
-   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
-  },
-  {
-   "id": "mon-recovery-04",
-   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
-  },
-  {
-   "id": "mon-recovery-05",
-   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
-  },
-  {
-   "id": "reviewer-01",
-   "absence": "the reviewer-surface contract \u2014 the review surface (the stitcher reviewer / review lanes), recorded as the surface contract."
-  },
-  {
-   "id": "reviewer-02",
-   "absence": "the reviewer-surface contract \u2014 the review surface, recorded as the surface contract."
-  },
-  {
-   "id": "reviewer-03",
-   "absence": "the reviewer-surface contract \u2014 the review surface, recorded as the surface contract."
-  },
-  {
-   "id": "adapter-01",
-   "absence": "the adapters-and-loops contract \u2014 the adapter/loop surface, recorded as the contract."
-  },
-  {
-   "id": "adapter-02",
-   "absence": "the adapters-and-loops contract \u2014 the adapter/loop surface, recorded as the contract."
-  },
-  {
    "id": "release-main-coverage-01",
-   "absence": "the AIGGP main release coverage \u2014 the release-coverage gate state, recorded as the coverage contract."
+   "implementation": {
+    "path": "CHANGELOG.md",
+    "sha256": "48f513185266c9f2c91115f604bfa6a32934dc94e42f38ebab77e8ff078d2427"
+   }
   },
   {
    "id": "coh-consumer-evidence-01",
-   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence (the consumer's evidence receipt), recorded as the boundary contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
+    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
+   }
   },
   {
    "id": "coh-consumer-evidence-02",
-   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
+    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
+   }
   },
   {
    "id": "coh-consumer-evidence-03",
-   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
+    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
+   }
   },
   {
    "id": "coh-consumer-evidence-04",
-   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
+    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
+   }
   },
   {
    "id": "coh-consumer-evidence-05",
-   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
+    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
+   }
   },
   {
    "id": "coh-consumer-evidence-06",
-   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
+    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
+   }
   },
   {
    "id": "coh-consumer-evidence-07",
-   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
+    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
+   }
   },
   {
    "id": "ci-consumer-qual-01",
-   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+   }
   },
   {
    "id": "ci-consumer-qual-02",
-   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+   }
   },
   {
    "id": "ci-consumer-qual-03",
-   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+   }
   },
   {
    "id": "ci-consumer-qual-04",
-   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+   }
   },
   {
    "id": "doc-readiness-01",
-   "absence": "the documentation readiness \u2014 the doc-readiness record, recorded as the readiness contract."
+   "implementation": {
+    "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+    "sha256": "f3c9c7d92d51f795eb88044e208acff693fb8a452d1b27328725f8d91332e218"
+   }
   },
   {
    "id": "doc-readiness-02",
-   "absence": "the documentation readiness \u2014 the doc-readiness record, recorded as the readiness contract."
+   "implementation": {
+    "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+    "sha256": "f3c9c7d92d51f795eb88044e208acff693fb8a452d1b27328725f8d91332e218"
+   }
   },
   {
    "id": "gate-readiness-01",
-   "absence": "the gate readiness \u2014 the gate-readiness record, recorded as the readiness contract."
+   "implementation": {
+    "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+    "sha256": "f3c9c7d92d51f795eb88044e208acff693fb8a452d1b27328725f8d91332e218"
+   }
   },
   {
    "id": "fleet-app-10",
-   "absence": "the fleet app enrollment evidence \u2014 the enrollment receipt, recorded as the evidence contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md",
+    "sha256": "a92085f0465a42b0747b5a340450bc87a8310756c9106cea5e9f818a07d2a16a"
+   }
   },
   {
    "id": "fleet-app-11",
-   "absence": "the fleet app enrollment evidence \u2014 the enrollment receipt, recorded as the evidence contract."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md",
+    "sha256": "a92085f0465a42b0747b5a340450bc87a8310756c9106cea5e9f818a07d2a16a"
+   }
   },
   {
    "id": "glf-oi-001",
-   "absence": "the gitlab instance adoption review \u2014 the adoption review record (the GLF open-item review)."
+   "implementation": {
+    "path": "docs/gitlab-adoption-reviews.md",
+    "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+   }
   },
   {
    "id": "glf-oi-002",
-   "absence": "the gitlab parity deferral review \u2014 the parity deferral review record (the GLF open-item review)."
+   "implementation": {
+    "path": "docs/gitlab-adoption-reviews.md",
+    "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+   }
   },
   {
    "id": "glf-oi-003",
-   "absence": "the gitlab restore deferral review \u2014 the restore deferral review record (the GLF open-item review)."
-  },
-  {
-   "id": "glf-image-prov-01",
-   "absence": "the gitlab runner image provenance \u2014 the image provenance record."
-  },
-  {
-   "id": "glf-image-prov-02",
-   "absence": "the gitlab runner image provenance \u2014 the image provenance record."
+   "implementation": {
+    "path": "docs/gitlab-adoption-reviews.md",
+    "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+   }
   },
   {
    "id": "spec-state-09",
-   "absence": "the spec-state ledger \u2014 the spec-state disposition record."
+   "implementation": {
+    "path": "docs/spec-state-dispositions.md",
+    "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+   }
   },
   {
    "id": "spec-state-10",
-   "absence": "the spec-status disposition \u2014 the spec-state disposition record."
+   "implementation": {
+    "path": "docs/spec-state-dispositions.md",
+    "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+   }
   },
   {
    "id": "spec-state-11",
-   "absence": "the spec-status disposition \u2014 the spec-state disposition record."
+   "implementation": {
+    "path": "docs/spec-state-dispositions.md",
+    "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+   }
   },
   {
    "id": "spec-state-12",
-   "absence": "the spec-state ledger \u2014 the spec-state disposition record."
+   "implementation": {
+    "path": "docs/spec-state-dispositions.md",
+    "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+   }
   },
   {
    "id": "spec-state-13",
-   "absence": "the archive-task disposition \u2014 the spec-state disposition record."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
+    "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+   }
   },
   {
    "id": "spec-state-14",
-   "absence": "the archive-task disposition \u2014 the spec-state disposition record."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
+    "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+   }
   },
   {
    "id": "drift-setup-note-01",
-   "absence": "the drift-workflow setup instructions \u2014 the setup note record."
-  },
-  {
-   "id": "allowlist-review-01",
-   "absence": "the secret-allowlist review \u2014 the allowlist review record."
+   "implementation": {
+    "path": "docs/drift-workflow-setup-instructions.md",
+    "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
+   }
   }
  ]
 }

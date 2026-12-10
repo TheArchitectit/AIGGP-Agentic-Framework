@@ -10,9 +10,6 @@ Define how gates resolve the project they evaluate — standalone checkout versu
 
 Gates execute and report honestly: a scope that evaluated zero inputs never reads as a clean pass, severity ladders agree between report text and exit codes, undiffable bases fail loud, and blocking decisions are distinguishable from advisory ones.
 
-
-
-
 ### Requirement: Project-root resolution
 <!-- id: gate-root-01 -->
 The system SHALL resolve the project root from the scanner's own location:
@@ -61,6 +58,34 @@ where base is the most recent tag or the documented fallback.
 #### Scenario: per-PR scoping
 - **WHEN** `--base origin/main` is supplied
 - **THEN** only added lines of `origin/main...HEAD` are scanned
+
+### Requirement: A gate prints its own scope line on every exit path
+<!-- id: gate-scope-line-01 -->
+A hygiene gate that reports findings only when it has them SHALL also print a
+scope line naming what it evaluated, on **every** exit path including success
+and its early refusals. The line SHALL precede the findings so a wrapper
+requiring it cannot be satisfied by a finding that happens to mention a count.
+
+#### Scenario: a clean registry run
+
+- **WHEN** `failure_registry_check.py` validates a merged registry with no
+  findings
+- **THEN** it exits 0
+- **AND** stdout begins with `failure-registry: scope:`
+- **AND** the line states the merged entry count and the per-source split
+
+#### Scenario: the named registry does not exist
+
+- **WHEN** `FAILURE_REGISTRY_PATH` points at a missing file
+- **THEN** the gate exits 1
+- **AND** the scope line still prints, recording zero entries and the reason
+
+#### Scenario: a consumer requires the line
+
+- **WHEN** a CI step greps the step output for the tool's scope line instead of
+  counting registry files itself
+- **THEN** the guard passes on a green run and fails on a run that scanned
+  nothing, without the workflow knowing anything about merge semantics
 
 ## Requirement Closure
 
