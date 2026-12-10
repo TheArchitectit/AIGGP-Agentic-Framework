@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-10T05:10:13Z
+# DevGate release checksums — generated 2026-12-10T05:28:45Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 78ae1cb0b3f35ed7bb4add84ead7d895b962ad4f7ed56586cae930cd02f54abe  hub/alerts.py
@@ -126,7 +126,7 @@ b5f5a2a71210a15d5f7f579ac0105053dd2b79f2f5f264531fac62e0e86d7b79  scripts/lib/pr
 d428532da0eabccf62a62258b25eadfa3bc665382f416f943ffcf4e04ea8e427  scripts/lib/runner-installs.sh
 1d5a976bc404a15ea44ae90c531d4efae14d85c258026588ef2691490ba85301  scripts/lib/runner-units.sh
 5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5  scripts/lib/spec_catalog.py
-e9cc76f3b65f96f87ea2cfa80efb17aa34612ad711d3dad5803e6ac286121a30  scripts/lib/spec_discovery.py
+406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d  scripts/lib/spec_discovery.py
 72ebf577d603fbca883af6e48d5843719db23fbe3f537991f3d613577fb218c2  scripts/lib/test-runner-select.mjs
 d0db7d8b8bfc1c77e171acc9e9f0d7cd8d1afe4737f5745c8cb3de31ceb012f5  scripts/lib/toolchain_probe.py
 613710df77848b71f64697154297ee795579ee01311285114113d2be076f4c4d  scripts/log_failure.py
