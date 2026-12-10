@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T20:24:16Z",
+ "generated": "2026-12-10T20:26:04Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -5183,7 +5183,7 @@
     ]
    },
    "gate-report-01": {
-    "spec": "openspec/changes/add-gate-report-contract/specs/gate-execution-contract/spec.md",
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
       "path": "scripts/gate_report.py",
@@ -5195,7 +5195,7 @@
     ]
    },
    "gate-report-02": {
-    "spec": "openspec/changes/add-gate-report-contract/specs/gate-execution-contract/spec.md",
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
       "path": "scripts/gate_report.py",
@@ -5207,7 +5207,7 @@
     ]
    },
    "gate-report-03": {
-    "spec": "openspec/changes/add-gate-report-contract/specs/gate-execution-contract/spec.md",
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
       "path": "scripts/gate_report.py",

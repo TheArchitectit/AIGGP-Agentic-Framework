@@ -1,0 +1,1 @@
+{"tests":{"tests/test_gate_report.py::test_fail_and_not_run_exit_codes":"passed","tests/test_gate_report.py::test_ok_line_binds_subject_and_standard":"passed","tests/test_gate_report.py::test_unknown_result_is_a_usage_error":"passed"}}

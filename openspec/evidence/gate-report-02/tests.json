@@ -1,0 +1,1 @@
+{"tests":{"tests/test_gate_report.py::test_the_digests_are_real_commitments":"passed","tests/test_gate_report.py::test_tree_subject_binds_the_tree_and_counts_it":"passed"}}

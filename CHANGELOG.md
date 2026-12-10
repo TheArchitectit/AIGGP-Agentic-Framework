@@ -5,6 +5,38 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-10
+
+### Added
+
+- **The uniform gate report (gate-report-01..03)** — the full AIGGP gate
+  validation (the census: 24 script gates run against the real tree AND an
+  empty tree) measured the gate surface: all 24 refused green on empty
+  inputs, 23 of 24 bound no digest in their report, and the workflows carry
+  41 inline steps with no script at all. On a 100%-agent-run platform every
+  gate's PASS is now a digest-bound proof, reported the same way:
+  - `scripts/gate_report.py` — every gate terminates with the uniform line
+    (the gate, the result OK|FAIL|NOT_RUN, the evaluated-input count, the
+    surfaces, and the SUBJECT + STANDARD sha256 commitments — what was
+    checked and what enforced). A single-artifact subject is the artifact's
+    own sha256. Zero evaluated inputs is NEVER green: the caller's claimed
+    OK is refused and forced to NOT_RUN (exit 3).
+  - all 24 census gates adopt it (the python finish() shim, the shell
+    verdict wrap, the JS exit wrap). The proof gate caught the adoption's
+    own drift (the gate scripts carry spec markers) — the ledger rebuilt
+    after review.
+  - 7 behavioral controls pin the contract; the capability
+    gate-execution-contract publishes the 3 requirements (closure cells
+    EXERCISED + ledger rows over the window a92f2ad6..f50f763f + sealed
+    evidence bundles).
+  - the census's two live reds closed: the test-suite floors (6 suites had
+    no floor row) and the failure-registry contract (3 empty fix_commits
+    completed; 2 cross-repo records relocated to their owning registries).
+
+### Changed
+
+- every census gate's terminal output is now the uniform report line.
+
 ## [1.6.5] - 2026-12-10
 
 ### Fixed
