@@ -8,7 +8,7 @@
 // file-scope `//! guardrails-allow-file RULE-ID: <reason>` declarations.
 
 import { readFileSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,12 +28,21 @@ import {
 
 // The uniform gate report (gate-report-01..03): the verdict becomes the
 // digest-bound report line every gate prints.
-import { spawnSync } from "node:child_process";
 function reportedExit(code) {
+	// The report is best-effort: the ENFORCEMENT never depends on the
+	// reporter (a fixture that copies the scanner without the reporter still
+	// gets the gate's verdict — the report degrades to a note, never to a
+	// different exit code).
+	const here = dirname(fileURLToPath(import.meta.url));
+	const reporter = join(here, "..", "gate_report.py");
+	if (!existsSync(reporter)) {
+		console.error(`gate-report: unavailable (no ${reporter}) — the verdict stands without the report`);
+		process.exit(code);
+	}
 	const result = code === 0 ? "OK" : code === 3 ? "NOT_RUN" : "FAIL";
-	const r = spawnSync("python3", ["scripts/gate_report.py",
+	const r = spawnSync("python3", [reporter,
 		"--name", "pattern-scan", "--result", result, "--subject-tree",
-		"--standard", "scripts/guardrails-scan.mjs"], { stdio: "inherit" });
+		"--standard", join(here, "guardrails-scan.mjs")], { stdio: "inherit" });
 	process.exit(r.status ?? code);
 }
 

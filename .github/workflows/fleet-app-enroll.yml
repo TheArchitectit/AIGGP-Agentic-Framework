@@ -49,19 +49,8 @@ jobs:
         env:
           APP_ID: ${{ vars.DEVGATE_SWEEP_APP_ID }}
           APP_KEY: ${{ secrets.DEVGATE_SWEEP_APP_PRIVATE_KEY }}
-        run: |
-          set -eu
-          if [ -z "$APP_ID" ]; then
-            echo "::error::vars.DEVGATE_SWEEP_APP_ID is missing."
-            exit 1
-          fi
-          if [ -z "$APP_KEY" ]; then
-            echo "::error::secrets.DEVGATE_SWEEP_APP_PRIVATE_KEY is missing."
-            exit 1
-          fi
-          echo "[auth] GitHub App credential pair is configured."
+        run: bash scripts/lane/app-credential-pair-fleet-app-enroll.sh
 
-      # 2. Mint the installation token after the credential pair passes validation.
       - name: Mint the fleet App token
         id: app-token
         uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2

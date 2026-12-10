@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T20:26:04Z",
+ "generated": "2026-12-10T20:49:17Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1156,28 +1156,28 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "a4a795f8a9475655905e1f2ccff8fd88b5f6ab2cb5d0ff0590984da929732189",
+      "sha256": "f970ddf128c858f667acbf6a81ddda79d65970e9b5e03aaccb1cd8bc0b781e4d",
       "lines": [
        1
       ]
      },
      {
       "path": ".github/workflows/release.yml",
-      "sha256": "80d167b60e8a7754953a500b03c1b02659781214230e3cf9eccffa244c63a83a",
+      "sha256": "c8af205dd196245e33767531edb86f6f82753c82a71a0f1326d9c4b50882cdc2",
       "lines": [
        1
       ]
      },
      {
       "path": ".github/workflows/secret-fleet.yml",
-      "sha256": "2023cff3ee762a8c8dbc7adb466a045ce96a2c714df7017195a3a4e8de951461",
+      "sha256": "18605c6fcc8f921ceccd4e87e964fabdb3cd9e13f030fbaed6ee2f2875b4d634",
       "lines": [
        1
       ]
      },
      {
       "path": ".github/workflows/spec-fleet.yml",
-      "sha256": "f0442c4fc05347499e2234f950ec2e7882a9ae00dad937b8ad1def968dbf8d89",
+      "sha256": "21b5534e4dd212d73874af98b8c3be4a7db3933efacc6088614d9686b94b6cf7",
       "lines": [
        1
       ]
@@ -1196,28 +1196,28 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "a4a795f8a9475655905e1f2ccff8fd88b5f6ab2cb5d0ff0590984da929732189",
+      "sha256": "f970ddf128c858f667acbf6a81ddda79d65970e9b5e03aaccb1cd8bc0b781e4d",
       "lines": [
        1
       ]
      },
      {
       "path": ".github/workflows/release.yml",
-      "sha256": "80d167b60e8a7754953a500b03c1b02659781214230e3cf9eccffa244c63a83a",
+      "sha256": "c8af205dd196245e33767531edb86f6f82753c82a71a0f1326d9c4b50882cdc2",
       "lines": [
        1
       ]
      },
      {
       "path": ".github/workflows/secret-fleet.yml",
-      "sha256": "2023cff3ee762a8c8dbc7adb466a045ce96a2c714df7017195a3a4e8de951461",
+      "sha256": "18605c6fcc8f921ceccd4e87e964fabdb3cd9e13f030fbaed6ee2f2875b4d634",
       "lines": [
        1
       ]
      },
      {
       "path": ".github/workflows/spec-fleet.yml",
-      "sha256": "f0442c4fc05347499e2234f950ec2e7882a9ae00dad937b8ad1def968dbf8d89",
+      "sha256": "21b5534e4dd212d73874af98b8c3be4a7db3933efacc6088614d9686b94b6cf7",
       "lines": [
        1
       ]
@@ -2841,7 +2841,7 @@
     "sources": [
      {
       "path": ".github/workflows/fleet-app-enroll.yml",
-      "sha256": "a5b47bbfa84519281a6630e2942614f1f0eefaa8bf09de7e9a3266e546ffad7f",
+      "sha256": "5170fec0f5aeec66a06dfc6b14c693e74530ac4af6151373014eaf99a35db37b",
       "lines": [
        1
       ]
@@ -2912,7 +2912,7 @@
     "sources": [
      {
       "path": ".github/workflows/fleet-app-enroll.yml",
-      "sha256": "a5b47bbfa84519281a6630e2942614f1f0eefaa8bf09de7e9a3266e546ffad7f",
+      "sha256": "5170fec0f5aeec66a06dfc6b14c693e74530ac4af6151373014eaf99a35db37b",
       "lines": [
        1
       ]
@@ -2934,7 +2934,7 @@
     "sources": [
      {
       "path": ".github/workflows/fleet-app-enroll.yml",
-      "sha256": "a5b47bbfa84519281a6630e2942614f1f0eefaa8bf09de7e9a3266e546ffad7f",
+      "sha256": "5170fec0f5aeec66a06dfc6b14c693e74530ac4af6151373014eaf99a35db37b",
       "lines": [
        1
       ]
@@ -5249,6 +5249,10 @@
      }
     ]
    },
+   "gate-script-01": {
+    "spec": "openspec/changes/every-gate-is-a-script/specs/gate-execution-contract/spec.md",
+    "sources": []
+   },
    "gate-vacuous-01": {
     "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
@@ -6403,7 +6407,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "a4a795f8a9475655905e1f2ccff8fd88b5f6ab2cb5d0ff0590984da929732189",
+      "sha256": "f970ddf128c858f667acbf6a81ddda79d65970e9b5e03aaccb1cd8bc0b781e4d",
       "lines": [
        1
       ]
@@ -7344,7 +7348,7 @@
     "sources": [
      {
       "path": "scripts/guardrails-scan.mjs",
-      "sha256": "f7f253e375c80394ec6eeaf88f8cebb4e571e08dd77e1f775fe619db712a1ffd",
+      "sha256": "7b0baaec850cf91c419a413eeed9b174b1e30468439a73719190241f78594bc3",
       "lines": [
        2
       ]
@@ -8339,8 +8343,8 @@
   }
  },
  "summary": {
-  "total": 341,
+  "total": 342,
   "proven": 314,
-  "unproven": 27
+  "unproven": 28
  }
 }
