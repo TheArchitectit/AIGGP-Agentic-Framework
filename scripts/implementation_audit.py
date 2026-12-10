@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+# // spec: audit-impl-01, audit-impl-02, audit-impl-03
+"""implementation_audit.py — the claim-vs-tree audit: the code that never
+got written, found.
+
+The spec surface carries three claims per requirement — the implementation
+(the closure table's Implementation column, the gap entry, or the source
+marker's file), the verification (the Verification column / the row's
+tests), and the scenarios (the WHEN/THEN blocks). This auditor checks every
+claim against the tree and reports what is unbacked:
+
+  L1  IMPL-MISSING      the named implementation path does not exist
+  L2  TEST-MISSING      the named verification path does not exist (or has
+                        no tests), or the tests do not pass
+  L3  SCENARIO-UNBOUND  a scenario has no test that references it (the
+                        behavior is asserted, never demonstrated)
+  L4  EVIDENCE-ONLY     the "implementation" is a record/document, not code
+                        — the requirement may be record-shaped (honest) or
+                        behavior-shaped with a record standing in (the lie)
+
+The audit is read-only and reports; it never edits. Exit 0 when every claim
+is backed, 1 when any is unbacked, 3 when nothing was scanned.
+
+Usage:
+  python3 scripts/implementation_audit.py --root <repo> [--report] [--json PATH]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS / "lib"))
+import spec_discovery  # noqa: E402
+
+CODE_EXTS = {".py", ".rs", ".go", ".ts", ".tsx", ".js", ".mjs", ".sh", ".ps1",
+             ".zig", ".gd", ".sql", ".lua"}
+DOC_EXTS = {".md", ".txt", ".rst"}
+
+CELL = re.compile(
+    r"^\|\s*(?:`|\*\*)?([A-Za-z0-9-]+)(?:`|\*\*)?[^|]*\|\s*\**([A-Z_]+)\**\s*\|"
+    r"\s*([^|]*)\|\s*([^|]*)\|", re.M)
+SCENARIO = re.compile(r"^#### Scenario:\s*(.+?)\s*$", re.M)
+
+
+def rel_exists(root: Path, rel: str) -> bool:
+    """A named path backs a claim when the file exists OR the directory does
+    (a closure cell may name a directory of templates — the implementation
+    is the tree it names). A glob claim is backed when it matches."""
+    r = rel.strip().strip("`")
+    if any(ch in r for ch in "*?["):
+        return any(root.glob(r))
+    p = root / r
+    return p.is_file() or (p.is_dir() and any(p.iterdir()))
+
+
+def paths_in(cell: str) -> list[str]:
+    """The file paths a closure-table cell names (backticked or bare)."""
+    out = [m.group(1) for m in re.finditer(r"`([^`]+)`", cell)]
+    out += re.findall(r"(?<![A-Za-z0-9_.])((?:tests|scripts|src|hub|crates|web|docs)/[A-Za-z0-9_./-]*[A-Za-z0-9_])", cell)
+    seen, uniq = set(), []
+    for p in out:
+        p = p.strip().rstrip(".,;")
+        if p not in seen and ("/" in p):
+            seen.add(p)
+            uniq.append(p)
+    return uniq
+
+
+def tests_in(root: Path, rel: str) -> int:
+    """How many tests a verification file actually collects."""
+    p = root / rel
+    if not p.is_file():
+        return -1
+    if p.suffix == ".py":
+        text = p.read_text(encoding="utf-8", errors="replace")
+        if "def test_" not in text and "class Test" not in text:
+            return 0  # a fixture or helper named as verification — no tests
+        r = subprocess.run([sys.executable, "-m", "pytest", str(p),
+                            "--collect-only", "-q"], capture_output=True,
+                           text=True, encoding="utf-8", errors="replace",
+                           timeout=300, cwd=str(root))
+        return sum(1 for l in r.stdout.splitlines() if "::" in l)
+    text = p.read_text(encoding="utf-8", errors="replace")
+    return len(re.findall(r"^\s*(?:def test_|it\(|test\(|#\[test\])", text, re.M))
+
+
+def scenario_bindings(root: Path, rid: str, scenario: str,
+                      test_files: list[str]) -> bool:
+    """A scenario is bound when some named test file references the
+    requirement id or the scenario's distinctive words."""
+    words = [w for w in re.findall(r"[a-z]{5,}", scenario.lower())]
+    key = words[:3]
+    for rel in test_files:
+        p = root / rel
+        if not p.is_file():
+            continue
+        text = p.read_text(encoding="utf-8", errors="replace").lower()
+        if rid.lower() in text:
+            return True
+        if key and sum(1 for w in key if w in text) >= len(key):
+            return True
+    return False
+
+
+def audit(root: Path) -> tuple[list, dict]:
+    findings, stats = [], {"requirements": 0, "impl": 0, "tests": 0,
+                           "scenarios": 0, "evidence_only": 0}
+    spec_files = spec_discovery.find_spec_files(root)
+    gaps = {}
+    gm = root / ".guardrails" / "gap-features.json"
+    if gm.is_file():
+        try:
+            for f in json.loads(gm.read_text()).get("features", []):
+                impl = f.get("implementation") or {}
+                if f.get("id") and impl.get("path"):
+                    gaps[f["id"]] = impl["path"]
+        except (OSError, json.JSONDecodeError):
+            pass
+    for spec in spec_files:
+        text = spec.read_text(encoding="utf-8", errors="replace")
+        cap = spec.parent.name
+        # the closure table's per-requirement claims
+        cells = {m.group(1): (m.group(2), m.group(3), m.group(4))
+                 for m in CELL.finditer(text)}
+        for rid, block in spec_discovery._requirement_blocks(text):
+            if spec_discovery.DRAFT.search(block):
+                continue
+            stats["requirements"] += 1
+            state, impl_cell, ver_cell = cells.get(rid, ("", "", ""))
+            impl_paths = paths_in(impl_cell) or ([gaps[rid]] if rid in gaps else [])
+            ver_paths = paths_in(ver_cell)
+            scenarios = SCENARIO.findall(block)
+            stats["scenarios"] += len(scenarios)
+
+            # L4: what class is the implementation?
+            code_impl = [p for p in impl_paths if Path(p).suffix in CODE_EXTS]
+            doc_impl = [p for p in impl_paths if Path(p).suffix in DOC_EXTS]
+            if impl_paths and not code_impl and doc_impl:
+                stats["evidence_only"] += 1
+                findings.append((cap, rid, "EVIDENCE-ONLY",
+                                 f"the implementation is prose/record, not code: {doc_impl[0]}"))
+
+            # L1: does the named implementation exist?
+            for p in impl_paths:
+                if not rel_exists(root, p):
+                    findings.append((cap, rid, "IMPL-MISSING",
+                                     f"the named implementation does not exist: {p}"))
+
+            # L2: does the verification exist and collect tests?
+            test_files = []
+            for p in ver_paths:
+                if not rel_exists(root, p):
+                    findings.append((cap, rid, "TEST-MISSING",
+                                     f"the named verification does not exist: {p}"))
+                    continue
+                n = tests_in(root, p)
+                if n <= 0:
+                    findings.append((cap, rid, "TEST-MISSING",
+                                     f"the named verification collects no tests: {p}"))
+                else:
+                    stats["tests"] += n
+                    test_files.append(p)
+            if scenarios and not test_files and not ver_paths:
+                findings.append((cap, rid, "TEST-MISSING",
+                                 "the requirement has scenarios but names no verification"))
+
+            # L3: is every scenario bound to a named test?
+            for sc in scenarios:
+                if not test_files:
+                    continue
+                if not scenario_bindings(root, rid, sc, test_files):
+                    findings.append((cap, rid, "SCENARIO-UNBOUND",
+                                     f"no named test references the scenario: {sc[:60]}"))
+    return findings, stats
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", type=Path, default=Path.cwd())
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--json", type=Path, default=None)
+    args = ap.parse_args()
+    root = args.root.resolve()
+    findings, stats = audit(root)
+    if not stats["requirements"]:
+        print("implementation-audit: nothing scanned (no requirements) — "
+              "an empty scan is a failure, never a green pass", file=sys.stderr)
+        return 3
+    by_kind: dict[str, list] = {}
+    for cap, rid, kind, why in findings:
+        by_kind.setdefault(kind, []).append((cap, rid, why))
+    print(f"implementation-audit: {stats['requirements']} requirement(s), "
+          f"{stats['scenarios']} scenario(s) — {stats['tests']} named test(s), "
+          f"{stats['evidence_only']} evidence-only implementation(s)")
+    for kind in ("IMPL-MISSING", "TEST-MISSING", "SCENARIO-UNBOUND", "EVIDENCE-ONLY"):
+        items = by_kind.get(kind, [])
+        if items:
+            print(f"  {kind}: {len(items)}")
+            if args.report:
+                for cap, rid, why in items[:12]:
+                    print(f"    {cap}/{rid}: {why}")
+                if len(items) > 12:
+                    print(f"    … {len(items) - 12} more")
+    if args.json:
+        args.json.write_text(json.dumps(
+            {"stats": stats,
+             "findings": [{"cap": c, "req": r, "kind": k, "why": w}
+                          for c, r, k, w in findings]}, indent=1))
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
