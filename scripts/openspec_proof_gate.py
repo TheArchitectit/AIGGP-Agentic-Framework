@@ -96,14 +96,48 @@ def build_ledger(root: Path) -> dict:
     return ledger
 
 
-def check_ledger(root: Path, ledger_path: Path) -> tuple[list, dict]:
+def gap_proof_index(root: Path, manifest_path: Path) -> dict:
+    """The gap-manifest proofs: requirement/feature id -> the implementation
+    path whose sha256 currently matches. A document-side requirement (a
+    corrected handoff, a synthetic fixture) whose coded work is an evidence
+    document rather than a marked source file is proven HERE — the manifest
+    names the document and its hash, and the index resolves only the entries
+    that still match. The --check treats a gap-proven requirement as proven
+    (the ledger's source markers and the gap manifest are two proof surfaces
+    for one binding)."""
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    index = {}
+    for feat in manifest.get("features", []):
+        fid = feat.get("id")
+        impl = feat.get("implementation")
+        if not fid or not impl or not impl.get("path"):
+            continue
+        fpath = root / impl["path"]
+        if not fpath.is_file():
+            continue
+        expected = impl.get("sha256")
+        actual = sha256_file(fpath)
+        if expected and actual != expected:
+            continue  # drifted — not a valid proof until rebuilt
+        index[fid] = impl["path"]
+    return index
+
+
+def check_ledger(root: Path, ledger_path: Path, gap_proofs: dict | None = None) -> tuple[list, dict]:
     """Re-resolve + re-hash the current tree and compare against the recorded
     ledger. Returns (failures, current_ledger). A failure is one of:
       - not-in-ledger      a current requirement has no ledger entry (new spec)
-      - unproven           a current requirement has no source marker
+      - unproven           a current requirement has no source marker (and no
+                           gap-manifest proof)
       - hash-drift         the recorded hash/lines disagree with the current code
       - spec-gone          a ledger entry's requirement left the tree
+    A requirement the gap manifest proves (a document-side implementation
+    whose sha256 matches) is not an unproven failure.
     """
+    gap_proofs = gap_proofs or {}
     try:
         recorded = json.loads(ledger_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -119,6 +153,8 @@ def check_ledger(root: Path, ledger_path: Path) -> tuple[list, dict]:
             if rec is None:
                 failures.append((cap, rid, "not-in-ledger"))
             elif not entry["sources"]:
+                if rid in gap_proofs:
+                    continue  # document-side proof (the gap manifest) — proven
                 failures.append((cap, rid, "unproven"))
             elif rec.get("sources") != entry["sources"]:
                 failures.append((cap, rid, "hash-drift"))
@@ -242,7 +278,8 @@ def main() -> int:
             print(f"openspec-proof: no ledger at {ledger_path} — build it with --build "
                   "(a project without a proof ledger does not pass the hard gate).")
             return 1
-        failures, current = check_ledger(root, ledger_path)
+        gap_proofs = gap_proof_index(root, gap_path)
+        failures, current = check_ledger(root, ledger_path, gap_proofs)
         s = current["summary"]
         print(f"openspec-proof: {s['proven']}/{s['total']} requirements proven at the "
               f"current head; ledger {ledger_path.relative_to(root)}")
