@@ -5,6 +5,22 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.2] - 2026-12-10
+
+### Fixed
+
+- **The spec-state ratchet repair** — the Spec-state ledger audit flagged
+  `gate-anchor-scope-01` (gate-configuration-contract) and `rule-denominator-01`
+  (rule-coverage-truth): both specs carry terminal Status lines and ledgered
+  siblings, but these two requirements had no closure cell and no ledger row —
+  the 2026-12-05 closure wave left them to free-text Status authority. Repair
+  per the audit's own contract (a follow-up commit, never a rewrite of main):
+  a closure cell + an EXERCISED ledger row each (from OPEN), citing the marker
+  window 21d748e9..90cd367 (the last commit touching the marker-carrying
+  sources: scripts/spec_gap_scan.py / scripts/spec_traceability.py), with
+  requirement-specific sealed evidence bundles — the full 26-test gap-scan
+  suite + the 27-test traceability suite, every test recorded 'passed'.
+
 ## [1.6.1] - 2026-12-10
 
 ### Fixed

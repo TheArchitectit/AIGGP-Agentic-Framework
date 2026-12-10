@@ -73,3 +73,4 @@ a configuration error.
 |---|---|---|---|
 | `rule-config-01` (Configuration lives in the project overlay) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/schema-health-check.mjs`, `scripts/silent-success-scan.sh` | `tests/test_gate_overlay.py`, `tests/test_silent_success_overlay.py`, `tests/test_silent_success_gate.py` |
 | `rule-fresh-01` (Fresh installs are green) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/silent-success-scan.sh` | `tests/test_gate_overlay.py`, `tests/test_silent_success_overlay.py`, `tests/test_silent_success_gate.py` |
+| `gate-anchor-scope-01` (Repo-class inventory anchors are project-overridable) | **EXERCISED** | `scripts/spec_gap_scan.py` | `tests/test_spec_gap_scan.py` |
