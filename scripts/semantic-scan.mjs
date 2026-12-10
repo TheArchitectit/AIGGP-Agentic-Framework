@@ -150,8 +150,16 @@ function findUnhandledThenCalls(sourceFile) {
 // callback stay SILENT instead of guessed — design Q1 ships this rule at
 // warning severity with the guardrails-allow escape, and a hook lint that
 // fires on code it cannot actually analyze is how a gate trains people to
-// ignore it. Known accepted FP class (also Q1): stable refs used as
-// `ref.current` are flagged when the array omits them; annotate those.
+// ignore it. Q1's known FP class — stable refs — is EXEMPTED (2026-12-10,
+// OAP wave): useRef-declared bindings AND ref-typed declarations/parameters
+// (RefObject/MutableRefObject/Ref) are identity-stable containers, and
+// react-hooks/exhaustive-deps excludes refs by rule (listing one draws the
+// "unnecessary dependency" warning), so demanding them contradicted React's
+// own semantics. The class went systemic on OAP (41 findings, 38 of them
+// refs) — per-site annotation was the Q1 remedy, but a scanner that flags
+// what React forbids listing is a defect, not an accepted trade. A
+// component-scope value that is NOT a ref (a per-render function, a prop)
+// stays required (test 6).
 
 // Values an effect reads without listing them: React, host globals, module
 // plumbing, and state setters (useState/reducer setters are contract-stable).
@@ -181,6 +189,10 @@ const EFFECT_GLOBALS = new Set([
 	// (AudioContext.tsx on vbrainstorm 2026-10-27) — frozen host builtins whose
 	// listing is the "unnecessary dependency" warning above.
 	"Audio", "MediaMetadata",
+	// Event-source + notification + socket globals of the same class (OAP
+	// 2026-12-10: useApprovals.tsx `new EventSource(...)`, alerts/index.tsx
+	// Notification — host constructors frozen like MutationObserver above).
+	"EventSource", "Notification", "WebSocket",
 ]);
 
 const DECLARATION_KIND_NAMES = [
@@ -313,9 +325,58 @@ function moduleScopeNames(sourceFile) {
 	return names;
 }
 
+// Bindings that ARE identity-stable ref containers, per file:
+//   1. `useRef(...)` initializations — `const xRef = useRef(...)`,
+//      `React.useRef(...)` (type arguments included — they are erased).
+//   2. Ref-TYPED declarations and parameters — `mountedRef: RefObject<T>`
+//      (and MutableRefObject/Ref, bare or QualifiedName `React.RefObject`):
+//      the extracted-hook pattern, where the caller's useRef result crosses
+//      a hook boundary as a typed parameter. The type annotation is the
+//      declaration-site signal; the container is the same stable identity.
+// These are what react-hooks/exhaustive-deps excludes by rule — an effect
+// reading `xRef.current` never needs `xRef` in the array, and listing it
+// draws the "unnecessary dependency" warning. The exemption is the
+// declaration site, not a name pattern: a component local merely NAMED
+// `*Ref` that is neither a useRef result nor ref-typed stays required.
+const REF_TYPE_NAMES = new Set(["RefObject", "MutableRefObject", "Ref"]);
+
+function refBindingNames(sourceFile) {
+	const names = new Set();
+	const isUseRefInit = (init) => {
+		if (!ts.isCallExpression(init)) return false;
+		const callee = init.expression;
+		return (ts.isIdentifier(callee) && callee.text === "useRef") ||
+			(ts.isPropertyAccessExpression(callee) && callee.name.text === "useRef");
+	};
+	const isRefType = (decl) => {
+		// VariableDeclaration and ParameterDeclaration carry the TypeNode
+		// directly as `.type` (the TypeAnnotationNode wrapper is not in
+		// between — `decl.typeAnnotation` reads undefined).
+		if (!decl.type) return false;
+		let tn = decl.type;
+		if (ts.isTypeReferenceNode(tn)) tn = tn.typeName;
+		if (ts.isQualifiedName(tn)) tn = tn.right; // React.RefObject
+		return ts.isIdentifier(tn) && REF_TYPE_NAMES.has(tn.text);
+	};
+	function visit(node) {
+		if (ts.isVariableDeclaration(node) && node.initializer &&
+			isUseRefInit(node.initializer) && ts.isIdentifier(node.name)) {
+			names.add(node.name.text);
+		}
+		if ((ts.isVariableDeclaration(node) || ts.isParameter(node)) &&
+			isRefType(node) && ts.isIdentifier(node.name)) {
+			names.add(node.name.text);
+		}
+		ts.forEachChild(node, visit);
+	}
+	visit(sourceFile);
+	return names;
+}
+
 function findEffectMissingDeps(sourceFile) {
 	const violations = [];
 	const moduleScope = moduleScopeNames(sourceFile);
+	const refBindings = refBindingNames(sourceFile);
 	function lineOf(node) {
 		return sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1;
 	}
@@ -334,7 +395,7 @@ function findEffectMissingDeps(sourceFile) {
 		if (deps.elements.some((e) => !ts.isIdentifier(e))) return;
 		const provided = new Set(deps.elements.map((e) => e.text));
 		const missing = [...freeIdentifiers(cb)]
-			.filter((n) => !provided.has(n) && !moduleScope.has(n))
+			.filter((n) => !provided.has(n) && !moduleScope.has(n) && !refBindings.has(n))
 			.sort();
 		if (missing.length > 0) {
 			violations.push({

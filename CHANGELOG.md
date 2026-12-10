@@ -5,6 +5,30 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-10
+
+### Fixed
+
+- **SEMANTIC-005 exempts identity-stable refs** (the Q1 false-positive class,
+  surfaced by the openmcp/OAP wave's 2026-12-10 receipts: OAP's 41 semantic
+  findings were 38 refs): `useRef(...)` declarations AND ref-typed
+  declarations/parameters (`RefObject`/`MutableRefObject`/`Ref`, bare or
+  `React.`-qualified) are the identity-stable containers
+  react-hooks/exhaustive-deps excludes by rule — demanding them contradicted
+  React's own semantics (listing a ref draws the "unnecessary dependency"
+  warning). `EventSource`, `Notification`, `WebSocket` join the frozen
+  host-globals set (same class as MutationObserver). Test 14 pins the
+  exemption and its negative (a non-ref `*Ref` local and a per-render function
+  stay required). OAP's semantic lane: 41 → 0 (38 exempted at the declaration
+  site + 3 audited mount-only-effect annotations).
+
+### Changed
+
+- **VERSION 1.5.0 → 1.6.1** — the release cut: 1.6.0 (the realization wave)
+  shipped its CHANGELOG heading but left VERSION at 1.5.0, so the Release
+  Coverage gate (which reads VERSION) demanded `v1.5.0` on every head since.
+  1.6.1 is the scanner-fix release; v1.6.0 remains the wave's historical tag.
+
 ## [1.6.0] - 2026-12-10
 
 ### Added
