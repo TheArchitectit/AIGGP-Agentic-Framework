@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T05:02:50Z",
+ "generated": "2026-12-10T05:28:51Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -4306,7 +4306,7 @@
      },
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "e9cc76f3b65f96f87ea2cfa80efb17aa34612ad711d3dad5803e6ac286121a30",
+      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
       "lines": [
        23
       ]
@@ -6480,7 +6480,7 @@
     "sources": [
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "e9cc76f3b65f96f87ea2cfa80efb17aa34612ad711d3dad5803e6ac286121a30",
+      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
       "lines": [
        17
       ]
@@ -6666,7 +6666,7 @@
      },
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "e9cc76f3b65f96f87ea2cfa80efb17aa34612ad711d3dad5803e6ac286121a30",
+      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
       "lines": [
        17
       ]
@@ -7391,7 +7391,7 @@
     "sources": [
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "e9cc76f3b65f96f87ea2cfa80efb17aa34612ad711d3dad5803e6ac286121a30",
+      "sha256": "406b3f0c9119103feca1b46a6f08aa7bdb7321c0fdb0d57926e07889a8f03a5d",
       "lines": [
        17
       ]
