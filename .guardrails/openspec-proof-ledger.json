@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T15:52:14Z",
+ "generated": "2026-12-10T15:54:24Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -6115,7 +6115,7 @@
   },
   "openspec-proof-gate": {
    "rule-proof-01": {
-    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
     "sources": [
      {
       "path": "scripts/openspec-proof-negative-control.sh",
@@ -6134,7 +6134,7 @@
     ]
    },
    "rule-proof-02": {
-    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
     "sources": [
      {
       "path": "scripts/openspec-proof-negative-control.sh",
@@ -6153,7 +6153,7 @@
     ]
    },
    "rule-proof-03": {
-    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
     "sources": [
      {
       "path": "scripts/openspec-proof-negative-control.sh",
@@ -6172,7 +6172,7 @@
     ]
    },
    "rule-proof-04": {
-    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
     "sources": [
      {
       "path": "scripts/openspec_proof_gate.py",

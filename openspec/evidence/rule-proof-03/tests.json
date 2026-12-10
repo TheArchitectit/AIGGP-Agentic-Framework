@@ -1,0 +1,1 @@
+{"tests":{"tests/test_openspec_proof_gate.py::test_circular_spec_proof_is_rejected":"passed","tests/test_openspec_proof_gate.py::test_recorded_absence_is_a_gap_not_a_proof":"passed","tests/test_openspec_proof_gate.py::test_sha_less_entry_is_rejected":"passed"}}

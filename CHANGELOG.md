@@ -5,6 +5,40 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.4] - 2026-12-10
+
+### Fixed
+
+- **The proof gate's vacuous-green review** — 'we should not be able to run it
+  and have green matches': five vectors where `--check` reported green
+  without a digest-bound proof of coded work, each reproduced in a scratch
+  tree and each closed:
+  - F1 (critical) an empty scan (no spec files, no requirement ids) exited 0
+    for `--check` AND `--gaps` — a tree whose discovery found nothing passed
+    the hard gate unread. Now exit 3 (an empty scan is a failure, never a
+    green pass).
+  - F2 (high) a recorded absence satisfied the check under a line claiming a
+    sha256 proof of coded work ('0/1 requirements proven … OK'). An absence
+    is a gap record (the audit still reports it), never a proof.
+  - F3 (medium) a circular proof — a gap entry citing the requirement's own
+    spec (or the gate's own manifest/ledger) proved it with the document that
+    merely states it. Rejected.
+  - F5 (high) an implementation entry with no sha256 proved by mere
+    existence. The entry must bind its bytes (path + sha256).
+  - F4 (medium) no behavioral suite pinned any of this — now 9 controls
+    (the five vectors + the positive controls + the ledger reconciliation
+    failures).
+- **F6 (the openspec-procedure finding)** — the gate's marker cited
+  rule-proof-01..04, ids no published spec declared; the contract lived only
+  in the docstring. The `openspec-proof-gate` capability publishes the four
+  requirements (the binding, the hard-gate check, the digest-bound proof
+  surface, the empty-scan/audit honesty) — closure cells EXERCISED, ledger
+  rows (window 7652c6d2..ab8b8ec4), sealed evidence bundles (9 tests
+  recorded passed), and the capability plan.
+
+The OK line now names both proof surfaces with counts (source-marked vs
+gap-manifest-bound).
+
 ## [1.6.3] - 2026-12-10
 
 ### Fixed

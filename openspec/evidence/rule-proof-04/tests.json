@@ -1,0 +1,1 @@
+{"tests":{"tests/test_openspec_proof_gate.py::test_empty_scan_fails_check_and_gaps":"passed","tests/test_openspec_proof_gate.py::test_gap_audit_flags_unrecorded_feature":"passed"}}

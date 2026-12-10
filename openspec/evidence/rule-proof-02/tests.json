@@ -1,0 +1,1 @@
+{"tests":{"tests/test_openspec_proof_gate.py::test_hash_drift_fails":"passed","tests/test_openspec_proof_gate.py::test_new_requirement_without_ledger_entry_fails":"passed"}}

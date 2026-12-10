@@ -1,0 +1,1 @@
+{"tests":{"tests/test_openspec_proof_gate.py::test_gap_entry_with_digest_proves":"passed","tests/test_openspec_proof_gate.py::test_source_marker_proves":"passed"}}
