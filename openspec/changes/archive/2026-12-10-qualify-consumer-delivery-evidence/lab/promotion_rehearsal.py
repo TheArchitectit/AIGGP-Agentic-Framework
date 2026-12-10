@@ -20,8 +20,13 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 from hub.coherence import attest, canon, ed25519_vetted, manifest
 
 
-ROOT = Path(__file__).resolve().parents[4]
-CHANGE = ROOT / "openspec" / "changes" / "qualify-consumer-delivery-evidence"
+ROOT = Path(__file__).resolve().parents[5]
+# The package archived 2026-12-10 (the wave): the lab module moved one level
+# deeper (openspec/changes/archive/<date>-<name>/lab/), so the repo root is
+# parents[5] now (was parents[4] at the active location) and CHANGE names the
+# archived package. The rehearsal replays the archived run — the fixtures are
+# the repo's templates/ + the package's own receipts/ and lab/fixtures/.
+CHANGE = ROOT / "openspec" / "changes" / "archive" / "2026-12-10-qualify-consumer-delivery-evidence"
 HOSTED_RECEIPTS = CHANGE / "receipts" / "hosted.json"
 ARTIFACT_FIXTURE = ROOT / "templates" / "consumer-delivery-reference" / "app.py"
 RECOVERY_FIXTURE = CHANGE / "lab" / "fixtures" / "recovery-state.json"

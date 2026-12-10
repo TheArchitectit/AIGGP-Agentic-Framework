@@ -22,6 +22,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | --- | --- |
 | [`rule-config-01`](../../specs/gate-configuration-contract/spec.md#requirement-configuration-lives-in-the-project-overlay) Configuration lives in the project overlay | project allowlist entry / schema contract file |
 | [`rule-fresh-01`](../../specs/gate-configuration-contract/spec.md#requirement-fresh-installs-are-green) Fresh installs are green | silent-success on a fresh install |
+| [`gate-anchor-scope-01`](../../specs/gate-configuration-contract/spec.md#requirement-a-scanners-swept-surface-is-declared-in-the-scope-contract) A scanner's swept surface is declared in the scope contract | a non-game-shaped repo declares its anchors |
 
 ## Evidence handoff
 

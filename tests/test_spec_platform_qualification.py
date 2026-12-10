@@ -129,6 +129,48 @@ class TestDualParserAgreement(unittest.TestCase):
         raise AssertionError(f"no coverage line in:\n{output}")
 
 
+# The lifecycle control's fixture change (created inside the disposable
+# worktree by the control — the dg-02 tracking broke when the wave archived
+# dg-02; a lifecycle control must not depend on a real change staying active).
+FIXTURE_PROPOSAL = """# Fixture lifecycle change
+
+## Why
+
+The spec-fmt-02 lifecycle control must not track a real change into its
+archive. The fixture change is created inside the disposable worktree, so the
+control is durable: it exercises the full debt-visibility → archive →
+publication → revalidation lifecycle on a change the control owns.
+
+## What Changes
+
+- Adds the fixture-lifecycle spec delta (one requirement).
+"""
+
+FIXTURE_TASKS = """# Tasks
+
+## 1. Lifecycle
+
+- [x] The fixture change lingers as a fully checked debt entry.
+- [x] The fixture change archives with its spec delta published.
+"""
+
+FIXTURE_DELTA = """## ADDED Requirements
+
+### Requirement: The fixture change lingers as debt, then archives with revalidation
+<!-- id: fixture-lifecycle-01 -->
+
+The fixture change SHALL be created inside the disposable worktree, appear in
+the change list as a fully checked process debt, and archive with its spec
+delta published; the published spec SHALL re-validate strict.
+
+#### Scenario: The lifecycle completes
+- WHEN the fixture change is archived with --yes
+- THEN the change moves under changes/archive/ and the tree re-validates strict.
+"""
+
+FIXTURE_PURPOSE = """Define the spec-fmt-02 lifecycle control's own subject: a completed change lingers as process debt in the change list, archives with its spec delta published, and the published tree re-validates strict. The fixture is created inside the disposable worktree so the control never tracks a real change into its archive."""
+
+
 @unittest.skipUnless(HAVE_CLI, CLI_REASON)
 class TestArchivePublicationLifecycle(unittest.TestCase):
     """spec-fmt-02: debt visibility, archive, publication, revalidation."""
@@ -136,11 +178,23 @@ class TestArchivePublicationLifecycle(unittest.TestCase):
     def test_a_completed_change_lingers_as_debt_then_archives_with_revalidation(self):
         root = _worktree()
         self.addCleanup(shutil.rmtree, root, ignore_errors=True)
-        change = "dg-02-evidence-ledger-reconciliation"
+        change = "fixture-lifecycle-change"
 
         baseline = _run([CLI, "validate", "--all", "--strict"], root)
         self.assertEqual(0, baseline.returncode,
                          baseline.stdout + baseline.stderr)
+
+        # The control's subject is a fixture, not a real change: the dg-02
+        # tracking broke when the wave archived dg-02 — the premise (a
+        # completed change lingering as debt) died with the archive, and a
+        # lifecycle control must not depend on a real change staying active.
+        # The fixture change is created INSIDE the disposable worktree.
+        fixture = root / "openspec" / "changes" / change
+        (fixture / "specs" / "fixture-lifecycle").mkdir(parents=True)
+        (fixture / "proposal.md").write_text(FIXTURE_PROPOSAL, encoding="utf-8")
+        (fixture / "tasks.md").write_text(FIXTURE_TASKS, encoding="utf-8")
+        (fixture / "specs" / "fixture-lifecycle" / "spec.md").write_text(
+            FIXTURE_DELTA, encoding="utf-8")
 
         listed = _run([CLI, "list"], root)
         self.assertEqual(0, listed.returncode, listed.stdout + listed.stderr)
@@ -159,6 +213,22 @@ class TestArchivePublicationLifecycle(unittest.TestCase):
                 f"*-{change}")),
             "the change must move under changes/archive/",
         )
+
+        # The archive ceremony's Purpose step: a new capability publishes with
+        # a TBD Purpose placeholder ("Update Purpose after archive") and strict
+        # validation fails the placeholder. The control writes the real
+        # Purpose, exactly as the ceremony does.
+        fixture_spec = (root / "openspec" / "specs" / "fixture-lifecycle"
+                        / "spec.md")
+        fixture_text = fixture_spec.read_text(encoding="utf-8")
+        self.assertIn("TBD - created by archiving", fixture_text,
+                      "the archive must publish the fixture delta")
+        fixture_spec.write_text(
+            fixture_text.replace(
+                f"TBD - created by archiving change {change}. "
+                "Update Purpose after archive.",
+                FIXTURE_PURPOSE), encoding="utf-8")
+
         published = (root / "openspec" / "specs" / "spec-state-ledger"
                      / "spec.md")
         self.assertIn("spec-state-12", published.read_text(encoding="utf-8"))

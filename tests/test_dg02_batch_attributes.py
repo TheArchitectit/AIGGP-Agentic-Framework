@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BATCH_ROOT = "openspec/changes/dg-02-evidence-ledger-reconciliation/batches"
+BATCH_ROOT = "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/batches"
 
 
 def git(*args: str, input_text: str | None = None) -> str:

@@ -16,7 +16,7 @@ from tests.fixtures.coherence import fixtures as fx
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE_PATH = (ROOT / "openspec/changes/qualify-consumer-delivery-evidence/lab"
+MODULE_PATH = (ROOT / "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/lab"
                / "promotion_rehearsal.py")
 spec = importlib.util.spec_from_file_location("promotion_rehearsal", MODULE_PATH)
 promotion = importlib.util.module_from_spec(spec)

@@ -5,6 +5,37 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.3] - 2026-12-10
+
+### Fixed
+
+- **The receipt-round CI reds** — the hub CI at 546f621 and the suite behind
+  it (masked by a collection error since the wave archive):
+  - the secret-allowlist's 183 dg-02 entries pinned pre-archive paths (the
+    wave archived dg-02; the archive moved the paths) — rebased; the
+    history-scoped entry keeps its bound commit's path.
+  - the .gitattributes byte-identity rules (3) pinned pre-archive paths —
+    rebased.
+  - the test paths: test_consumer_promotion_rehearsal (the qualify-consumer
+    archive move — MODULE_PATH + the lab module's own constants), the dg-02
+    batch tests (3 files), the registry-hygiene tree-scan exclusion (the
+    qualify-dg02- audit-trail class now survives the archive move).
+  - the exec bits: 6 wave test files + 3 wave scripts committed 100644 —
+    now 100755.
+  - the lifecycle control: it tracked dg-02 as the lingering debt change —
+    the wave archived it — now a fixture change created inside the
+    disposable worktree (the archive ceremony's Purpose step included).
+  - the fenced-marker inventory control: the code-span mask made the shared
+    parser treat a fenced marker as prose — the control pins the agreement.
+  - the sprint capability plans: the 6 wave-published specs had no plans (the
+    catalog test's plans==specs); the gate-configuration-contract /
+    rule-coverage-truth / spec-state-ledger / hub-architecture /
+    gate-execution-contract plans gained the requirement rows the ratchet
+    repair + the wave surfaced; the archive routing record gained the 11
+    wave packages' entries; the spec-index regenerated.
+
+Suite: 2650 passed + 281 subtests, 0 failed.
+
 ## [1.6.2] - 2026-12-10
 
 ### Fixed

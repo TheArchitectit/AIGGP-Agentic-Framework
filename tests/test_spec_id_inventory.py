@@ -69,11 +69,16 @@ def test_fenced_literal_id_example_is_ignored(tmp_path):
     assert check(tmp_path, ["first"]) == []
 
 
-def test_valid_fenced_marker_disagrees_with_shared_parser(tmp_path):
+def test_fenced_marker_is_prose_to_both_parsers(tmp_path):
+    # The code-span mask (spec_discovery._mask_code_spans, the game-daily-04
+    # phantom class) treats a marker quoted in a fenced block as prose: the
+    # shared parser and the fence-aware heading parser AGREE, so no false
+    # disagreement is reported. Pre-mask the shared parser read the fenced
+    # marker and this control pinned the disagreement.
     write_spec(tmp_path, "### Requirement: first\n<!-- id: demo-01 -->\n\n"
                "```markdown\n<!-- id: example-01 -->\n```\n")
     errors = check(tmp_path, ["first"])
-    assert any("shared parser IDs ['demo-01', 'example-01']" in error for error in errors)
+    assert not any("shared parser IDs" in error for error in errors)
 
 
 def test_unclosed_marker_is_reported_as_malformed(tmp_path):

@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-10T08:28:06Z
+# DevGate release checksums — generated 2026-12-10T14:07:16Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
