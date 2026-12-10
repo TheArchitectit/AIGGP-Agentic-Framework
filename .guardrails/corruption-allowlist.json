@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {
+      "path": ".guardrails/openspec-proof-ledger.json",
+      "reason": "The proof-gate ledger rebuild rotates the sha256 proof lines when a proven source file is edited or a requirement realizes \u2014 a fixed-length hex digest swap is exactly the substitution-flip shape, and the rotation is the proof itself (re-hashed at --build). The row names the ledger; every other file stays under the flip rule."
+    }
+  ]
+}
