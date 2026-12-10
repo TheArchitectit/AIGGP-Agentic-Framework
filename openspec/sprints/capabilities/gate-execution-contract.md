@@ -27,6 +27,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`gate-report-01`](../../specs/gate-execution-contract/spec.md#requirement-every-gate-reports-through-the-uniform-report) every gate reports through the uniform report | the gate's verdict becomes the report · the result vocabulary is frozen |
 | [`gate-report-02`](../../specs/gate-execution-contract/spec.md#requirement-the-report-binds-what-was-checked-and-what-enforced) the report binds what was checked and what enforced | the subject and standard are real commitments · a single artifact subject is its own digest |
 | [`gate-report-03`](../../specs/gate-execution-contract/spec.md#requirement-a-zero-input-run-is-never-green) a zero-input run is never green | the claimed green over zero inputs is refused · an empty subject counts as empty |
+| [`gate-script-01`](../../specs/gate-execution-contract/spec.md#requirement-every-gate-is-a-script) every gate is a script | the inline gate becomes a script · the enforcement never depends on the reporter |
 
 ## Evidence handoff
 
