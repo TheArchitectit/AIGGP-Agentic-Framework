@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T20:49:17Z",
+ "generated": "2026-12-10T20:50:29Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -5250,8 +5250,205 @@
     ]
    },
    "gate-script-01": {
-    "spec": "openspec/changes/every-gate-is-a-script/specs/gate-execution-contract/spec.md",
-    "sources": []
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
+    "sources": [
+     {
+      "path": "scripts/lane/app-credential-pair-fleet-app-enroll.sh",
+      "sha256": "bc8c181791cdf36eab43a8e8d9bab4592b7795b5bc3537f6a46fe3251616d27b",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/app-credential-pair-secret-fleet.sh",
+      "sha256": "2175f31efdaff000d94db8d458f520028f13cdab0d15df4d12d685c981fad876",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/app-credential-pair-spec-fleet.sh",
+      "sha256": "8530a35be26c0f134045930cbc0d6e80f84602c53813dd7dc6c97ce3a38b1bdb",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/app-credential-pair.sh",
+      "sha256": "bb66aa5d296d55abb21e2106548450ab1b0c8e88ae696f0a040bdb5af14e6623",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/app-positive-control.sh",
+      "sha256": "93aaa3e7f1c2fdcd8e95c1553c69c808ed456b6f6c01923c4fdba71c57b1d326",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/bench-golden.sh",
+      "sha256": "15fd08390af6b682ef538da3f39777204cb586c6a7abec482df95e96e704ab19",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/bench-noop.sh",
+      "sha256": "ef68b7f8e1ccfd802700a2d9b46123e833c64bd7c5e0d9d6ad8627b8ce2c80d6",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/corruption-review-inputs.sh",
+      "sha256": "4d7a404050e249adac3fbbac925545febea8a3680681fe1cbe777810ded9ac73",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/count-parity.sh",
+      "sha256": "456927fca4bf0026a6dca1af39ad27491fb1d1616c8af300e0b74e8e01781443",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/credentialed-clone.sh",
+      "sha256": "36043117148e739bc14e06434c01cbd59f9d155c002afa3bbf01329dcada2909",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/fleet-contract-tests.sh",
+      "sha256": "8c686e48cb8eccbf3affedbea08ff265fe774e233ccc987f3b93b1faab9de43f",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/gaming-rejected.sh",
+      "sha256": "56b20b3da309b6bc6f689009fb2cf79c9702254beb7e0a9617ff3e1cef4672e2",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/identity-bytes.sh",
+      "sha256": "969f3e54f180be50cf519e5b28c9b554231cbeaa1ba59c97253222456d3b1bee",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/mutation-batteries.sh",
+      "sha256": "4b62aa58866e699f4f9efb720804375eee23f348f145794568eaa764189f2dd8",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/node-root-anchor.sh",
+      "sha256": "1806bf99e228863749631d73251f83a64848bc8d47d28cec6992bdbd77560af3",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/openspec-validate.sh",
+      "sha256": "6385391bbc976a68718a56e678310f36cc23b4f5c9c406196d855c23af2f2807",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/pytest-suite.sh",
+      "sha256": "c2da443179a31191bd9d25ca310870090ba267b1fd2b52c313f9313d5db2f732",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/python-root-anchor.sh",
+      "sha256": "556f8344c6df75e9c57b289e0d9969eebfbc502ebcb16f4ee1d8347982db981a",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/redacted-report.sh",
+      "sha256": "ab13744d6e7e7fe088c2a33540d8b73f1345d53d1a0fce2c3e15d3bf8fe11af3",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/release-verify.sh",
+      "sha256": "f1b706d4fb2187ecdb33da03aa05608ac40994683207f545334f03fd7d88b211",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/runner-nonvacuity.sh",
+      "sha256": "0527a1a72cff134649600e7306bdd7aac794b35d18bc3b12fb7851a308d8b02f",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/scanner-fixture-suite.sh",
+      "sha256": "a1298da2fa21177cd25e76ce5bd171507ece81046ffec80900a01cc3cec3406d",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/scanner-pinned-secret-fleet.sh",
+      "sha256": "8e435e45ec3dabc0fe66a9f9be3e22195863dd744d87c13386055dced630caef",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/scanner-pinned.sh",
+      "sha256": "82692f6060418c9512e0fb91b413e6f0ee2621bc7a1963becf82e5f5accff60e",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/schemas-in-image-ci.sh",
+      "sha256": "e452a39637cf35a2216988f570a8483205e0d1b72418b5b605eed858b09bc14c",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/schemas-in-image.sh",
+      "sha256": "22df5a4da9bb77f2467df8c48aaa5ee10b11c950389e6d83c2698b1355fa6fa2",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/test-floors.sh",
+      "sha256": "0d9d60f252f80a0ee165f37a6c4fe6e2388ae00058e3aab8945397cf60a27a31",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/verdict-summary.sh",
+      "sha256": "c443f176fb106e2e7fef40a5eb2a3c64f687ae0b0dda1cf5cb15ca4ca756f209",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "gate-vacuous-01": {
     "spec": "openspec/specs/gate-execution-contract/spec.md",
@@ -8344,7 +8541,7 @@
  },
  "summary": {
   "total": 342,
-  "proven": 314,
-  "unproven": 28
+  "proven": 315,
+  "unproven": 27
  }
 }

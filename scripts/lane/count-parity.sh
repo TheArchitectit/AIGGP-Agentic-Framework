@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# spec: gate-script-01
 # Count parity (the declaration cannot silently shrink) — extracted from secret-fleet.yml (the inline gate promoted to a script:
 # every gate is a scripts/ entry reporting through gate_report). The gate's
 # logic is byte-for-byte the CI step it came from; only its location and its

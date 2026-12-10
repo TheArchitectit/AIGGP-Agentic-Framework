@@ -5,6 +5,29 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1] - 2026-12-10
+
+### Added
+
+- **Every gate is a script (gate-script-01)** — the census question ("do all
+  gates even have scripts?") answered with the promotion: the 28 inline
+  gate instances (benchmark corpora, mutation batteries, scanner fixture
+  suites, count parity, the test floors, the credential-pair gate, the
+  schemas-in-image gate, the release-verify gate, the redacted-report gate,
+  the credentialed-clone gate, the corruption-review-inputs gate, the
+  verdict summary) live in `scripts/lane/*.sh` — bodies byte-for-byte,
+  verdicts wrapped in subshells so an inner exit still reaches the uniform
+  report, the workflow-level interpolations moved to `env:`. The 6
+  workflows call the scripts; the setup steps stay inline (provisioning,
+  not gates).
+- the graceful-degradation fix: the fixture suite's 15 failures were the
+  REPORTER's exit code replacing the GATE's verdict when the reporter was
+  absent from the fixture — the enforcement never depends on the reporter
+  (a missing report is a note, never a different exit code).
+- `gate-script-01` published (the gate-execution-contract capability: the
+  closure cell EXERCISED + the ledger row over the window
+  fc1bf5e6..6bc828c5 + the sealed evidence bundle + the plan row).
+
 ## [1.7.0] - 2026-12-10
 
 ### Added
