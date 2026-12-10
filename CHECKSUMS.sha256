@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-10T04:52:05Z
+# DevGate release checksums — generated 2026-12-10T04:58:02Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 78ae1cb0b3f35ed7bb4add84ead7d895b962ad4f7ed56586cae930cd02f54abe  hub/alerts.py
@@ -135,7 +135,7 @@ f1c2477b90b713deb9323bc02b6803ecdc325375aeb37304504740818f663e52  scripts/mutati
 0ed9084ecbce72462f8a86b3c8e54d4d9d5f12907c9211ce6334473f2fe78a43  scripts/negative_controls.py
 a3ceb98d56257dcdfef2274949426b2ec7968f32a2fcda9d1f31018d506e80ad  scripts/open_item_aging_check.py
 d3246e886c62f4ffdd391d9974603137d657258c230ab7de2e637a0b53cc8807  scripts/openspec-proof-negative-control.sh
-e940324d63d9cc06d9f9896427c8499e8f34431c9c37998253614f642ffe1ba7  scripts/openspec_proof_gate.py
+0d0f5aa3b864a6045defb1c9ef3403e010a45c27cf7c233eb181a9c5f7db5b4e  scripts/openspec_proof_gate.py
 55912109f4d632a494dbf35a5aa591ff0b69bce9d792f65a11c927bc12e3ee88  scripts/publish_pypi.sh
 8edc1c425f75dd6eb985845f226cfce30f3076d690b31b180a144155a79183c5  scripts/ratchet_demo.py
 d565dd2bc92ce8c1fb5cdf789b0b837902351a7b16d87218628e38bd2b5b8516  scripts/re-pin-evaluator-identity.sh
