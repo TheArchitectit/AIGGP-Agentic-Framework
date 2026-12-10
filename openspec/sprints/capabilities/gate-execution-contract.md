@@ -23,6 +23,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`gate-root-01`](../../specs/gate-execution-contract/spec.md#requirement-project-root-resolution) Project-root resolution | standalone checkout / submodule checkout |
 | [`gate-vacuous-01`](../../specs/gate-execution-contract/spec.md#requirement-no-vacuous-green) No vacuous green | test runner finds no files / cargo filter matches no tests |
 | [`gate-allwindow-01`](../../specs/gate-execution-contract/spec.md#requirement---all-diff-window) --all diff window | committed violation, clean tree / per-PR scoping |
+| [`gate-scope-line-01`](../../specs/gate-execution-contract/spec.md#requirement-a-gate-prints-its-own-scope-line-on-every-exit-path) A gate prints its own scope line on every exit path | a clean registry run · the named registry does not exist · a consumer requires the line |
 
 ## Evidence handoff
 

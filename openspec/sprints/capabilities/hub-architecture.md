@@ -25,6 +25,12 @@ Route acceptance to the **monitor service owner and lab operator**. Bring an iso
 | [`mon-registry-01`](../../specs/hub-architecture/spec.md#requirement-registry-is-instance-state-never-committed) Registry is instance state, never committed | public-repo hygiene |
 | [`mon-deadman-01`](../../specs/hub-architecture/spec.md#requirement-hub-death-is-detected-by-a-spoke) Hub death is detected by a spoke | hub container dies / hub alive but polling disabled |
 | [`mon-local-01`](../../specs/hub-architecture/spec.md#requirement-local-only-network-posture) Local-only network posture | no inbound firewall rules |
+| [`mon-local-02`](../../specs/hub-architecture/spec.md#requirement-hub-listener-address-validation) Hub listener address validation | wildcard listener rejected · configured local address accepted · name resolves outside allowed ranges |
+| [`mon-recovery-01`](../../specs/hub-architecture/spec.md#requirement-monitor-backups-describe-a-complete-state-generation) Monitor backups describe a complete state generation | A complete state generation is backed up · Backup inputs are missing or unsafe |
+| [`mon-recovery-02`](../../specs/hub-architecture/spec.md#requirement-monitor-backups-exclude-deployment-secrets) Monitor backups exclude deployment secrets | A backup is prepared for private storage |
+| [`mon-recovery-03`](../../specs/hub-architecture/spec.md#requirement-recovery-validates-state-before-replacement) Recovery validates state before replacement | A verified backup restores · Invalid backup cannot partially replace state |
+| [`mon-recovery-04`](../../specs/hub-architecture/spec.md#requirement-unreconciled-runners-remain-unknown-after-restore) Unreconciled runners remain unknown after restore | A restored runner cannot authenticate |
+| [`mon-recovery-05`](../../specs/hub-architecture/spec.md#requirement-recovery-preserves-one-writer-and-proves-convergence) Recovery preserves one writer and proves convergence | A second writer cannot claim the state directory · Recovery cannot fence the prior writer · Restored state has not converged · State integrity succeeds before runner convergence |
 
 ## Evidence handoff
 

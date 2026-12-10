@@ -23,6 +23,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`rule-truth-01`](../../specs/rule-coverage-truth/spec.md#requirement-enabled-means-enforced) Enabled means enforced | semantic rule without checker / documented coverage matches shipped coverage |
 | [`rule-behavior-01`](../../specs/rule-coverage-truth/spec.md#requirement-behavior-rules-live-in-skills) Behavior rules live in skills | extracted-rules removal |
 | [`rule-marker-01`](../../specs/rule-coverage-truth/spec.md#requirement-language-aware-spec-markers) Language-aware spec markers | Python marker |
+| [`rule-denominator-01`](../../specs/rule-coverage-truth/spec.md#requirement-the-coverage-summary-counts-statements-on-both-sides) The coverage summary counts statements on both sides | a delta restates a sealed, covered requirement · a restated uncovered id still blocks |
 
 ## Evidence handoff
 

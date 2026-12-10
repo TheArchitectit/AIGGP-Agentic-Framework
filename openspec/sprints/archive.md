@@ -592,3 +592,91 @@ Published plan: [data-corruption](capabilities/data-corruption.md).
 ### 2026-12-01-qualify-secret-history-dispositions
 
 The [proposal](../changes/archive/2026-12-01-qualify-secret-history-dispositions/proposal.md), [completed tasks](../changes/archive/2026-12-01-qualify-secret-history-dispositions/tasks.md) and [independent scan results](../changes/archive/2026-12-01-qualify-secret-history-dispositions/evidence.md) document the 42 historical fixture matches. Route changes to the [published capability plan](capabilities/secret-history-dispositions.md).
+
+### 2026-12-10-define-consumer-evidence-boundary
+
+[Proposal](../changes/archive/2026-12-10-define-consumer-evidence-boundary/proposal.md) and [task record](../changes/archive/2026-12-10-define-consumer-evidence-boundary/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-dg-02-evidence-ledger-reconciliation
+
+[Proposal](../changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/proposal.md) and [task record](../changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-dg-04-archive-task-reconciliation
+
+[Proposal](../changes/archive/2026-12-10-dg-04-archive-task-reconciliation/proposal.md) and [task record](../changes/archive/2026-12-10-dg-04-archive-task-reconciliation/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-dg-05-fleet-app-enrollment-traceability
+
+[Proposal](../changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/proposal.md) and [task record](../changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-dg10-gitlab-runner-image-provenance
+
+[Proposal](../changes/archive/2026-12-10-dg10-gitlab-runner-image-provenance/proposal.md) and [task record](../changes/archive/2026-12-10-dg10-gitlab-runner-image-provenance/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-dg22-prepare-approved-main-release
+
+[Proposal](../changes/archive/2026-12-10-dg22-prepare-approved-main-release/proposal.md) and [task record](../changes/archive/2026-12-10-dg22-prepare-approved-main-release/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-gate-scope-honesty
+
+[Proposal](../changes/archive/2026-12-10-gate-scope-honesty/proposal.md) and [task record](../changes/archive/2026-12-10-gate-scope-honesty/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-qualify-consumer-delivery-evidence
+
+[Proposal](../changes/archive/2026-12-10-qualify-consumer-delivery-evidence/proposal.md) and [task record](../changes/archive/2026-12-10-qualify-consumer-delivery-evidence/tasks.md).
+
+Historical checklist: 2 unchecked, 0 partial.
+
+2 unchecked rows remain (the consumer-approved authority's protected-promotion decision + the deployment-path target readback — future delivery work); the rest of the record is complete.
+
+### 2026-12-10-qualify-dg02-hub-integration-gaps
+
+[Proposal](../changes/archive/2026-12-10-qualify-dg02-hub-integration-gaps/proposal.md) and [task record](../changes/archive/2026-12-10-qualify-dg02-hub-integration-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-qualify-monitor-recovery
+
+[Proposal](../changes/archive/2026-12-10-qualify-monitor-recovery/proposal.md) and [task record](../changes/archive/2026-12-10-qualify-monitor-recovery/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-realize-hub-gap-items
+
+[Proposal](../changes/archive/2026-12-10-realize-hub-gap-items/proposal.md) and [task record](../changes/archive/2026-12-10-realize-hub-gap-items/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.

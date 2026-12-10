@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T08:28:06Z",
+ "generated": "2026-12-10T14:07:15Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -5576,7 +5576,7 @@
      },
      {
       "path": "tests/test_registry_hygiene_qualification.py",
-      "sha256": "39bae9194c36445e0b48101f433f5bc0557e4e081fa158afb22afeaec1f1058a",
+      "sha256": "7e95fb4e0f45dc96cc8b02b98ae3111197e180472749cfc9abc784f875ba50ac",
       "lines": [
        1
       ]
@@ -7553,7 +7553,7 @@
      },
      {
       "path": "tests/test_spec_platform_qualification.py",
-      "sha256": "c3ab8eba22ac8e03266e696a12e7037ce4d50f36c610ed73042f7404467ff7b9",
+      "sha256": "d00141c41c71361c07acab1b84f3367c7115ea847eda69a6631ae41b61c20031",
       "lines": [
        1
       ]
@@ -7579,7 +7579,7 @@
      },
      {
       "path": "tests/test_spec_platform_qualification.py",
-      "sha256": "c3ab8eba22ac8e03266e696a12e7037ce4d50f36c610ed73042f7404467ff7b9",
+      "sha256": "d00141c41c71361c07acab1b84f3367c7115ea847eda69a6631ae41b61c20031",
       "lines": [
        1
       ]
@@ -7605,7 +7605,7 @@
      },
      {
       "path": "tests/test_spec_platform_qualification.py",
-      "sha256": "c3ab8eba22ac8e03266e696a12e7037ce4d50f36c610ed73042f7404467ff7b9",
+      "sha256": "d00141c41c71361c07acab1b84f3367c7115ea847eda69a6631ae41b61c20031",
       "lines": [
        1
       ]

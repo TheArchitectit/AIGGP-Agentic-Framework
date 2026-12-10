@@ -242,6 +242,19 @@ _TREE_SCAN_EXCLUDES = ("tests/", f"{BOUNDARY_DIRNAME}/tests/",
                        ".guardrails/failure-registry.jsonl")
 
 
+def _audit_trail_archived(rel: str) -> bool:
+    """The audit-trail exclusion survives the archive move: a qualify-dg02
+    qualification package is audit trail whether active or archived (its
+    evidence NAMES the findings it reports — disposition records quote the
+    classified values). The exclusion prefix missed the archive move (the
+    same lesson as the manifest/evidence/allowlist path pins); the archived
+    package segment carries its date, so the match is on the segment."""
+    parts = rel.split("/")
+    return (len(parts) > 3 and parts[0] == "openspec"
+            and parts[1] == "changes" and parts[2] == "archive"
+            and "qualify-dg02-" in parts[3])
+
+
 def test_the_complete_committed_tree_carries_only_the_named_historical_host_data():
     """Complete committed host-data hygiene: scan EVERY tracked file outside
     the excluded classes for host IPs and require the finding set to be
@@ -249,7 +262,8 @@ def test_the_complete_committed_tree_carries_only_the_named_historical_host_data
     found = {}
     for path in _tracked((".",)):
         rel = str(path.relative_to(REPO))
-        if rel.startswith(_TREE_SCAN_EXCLUDES) or rel in _TREE_SCAN_EXCLUDES:
+        if (rel.startswith(_TREE_SCAN_EXCLUDES) or rel in _TREE_SCAN_EXCLUDES
+                or _audit_trail_archived(rel)):
             continue
         if path.suffix in (".png", ".jpg", ".pdf", ".zip", ".gz", ".whl"):
             continue
