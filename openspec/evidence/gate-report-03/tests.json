@@ -1,0 +1,1 @@
+{"tests":{"tests/test_gate_report.py::test_empty_subject_counts_as_empty":"passed","tests/test_gate_report.py::test_zero_inputs_is_never_green":"passed"}}

@@ -24,6 +24,9 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`gate-vacuous-01`](../../specs/gate-execution-contract/spec.md#requirement-no-vacuous-green) No vacuous green | test runner finds no files / cargo filter matches no tests |
 | [`gate-allwindow-01`](../../specs/gate-execution-contract/spec.md#requirement---all-diff-window) --all diff window | committed violation, clean tree / per-PR scoping |
 | [`gate-scope-line-01`](../../specs/gate-execution-contract/spec.md#requirement-a-gate-prints-its-own-scope-line-on-every-exit-path) A gate prints its own scope line on every exit path | a clean registry run · the named registry does not exist · a consumer requires the line |
+| [`gate-report-01`](../../specs/gate-execution-contract/spec.md#requirement-every-gate-reports-through-the-uniform-report) every gate reports through the uniform report | the gate's verdict becomes the report · the result vocabulary is frozen |
+| [`gate-report-02`](../../specs/gate-execution-contract/spec.md#requirement-the-report-binds-what-was-checked-and-what-enforced) the report binds what was checked and what enforced | the subject and standard are real commitments · a single artifact subject is its own digest |
+| [`gate-report-03`](../../specs/gate-execution-contract/spec.md#requirement-a-zero-input-run-is-never-green) a zero-input run is never green | the claimed green over zero inputs is refused · an empty subject counts as empty |
 
 ## Evidence handoff
 
