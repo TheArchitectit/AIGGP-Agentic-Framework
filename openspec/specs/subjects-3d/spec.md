@@ -67,8 +67,8 @@ Render captures or sensor outputs used by assertions MUST be produced under a de
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `coh-3d-01` (3D subject manifest) | **EXERCISED** | `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-02` (repair invalidates prior results) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-03` (pipeline consumes the common contract) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-04` (captures are declared inputs) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
+| --- | --- | --- | --- |
+| `coh-3d-01` (3D subject manifest) | **EXERCISED** | `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-02` (repair invalidates prior results) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-03` (pipeline consumes the common contract) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_gate_common.py`, `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-04` (captures are declared inputs) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |

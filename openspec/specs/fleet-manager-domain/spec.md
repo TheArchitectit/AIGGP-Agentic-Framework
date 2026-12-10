@@ -140,3 +140,13 @@ refuse an unpinned digest and a digest identical to the pool's current one.
 - **THEN** the pool's image moves to it
 - **AND** the previous image is kept as the rollback, and the pool revision is
   bumped
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-001-01` (Desired state is held by the manager, and it is immutable) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/model.py`, `fleet-manager/fleet_manager/observation.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py` |
+| `fleet-001-02` (A pool declares its whole contract or is refused by field) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/documents.py`, `fleet-manager/fleet_manager/model.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py` |
+| `fleet-001-03` (Secrets are referenced, never carried) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/documents.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_operations_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py` |
+| `fleet-001-04` (A host may run a pool only where capabilities, allow-list an) | **EXERCISED** | `fleet-manager/fleet_manager/model.py` | `fleet-manager/tests/test_model_v1.py` |
+| `fleet-001-05` (Capacity, drain and rollout refuse impossible states) | **EXERCISED** | `fleet-manager/fleet_manager/model.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py` |

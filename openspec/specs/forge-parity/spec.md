@@ -27,3 +27,9 @@ verdicts.
 - **WHEN** the five-case parity drill runs on Windows or POSIX
 - **THEN** the corpus lock matches and each case produces its pinned exit
   result without a host-path usage error
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `GLF-14` (Hermetic parity seed paths are portable) | **EXERCISED** | `hub/forge/parity.py` | `tests/test_check_charset.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_ev_qualification.py`, `tests/test_coherence_image_identity.py` |

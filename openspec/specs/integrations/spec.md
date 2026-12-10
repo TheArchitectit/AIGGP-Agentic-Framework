@@ -115,11 +115,11 @@ Fleet integration MUST respect that runners are repo-scoped and the hub polls ea
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `coh-int-01` (stable CI integration) | **EXERCISED** | `hub/coherence/invoke.py` | `tests/test_coherence_local_wrapper.py`, `tests/test_coherence_workflow_template.py`, `tests/test_hub_coherence_invoke.py` |
-| `coh-int-02` (fleet visibility) | **EXERCISED** | `hub/coherence_view.py`, `hub/monitor.py` | `tests/test_hub_monitor_coherence.py`, `tests/test_hub_coherence.py`, `tests/test_hub_monitor.py` |
-| `coh-int-03` (promote-or-halt contract) | **EXERCISED** | `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_slice.py` |
-| `coh-int-04` (no implicit trust from upstream) | **EXERCISED** | `hub/coherence/oap_evidence.py` | `tests/test_oap_evidence_schema.py`, `tests/test_oap_evidence_signature.py` |
-| `coh-int-05` (adapters never weaken the contract) | **EXERCISED** | `hub/coherence/invoke.py`, `hub/coherence_view.py`, `hub/monitor.py` | `tests/test_coherence_local_wrapper.py`, `tests/test_hub_coherence_invoke.py`, `tests/test_hub_monitor_default_deny.py` |
-| `coh-int-06` (gate runs or reports explicit SKIPPED) | **EXERCISED** | `hub/coherence_view.py` | `tests/test_coherence_workflow_template.py` |
-| `coh-int-07` (per-repository fleet independence) | **EXERCISED** | `hub/coherence_view.py`, `hub/monitor.py` | `tests/test_runbook_claims.py` |
+| --- | --- | --- | --- |
+| `coh-int-01` (stable CI integration) | **EXERCISED** | `hub/coherence/invoke.py` | `tests/test_coherence_local_wrapper.py`, `tests/test_coherence_workflow_template.py`, `tests/test_hub_coherence_invoke.py`, `tests/test_hub_coherence_schema.py` |
+| `coh-int-02` (fleet visibility) | **EXERCISED** | `hub/coherence/report.py`, `hub/coherence_view.py`, `hub/monitor.py` | `tests/test_adoption_policy_qualification.py`, `tests/test_coherence_workflow_template.py`, `tests/test_fleet_reporting_qualification.py`, `tests/test_hub_monitor_coherence.py` |
+| `coh-int-03` (promote-or-halt contract) | **EXERCISED** | `hub/coherence/attest.py`, `hub/coherence/consumer_policy.py`, `scripts/world_slice_tool.py` | `fleet-manager/tests/test_plan_capacity_controls_v1.py`, `fleet-manager/tests/test_reconcile_ownership_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py`, `fleet-manager/tests/test_reconcile_v1.py` |
+| `coh-int-04` (no implicit trust from upstream) | **EXERCISED** | `hub/coherence/attest.py`, `hub/coherence/consumer_policy.py`, `hub/coherence/oap_evidence.py` | `tests/test_consumer_policy_qualification.py` |
+| `coh-int-05` (adapters never weaken the contract) | **EXERCISED** | `hub/coherence/invoke.py`, `hub/coherence_view.py`, `hub/monitor.py` | `tests/test_coherence_local_wrapper.py`, `tests/test_hub_coherence_container.py`, `tests/test_hub_coherence_invoke.py`, `tests/test_hub_monitor_coherence.py` |
+| `coh-int-06` (gate runs or reports explicit SKIPPED) | **EXERCISED** | `hub/coherence_view.py` | `tests/test_coherence_workflow_template.py`, `tests/test_hub_monitor_default_deny.py`, `tests/test_hub_spec_coherence.py`, `tests/test_integration_adapters_qualification.py` |
+| `coh-int-07` (per-repository fleet independence) | **EXERCISED** | `hub/coherence_view.py`, `hub/monitor.py` | `tests/test_coherence_workflow_template.py`, `tests/test_hub_auth_integration.py`, `tests/test_hub_main.py`, `tests/test_hub_monitor.py` |

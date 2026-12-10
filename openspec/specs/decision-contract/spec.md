@@ -93,9 +93,9 @@ Findings MUST be sorted by assertion ID, then subject location under a defined p
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `coh-dec-01` (single decision precedence matrix) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/result.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_decision.py` |
-| `coh-dec-02` (structured error envelopes) | **EXERCISED** | `hub/coherence/__main__.py` | `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_decision.py` |
-| `coh-dec-03` (canonical versus envelope separation) | **EXERCISED** | `hub/coherence/result.py`, `hub/coherence/schemacheck.py` | `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence.py` |
-| `coh-dec-04` (exit code contract) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/container_exec.py`, `hub/coherence/result.py` | `tests/fixtures/coherence/fixtures.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_conformance.py` |
-| `coh-dec-05` (finding sort order and stability) | **EXERCISED** | `hub/coherence/result.py` | `tests/test_hub_coherence_decision.py`, `tests/test_hub_coherence.py` |
+| --- | --- | --- | --- |
+| `coh-dec-01` (single decision precedence matrix) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/result.py` | `tests/test_coh_dec_qualification.py`, `tests/test_coh_eval_qualification.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_hub_coherence.py` |
+| `coh-dec-02` (structured error envelopes) | **EXERCISED** | `hub/coherence/__main__.py` | `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_state_v1.py` |
+| `coh-dec-03` (canonical versus envelope separation) | **EXERCISED** | `hub/coherence/result.py`, `hub/coherence/schemacheck.py` | `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_dec_qualification.py` |
+| `coh-dec-04` (exit code contract) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/container_exec.py`, `hub/coherence/result.py` | `tests/test_coh_dec_qualification.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_cache.py` |
+| `coh-dec-05` (finding sort order and stability) | **EXERCISED** | `hub/coherence/result.py` | `tests/test_coh_dec_qualification.py` |

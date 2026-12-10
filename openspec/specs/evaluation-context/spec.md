@@ -91,9 +91,9 @@ Signed cached results MUST be reused only when every bound identity matches exac
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `coh-ctx-01` (versioned evaluation context) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_hub_coherence_issue.py` |
-| `coh-ctx-02` (trusted context issuance) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_hub_coherence_issue.py`, `tests/test_hub_coherence_modes.py`, `tests/test_hub_coherence_modes_cli.py` |
-| `coh-ctx-03` (replay versus fresh promotion) | **EXERCISED** | `hub/coherence/context.py` | `tests/test_hub_coherence_conformance.py`, `tests/test_hub_coherence_exitcodes.py`, `tests/test_hub_coherence_schema.py` |
-| `coh-ctx-04` (bound external facts) | **EXERCISED** | `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_hub_coherence_runtime.py` |
-| `coh-ctx-05` (cache key completeness) | **EXERCISED** | `hub/coherence/cache.py`, `hub/coherence/store.py` | `tests/test_hub_coherence_cache.py`, `tests/test_hub_coherence_store.py` |
+| --- | --- | --- | --- |
+| `coh-ctx-01` (versioned evaluation context) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_model_v1.py` |
+| `coh-ctx-02` (trusted context issuance) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_ev_qualification.py`, `tests/test_corruption_reviews.py`, `tests/test_gitlab_forge_support.py` |
+| `coh-ctx-03` (replay versus fresh promotion) | **EXERCISED** | `hub/coherence/context.py` | `fleet-manager/tests/test_state_v1.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_ev_qualification.py`, `tests/test_corruption_reviews.py` |
+| `coh-ctx-04` (bound external facts) | **EXERCISED** | `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_coh_ctx_ev_qualification.py`, `tests/test_hub_coherence_runtime.py` |
+| `coh-ctx-05` (cache key completeness) | **EXERCISED** | `hub/coherence/cache.py`, `hub/coherence/store.py` | `tests/test_coh_ctx_ev_qualification.py`, `tests/test_hub_coherence_cache.py`, `tests/test_hub_coherence_issue.py`, `tests/test_hub_coherence_store.py` |

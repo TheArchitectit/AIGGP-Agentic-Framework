@@ -18,3 +18,9 @@ Every tracked file that declares a shebang entry point SHALL be committed with G
 - **GIVEN** the drift template test is tracked with mode `100755`
 - **WHEN** it is run directly and the executable-integrity gate scans the index
 - **THEN** the test passes and the gate reports all tracked shebang entry points as executable
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fw-ci-04` (Tracked shebang entry points match their index mode) | **EXERCISED** | `scripts/check_exec_bits.py` | `fleet-manager/tests/test_operations_v1.py`, `tests/test_check_corruption.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_coherence_workflow_template.py` |

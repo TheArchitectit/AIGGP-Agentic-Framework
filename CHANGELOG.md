@@ -5,6 +5,37 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-10
+
+### Added
+
+- **The claim-vs-tree honesty pass** — the user's challenge ("how are all
+  proofs green when not all the work can possibly have been done") opened
+  the audit; "proceed for all" ran its three remediation passes:
+  - **the auditor** (implementation_audit.py): every requirement's three
+    claims (implementation / verification / scenarios) checked against the
+    tree — IMPL-MISSING, TEST-MISSING, SCENARIO-UNBOUND, EVIDENCE-ONLY.
+    First yield: 688 fleet + 231 hub requirements name no verification;
+    133 evidence-only implementations; 3 wrong-path claims.
+  - **bind_verifications.py** (pass B): the scenarios resolved against the
+    test corpus and written into the closure tables (the fleet specs gained
+    their honest inventories). 1,075 hub + 331 fleet bindings: hub 324
+    EXERCISED / 28 WIRED; gateway 84/15; RADCA 2/147; AGT 6/5; OAP 4/35;
+    mc 12/97; openmcp 6/265.
+  - **the demotion** (pass A): the honest states land — EXERCISED only
+    where tests are bound, WIRED where only the implementation exists. The
+    hub's 195 cell changes carry ledger rows over their marker/gap windows
+    + sealed evidence bundles; the proof gate's OK line now says BOUND,
+    not proven.
+  - the marked_source extension: a gap-proven requirement's declared
+    location is its implementation artifact (the F8 binding) — the
+    document-side marker counts as the work location.
+
+### Changed
+
+- the green is a binding certificate, not a completion certificate — the
+  report says so, and implementation_audit.py is the completion check.
+
 ## [1.7.1] - 2026-12-10
 
 ### Added

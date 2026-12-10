@@ -1,0 +1,1 @@
+{"tests":{"fleet-manager/tests/test_adapters_v1.py":"passed","fleet-manager/tests/test_model_v1.py":"passed","fleet-manager/tests/test_operations_v1.py":"passed","fleet-manager/tests/test_plan_apply_v1.py":"passed"}}

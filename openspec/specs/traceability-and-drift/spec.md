@@ -35,3 +35,11 @@ Changes altering behavior covered by no spec requirement SHALL be findings at th
 #### Scenario: silent behavior change
 
 Given a diff changing gated behavior with no spec update, when reverse-drift runs, then it SHALL produce a finding naming the behavior and files.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `trace-01` (bidirectional task traceability) | **WIRED** | `scripts/spec_traceability.py` | — |
+| `trace-02` (spec-to-diff review) | **WIRED** | `scripts/spec_traceability.py` | — |
+| `trace-03` (reverse drift detection) | **EXERCISED** | `scripts/spec_traceability.py` | `actions/stitcher-codereview/test/fixture-a-traceability.test.ts`, `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `tests/test_check_corruption.py`, `tests/test_coherence_local_wrapper.py` |

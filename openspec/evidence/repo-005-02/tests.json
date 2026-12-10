@@ -1,0 +1,1 @@
+{"tests":{"fleet-manager/tests/test_adapters_v1.py":"passed","fleet-manager/tests/test_channel_boundary_qualification_v1.py":"passed","fleet-manager/tests/test_contracts_v1.py":"passed","fleet-manager/tests/test_extraction_phase_controls_v1.py":"passed"}}

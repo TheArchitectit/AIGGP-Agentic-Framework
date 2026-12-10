@@ -491,3 +491,14 @@ for it is fulfilled.
 - **WHEN** a lane's most recent probe run was incomplete
 - **THEN** its coverage state is `probe-failed` and its toolchain is not
   presented as known
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `mon-tc-01` (A runner reports a capability gap drawn from a closed vocabu) | **EXERCISED** | `hub/registry_observations.py`, `hub/registry_observations.py`, `hub/registry_observations.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py` |
+| `mon-tc-02` (The hub is the system of record, and lane identity is explic) | **EXERCISED** | `hub/registry_observations.py`, `hub/registry_observations.py`, `hub/toolchain_api.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `actions/stitcher-codereview/test/fixture-f-comments.test.ts` |
+| `mon-tc-03` (Decisions are attributable and cannot be made by a runner) | **EXERCISED** | `hub/toolchain_api.py`, `hub/toolchain_creds.py`, `hub/toolchain_creds.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py` |
+| `mon-tc-04` (Request state changes only through a guarded transition) | **EXERCISED** | `hub/toolchain_api.py`, `hub/toolchain_api.py`, `hub/toolchain_creds.py` | `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `actions/stitcher-codereview/test/fixture-g-external-tools.test.ts`, `fleet-manager/tests/test_adapters_v1.py` |
+| `mon-tc-05` (Fulfillment requires evidence from a trusted builder and a l) | **EXERCISED** | `hub/toolchain_api.py`, `hub/toolchain_evidence.py`, `hub/toolchain_evidence.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py` |
+| `mon-tc-06` (Absence is never reported as health) | **EXERCISED** | `hub/registry_observations.py`, `hub/toolchain_evidence.py`, `hub/toolchain_requests.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |

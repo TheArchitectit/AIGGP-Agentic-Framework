@@ -170,3 +170,13 @@ The kind SHALL match the failure.
 - **WHEN** a lifecycle step raises a `ValueError` from deeper code
 - **THEN** the caller sees `RUNTIME_FAILURE` whose detail names `ValueError`
   only
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-008-01` (One job per instance, and no way back to warm) | **EXERCISED** | `fleet-manager/fleet_manager/lifecycle.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py` |
+| `fleet-008-02` (Cleanup is proved before a replacement joins capacity) | **EXERCISED** | `fleet-manager/fleet_manager/lifecycle.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py` |
+| `fleet-008-03` (Quarantine is a state with a reason) | **EXERCISED** | `fleet-manager/fleet_manager/lifecycle.py` | `fleet-manager/tests/test_lifecycle_v1.py`, `tests/test_hub_sessions.py` |
+| `fleet-008-04` (Resource limits are required and rendered) | **EXERCISED** | `fleet-manager/fleet_manager/lifecycle.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py` |
+| `fleet-008-05` (Lifecycle failures are the closed typed errors) | **EXERCISED** | `fleet-manager/fleet_manager/lifecycle.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py` |

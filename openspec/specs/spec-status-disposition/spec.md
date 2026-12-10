@@ -24,3 +24,10 @@ An evidence disposition SHALL identify an external owner and the awaited evidenc
 #### Scenario: external consumer owns implementation
 - **WHEN** a capability is owned by a consuming repository but no evidence is supplied from that consumer
 - **THEN** the disposition names the external owner and missing evidence without claiming closure or changing an existing DEFERRED decision
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `spec-state-10` (Unknown specs have an explicit evidence disposition) | **EXERCISED** | `docs/spec-state-dispositions.md` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_operations_v1.py`, `tests/test_coh_eval_qualification.py` |
+| `spec-state-11` (External-owner disposition remains distinct from deferred li) | **EXERCISED** | `docs/spec-state-dispositions.md` | `tests/test_coh_ctx_ev_qualification.py`, `tests/test_python_root_anchor.py`, `tests/test_scanner_root_anchor.mjs`, `tests/test_spec_traceability.py` |

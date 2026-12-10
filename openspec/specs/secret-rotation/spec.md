@@ -56,3 +56,12 @@ distinguish "no detections" from "unreadable ledger".
 #### Scenario: comments only
 - **WHEN** the ledger contains only comments and blank lines
 - **THEN** the gate refuses with a vacuous-pass message rather than reporting a clean state
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `sr-01` (Scrubbing a secret from HEAD is not revoking it) | **EXERCISED** | `scripts/secret_rotation_check.py` | `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_two_hosts_v1.py`, `tests/test_check_charset.py`, `tests/test_consumer_policy_qualification.py` |
+| `sr-02` (A revocation must carry date and evidence) | **EXERCISED** | `scripts/secret_rotation_check.py` | `tests/test_open_item_gates.py` |
+| `sr-03` (A malformed row cannot be partially trusted) | **EXERCISED** | `scripts/secret_rotation_check.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_state_v1.py` |
+| `sr-04` (An empty ledger passes; an unparseable one does not) | **WIRED** | `scripts/secret_rotation_check.py` | — |

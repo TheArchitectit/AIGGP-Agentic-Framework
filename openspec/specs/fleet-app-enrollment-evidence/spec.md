@@ -28,3 +28,10 @@ A terminal evidence record for an enrollment requirement SHALL reference a bundl
 #### Scenario: no live signed output
 - **WHEN** only local fixture evidence exists for a live fleet outcome
 - **THEN** that outcome remains NOT_RUN and the record states that no signed live output was reviewed; it is not labeled EXERCISED
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-app-10` (Enrollment requirements have exact implementation and test t) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `actions/stitcher-codereview/test/fixture-f-comments.test.ts` |
+| `fleet-app-11` (Enrollment proof outputs are sealed and credential-safe) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` | `actions/stitcher-codereview/test/fixture-h-verdict.test.ts`, `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |

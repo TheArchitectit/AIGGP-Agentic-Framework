@@ -56,3 +56,11 @@ share the discovery result.
 - **WHEN** marker-shaped text occurs after the preamble in quoted, literal,
   folded, or root scalar content
 - **THEN** the source inventory leaves each scalar-only requirement uncovered
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `spec-fmt-04` (strict validation is proven able to fail) | **EXERCISED** | `scripts/specs-validate-negative-control.sh` | `tests/test_hub_coherence_exitcodes.py` |
+| `spec-fmt-05` (Every canonical requirement heading has a stable identity) | **EXERCISED** | `scripts/spec_id_inventory.py` | `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_reconcile_v1.py`, `hub/coherence/attest_detached.py` |
+| `spec-fmt-06` (Owned YAML workflow preambles carry discoverable requirement) | **EXERCISED** | `scripts/lib/spec_discovery.py` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_operations_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py` |

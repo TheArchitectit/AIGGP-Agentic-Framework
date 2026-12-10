@@ -81,3 +81,12 @@ deployment.
 #### Scenario: Runtime evidence cannot be matched
 - **WHEN** reported target or artifact differs from the approved selection or readback is unavailable
 - **THEN** the handoff reports the reason and withholds verified deployment evidence
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `ci-consumer-qual-01` (Consumer qualification proves its declared runner path) | **EXERCISED** | `openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_operations_v1.py`, `tests/test_check_charset.py` |
+| `ci-consumer-qual-02` (Consumer promotion verifies candidate and artifact evidence) | **EXERCISED** | `openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md` | `tests/test_artifact_hygiene.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_ev_qualification.py`, `tests/test_consumer_policy_qualification.py` |
+| `ci-consumer-qual-03` (Required checks are enforced before protected promotion) | **EXERCISED** | `openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md` | `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_operations_v1.py` |
+| `ci-consumer-qual-04` (Deployment readback matches the approved promotion target) | **EXERCISED** | `openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_operations_v1.py` |

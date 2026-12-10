@@ -1,0 +1,1 @@
+{"tests":{"tests/test_hub_registry.py":"passed","tests/test_hub_registry_schema.py":"passed","tests/test_registry_hygiene_qualification.py":"passed"}}

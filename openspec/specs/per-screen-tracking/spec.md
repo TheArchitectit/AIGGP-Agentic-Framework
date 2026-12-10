@@ -74,3 +74,10 @@ empty scope into exit 2 for CI, and the default empty-scope exit SHALL remain
 - **WHEN** the gate runs in a repository with no scenes
 - **THEN** it prints NOTHING SCANNED and exits 0, or exits 2 with
   `--fail-if-empty`
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `screen-inv-01` (Scene inventory and orphan detection) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_hub_coherence_3d_slice.py`, `tests/test_hub_monitor_image.py`, `tests/test_hub_spec_coherence.py`, `tests/test_hub_toolchain_requests.py` |
+| `screen-inv-02` (Empty scene scope is not a pass) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_scene_inventory.py` |

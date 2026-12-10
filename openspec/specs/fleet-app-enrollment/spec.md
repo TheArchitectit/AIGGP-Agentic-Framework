@@ -129,3 +129,17 @@ SHALL mean that no repository failed.
 #### Scenario: one repository fails, another is healthy
 - **WHEN** one repository's variable read returns HTTP 500 and a second repository is fully configured
 - **THEN** the second is still reconciled, `counts.failed` is 1, and the run exits 1
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-app-01` (Discovery follows every installation page) | **EXERCISED** | `scripts/fleet-app-enroll.py` | `tests/test_fleet_app_enroll.py`, `tests/test_secret_validation_template.py` |
+| `fleet-app-02` (Archived repositories are skipped visibly) | **EXERCISED** | `scripts/fleet-app-enroll.py` | `tests/test_fleet_app_enroll.py`, `tests/test_secret_scan_declared.py` |
+| `fleet-app-03` (Variable reconciliation is idempotent) | **EXERCISED** | `scripts/fleet-app-enroll.py` | `tests/test_fleet_app_enroll.py`, `tests/test_guardrails_scan.mjs`, `tests/test_hub_coherence_schema.py`, `tests/test_hub_toolchain_evidence.py` |
+| `fleet-app-04` (Secret creation is idempotent and non-destructive) | **EXERCISED** | `scripts/fleet-app-enroll.py` | `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_operations_v1.py` |
+| `fleet-app-05` (Dry run performs zero writes) | **EXERCISED** | `scripts/fleet-app-enroll.py`, `scripts/fleet-app-enroll.py` | `tests/test_fleet_app_enroll.py` |
+| `fleet-app-06` (App authentication fails closed) | **EXERCISED** | `scripts/fleet-app-enroll.py` | `tests/test_auth_selection_readback.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_fleet_app_enroll.py`, `tests/test_fleet_app_enroll_workflow.py` |
+| `fleet-app-07` (Execution is scheduled and fleet-only) | **EXERCISED** | `.github/workflows/fleet-app-enroll.yml` | `tests/test_fleet_app_enroll.py`, `tests/test_hub_coherence_compat.py`, `tests/test_publish_trigger.py`, `tests/test_storage_hygiene_template.py` |
+| `fleet-app-08` (No credential reaches a report or a log) | **EXERCISED** | `scripts/fleet-app-enroll.py`, `scripts/fleet-app-enroll.py` | `tests/test_fleet_app_enroll.py` |
+| `fleet-app-09` (Per-repository errors do not stop the fleet) | **EXERCISED** | `scripts/fleet-app-enroll.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_corruption_review.py` |

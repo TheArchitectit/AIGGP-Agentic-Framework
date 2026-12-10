@@ -1,0 +1,1 @@
+{"tests":{"tests/test_detect_host_ci.py":"passed","tests/test_gate_common.py":"passed","tests/test_log_failure.py":"passed","tests/test_python_root_anchor.py":"passed"}}

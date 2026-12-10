@@ -12,3 +12,9 @@ A review of the OI-002 live parity deferral SHALL state its readiness in relatio
 #### Scenario: owner reviews the live parity deferral
 - **WHEN** an authorized owner reviews OI-002 using the latest OI-001 decision
 - **THEN** the record uses `not-actionable` for live parity until explicit adoption, keeps the live task open, preserves hermetic parity as required ship evidence, retains the hermetic-versus-live distinction, and makes no unsupported two-forge claim
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `glf-oi-002` (Live parity readiness is reviewed conditionally) | **WIRED** | `docs/gitlab-adoption-reviews.md` | — |
