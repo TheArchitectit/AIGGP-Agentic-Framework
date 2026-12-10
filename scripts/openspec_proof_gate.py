@@ -27,7 +27,17 @@ Modes:
   --gap-manifest  the gap manifest path (default .guardrails/gap-features.json)
 
 Exit codes: 0 pass, 1 a proof failure (check, or build under --strict),
-2 usage/config error.
+2 usage/config error, 3 nothing scanned (an empty scan is a failure, never
+a green pass — F1).
+
+The proof surface is exactly two things, both digest-bound (audit 2026-12-10,
+the vacuous-green review):
+  * source markers (`spec: <id>` in a scanned source file) — the ledger binds
+    requirement -> file(s) -> sha256;
+  * gap-manifest implementation entries — path + sha256, the entry must bind
+    its bytes (F5), must not be circular (the requirement's own spec or the
+    gate's own records — F3), and a recorded absence is a GAP, never a proof
+    (F2).
 """
 import argparse
 import hashlib
@@ -96,6 +106,18 @@ def build_ledger(root: Path) -> dict:
     return ledger
 
 
+def _is_circular_impl(rel_path: str) -> bool:
+    """F3 (audit 2026-12-10): a proof must be the requirement's coded work.
+    A published spec (the requirement's own definition) or the gate's own
+    records (the gap manifest, the proof ledger) is circular — citing it
+    "proves" a requirement with the document that merely states it."""
+    p = rel_path.replace("\\", "/")
+    if p.startswith("openspec/specs/"):
+        return True
+    base = p.rsplit("/", 1)[-1]
+    return base in ("openspec-proof-ledger.json", "gap-features.json")
+
+
 def gap_proof_index(root: Path, manifest_path: Path) -> dict:
     """The gap-manifest proofs: requirement/feature id -> the implementation
     path whose sha256 currently matches. A document-side requirement (a
@@ -120,18 +142,28 @@ def gap_proof_index(root: Path, manifest_path: Path) -> dict:
             fpath = root / impl["path"]
             if not fpath.is_file():
                 continue
+            # A proof is a DIGEST binding (F5, audit 2026-12-10): an entry with
+            # no sha256 proves by mere existence — the OK line would claim
+            # "a sha256 proof" for a proof that carries no hash. Reject.
             expected = impl.get("sha256")
-            actual = sha256_file(fpath)
-            if expected and actual != expected:
+            if not expected:
+                continue  # sha-less entry — not a proof until it names the bytes
+            if sha256_file(fpath) != expected:
                 continue  # drifted — not a valid proof until rebuilt
+            # F3 (audit 2026-12-10): a proof must be the requirement's coded
+            # work, not the requirement's own definition or the gate's own
+            # records — citing the spec that states the requirement (or the
+            # manifest/ledger that records the proof) is circular.
+            if _is_circular_impl(impl["path"]):
+                continue
             index[fid] = impl["path"]
         elif absence:
-            # A recorded absence is a proof surface too: the requirement's
-            # coded work is a pending owner decision or a documented process
-            # state, and the manifest names the absence (the reason). The
-            # --gaps audit reports these separately (implemented vs absent),
-            # so an absence is never silent — it is the recorded gap.
-            index[fid] = "recorded-absence"
+            # NOT a proof (F2, audit 2026-12-10): the manifest records the
+            # absence and --gaps reports it as ABSENT (recorded) — but the
+            # --check claim is "a sha256 proof of its coded work", and an
+            # absence carries none. The audit fixture proved the
+            # contradiction ("0/1 requirements proven … OK").
+            continue
     return index
 
 
@@ -206,7 +238,17 @@ def audit_gaps(root: Path, manifest_path: Path) -> tuple[list, dict]:
             continue
         actual = sha256_file(fpath)
         expected = impl.get("sha256")
-        if expected and actual != expected:
+        if not expected:
+            # F5 (audit 2026-12-10): an implementation entry must bind its
+            # bytes — a sha-less entry is a claim with no proof.
+            failures.append((fid, impl["path"], "no sha256 binding — the entry proves by existence only"))
+            results.append({"id": fid, "state": "UNBOUND", "path": impl["path"]})
+            continue
+        if _is_circular_impl(impl["path"]):
+            failures.append((fid, impl["path"], "circular proof — the requirement's own spec or the gate's own record"))
+            results.append({"id": fid, "state": "CIRCULAR", "path": impl["path"]})
+            continue
+        if actual != expected:
             failures.append((fid, impl["path"], "sha256 drift"))
             results.append({"id": fid, "state": "DRIFT", "path": impl["path"]})
         else:
@@ -243,6 +285,13 @@ def main() -> int:
               "IDs in the <!-- id: name --> format — a config error, not a clean tree.")
         return 2
     if not spec_files and total_ids == 0:
+        if args.check or args.gaps:
+            # An empty scan is a failure, never a green pass: a tree whose
+            # discovery finds nothing (wrong layout, missing openspec/, an
+            # empty repo) must not read "every requirement carries a proof".
+            print("openspec-proof: nothing scanned (no spec files, no requirement "
+                  "IDs) — an empty scan is a failure, never a green pass.", file=sys.stderr)
+            return 3
         print("openspec-proof: no spec files and no requirement IDs (nothing to prove).")
         return 0
 
@@ -309,8 +358,12 @@ def main() -> int:
             print(f"openspec-proof: HARD GATE FAILURE — {len(failures)} proof failure(s). "
                   "Rebuild with --build after reviewing the drift.")
             return 1
-        print("openspec-proof: OK — every requirement carries a sha256 proof of its "
-              "coded work and the ledger matches the current tree.")
+        gap_only = sum(1 for cap, reqs in current["requirements"].items()
+                       for rid, entry in reqs.items()
+                       if not entry["sources"] and rid in gap_proofs)
+        print(f"openspec-proof: OK — every requirement carries a sha256 proof of its "
+              f"coded work ({s['proven']} source-marked, {gap_only} gap-manifest-bound) "
+              f"and the ledger matches the current tree.")
         return 0
 
     # default: report

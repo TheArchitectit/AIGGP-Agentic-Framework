@@ -1,0 +1,72 @@
+## ADDED Requirements
+
+### Requirement: Every requirement binds to its coded work
+<!-- id: rule-proof-01 -->
+
+Every openspec requirement id SHALL be bound to the source file(s) carrying
+its `spec:` marker and to those files' sha256, recorded in a proof ledger
+built from the same discovery scan the traceability gate uses. A requirement
+whose binding cannot be resolved is not proven.
+
+#### Scenario: the marker's file resolves and hashes
+- WHEN a requirement's `spec:` marker sits in a scanned source file
+- THEN the ledger binds the requirement id to that file and its sha256
+
+#### Scenario: one discovery serves both consumers
+- WHEN the traceability gate and the proof gate read the tree
+- THEN both resolve the requirement ids from the same discovery scan
+
+### Requirement: The check re-resolves and re-hashes the current tree
+<!-- id: rule-proof-02 -->
+
+The check SHALL re-resolve the markers and re-hash the source files at the
+current tree. A requirement without a proof, a recorded hash that drifted
+from the current bytes, a current requirement missing from the ledger, or a
+ledger entry whose requirement left the tree SHALL fail the hard gate.
+
+#### Scenario: hash drift is caught
+- WHEN a proven source file's bytes change after the ledger was built
+- THEN the check fails with the drift named
+
+#### Scenario: a new requirement without a ledger entry fails
+- WHEN a requirement appears that the ledger has never recorded
+- THEN the check fails as not-in-ledger
+
+### Requirement: The proof surface is digest-bound
+<!-- id: rule-proof-03 -->
+
+A document-side implementation SHALL be proven by a gap-manifest
+implementation entry that binds its bytes (path + sha256). An entry without a
+digest binding is not a proof; a circular entry — the requirement's own spec
+or the gate's own records — is not a proof; a recorded absence is a gap
+record, never a proof.
+
+#### Scenario: a sha-less entry fails
+- WHEN an implementation entry names a path but no sha256
+- THEN the requirement is not proven and the gate fails
+
+#### Scenario: a circular entry fails
+- WHEN an implementation entry cites the requirement's own spec
+- THEN the gate rejects it as a circular proof
+
+#### Scenario: a recorded absence fails the check
+- WHEN a gap entry records an absence with a named reason
+- THEN the gap audit reports it as absent and the check does not accept it
+  as a proof
+
+### Requirement: An empty scan is never green
+<!-- id: rule-proof-04 -->
+
+The gate SHALL refuse green when the scan finds nothing — no spec files and
+no requirement ids — an empty scan is a failure, never a green pass. The
+gap-feature audit SHALL report every gap-analysis feature as implemented
+(hash matches) or explicitly absent (a named reason); a feature that is
+neither SHALL fail.
+
+#### Scenario: the empty tree fails
+- WHEN the tree carries no spec files and no requirement ids
+- THEN the check and the gap audit exit nonzero
+
+#### Scenario: an unrecorded feature fails the audit
+- WHEN a gap feature has neither an implementation entry nor a recorded absence
+- THEN the gap audit fails naming the feature
