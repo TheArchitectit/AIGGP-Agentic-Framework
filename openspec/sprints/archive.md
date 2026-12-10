@@ -688,3 +688,11 @@ No open claims — the record is complete. To reopen work, trace the original ta
 Historical checklist: 0 unchecked, 0 partial.
 
 No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-add-proof-gate-truth-bindings
+
+[Proposal](../changes/archive/2026-12-10-add-proof-gate-truth-bindings/proposal.md) and [task record](../changes/archive/2026-12-10-add-proof-gate-truth-bindings/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.

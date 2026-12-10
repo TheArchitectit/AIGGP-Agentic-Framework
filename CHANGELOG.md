@@ -5,6 +5,32 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.5] - 2026-12-10
+
+### Fixed
+
+- **The agent-run truth bindings (rule-proof-05..06)** — the residual the
+  vacuous-green review left open ("a gap entry's truth is a human claim —
+  the gate verifies its integrity, not that the cited document implements
+  the requirement") had no human to back it: this platform is 100%
+  AI-agent-run. The truth check is now automated:
+  - F8 content binding: the cited artifact must NAME the requirement id (the
+    document-side marker) — a citation whose artifact never mentions the
+    requirement is a bare claim and proves nothing.
+  - F7 independent acceptance: the manifest carries an acceptance claim — a
+    sealed hub.coherence.verification claim at state VERIFIED with an
+    independent verification record, bound to the entries digest (the
+    staleness anchor). The claim ladder rejects self-certification; a
+    missing, self-certified or stale claim voids every entry's proof.
+  - `scripts/seal-gap-acceptance.py` is the audit role's instrument: it
+    re-resolves every citation exactly as the gate does and refuses to seal
+    anything the gate would refuse.
+  - the hub's manifest is conformant (27 entries verified + the claim
+    sealed); the gate marker gains rule-proof-05..06; 13 behavioral controls.
+  - the `openspec-proof-gate` capability publishes rule-proof-05 and
+    rule-proof-06 (closure cells + ledger rows over the window
+    ee7844aa..f8df7371 + sealed evidence bundles + plan rows).
+
 ## [1.6.4] - 2026-12-10
 
 ### Fixed
