@@ -1,4 +1,5 @@
 """Deterministic capability and change catalog for the generated OpenSpec index."""
+# spec: dg02-recon-proof-01, dg02-recon-proof-02, dg02-recon-proof-03
 # spec: spec-state-07
 from __future__ import annotations
 

@@ -1,0 +1,186 @@
+{
+ "schema": "devgate.gap-features/v1",
+ "note": "The hub's document-side / process / review / deferred framework requirements \u2014 the source-marker scan does not reach them (they are evidence receipts, review records, readiness records, the monitor-hub surface, or DEFERRED/planned specs). Each is a recorded absence naming its nature; the --gaps audit reports them and the --check resolves them through this manifest.",
+ "features": [
+  {
+   "id": "game-matrix-01",
+   "absence": "DEFERRED \u2014 not implemented in this repository; the deferral is recorded in the game-type-phase-matrix spec (the phase matrix is planned, not shipped)."
+  },
+  {
+   "id": "game-matrix-02",
+   "absence": "DEFERRED \u2014 not implemented in this repository; the game-type-phase-matrix deferral (planned, not shipped)."
+  },
+  {
+   "id": "game-matrix-03",
+   "absence": "DEFERRED \u2014 not implemented in this repository; the game-type-phase-matrix deferral (planned, not shipped)."
+  },
+  {
+   "id": "game-daily-04",
+   "absence": "planned \u2014 the rule-coverage-truth daily game rule coverage, not yet implemented (the rule-coverage-truth spec)."
+  },
+  {
+   "id": "mon-local-02",
+   "absence": "the monitor hub local-state contract \u2014 the host/monitor-hub surface (ucs03), not a marked source requirement."
+  },
+  {
+   "id": "mon-recovery-01",
+   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
+  },
+  {
+   "id": "mon-recovery-02",
+   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
+  },
+  {
+   "id": "mon-recovery-03",
+   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
+  },
+  {
+   "id": "mon-recovery-04",
+   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
+  },
+  {
+   "id": "mon-recovery-05",
+   "absence": "the monitor hub recovery contract \u2014 the host/monitor-hub recovery state, not a marked source requirement."
+  },
+  {
+   "id": "reviewer-01",
+   "absence": "the reviewer-surface contract \u2014 the review surface (the stitcher reviewer / review lanes), recorded as the surface contract."
+  },
+  {
+   "id": "reviewer-02",
+   "absence": "the reviewer-surface contract \u2014 the review surface, recorded as the surface contract."
+  },
+  {
+   "id": "reviewer-03",
+   "absence": "the reviewer-surface contract \u2014 the review surface, recorded as the surface contract."
+  },
+  {
+   "id": "adapter-01",
+   "absence": "the adapters-and-loops contract \u2014 the adapter/loop surface, recorded as the contract."
+  },
+  {
+   "id": "adapter-02",
+   "absence": "the adapters-and-loops contract \u2014 the adapter/loop surface, recorded as the contract."
+  },
+  {
+   "id": "release-main-coverage-01",
+   "absence": "the AIGGP main release coverage \u2014 the release-coverage gate state, recorded as the coverage contract."
+  },
+  {
+   "id": "coh-consumer-evidence-01",
+   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence (the consumer's evidence receipt), recorded as the boundary contract."
+  },
+  {
+   "id": "coh-consumer-evidence-02",
+   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+  },
+  {
+   "id": "coh-consumer-evidence-03",
+   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+  },
+  {
+   "id": "coh-consumer-evidence-04",
+   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+  },
+  {
+   "id": "coh-consumer-evidence-05",
+   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+  },
+  {
+   "id": "coh-consumer-evidence-06",
+   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+  },
+  {
+   "id": "coh-consumer-evidence-07",
+   "absence": "the consumer-evidence boundary \u2014 the coherence consumer evidence, recorded as the boundary contract."
+  },
+  {
+   "id": "ci-consumer-qual-01",
+   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+  },
+  {
+   "id": "ci-consumer-qual-02",
+   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+  },
+  {
+   "id": "ci-consumer-qual-03",
+   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+  },
+  {
+   "id": "ci-consumer-qual-04",
+   "absence": "the consumer-delivery qualification \u2014 the consumer qualification receipt, recorded as the delivery contract."
+  },
+  {
+   "id": "doc-readiness-01",
+   "absence": "the documentation readiness \u2014 the doc-readiness record, recorded as the readiness contract."
+  },
+  {
+   "id": "doc-readiness-02",
+   "absence": "the documentation readiness \u2014 the doc-readiness record, recorded as the readiness contract."
+  },
+  {
+   "id": "gate-readiness-01",
+   "absence": "the gate readiness \u2014 the gate-readiness record, recorded as the readiness contract."
+  },
+  {
+   "id": "fleet-app-10",
+   "absence": "the fleet app enrollment evidence \u2014 the enrollment receipt, recorded as the evidence contract."
+  },
+  {
+   "id": "fleet-app-11",
+   "absence": "the fleet app enrollment evidence \u2014 the enrollment receipt, recorded as the evidence contract."
+  },
+  {
+   "id": "glf-oi-001",
+   "absence": "the gitlab instance adoption review \u2014 the adoption review record (the GLF open-item review)."
+  },
+  {
+   "id": "glf-oi-002",
+   "absence": "the gitlab parity deferral review \u2014 the parity deferral review record (the GLF open-item review)."
+  },
+  {
+   "id": "glf-oi-003",
+   "absence": "the gitlab restore deferral review \u2014 the restore deferral review record (the GLF open-item review)."
+  },
+  {
+   "id": "glf-image-prov-01",
+   "absence": "the gitlab runner image provenance \u2014 the image provenance record."
+  },
+  {
+   "id": "glf-image-prov-02",
+   "absence": "the gitlab runner image provenance \u2014 the image provenance record."
+  },
+  {
+   "id": "spec-state-09",
+   "absence": "the spec-state ledger \u2014 the spec-state disposition record."
+  },
+  {
+   "id": "spec-state-10",
+   "absence": "the spec-status disposition \u2014 the spec-state disposition record."
+  },
+  {
+   "id": "spec-state-11",
+   "absence": "the spec-status disposition \u2014 the spec-state disposition record."
+  },
+  {
+   "id": "spec-state-12",
+   "absence": "the spec-state ledger \u2014 the spec-state disposition record."
+  },
+  {
+   "id": "spec-state-13",
+   "absence": "the archive-task disposition \u2014 the spec-state disposition record."
+  },
+  {
+   "id": "spec-state-14",
+   "absence": "the archive-task disposition \u2014 the spec-state disposition record."
+  },
+  {
+   "id": "drift-setup-note-01",
+   "absence": "the drift-workflow setup instructions \u2014 the setup note record."
+  },
+  {
+   "id": "allowlist-review-01",
+   "absence": "the secret-allowlist review \u2014 the allowlist review record."
+  }
+ ]
+}

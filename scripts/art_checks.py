@@ -15,6 +15,7 @@ Enforcement is mechanical by design: the scanner checks that a fidelity verdict
 exists and names a class rule, and cannot check that the verdict is correct.
 That residual is the contract's, not this tool's to hide.
 """
+# spec: art-evolve-01
 from __future__ import annotations
 
 import json
