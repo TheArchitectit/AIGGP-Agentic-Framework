@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T04:39:22Z",
+ "generated": "2026-12-10T05:02:50Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -473,9 +473,9 @@
     "sources": [
      {
       "path": "scripts/art_checks.py",
-      "sha256": "3c79895c4d50c864f55e15a3b8aa225237a866ed76a579a37fc5bb63ae2b807f",
+      "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
-       53
+       54
       ]
      }
     ]
@@ -485,9 +485,9 @@
     "sources": [
      {
       "path": "scripts/art_checks.py",
-      "sha256": "3c79895c4d50c864f55e15a3b8aa225237a866ed76a579a37fc5bb63ae2b807f",
+      "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
-       53
+       54
       ]
      }
     ]
@@ -530,16 +530,24 @@
    },
    "art-evolve-01": {
     "spec": "openspec/changes/dg-06-art-evolution-external-proof/specs/art-creation-contract/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/art_checks.py",
+      "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
+      "lines": [
+       18
+      ]
+     }
+    ]
    },
    "art-ledger-01": {
     "spec": "openspec/specs/art-creation-contract/spec.md",
     "sources": [
      {
       "path": "scripts/art_checks.py",
-      "sha256": "3c79895c4d50c864f55e15a3b8aa225237a866ed76a579a37fc5bb63ae2b807f",
+      "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
-       160
+       161
       ]
      }
     ]
@@ -561,9 +569,9 @@
     "sources": [
      {
       "path": "scripts/art_checks.py",
-      "sha256": "3c79895c4d50c864f55e15a3b8aa225237a866ed76a579a37fc5bb63ae2b807f",
+      "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
-       269
+       270
       ]
      }
     ]
@@ -573,9 +581,9 @@
     "sources": [
      {
       "path": "scripts/art_checks.py",
-      "sha256": "3c79895c4d50c864f55e15a3b8aa225237a866ed76a579a37fc5bb63ae2b807f",
+      "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
-       113
+       114
       ]
      }
     ]
@@ -785,7 +793,7 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e404123e1d09b00d1991aec593161682185a8b0874fc1016fb8ee60717214a2",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
       "lines": [
        2
       ]
@@ -1132,7 +1140,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3c52103eb169f7110c27a81a0e9cec36753a33d855406a4faca49ede30e10da8",
+      "sha256": "a4a795f8a9475655905e1f2ccff8fd88b5f6ab2cb5d0ff0590984da929732189",
       "lines": [
        1
       ]
@@ -1172,7 +1180,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3c52103eb169f7110c27a81a0e9cec36753a33d855406a4faca49ede30e10da8",
+      "sha256": "a4a795f8a9475655905e1f2ccff8fd88b5f6ab2cb5d0ff0590984da929732189",
       "lines": [
        1
       ]
@@ -5139,7 +5147,7 @@
     "sources": [
      {
       "path": "scripts/gate_common.py",
-      "sha256": "a59776fb9e195b58cd68a91a329cb74e21599c238f085fdb2cac4b0f72b793a1",
+      "sha256": "d9bfcde924bc8d144b47d6ba0a89731d7bcbff6942dedd2a9832abc159bb685b",
       "lines": [
        2
       ]
@@ -6151,7 +6159,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3c52103eb169f7110c27a81a0e9cec36753a33d855406a4faca49ede30e10da8",
+      "sha256": "a4a795f8a9475655905e1f2ccff8fd88b5f6ab2cb5d0ff0590984da929732189",
       "lines": [
        1
       ]
@@ -6301,15 +6309,39 @@
   "reconciliation-proof-qualification": {
    "dg02-recon-proof-01": {
     "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/lib/spec_catalog.py",
+      "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "dg02-recon-proof-02": {
     "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/lib/spec_catalog.py",
+      "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "dg02-recon-proof-03": {
     "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/lib/spec_catalog.py",
+      "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
+      "lines": [
+       2
+      ]
+     }
+    ]
    }
   },
   "release-checksum-manifest": {
@@ -6615,7 +6647,7 @@
     "sources": [
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e404123e1d09b00d1991aec593161682185a8b0874fc1016fb8ee60717214a2",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
       "lines": [
        91
       ]
@@ -6641,7 +6673,7 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e404123e1d09b00d1991aec593161682185a8b0874fc1016fb8ee60717214a2",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
       "lines": [
        2
       ]
@@ -7108,6 +7140,12 @@
     ]
    }
   },
+  "secret-allowlist-review": {
+   "allowlist-review-01": {
+    "spec": "openspec/changes/2026-12-07-digest-followups/specs/secret-allowlist-review/spec.md",
+    "sources": []
+   }
+  },
   "secret-history-dispositions": {
    "scan-history-01": {
     "spec": "openspec/specs/secret-history-dispositions/spec.md",
@@ -7259,7 +7297,7 @@
      },
      {
       "path": "scripts/gate_common.py",
-      "sha256": "a59776fb9e195b58cd68a91a329cb74e21599c238f085fdb2cac4b0f72b793a1",
+      "sha256": "d9bfcde924bc8d144b47d6ba0a89731d7bcbff6942dedd2a9832abc159bb685b",
       "lines": [
        2
       ]
@@ -7367,7 +7405,7 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e404123e1d09b00d1991aec593161682185a8b0874fc1016fb8ee60717214a2",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
       "lines": [
        2
       ]
@@ -7400,7 +7438,7 @@
     "sources": [
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e404123e1d09b00d1991aec593161682185a8b0874fc1016fb8ee60717214a2",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
       "lines": [
        2
       ]
@@ -7426,7 +7464,7 @@
     "sources": [
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e404123e1d09b00d1991aec593161682185a8b0874fc1016fb8ee60717214a2",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
       "lines": [
        2
       ]
@@ -7526,9 +7564,9 @@
     "sources": [
      {
       "path": "scripts/lib/spec_catalog.py",
-      "sha256": "9710a51bef4150e40db3782ec1b74a883d7cd2ceac0b7ee9aa4c125ff8d87583",
+      "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
       "lines": [
-       2
+       3
       ]
      },
      {
@@ -7850,15 +7888,39 @@
   "traceability-and-drift": {
    "trace-01": {
     "spec": "openspec/specs/traceability-and-drift/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/spec_traceability.py",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "trace-02": {
     "spec": "openspec/specs/traceability-and-drift/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/spec_traceability.py",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "trace-03": {
     "spec": "openspec/specs/traceability-and-drift/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/spec_traceability.py",
+      "sha256": "a6a7db0ea796412cbd94311bad00d718d22e65e3b5d82f3c6ded6e1e558ee6e6",
+      "lines": [
+       2
+      ]
+     }
+    ]
    }
   },
   "tracked-executable-integrity": {
@@ -8005,8 +8067,8 @@
   }
  },
  "summary": {
-  "total": 332,
-  "proven": 281,
-  "unproven": 51
+  "total": 333,
+  "proven": 288,
+  "unproven": 45
  }
 }
