@@ -36,6 +36,10 @@ DRAFT = re.compile(r"<!--\s*draft:\s*unreviewed\s*-->")
 # scripts/specs-validate-negative-control.sh); the extension list below is
 # widened to match the shipped gate surface.
 MARKER = re.compile(r"(?://|#|--)\s*spec:[ \t]*([A-Za-z0-9-]+(?:[ \t]*,[ \t]*[A-Za-z0-9-]+)*)")
+# The same grammar, applied per line — the file-tracking proof gate records the
+# line each marker sits on, so it searches line by line rather than the whole
+# text. Identical grammar; only the application differs.
+MARKER_LINE = re.compile(r"(?://|#|--)[ \t]*spec:[ \t]*([A-Za-z0-9-]+(?:[ \t]*,[ \t]*[A-Za-z0-9-]+)*)")
 ID = re.compile(r"[A-Za-z0-9-]+")
 # `.gd` joined the set for the gap-scanner work (SGA-07 acceptance 4): game
 # repos mark coverage in GDScript source, and a marker the discovery cannot
@@ -177,3 +181,61 @@ def collect_markers(root: Path) -> set:
         for group in MARKER.findall(text):
             markers.update(ID.findall(group))
     return markers
+
+
+def collect_marker_files(root: Path) -> dict:
+    """req_id -> sorted [(relpath, lineno), ...] of the source markers carrying it.
+
+    The SAME discovery scan as collect_markers — the same extensions, the same
+    SCAN_SKIP, the same YAML preamble contract — but tracking the file and line
+    each marker sits on. The sha256 proof gate (openspec_proof_gate.py) hashes
+    exactly these files, so the proof and the traceability gate can never
+    disagree about what covers a requirement (SGA-05: one discovery, two
+    consumers). Additive: collect_markers is unchanged.
+    """
+    result: dict = {}
+
+    def add(rid, rel, lineno):
+        result.setdefault(rid, []).append((rel, lineno))
+
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        if path.suffix.lower() in YAML_EXTS:
+            if not _is_owned_yaml_source(root, path):
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                continue
+            for index, line in enumerate(text.split("\n")):
+                if index == 0:
+                    line = line.removeprefix("\ufeff")
+                if not line.strip(" \t"):
+                    continue
+                if line.lstrip(" \t").startswith("#"):
+                    if not line.startswith((" ", "\t")):
+                        match = YAML_PREAMBLE_MARKER.match(line)
+                        if match:
+                            for rid in ID.findall(match.group(1)):
+                                add(rid, rel, index + 1)
+                    continue
+                break
+            continue
+        if path.suffix not in SCAN_EXTS:
+            continue
+        if any(part in SCAN_SKIP for part in path.parts):
+            continue
+        try:
+            text = path.read_text(errors="ignore")
+        except OSError:
+            continue
+        for lineno, line in enumerate(text.split("\n"), 1):
+            match = MARKER_LINE.search(line)
+            if match:
+                for rid in ID.findall(match.group(1)):
+                    add(rid, rel, lineno)
+    for rid in result:
+        result[rid].sort()
+    return result

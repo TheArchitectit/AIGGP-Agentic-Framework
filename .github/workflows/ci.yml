@@ -446,6 +446,18 @@ jobs:
           # covered requirement IDs drop below .guardrails/traceability-ratchet.json.
           # Without this the floor was decorative — a regression still read green.
           python3 scripts/spec_traceability.py --root . --ratchet
+      # rule-proof-01: the OpenSpec sha256 proof gate. Every requirement is
+      # bound to the CODED WORK that implements it (requirement id -> source
+      # file(s) -> sha256) off the same discovery scan the traceability gate
+      # uses. --build records the ledger; --check re-resolves the markers and
+      # re-hashes the source, reding on an unproven requirement or a hash that
+      # drifted from the recorded one. The hard-gate rule for any openspec
+      # work: coded work without a sha256 proof does not pass.
+      - name: OpenSpec sha256 proof (rule-proof-01)
+        run: |
+          set -o pipefail
+          python3 scripts/openspec_proof_gate.py --root . --build
+          python3 scripts/openspec_proof_gate.py --root . --check
       # spec-state-07. INDEX.md says "Generated, not typed"; before the
       # generator existed nothing produced it, so the claim was false and every
       # status in it was typed by hand. --check regenerates to a temp path and
