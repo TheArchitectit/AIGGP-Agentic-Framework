@@ -513,5 +513,84 @@ const TRIP = "export function main() {\n\tdoWork().then(() => {});\n}\n";
 	cleanup(dir);
 }
 
+// --- 14. useRef-declared bindings are exempt (the Q1 FP class, 2026-12-10) ---
+// react-hooks/exhaustive-deps excludes refs by rule: a useRef container is
+// identity-stable across renders, and listing it draws the "unnecessary
+// dependency" warning. Pre-fix SEMANTIC-005 demanded them (OAP's wave: 41
+// findings, 35 refs). The exemption is the declaration site — a component
+// local merely named `*Ref` that is NOT a useRef result stays required, and
+// a per-render function local stays required (test 6) even in the same file.
+{
+	const dir = mkdtempSync(join(tmpdir(), "devgate-sem-"));
+	makeProject(dir, {
+		"src/live.ts": [
+			"export function useLive(id: string, onData: (s: string) => void) {",
+			"\tconst socketRef = useRef<WebSocket | null>(null);",
+			"\tconst fakeRef = { current: null as string | null }; // NOT a useRef",
+			"\tconst send = () => onData(id); // component-scope, per render",
+			"\tuseEffect(() => {",
+			"\t\tsocketRef.current = new WebSocket(id);",
+			"\t\tvoid fakeRef.current;",
+			"\t\tsend();",
+			"\t\treturn () => { socketRef.current?.close(); };",
+			"\t}, [id]);",
+			"}",
+			"",
+		].join("\n"),
+	});
+	const r = runScan(dir);
+	// socketRef is exempt (useRef); fakeRef + send are component-scope and
+	// stay required — the finding must name them and NOT socketRef.
+	check("useRef: socketRef exempted, fakeRef/send still required",
+		r.code === 1 && r.err.includes("SEMANTIC-005") &&
+		r.err.includes("fakeRef") && r.err.includes("send") &&
+		!/socketRef/.test(r.err),
+		r.err.slice(-300));
+	cleanup(dir);
+}
+{
+	const dir = mkdtempSync(join(tmpdir(), "devgate-sem-"));
+	makeProject(dir, {
+		"src/poll.ts": [
+			"export function usePoll(endpoint: string) {",
+			"\tconst timerRef = useRef<number | null>(null);",
+			"\tuseEffect(() => {",
+			"\t\ttimerRef.current = window.setInterval(() => { void endpoint; }, 1000);",
+			"\t\treturn () => { window.clearInterval(timerRef.current ?? 0); };",
+			"\t}, [endpoint]);",
+			"}",
+			"",
+		].join("\n"),
+	});
+	const r = runScan(dir);
+	check("useRef: a ref-only effect is clean",
+		r.code === 0 && !r.err.includes("SEMANTIC-005"),
+		r.err.slice(-300));
+	check("useRef: clean scan reports clean", r.out.includes("semantic scan clean"));
+	cleanup(dir);
+}
+{
+	const dir = mkdtempSync(join(tmpdir(), "devgate-sem-"));
+	makeProject(dir, {
+		"src/ws-hook.ts": [
+			"export function usePatchWs(mountedRef: RefObject<boolean>, setStatus: (s: string) => void) {",
+			"\tuseEffect(() => {",
+			"\t\tconst id = setInterval(() => {",
+			"\t\t\tif (!mountedRef.current) return;",
+			"\t\t\tsetStatus('tick');",
+			"\t\t}, 1000);",
+			"\t\treturn () => clearInterval(id);",
+			"\t}, []);",
+			"}",
+			"",
+		].join("\n"),
+	});
+	const r = runScan(dir);
+	check("ref-typed parameter: RefObject param is exempt (the extracted-hook pattern)",
+		r.code === 0 && !r.err.includes("SEMANTIC-005"),
+		r.err.slice(-300));
+	cleanup(dir);
+}
+
 console.log(failures === 0 ? "\nALL TESTS PASSED" : `\n${failures} TEST(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
