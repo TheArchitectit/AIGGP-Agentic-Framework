@@ -316,4 +316,8 @@ print(f"\nsilent-success-scan: OK — every detected marker is allowlisted or "
 sys.exit(0)
 PY
 
+rc=$?
+if [ "$rc" = "0" ]; then RESULT=OK; elif [ "$rc" = "3" ]; then RESULT=NOT_RUN; else RESULT=FAIL; fi
+python3 "$(dirname "$0")/gate_report.py" --name silent-success --result "$RESULT" \
+  --subject-tree --standard scripts/silent-success-scan.sh
 exit $?

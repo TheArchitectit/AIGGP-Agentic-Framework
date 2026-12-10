@@ -259,4 +259,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import gate_report
+    sys.exit(gate_report.finish("boundary", main(), standard=[__file__]))
