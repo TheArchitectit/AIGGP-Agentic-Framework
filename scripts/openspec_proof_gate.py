@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: rule-proof-01, rule-proof-02, rule-proof-03, rule-proof-04
+# // spec: rule-proof-01, rule-proof-02, rule-proof-03, rule-proof-04, rule-proof-05, rule-proof-06
 """openspec_proof_gate.py — the sha256 proof gate for openspec work.
 
 Every openspec requirement is bound to the coded work that implements it:
@@ -52,6 +52,11 @@ from spec_discovery import (  # noqa: E402
     collect_marker_files,
     find_spec_files,
 )
+
+DEVGATE_ROOT = Path(__file__).resolve().parent.parent
+if str(DEVGATE_ROOT) not in sys.path:
+    sys.path.insert(0, str(DEVGATE_ROOT))
+from hub.coherence import canon, verification  # noqa: E402
 
 SCHEMA = "devgate.openspec-proof/v1"
 DEFAULT_LEDGER = ".guardrails/openspec-proof-ledger.json"
@@ -118,7 +123,55 @@ def _is_circular_impl(rel_path: str) -> bool:
     return base in ("openspec-proof-ledger.json", "gap-features.json")
 
 
-def gap_proof_index(root: Path, manifest_path: Path) -> dict:
+def entries_digest(features: list) -> str:
+    """The staleness anchor for the manifest's acceptance claim: a canonical
+    digest over the entries themselves (not the manifest wrapper, so the
+    acceptance field cannot circularly bind its own claim)."""
+    return canon.digest_obj("subject-manifest/v1", features)
+
+
+def check_acceptance(root: Path, manifest: dict) -> tuple[str | None, dict]:
+    """F7 (the 100%-agent-run closure, 2026-12-10): the manifest's entries
+    need an INDEPENDENT acceptance — a claim the writer cannot self-certify
+    (hub.coherence.verification: a VERIFIED claim without independent
+    verification is rejected). On a platform with no human reviewer the
+    truth of a citation is verified by the audit role's sealed claim, and
+    the gate enforces the claim's integrity, independence and currency.
+
+    Returns (problem, claim) — problem is None when the acceptance holds."""
+    acc = manifest.get("acceptance")
+    if not isinstance(acc, dict) or not acc.get("path") or not acc.get("sha256"):
+        return ("no acceptance claim — the manifest carries no independent "
+                "acceptance of its entries (the platform is agent-run: the "
+                "audit role's sealed claim is the truth check)", {})
+    cpath = root / acc["path"]
+    if not cpath.is_file():
+        return (f"acceptance claim {acc['path']!r} is missing", {})
+    try:
+        claim = json.loads(cpath.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return (f"acceptance claim unreadable: {exc}", {})
+    if verification.digest_claim(claim) != acc["sha256"]:
+        return ("acceptance claim digest drift — the claim was edited after "
+                "it was sealed", claim)
+    if claim.get("api_version") != verification.CLAIM_API_VERSION:
+        return ("acceptance claim is not a devgate.verification.claim/v1", claim)
+    if claim.get("state") != verification.VERIFIED:
+        return (f"acceptance claim state is {claim.get('state')!r}, not VERIFIED",
+                claim)
+    iv = claim.get("independent_verification")
+    if not isinstance(iv, dict) or not iv.get("ok") or not iv.get("observation"):
+        return ("acceptance claim is self-certified — VERIFIED requires an "
+                "independent verification record", claim)
+    bound = (claim.get("bound_digests") or {}).get("entries")
+    current = entries_digest(manifest.get("features", []))
+    if bound != current:
+        return ("acceptance claim is stale — the entries changed after the "
+                "claim was verified (re-verify with a fresh claim)", claim)
+    return (None, claim)
+
+
+def gap_proof_index(root: Path, manifest_path: Path) -> tuple[dict, list]:
     """The gap-manifest proofs: requirement/feature id -> the implementation
     path whose sha256 currently matches. A document-side requirement (a
     corrected handoff, a synthetic fixture) whose coded work is an evidence
@@ -126,11 +179,29 @@ def gap_proof_index(root: Path, manifest_path: Path) -> dict:
     names the document and its hash, and the index resolves only the entries
     that still match. The --check treats a gap-proven requirement as proven
     (the ledger's source markers and the gap manifest are two proof surfaces
-    for one binding)."""
+    for one binding).
+
+    The surface is three bindings deep (the 2026-12-10 reviews):
+      * the entry binds the bytes (path + sha256 — F5);
+      * the artifact names the requirement (F8, content binding: the
+        document-side marker — a citation whose artifact never mentions the
+        requirement proves nothing);
+      * the manifest's entries carry an INDEPENDENT acceptance (F7 — the
+        audit role's sealed claim, which the writer cannot self-certify;
+        on a 100%-agent-run platform that claim, not a human review, is the
+        truth check).
+
+    Returns (index, problems) — a broken acceptance voids every entry's
+    proof (no entry proves without it)."""
+    problems: list = []
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return {}
+        return {}, problems
+    acc_problem, _claim = check_acceptance(root, manifest)
+    if acc_problem:
+        problems.append(("__gap-manifest__", "", acc_problem))
+        return {}, problems
     index = {}
     for feat in manifest.get("features", []):
         fid = feat.get("id")
@@ -156,6 +227,15 @@ def gap_proof_index(root: Path, manifest_path: Path) -> dict:
             # manifest/ledger that records the proof) is circular.
             if _is_circular_impl(impl["path"]):
                 continue
+            # F8 (the agent-run closure, 2026-12-10): the artifact must NAME
+            # the requirement — the document-side marker. A citation whose
+            # artifact never mentions the requirement id is a bare claim.
+            try:
+                text = fpath.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if fid not in text:
+                continue
             index[fid] = impl["path"]
         elif absence:
             # NOT a proof (F2, audit 2026-12-10): the manifest records the
@@ -164,7 +244,7 @@ def gap_proof_index(root: Path, manifest_path: Path) -> dict:
             # absence carries none. The audit fixture proved the
             # contradiction ("0/1 requirements proven … OK").
             continue
-    return index
+    return index, problems
 
 
 def check_ledger(root: Path, ledger_path: Path, gap_proofs: dict | None = None) -> tuple[list, dict]:
@@ -220,6 +300,13 @@ def audit_gaps(root: Path, manifest_path: Path) -> tuple[list, dict]:
         return [("__manifest__", "", f"gap manifest unreadable: {exc}")], {"features": []}
     failures = []
     results = []
+    # F7 (the agent-run closure): the manifest's entries need the audit
+    # role's independent acceptance — a claim the writer cannot self-certify.
+    acc_problem, _claim = check_acceptance(root, manifest)
+    if acc_problem:
+        failures.append(("__gap-manifest__", "", acc_problem))
+        results.append({"id": "__gap-manifest__", "state": "UNACCEPTED",
+                        "reason": acc_problem})
     for feat in manifest.get("features", []):
         fid = feat.get("id", "?")
         impl = feat.get("implementation")
@@ -247,6 +334,16 @@ def audit_gaps(root: Path, manifest_path: Path) -> tuple[list, dict]:
         if _is_circular_impl(impl["path"]):
             failures.append((fid, impl["path"], "circular proof — the requirement's own spec or the gate's own record"))
             results.append({"id": fid, "state": "CIRCULAR", "path": impl["path"]})
+            continue
+        try:
+            text = fpath.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            text = ""
+        if fid not in text:
+            failures.append((fid, impl["path"],
+                             "the artifact does not name the requirement id — "
+                             "a citation whose artifact never mentions the requirement proves nothing"))
+            results.append({"id": fid, "state": "UNREFERENCED", "path": impl["path"]})
             continue
         if actual != expected:
             failures.append((fid, impl["path"], "sha256 drift"))
@@ -336,8 +433,10 @@ def main() -> int:
             print(f"openspec-proof: no ledger at {ledger_path} — build it with --build "
                   "(a project without a proof ledger does not pass the hard gate).")
             return 1
-        gap_proofs = gap_proof_index(root, gap_path)
+        gap_proofs, gap_problems = gap_proof_index(root, gap_path)
         failures, current = check_ledger(root, ledger_path, gap_proofs)
+        for fid, path, why in gap_problems:
+            failures.append((fid, path, why))
         s = current["summary"]
         print(f"openspec-proof: {s['proven']}/{s['total']} requirements proven at the "
               f"current head; ledger {ledger_path.relative_to(root)}")

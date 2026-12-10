@@ -1,7 +1,10 @@
 # Business-readiness assessment — the AIGGP gate consumer
 
-**Requirements:** business-readiness-evidence (doc-business-readiness-01/02,
-gate-enterprise-readiness-01) — the assessment binds its claims to an
+**Requirements:** business-readiness-evidence — the requirement ids are
+`doc-readiness-01`, `doc-readiness-02` and `gate-readiness-01` (the delta's
+ids; prose shorthand `doc-business-readiness-01/02` /
+`gate-enterprise-readiness-01` names the same three requirements). The
+assessment binds its claims to an
 immutable source revision, names the use case/profile/controls/evidence
 class/result state/owner, keeps external decisions open where their owner is
 unknown, and reports a use as accepted only when every required claim has

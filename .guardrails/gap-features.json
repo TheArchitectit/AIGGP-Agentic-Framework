@@ -90,21 +90,21 @@
    "id": "doc-readiness-01",
    "implementation": {
     "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
-    "sha256": "f3c9c7d92d51f795eb88044e208acff693fb8a452d1b27328725f8d91332e218"
+    "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
    }
   },
   {
    "id": "doc-readiness-02",
    "implementation": {
     "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
-    "sha256": "f3c9c7d92d51f795eb88044e208acff693fb8a452d1b27328725f8d91332e218"
+    "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
    }
   },
   {
    "id": "gate-readiness-01",
    "implementation": {
     "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
-    "sha256": "f3c9c7d92d51f795eb88044e208acff693fb8a452d1b27328725f8d91332e218"
+    "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
    }
   },
   {
@@ -191,5 +191,9 @@
     "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
    }
   }
- ]
+ ],
+ "acceptance": {
+  "path": ".guardrails/gap-acceptance.claim.json",
+  "sha256": "sha256:c0def161b71b0790e9009b25d239e75b494184d3f75ae5060b16a6d8844e5beb"
+ }
 }
