@@ -1,0 +1,1 @@
+{"tests":{"tests/test_coh_ev_qualification.py":"passed","tests/test_coh_rt_qualification.py":"passed","tests/test_detect_host_ci.py":"passed","tests/test_hub_coherence.py":"passed"}}

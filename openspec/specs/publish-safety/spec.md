@@ -54,7 +54,7 @@ sentinel values are exempt.
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `rel-upload-01` (Upload exactly once) | **EXERCISED** | `scripts/deploy.sh` | `tests/test_schema_health_exitcodes.py` |
-| `rel-artifact-01` (No vacuous artifact verify) | **EXERCISED** | `scripts/deploy.sh` | `tests/test_schema_health_exitcodes.py` |
-| `rel-fixcommit-01` (fix_commit verification) | **EXERCISED** | `scripts/failure_registry_check.py` | `tests/test_failure_registry_check.py` |
+| --- | --- | --- | --- |
+| `rel-upload-01` (Upload exactly once) | **EXERCISED** | `scripts/deploy.sh`, `scripts/publish_pypi.sh` | `fleet-manager/tests/test_contracts_v1.py`, `tests/test_coherence_image_identity.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_release_pipeline_qualification.py` |
+| `rel-artifact-01` (No vacuous artifact verify) | **EXERCISED** | `scripts/deploy.sh` | `tests/test_release_pipeline_qualification.py`, `tests/test_schema_health_exitcodes.py` |
+| `rel-fixcommit-01` (fix_commit verification) | **EXERCISED** | `scripts/failure_registry_check.py` | `tests/test_failure_registry_check.py`, `tests/test_fixcommit_verification_qualification.py` |

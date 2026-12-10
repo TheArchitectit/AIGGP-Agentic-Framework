@@ -122,3 +122,14 @@ than a discovered one.
 
 - **WHEN** boundary code imports an open-core module outside the pinned set
 - **THEN** the contract suite fails and names the new import
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `repo-003-01` (Cross-boundary documents are versioned and declared) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/contracts.py` | `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py` |
+| `repo-003-02` (A consumer refuses versions it does not implement) | **EXERCISED** | `fleet-manager/fleet_manager/contracts.py` | `fleet-manager/tests/test_contracts_v1.py`, `tests/test_check_corruption.py`, `tests/test_check_manifest_join.py`, `tests/test_coherence_local_wrapper.py` |
+| `repo-004-01` (Contract tests run in both directions) | **EXERCISED** | `fleet-manager/fleet_manager/contracts.py` | `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py` |
+| `repo-004-02` (A producer cannot emit a document its contract rejects) | **EXERCISED** | `fleet-manager/fleet_manager/contracts.py` | `fleet-manager/tests/test_contracts_v1.py` |
+| `repo-004-03` (Decisions and receipts carry what makes them actionable) | **EXERCISED** | `fleet-manager/fleet_manager/contracts.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
+| `repo-004-04` (The boundary's open-core import surface is pinned) | **EXERCISED** | `fleet-manager/fleet_manager/contracts.py` | `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_model_v1.py` |

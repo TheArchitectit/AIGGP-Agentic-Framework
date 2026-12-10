@@ -63,7 +63,7 @@ The checksum generator and verifier SHALL enumerate supported tracked scripts fr
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `fw-ci-06` (Checksum manifest records are unambiguous and well-formed) | **WIRED** | `scripts/gen-checksums.py` | `tests/test_gen_checksums.py` |
-| `fw-ci-05` (The shipped script checksum manifest matches tracked scripts) | **WIRED** | `scripts/gen-checksums.py`, `.github/workflows/ci.yml` | Hosted release-checksum step |
-| `fw-ci-07` (The checksum inventory preserves supported Git paths) | **WIRED** | `scripts/gen-checksums.py` | `tests/test_gen_checksums.py` and hosted checksum step |
+| --- | --- | --- | --- |
+| `fw-ci-06` (Checksum manifest records are unambiguous and well-formed) | **EXERCISED** | `scripts/gen-checksums.py` | `fleet-manager/tests/test_plan_apply_v1.py`, `hub/coherence/attest_detached.py`, `tests/test_coherence_image_identity.py`, `tests/test_consumer_promotion_rehearsal.py` |
+| `fw-ci-05` (The shipped script checksum manifest matches tracked scripts) | **EXERCISED** | `scripts/gen-checksums.py` | `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py` |
+| `fw-ci-07` (The checksum inventory preserves supported Git paths) | **EXERCISED** | `scripts/gen-checksums.py` | `fleet-manager/tests/test_model_v1.py`, `tests/test_auth_selection_readback.py`, `tests/test_coh_dec_qualification.py`, `tests/test_coh_ev_qualification.py` |

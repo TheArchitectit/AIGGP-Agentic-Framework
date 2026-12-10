@@ -68,7 +68,7 @@ here permanently.
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `base-own-01` (Baseline contains only this repo's data) | **EXERCISED** | `scripts/baseline_ownership_check.py`, `scripts/failure_registry_check.py` | `tests/test_baseline_ownership_check.py`, `tests/test_failure_registry_check.py` |
-| `base-write-01` (Project bugs land in the project overlay) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
+| --- | --- | --- | --- |
+| `base-own-01` (Baseline contains only this repo's data) | **EXERCISED** | `scripts/baseline_ownership_check.py`, `scripts/failure_registry_check.py` | `fleet-manager/tests/test_operations_v1.py`, `tests/test_baseline_ownership_check.py`, `tests/test_check_corruption.py`, `tests/test_check_encoding.py` |
+| `base-write-01` (Project bugs land in the project overlay) | **EXERCISED** | `scripts/log_failure.py` | `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_reconcile_v1.py`, `tests/test_artifact_hygiene.py` |
 | `base-specs-01` (Game-dev gates and specs live in this framework) | **EXERCISED** | `scripts/baseline_ownership_check.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |

@@ -85,8 +85,8 @@ SHALL be a single canonical form that the shipped unit files actually parse.
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `coh-sec-01` (Repository-supplied paths are contained) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/manifest.py`, `hub/coherence/store.py` | `tests/test_gate_containment.py`, `tests/test_hub_coherence_containment.py` |
-| `mon-sec-01` (Hub request and shutdown contracts) | **EXERCISED** | `hub/server.py`, `hub/tokens.py`, `hub/schema/runners.schema.json` | `tests/test_hub_hardening.py` |
-| `mon-sec-02` (Tokens are not stored or logged in plaintext) | **EXERCISED** | `hub/server.py`, `hub/tokens.py`, `hub/schema/runners.schema.json` | `tests/test_hub_registry_schema.py`, `tests/test_template_supply_chain.py` |
-| `ci-sec-01` (Template actions and images are immutably referenced) | **WIRED** | `templates/github-workflows/`, `.github/workflows/` | `tests/test_template_supply_chain.py` |
+| --- | --- | --- | --- |
+| `coh-sec-01` (Repository-supplied paths are contained) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/manifest.py`, `hub/coherence/store.py` | `tests/test_coherence_security_qualification.py`, `tests/test_gate_common.py`, `tests/test_gate_containment.py`, `tests/test_hub_coherence_assertion_schema.py` |
+| `mon-sec-01` (Hub request and shutdown contracts) | **EXERCISED** | — | `tests/test_hub_auth_integration.py`, `tests/test_hub_enroll_heartbeat.py`, `tests/test_hub_hardening.py`, `tests/test_hub_main.py` |
+| `mon-sec-02` (Tokens are not stored or logged in plaintext) | **EXERCISED** | — | `tests/test_hub_registry.py`, `tests/test_hub_registry_schema.py`, `tests/test_hub_security_qualification.py`, `tests/test_hub_toolchain_requests_wire.py` |
+| `ci-sec-01` (Template actions and images are immutably referenced) | **EXERCISED** | — | `tests/test_registry_hygiene_qualification.py`, `tests/test_runner_scan_report.py`, `tests/test_secret_scan.py`, `tests/test_secret_validation_template.py` |

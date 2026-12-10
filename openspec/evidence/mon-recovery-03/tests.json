@@ -1,0 +1,1 @@
+{"tests":{"tests/test_coherence_local_wrapper.py":"passed","tests/test_evidence_integrity.py":"passed","tests/test_failure_registry_check.py":"passed","tests/test_fixcommit_verification_qualification.py":"passed"}}

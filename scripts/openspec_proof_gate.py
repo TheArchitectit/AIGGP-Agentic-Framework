@@ -460,9 +460,11 @@ def main() -> int:
         gap_only = sum(1 for cap, reqs in current["requirements"].items()
                        for rid, entry in reqs.items()
                        if not entry["sources"] and rid in gap_proofs)
-        print(f"openspec-proof: OK — every requirement carries a sha256 proof of its "
-              f"coded work ({s['proven']} source-marked, {gap_only} gap-manifest-bound) "
-              f"and the ledger matches the current tree.")
+        print(f"openspec-proof: OK — every requirement is BOUND to a sha256-stable "
+              f"artifact that names it ({s['proven']} source-marked, {gap_only} "
+              f"gap-manifest-bound) and the ledger matches the current tree. "
+              f"NOTE: this is a binding certificate, not a completion certificate — "
+              f"implementation_audit.py checks whether the work is demonstrated.")
         return 0
 
     # default: report

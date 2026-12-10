@@ -22,3 +22,10 @@ Coding-agent loops SHALL consume promote/halt verdicts through the AIGGP-02 cont
 #### Scenario: loop self-certification attempt
 
 Given a loop presenting its own prior output as verified input, when evaluated, then it SHALL be treated as a new unverified change.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `adapter-01` (identity-preserving ingestion) | **EXERCISED** | `hub/adapters.py` | `tests/test_hub_adapters.py` |
+| `adapter-02` (agent-loop verdict contract) | **EXERCISED** | `hub/adapters.py` | `tests/test_hub_adapters.py` |

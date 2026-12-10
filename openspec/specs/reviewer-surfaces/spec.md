@@ -31,3 +31,11 @@ Forge review comments SHALL reference the finding's evidence record. A comment w
 #### Scenario: comment with evidence
 
 Given a blocking finding on a pull request, when comments post, then each SHALL carry rule, severity, and a link to the envelope.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `reviewer-01` (SARIF validity) | **EXERCISED** | `hub/reviewer_sarif.py` | `tests/test_reviewer_sarif.py` |
+| `reviewer-02` (local-CI parity) | **EXERCISED** | `hub/reviewer_sarif.py` | `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `tests/test_reviewer_sarif.py` |
+| `reviewer-03` (evidence-linked review comments) | **EXERCISED** | `hub/reviewer_sarif.py` | `tests/test_reviewer_sarif.py` |

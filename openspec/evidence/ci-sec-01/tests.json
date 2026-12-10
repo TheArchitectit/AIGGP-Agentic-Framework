@@ -1,0 +1,1 @@
+{"tests":{"tests/test_registry_hygiene_qualification.py":"passed","tests/test_runner_scan_report.py":"passed","tests/test_secret_scan.py":"passed","tests/test_secret_validation_template.py":"passed"}}

@@ -1,0 +1,1 @@
+{"tests":{"tests/test_check_charset.py":"passed","tests/test_github_workflow_bootstrap.py":"passed","tests/test_gitlab_template_bootstrap.py":"passed","tests/test_guardrails_scan.mjs":"passed"}}

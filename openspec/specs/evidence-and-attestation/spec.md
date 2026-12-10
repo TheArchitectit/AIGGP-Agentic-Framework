@@ -115,11 +115,11 @@ A package approval record MUST be detached from the normative bytes it approves:
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `coh-ev-01` (acyclic sealing order) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/attest.py`, `hub/coherence/attest_detached.py` | `tests/test_hub_coherence_attest.py`, `tests/test_hub_coherence_attestation.py`, `tests/test_hub_coherence_evidence.py` |
-| `coh-ev-02` (complete evidence manifest) | **WIRED** | `hub/coherence/evidence.py`, `hub/coherence/store.py`, `hub/coherence/verification.py` | `tests/test_hub_coherence_evidence.py`, `tests/test_hub_coherence_store.py` |
-| `coh-ev-03` (reproducible findings) | **EXERCISED** | `hub/coherence/evidence.py`, `hub/coherence/verification.py` | `tests/test_hub_coherence_evidence.py` |
-| `coh-ev-04` (authorized input retention) | **EXERCISED** | `hub/coherence/retention.py`, `hub/coherence/store.py` | `tests/test_hub_coherence_retention.py`, `tests/test_hub_coherence_store.py` |
-| `coh-ev-05` (attestation binding) | **WIRED** | `hub/coherence/__main__.py`, `hub/coherence/attest.py`, `hub/coherence/attest_base.py` | `tests/fixtures/coherence/fixtures.py`, `tests/test_hub_coherence_attest.py`, `tests/test_hub_coherence_attestation.py` |
-| `coh-ev-06` (minimal disclosure) | **WIRED** | `hub/coherence/evidence.py`, `hub/coherence/verification.py` | `tests/test_hub_coherence_evidence.py`, `tests/test_evidence_integrity.py` |
-| `coh-ev-07` (approval records are detached) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
+| --- | --- | --- | --- |
+| `coh-ev-01` (acyclic sealing order) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/attest.py` | `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `actions/stitcher-codereview/test/fixture-f-comments.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
+| `coh-ev-02` (complete evidence manifest) | **EXERCISED** | `hub/coherence/evidence.py`, `hub/coherence/store.py`, `hub/coherence/verification.py` | `fleet-manager/tests/test_operations_v1.py`, `tests/test_artifact_hygiene.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_ev_qualification.py` |
+| `coh-ev-03` (reproducible findings) | **EXERCISED** | `hub/coherence/evidence.py`, `hub/coherence/verification.py` | `tests/test_coh_ctx_ev_qualification.py`, `tests/test_game_reg_qualification.py`, `tests/test_hub_coherence_evidence.py`, `tests/test_hub_coherence_issue.py` |
+| `coh-ev-04` (authorized input retention) | **EXERCISED** | `hub/coherence/retention.py`, `hub/coherence/store.py` | `tests/test_coh_ev_qualification.py`, `tests/test_hub_coherence_cache.py`, `tests/test_hub_coherence_retention.py`, `tests/test_hub_coherence_store.py` |
+| `coh-ev-05` (attestation binding) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/attest.py`, `hub/coherence/cli_verify.py` | `hub/coherence/attest_base.py`, `hub/coherence/attest_detached.py`, `tests/test_coh_ev_qualification.py`, `tests/test_consumer_policy_qualification.py` |
+| `coh-ev-06` (minimal disclosure) | **EXERCISED** | `hub/coherence/evidence.py`, `hub/coherence/verification.py` | `tests/test_coh_ev_qualification.py`, `tests/test_scanner_root_anchor.mjs` |
+| `coh-ev-07` (approval records are detached) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_coh_ev_qualification.py`, `tests/test_hub_coherence_3d_slice.py`, `tests/test_package_identity_qualification.py`, `tests/test_package_resolution_qualification.py` |

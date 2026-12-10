@@ -24,3 +24,10 @@ A task disposition of still-open SHALL identify an owner and a successor active 
 #### Scenario: genuinely outstanding work
 - **WHEN** reconciliation establishes that an archived task remains necessary and undone
 - **THEN** a new active task references its reconciliation ID and the historical archive remains unchanged
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `spec-state-13` (Archived tasks receive separate evidence-backed dispositions) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` | `tests/test_game_regression.py`, `tests/test_ratchet_demo.py`, `tests/test_runner_toolchain_probe.py` |
+| `spec-state-14` (Live archived work is carried forward without false completi) | **WIRED** | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` | — |

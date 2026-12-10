@@ -225,6 +225,21 @@ def marked_source(repo: Path, opened: str, landed: str, req: str) -> str | None:
         for group in spec_discovery.MARKER.findall(text):
             if req in spec_discovery.ID.findall(group):
                 return None
+    # The gap-manifest surface (the second proof surface): a gap-proven
+    # requirement's declared location is its implementation artifact — the
+    # document-side marker (rule-proof-05: the artifact NAMES the
+    # requirement). The window touching that artifact is the work landing.
+    manifest = repo / ".guardrails" / "gap-features.json"
+    if manifest.is_file():
+        try:
+            for f in json.loads(manifest.read_text(encoding="utf-8")).get("features", []):
+                impl = (f.get("implementation") or {}).get("path", "")
+                if f.get("id") == req and impl:
+                    for path in touched:
+                        if path.replace("\\", "/") == impl and req in read_at(repo, "HEAD", path):
+                            return None
+        except (OSError, json.JSONDecodeError, TypeError):
+            pass
     return (f"no file changed in {opened[:12]}..{landed[:12]} carries "
             f"'spec: {req}' and still exists at HEAD")
 

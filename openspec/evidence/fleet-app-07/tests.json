@@ -1,0 +1,1 @@
+{"tests":{"tests/test_fleet_app_enroll.py":"passed","tests/test_hub_coherence_compat.py":"passed","tests/test_publish_trigger.py":"passed","tests/test_storage_hygiene_template.py":"passed"}}

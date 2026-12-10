@@ -211,3 +211,14 @@ SHALL NOT be unified.
   step
 - **THEN** it distinguishes the two families by reading this requirement, not
   by assuming they agree
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `session-01` (One manifest describes every session) | **EXERCISED** | `engines/godot/game_session_hooks.gd`, `hub/sessions.py`, `scripts/game_session_start.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py` |
+| `session-02` (The seed rule is one hard rule, at boot) | **EXERCISED** | `engines/godot/game_session_hooks.gd`, `scripts/game_session_start.py`, `templates/hooks/claude-code/session-start.sh` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
+| `session-03` (The advisory block is kind-filtered and honest-empty) | **EXERCISED** | `engines/godot/game_session_hooks.gd`, `scripts/game_session_start.py`, `templates/hooks/claude-code/session-start.sh` | `fleet-manager/tests/test_reconcile_v1.py`, `tests/test_check_charset.py`, `tests/test_check_corruption.py`, `tests/test_check_encoding.py` |
+| `session-04` (Accepted sessions append to one immutable log) | **EXERCISED** | `engines/godot/game_session_hooks.gd`, `hub/sessions.py`, `scripts/game_session_start.py` | `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py` |
+| `session-05` (The gap line reads the scanner's report, never a second inve) | **EXERCISED** | `hub/sessions.py`, `scripts/game_session_start.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py` |
+| `session-06` (Exit codes say which kind of signal this is) | **EXERCISED** | `engines/godot/game_session_hooks.gd`, `scripts/game_session_start.py`, `templates/hooks/claude-code/session-start.sh` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |

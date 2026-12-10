@@ -44,3 +44,10 @@ project-root `.guardrails/` overlay or the relevant contract file.
 - **WHEN** docs state a rule count
 - **THEN** the count equals the shipped rules file, or the count is not
   stated
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `doc-version-01` (Version artifacts agree) | **EXERCISED** | `scripts/check_version_truth.py`, `scripts/deploy.sh` | `tests/test_check_version_truth.py`, `tests/test_template_supply_chain.py` |
+| `doc-overlay-01` (Instructions follow the overlay contract) | **EXERCISED** | — | `tests/test_template_supply_chain.py` |

@@ -53,3 +53,12 @@ the nothing-scanned code. A surface comparison over one path verifies nothing.
 #### Scenario: empty manifest
 - **WHEN** the manifest declares no groups
 - **THEN** the gate refuses with a vacuous-pass message
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `srch-01` (A change must reach every declared surface) | **EXERCISED** | `scripts/surface_reach_check.py` | `tests/test_hub_toolchain_requests_wire.py`, `tests/test_open_item_gates.py` |
+| `srch-02` (A vanished surface is a failure, not a skip) | **EXERCISED** | `scripts/surface_reach_check.py` | `tests/test_open_item_gates.py` |
+| `srch-03` (Comparison mode is declared per group) | **EXERCISED** | `scripts/surface_reach_check.py` | `fleet-manager/tests/test_extraction_phase_controls_v1.py` |
+| `srch-04` (A group with fewer than two surfaces is a configuration erro) | **EXERCISED** | `scripts/surface_reach_check.py` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_coherence_workflow_template.py` |

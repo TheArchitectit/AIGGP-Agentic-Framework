@@ -40,3 +40,9 @@ Exact mode SHALL scan committed ranges without consumer-controlled suppressions.
 #### Scenario: unrelated clean range with stale review
 - **WHEN** an otherwise valid detached review names another base or target tree and the current range is clean
 - **THEN** the clean range passes with a diagnostic that the review did not match
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fw-corruption-02` (Range findings require detached exact review) | **EXERCISED** | `scripts/corruption_git.py`, `scripts/corruption_review.py` | `actions/stitcher-codereview/test/fixture-a-traceability.test.ts`, `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `actions/stitcher-codereview/test/fixture-d-sarif.test.ts` |

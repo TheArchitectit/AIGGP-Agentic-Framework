@@ -90,9 +90,9 @@ Distinct artifact kinds (subject manifest, package, policy bundle, evaluation co
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `coh-id-01` (digest and canonicalization profile) | **EXERCISED** | `hub/coherence/canon.py` | `tests/fixtures/coherence/compute_golden.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_golden.py` |
-| `coh-id-02` (subject manifest) | **EXERCISED** | `hub/coherence/manifest.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_runtime_mutation.py`, `tests/test_hub_coherence_submodule_pin.py` |
-| `coh-id-03` (package normative digest) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_hub_coherence_normative.py`, `tests/test_hub_coherence.py` |
-| `coh-id-04` (image and platform identity) | **WIRED** | `hub/coherence/container_exec.py`, `hub/coherence/launcher.py`, `hub/coherence/profiles.py` | `tests/fixtures/repin.py`, `tests/test_coherence_image_identity.py`, `tests/test_hub_coherence_container.py` |
-| `coh-id-05` (domain-separated digests) | **EXERCISED** | `hub/coherence/canon.py` | `tests/fixtures/coherence/compute_golden.py` |
+| --- | --- | --- | --- |
+| `coh-id-01` (digest and canonicalization profile) | **EXERCISED** | `hub/coherence/canon.py`, `tests/fixtures/coherence/compute_golden.py` | `tests/test_coherence_local_wrapper.py`, `tests/test_game_regression.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_golden.py` |
+| `coh-id-02` (subject manifest) | **EXERCISED** | `hub/coherence/manifest.py` | `tests/test_hub_coherence.py`, `tests/test_hub_coherence_cache.py`, `tests/test_hub_coherence_conformance.py`, `tests/test_hub_coherence_runtime_mutation.py` |
+| `coh-id-03` (package normative digest) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_coh_eval_qualification.py`, `tests/test_consumer_policy_qualification.py`, `tests/test_hub_coherence_3d_slice.py`, `tests/test_hub_coherence_normative.py` |
+| `coh-id-04` (image and platform identity) | **EXERCISED** | `hub/coherence/container_exec.py`, `hub/coherence/launcher.py`, `hub/coherence/profiles.py` | `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py`, `tests/test_coherence_image_identity.py`, `tests/test_coherence_workflow_template.py` |
+| `coh-id-05` (domain-separated digests) | **EXERCISED** | `hub/coherence/canon.py`, `tests/fixtures/coherence/compute_golden.py` | `tests/test_domain_separation_qualification.py` |

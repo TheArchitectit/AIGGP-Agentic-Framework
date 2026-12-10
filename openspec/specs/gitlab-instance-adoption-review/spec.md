@@ -12,3 +12,9 @@ An overdue GitLab instance deferral SHALL have an owner decision record stating 
 #### Scenario: owner reviews the expired instance deferral
 - **WHEN** an authorized owner records the current OI-001 adoption decision
 - **THEN** the record uses the supported `not-actionable` disposition until explicit adoption, states that live instance setup is optional after adoption, leaves the OI-001 product-support row and Sprint 0 task open, preserves historical dates, and claims no live instance or private connection details
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `glf-oi-001` (GitLab instance adoption review records a bounded owner deci) | **WIRED** | `docs/gitlab-adoption-reviews.md` | — |

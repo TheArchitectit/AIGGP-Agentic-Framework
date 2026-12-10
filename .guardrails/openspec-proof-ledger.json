@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T20:50:29Z",
+ "generated": "2026-12-10T22:36:02Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -6363,7 +6363,7 @@
      },
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "1063e2d6256f1aed8d8a7cb23208934b14a2192197dea20d0227e4bcabf48687",
+      "sha256": "e6cb17bb3abce1eefd14ec26ee2a713e07402e5915270858b3f9cc83086f99df",
       "lines": [
        2
       ]
@@ -6382,7 +6382,7 @@
      },
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "1063e2d6256f1aed8d8a7cb23208934b14a2192197dea20d0227e4bcabf48687",
+      "sha256": "e6cb17bb3abce1eefd14ec26ee2a713e07402e5915270858b3f9cc83086f99df",
       "lines": [
        2
       ]
@@ -6401,7 +6401,7 @@
      },
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "1063e2d6256f1aed8d8a7cb23208934b14a2192197dea20d0227e4bcabf48687",
+      "sha256": "e6cb17bb3abce1eefd14ec26ee2a713e07402e5915270858b3f9cc83086f99df",
       "lines": [
        2
       ]
@@ -6413,7 +6413,7 @@
     "sources": [
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "1063e2d6256f1aed8d8a7cb23208934b14a2192197dea20d0227e4bcabf48687",
+      "sha256": "e6cb17bb3abce1eefd14ec26ee2a713e07402e5915270858b3f9cc83086f99df",
       "lines": [
        2
       ]
@@ -6425,7 +6425,7 @@
     "sources": [
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "1063e2d6256f1aed8d8a7cb23208934b14a2192197dea20d0227e4bcabf48687",
+      "sha256": "e6cb17bb3abce1eefd14ec26ee2a713e07402e5915270858b3f9cc83086f99df",
       "lines": [
        2
       ]
@@ -6437,7 +6437,7 @@
     "sources": [
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "1063e2d6256f1aed8d8a7cb23208934b14a2192197dea20d0227e4bcabf48687",
+      "sha256": "e6cb17bb3abce1eefd14ec26ee2a713e07402e5915270858b3f9cc83086f99df",
       "lines": [
        2
       ]

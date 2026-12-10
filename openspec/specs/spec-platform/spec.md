@@ -59,7 +59,7 @@ own design notes, so main-spec/change-delta divergence is never read as drift.
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `spec-fmt-01` (Main specs are CLI-valid and marker-parseable) | **EXERCISED** | `scripts/lib/spec_discovery.py`, `scripts/migrate_spec_format.py`, `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
-| `spec-fmt-02` (Completed changes are archived) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
-| `spec-fmt-03` (Change-local authority policy is documented) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
+| --- | --- | --- | --- |
+| `spec-fmt-01` (Main specs are CLI-valid and marker-parseable) | **EXERCISED** | `scripts/lib/spec_discovery.py`, `scripts/migrate_spec_format.py`, `scripts/spec_traceability.py` | `tests/test_coherence_workflow_template.py`, `tests/test_hub_coherence_cache.py`, `tests/test_hub_coherence_schema.py`, `tests/test_repin_operation.py` |
+| `spec-fmt-02` (Completed changes are archived) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_platform_qualification.py`, `tests/test_spec_traceability.py` |
+| `spec-fmt-03` (Change-local authority policy is documented) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_platform_qualification.py`, `tests/test_spec_traceability.py` |

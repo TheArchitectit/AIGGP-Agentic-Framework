@@ -46,3 +46,10 @@ existing exact rule-plus-path semantics of legacy records.
   scope
 - **THEN** the scan reports that record as stale rather than silently ignoring
   it
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `scan-history-01` (history-only dispositions are exact) | **EXERCISED** | `scripts/secret-scan.sh` | `fleet-manager/tests/test_reconcile_partition_v1.py`, `tests/test_check_corruption.py`, `tests/test_check_encoding.py`, `tests/test_check_manifest_join.py` |
+| `scan-history-02` (disposition validation fails closed) | **EXERCISED** | `scripts/secret-scan.sh`, `scripts/secret-scan.sh` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py`, `tests/test_artifact_hygiene.py`, `tests/test_coherence_workflow_template.py` |

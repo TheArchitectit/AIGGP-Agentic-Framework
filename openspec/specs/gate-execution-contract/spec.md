@@ -160,11 +160,12 @@ its behavior.
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `gate-root-01` (Project-root resolution) | **WIRED** | `scripts/gate_common.py`, `scripts/lib/project_root.py` | `tests/test_gate_common.py`, `tests/test_python_root_anchor.py` |
-| `gate-vacuous-01` (No vacuous green) | **EXERCISED** | `scripts/lib/test-runner-select.mjs` | `tests/test_run_tests_runner.mjs` |
-| `gate-allwindow-01` (--all diff window) | **EXERCISED** | `scripts/regression_check.py`, `scripts/regression_diff.py` | `tests/test_regression_check.py` |
-| `gate-report-01` (Every gate reports through the uniform report) | **EXERCISED** | `scripts/gate_report.py` | `tests/test_gate_report.py` |
-| `gate-report-02` (The report binds what was checked and what enforced) | **EXERCISED** | `scripts/gate_report.py` | `tests/test_gate_report.py` |
-| `gate-report-03` (A zero-input run is never green) | **EXERCISED** | `scripts/gate_report.py` | `tests/test_gate_report.py` |
-| `gate-script-01` (Every gate is a script) | **EXERCISED** | `scripts/lane/*.sh`, `scripts/gate_report.py` | `tests/test_guardrails_scan.mjs` |
+| --- | --- | --- | --- |
+| `gate-root-01` (Project-root resolution) | **EXERCISED** | `scripts/gate_common.py`, `scripts/lib/project_root.py` | `tests/test_detect_host_ci.py`, `tests/test_gate_common.py`, `tests/test_log_failure.py`, `tests/test_python_root_anchor.py` |
+| `gate-vacuous-01` (No vacuous green) | **EXERCISED** | `scripts/lib/test-runner-select.mjs` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py`, `tests/test_coherence_image_identity.py`, `tests/test_coherence_workflow_template.py` |
+| `gate-allwindow-01` (--all diff window) | **EXERCISED** | `scripts/regression_check.py`, `scripts/regression_diff.py` | `tests/test_check_charset.py`, `tests/test_corruption_reviews.py`, `tests/test_guardrails_scan.mjs`, `tests/test_hub_coherence_runtime_mutation.py` |
+| `gate-scope-line-01` (A gate prints its own scope line on every exit path) | **EXERCISED** | `scripts/failure_registry_check.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
+| `gate-report-01` (Every gate reports through the uniform report) | **EXERCISED** | `scripts/gate_report.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-f-comments.test.ts`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py` |
+| `gate-report-02` (The report binds what was checked and what enforced) | **EXERCISED** | `scripts/gate_report.py` | `tests/test_artifact_hygiene.py`, `tests/test_check_charset.py`, `tests/test_gate_report.py`, `tests/test_hub_coherence.py` |
+| `gate-report-03` (A zero-input run is never green) | **EXERCISED** | `scripts/gate_report.py` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py`, `tests/test_auth_selection_readback.py` |
+| `gate-script-01` (Every gate is a script) | **EXERCISED** | `scripts/lane/app-credential-pair-fleet-app-enroll.sh`, `scripts/lane/app-credential-pair-secret-fleet.sh`, `scripts/lane/app-credential-pair-spec-fleet.sh` | `tests/test_coherence_image_identity.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_game_reg_qualification.py`, `tests/test_game_regression.py` |

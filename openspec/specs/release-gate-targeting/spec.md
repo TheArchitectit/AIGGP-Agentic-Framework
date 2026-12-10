@@ -48,6 +48,6 @@ dependency; otherwise it SHALL warn.
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `rel-target-01` (Gates evaluate the project being deployed) | **EXERCISED** | `scripts/deploy.sh`, `scripts/regression_check.py` | `tests/test_schema_health_exitcodes.py` |
-| `rel-audit-01` (Runtime vulnerability classification) | **EXERCISED** | `scripts/regression_audit.py` | `tests/test_regression_audit.py` |
+| --- | --- | --- | --- |
+| `rel-target-01` (Gates evaluate the project being deployed) | **EXERCISED** | `scripts/deploy.sh`, `scripts/regression_check.py` | `tests/test_bundle_size_check.mjs`, `tests/test_check_corruption.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_dec_qualification.py` |
+| `rel-audit-01` (Runtime vulnerability classification) | **EXERCISED** | `scripts/regression_audit.py` | `tests/test_release_audit_qualification.py` |

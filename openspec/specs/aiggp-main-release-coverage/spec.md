@@ -31,3 +31,9 @@ reviewed main commit. Release rehearsal SHALL run in isolated repositories.
 #### Scenario: Local release rehearsal
 - **WHEN** a reviewer runs the coverage fixture
 - **THEN** each synthetic release tag stays in its disposable repository and existing release refs and metadata are preserved
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `release-main-coverage-01` (Approved main releases have immutable evidence) | **EXERCISED** | `CHANGELOG.md` | `fleet-manager/tests/test_contracts_v1.py`, `tests/test_artifact_hygiene.py`, `tests/test_auth_selection_readback.py`, `tests/test_check_charset.py` |

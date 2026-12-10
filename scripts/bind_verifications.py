@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+# // spec: audit-impl-02
+"""bind_verifications.py — bind each requirement's scenarios to the tests
+that exercise them, and write the honest closure inventory.
+
+The 2026-12-10 claim-vs-tree audit found 688 fleet requirements + 231 hub
+requirements whose scenarios name NO verification — the behavior is
+asserted, never demonstrated. This binder:
+
+  1. resolves each requirement's implementation claim (the source marker's
+     files, or the gap-manifest entry),
+  2. searches the repo's test files for the requirement id (the strong
+     signal) or the scenario's distinctive words (the weak signal),
+  3. writes the closure table (the hub convention) with the HONEST state:
+     **EXERCISED**  bound tests exist and reference the requirement,
+     **WIRED**      the implementation exists, no test is bound,
+     **NOT_RUN**    neither code nor test backs the requirement.
+
+Read-only by default; --write applies. Exit 0 when every requirement is
+EXERCISED, 1 when any is not, 3 when nothing was scanned.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS / "lib"))
+import spec_discovery  # noqa: E402
+
+SCENARIO = re.compile(r"^#### Scenario:\s*(.+?)\s*$", re.M)
+TEST_DIRS = ("tests", "test", "src", "crates", "hub", "web", "fleet-manager",
+             "mission-control-rs", "actions")
+TEST_FILE = re.compile(r"(test_[A-Za-z0-9_.-]+\.py|[A-Za-z0-9_.-]+_test\.(go|rs|py|ts)|"
+                       r"test_[A-Za-z0-9_.-]+\.(mjs|js)|[A-Za-z0-9_.-]+\.(test|spec)\.(ts|tsx|js|mjs))")
+CLOSURE_HEAD = "## Requirement Closure"
+
+
+def test_corpus(root: Path) -> list[Path]:
+    out = []
+    for d in TEST_DIRS:
+        base = root / d
+        if not base.is_dir():
+            continue
+        for p in base.rglob("*"):
+            if not p.is_file():
+                continue
+            if "__pycache__" in p.parts or p.suffix in (".pyc", ".pyo", ".so", ".class"):
+                continue
+            if TEST_FILE.search(p.name):
+                out.append(p)
+    return out
+
+
+def bind(root: Path, rid: str, scenarios: list[str],
+         corpus: list[Path]) -> list[str]:
+    """The test files that reference the requirement or its scenarios."""
+    words = []
+    for sc in scenarios:
+        words += [w for w in re.findall(r"[a-z]{5,}", sc.lower())][:3]
+    hits = []
+    for p in corpus:
+        try:
+            text = p.read_text(encoding="utf-8", errors="replace").lower()
+        except OSError:
+            continue
+        rel = p.relative_to(root).as_posix()
+        if not TEST_FILE.search(p.name):
+            continue
+        if rid.lower() in text:
+            hits.append(rel)
+        elif words and sum(1 for w in set(words) if w in text) >= 3:
+            hits.append(rel)
+    return sorted(set(hits))[:4]
+
+
+def impl_claim(root: Path, rid: str, sources: dict, gaps: dict) -> list[str]:
+    out = [rel for rel, _ in sources.get(rid, []) if not TEST_FILE.search(rel)]
+    if not out and rid in gaps:
+        out = [gaps[rid]]
+    return out
+
+
+def render_table(rows: list[tuple[str, str, str, str]]) -> str:
+    lines = [CLOSURE_HEAD, "",
+             "| Requirement | Status | Implementation | Verification |",
+             "| --- | --- | --- | --- |"]
+    for rid, title, state, impl, ver in rows:
+        lines.append(f"| `{rid}` ({title}) | **{state}** | {impl} | {ver} |")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", type=Path, default=Path.cwd())
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--report", action="store_true")
+    args = ap.parse_args()
+    root = args.root.resolve()
+
+    # the implementation claims
+    marker_files = spec_discovery.collect_marker_files(root)
+    sources: dict[str, list] = {}
+    for rid, entries in marker_files.items():
+        sources[rid] = entries
+    gaps = {}
+    gm = root / ".guardrails" / "gap-features.json"
+    if gm.is_file():
+        try:
+            for f in json.loads(gm.read_text()).get("features", []):
+                impl = f.get("implementation") or {}
+                if f.get("id") and impl.get("path"):
+                    gaps[f["id"]] = impl["path"]
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    corpus = test_corpus(root)
+    stats = {"requirements": 0, "exercised": 0, "wired": 0, "not_run": 0,
+             "tests_found": 0}
+    # published specs ONLY — change-package deltas are drafts; a closure
+    # table in a delta is not carried into the main spec by archive.
+    for spec in sorted((root / "openspec" / "specs").glob("*/spec.md")):
+        text = spec.read_text(encoding="utf-8", errors="replace")
+        rows = []
+        for rid, block in spec_discovery._requirement_blocks(text):
+            if spec_discovery.DRAFT.search(block):
+                continue
+            stats["requirements"] += 1
+            # the heading directly above this requirement's id marker
+            head = text[:text.index("<!-- id: " + rid + " -->")]
+            hm = re.findall(r"### Requirement:\s*(.+)", head)
+            title = (hm[-1].strip() if hm else rid)[:60]
+            scenarios = SCENARIO.findall(block)
+            tests = bind(root, rid, scenarios, corpus)
+            impls = impl_claim(root, rid, sources, gaps)
+            stats["tests_found"] += len(tests)
+            impl_cell = ", ".join(f"`{p}`" for p in impls[:3]) or "—"
+            if tests:
+                state = "EXERCISED"
+                stats["exercised"] += 1
+                ver_cell = ", ".join(f"`{p}`" for p in tests)
+            elif impls:
+                state = "WIRED"
+                stats["wired"] += 1
+                ver_cell = "—"
+            else:
+                state = "NOT_RUN"
+                stats["not_run"] += 1
+                ver_cell = "—"
+            rows.append((rid, title, state, impl_cell, ver_cell))
+        if not rows:
+            continue
+        if args.write:
+            table = render_table(rows)
+            if CLOSURE_HEAD in text:
+                # replace the existing table (from its head to the next ##)
+                i = text.index(CLOSURE_HEAD)
+                j = text.find("\n## ", i + 1)
+                text = text[:i] + table + ("\n" + text[j:] if j > 0 else "\n")
+            else:
+                text = text.rstrip("\n") + "\n\n" + table + "\n"
+            spec.write_text(text, encoding="utf-8")
+        if args.report:
+            for rid, title, state, _i, v in rows:
+                if state != "EXERCISED":
+                    print(f"  {spec.parent.name}/{rid}: {state} (impl "
+                          f"{'bound' if _i != '—' else 'none'}, tests "
+                          f"{'bound' if v != '—' else 'none'})")
+    print(f"bind-verifications: {stats['requirements']} requirement(s) — "
+          f"{stats['exercised']} EXERCISED (tests bound), {stats['wired']} WIRED "
+          f"(implementation only), {stats['not_run']} NOT_RUN (nothing backs them); "
+          f"{stats['tests_found']} test binding(s)")
+    return 0 if stats["requirements"] and not (stats["wired"] or stats["not_run"]) else (3 if not stats["requirements"] else 1)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

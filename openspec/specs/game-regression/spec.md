@@ -125,10 +125,10 @@ SHALL remain 0 so non-game consumers are not blocked.
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `game-reg-01` (Game-class pattern scan) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-02` (Registry patterns honor scoping and annotations) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-03` (Empty scope is not a pass) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-04` (failure registry is append-only) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
-| `game-reg-05` (registered patterns block staged changes) | **WIRED** | `scripts/game_regression.py` | `tests/test_game_regression.py` |
-| `game-reg-06` (determinism evidence for gameplay crashes) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_log_failure.py` |
+| --- | --- | --- | --- |
+| `game-reg-04` (failure registry is append-only) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_game_reg_qualification.py`, `tests/test_hub_coherence_compat.py`, `tests/test_hub_coherence_store.py`, `tests/test_hub_toolchain_requests.py` |
+| `game-reg-05` (registered patterns block staged changes) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_game_reg_qualification.py` |
+| `game-reg-06` (determinism evidence for gameplay crashes) | **EXERCISED** | `scripts/log_failure.py` | `tests/test_game_reg_qualification.py` |
+| `game-reg-01` (Game-class pattern scan) | **EXERCISED** | `scripts/game_regression.py` | `actions/stitcher-codereview/test/fixture-a-traceability.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_two_hosts_v1.py`, `tests/test_artifact_hygiene.py` |
+| `game-reg-02` (Registry patterns honor scoping and annotations) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_diff_pattern_allow.py`, `tests/test_game_regression.py`, `tests/test_guardrails_scan.mjs`, `tests/test_hub_coherence_compat.py` |
+| `game-reg-03` (Empty scope is not a pass) | **WIRED** | `scripts/game_regression.py` | — |

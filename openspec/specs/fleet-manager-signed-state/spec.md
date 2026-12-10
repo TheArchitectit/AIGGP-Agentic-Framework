@@ -135,3 +135,12 @@ and the revoked host's reports SHALL remain refused.
 #### Scenario: a revoked host tries to return
 - **WHEN** another host offers a revoked public key for enrollment
 - **THEN** it is refused, and the revoked key is not reusable
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-006-01` (A desired state is a signed document and cannot carry a comm) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/state.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py` |
+| `fleet-006-02` (A signed state names exactly one audience) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/state.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_state_v1.py`, `fleet-manager/tests/test_two_hosts_v1.py` |
+| `fleet-006-03` (A state is fresh and cannot be replayed) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/state.py` | `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_plan_capacity_controls_v1.py`, `fleet-manager/tests/test_state_v1.py`, `fleet-manager/tests/test_two_hosts_v1.py` |
+| `fleet-006-04` (Two test hosts reconcile signed no-op desired state) | **EXERCISED** | `fleet-manager/fleet_manager/__init__.py`, `fleet-manager/fleet_manager/state.py` | `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py` |
