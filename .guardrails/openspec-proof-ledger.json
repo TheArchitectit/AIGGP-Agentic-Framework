@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T15:54:24Z",
+ "generated": "2026-12-10T17:02:01Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -6126,7 +6126,7 @@
      },
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "sha256": "2fe2e08eaefeb6c6d51bca9163efbaef3ca71382509ca69af8930f5434e1ace4",
       "lines": [
        2
       ]
@@ -6145,7 +6145,7 @@
      },
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "sha256": "2fe2e08eaefeb6c6d51bca9163efbaef3ca71382509ca69af8930f5434e1ace4",
       "lines": [
        2
       ]
@@ -6164,7 +6164,7 @@
      },
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "sha256": "2fe2e08eaefeb6c6d51bca9163efbaef3ca71382509ca69af8930f5434e1ace4",
       "lines": [
        2
       ]
@@ -6176,7 +6176,38 @@
     "sources": [
      {
       "path": "scripts/openspec_proof_gate.py",
-      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "sha256": "2fe2e08eaefeb6c6d51bca9163efbaef3ca71382509ca69af8930f5434e1ace4",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "rule-proof-05": {
+    "spec": "openspec/changes/add-proof-gate-truth-bindings/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/openspec_proof_gate.py",
+      "sha256": "2fe2e08eaefeb6c6d51bca9163efbaef3ca71382509ca69af8930f5434e1ace4",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "rule-proof-06": {
+    "spec": "openspec/changes/add-proof-gate-truth-bindings/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/openspec_proof_gate.py",
+      "sha256": "2fe2e08eaefeb6c6d51bca9163efbaef3ca71382509ca69af8930f5434e1ace4",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/seal-gap-acceptance.py",
+      "sha256": "56bf56cf3f32f087abe69b13cfd8e6e64da6c9ac3c92b09e082e0839883e55aa",
       "lines": [
        2
       ]
@@ -8272,8 +8303,8 @@
   }
  },
  "summary": {
-  "total": 336,
-  "proven": 309,
+  "total": 338,
+  "proven": 311,
   "unproven": 27
  }
 }
