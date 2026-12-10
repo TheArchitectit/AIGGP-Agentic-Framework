@@ -25,6 +25,18 @@ import {
 } from "./lib/gate_common.mjs";
 
 // DevGate root (where this script lives — <project>/.devgate/)
+
+// The uniform gate report (gate-report-01..03): the verdict becomes the
+// digest-bound report line every gate prints.
+import { spawnSync } from "node:child_process";
+function reportedExit(code) {
+	const result = code === 0 ? "OK" : code === 3 ? "NOT_RUN" : "FAIL";
+	const r = spawnSync("python3", ["scripts/gate_report.py",
+		"--name", "pattern-scan", "--result", result, "--subject-tree",
+		"--standard", "scripts/guardrails-scan.mjs"], { stdio: "inherit" });
+	process.exit(r.status ?? code);
+}
+
 const devgateRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Project root by layout contract — this scanner carried the first fix for the
@@ -378,9 +390,9 @@ function main() {
 	}
 	if (violations > 0 || (STRICT && warnings > 0)) {
 		console.error(`GUARDRAILS: ${violations} violation(s) found.`);
-		process.exit(1);
+		reportedExit(1);
 	}
 	console.log("GUARDRAILS: pattern scan clean.");
 }
 
-try { main(); } catch (e) { console.error("guardrails-scan error:", e.message); process.exit(1); }
+try { main(); reportedExit(0); } catch (e) { console.error("guardrails-scan error:", e.message); reportedExit(1); }

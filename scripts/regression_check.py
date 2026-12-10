@@ -470,13 +470,14 @@ def main():
             print("=" * 70)
 
     blocking = sum(1 for issue in issues if issue.get("blocking"))
-    sys.exit(exit_code_for(
+    import gate_report
+    sys.exit(gate_report.finish("regression", exit_code_for(
         vacuous=vacuous, fail_if_empty=args.fail_if_empty,
         pre_commit=args.pre_commit, blocking=blocking,
         size_hard=size_hard_count, soft_as_hard=soft_as_hard_count,
         audit_blocking=audit_blocking,
         registry_regressions=len(registry_violations),
-        size_gaps=size_gap_count))
+        size_gaps=size_gap_count), standard=[__file__]))
 
 
 if __name__ == "__main__":

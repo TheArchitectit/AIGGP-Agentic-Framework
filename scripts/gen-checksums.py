@@ -139,4 +139,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import gate_report
+    sys.exit(gate_report.finish("checksums", main(), standard=[__file__]))

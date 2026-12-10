@@ -129,4 +129,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import gate_report
+    raise SystemExit(gate_report.finish("spec-id-inventory", main(), standard=[__file__]))

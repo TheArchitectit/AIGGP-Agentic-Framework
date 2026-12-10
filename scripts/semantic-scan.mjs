@@ -31,6 +31,18 @@ import {
 	walk,
 } from "./lib/gate_common.mjs";
 
+
+// The uniform gate report (gate-report-01..03): the verdict becomes the
+// digest-bound report line every gate prints.
+import { spawnSync } from "node:child_process";
+function reportedExit(code) {
+	const result = code === 0 ? "OK" : code === 3 ? "NOT_RUN" : "FAIL";
+	const r = spawnSync("python3", ["scripts/gate_report.py",
+		"--name", "semantic-scan", "--result", result, "--subject-tree",
+		"--standard", "scripts/semantic-scan.mjs"], { stdio: "inherit" });
+	process.exit(r.status ?? code);
+}
+
 const devgateRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Project root by LAYOUT CONTRACT (scripts/lib/project-root.mjs). Same escape
@@ -436,12 +448,12 @@ async function main() {
 		// The hygiene gate's question ("which rules actually execute here?")
 		// answered by the scanner itself, not by grepping its source.
 		console.log(JSON.stringify(Object.keys(CHECKERS).sort()));
-		process.exit(0);
+		reportedExit(0);
 	}
 	const files = collectFiles();
 	if (files.length === 0) {
 		console.log("GUARDRAILS: semantic scan skipped (no TypeScript/JavaScript files found in project).");
-		process.exit(0);
+		reportedExit(0);
 	}
 
 	try {
@@ -461,11 +473,11 @@ async function main() {
 	if (!ts || typeof ts.createSourceFile !== "function" || !ts.ScriptTarget) {
 		if (process.env.DEVGATE_SEMANTIC_REQUIRED === "0") {
 			console.log(`GUARDRAILS: semantic scan SKIPPED — counted ${files.length} TS/JS file(s), evaluated NONE: the typescript compiler API is unavailable (DEVGATE_SEMANTIC_REQUIRED=0). Install with: npm install --no-save typescript@5 to actually run this gate.`);
-			process.exit(0);
+			reportedExit(0);
 		}
 		console.error(`GUARDRAILS: semantic scan found ${files.length} TS/JS file(s) but cannot load the typescript compiler API. The gate evaluated NOTHING — this is a tooling error, not a clean scan.`);
 		console.error("Install it with: npm install --no-save typescript@5  (v7 dropped the root compiler API). To skip this gate explicitly instead, set DEVGATE_SEMANTIC_REQUIRED=0.");
-		process.exit(1);
+		reportedExit(1);
 	}
 
 	let totalViolations = 0;
@@ -479,7 +491,7 @@ async function main() {
 	const activeIds = activeRules.map((r) => r.rule_id).join(", ");
 	if (activeRules.length === 0) {
 		console.log("GUARDRAILS: semantic scan clean (no enabled rule has a checker).");
-		process.exit(0);
+		reportedExit(0);
 	}
 
 	for (const file of files) {
@@ -505,11 +517,11 @@ async function main() {
 
 	if (totalViolations > 0) {
 		console.error(`\nGUARDRAILS: ${totalViolations} semantic violation(s) found (${activeIds}).`);
-		process.exit(1);
+		reportedExit(1);
 	}
 	console.log(`GUARDRAILS: semantic scan clean (${activeIds}).`);
 }
 
 // main() is async (lazy parser import) — route its rejections through the same
 // error/exit contract the sync callers used to get from the try/catch.
-main().catch((e) => { console.error("semantic-scan error:", e.message); process.exit(1); });
+main().then(() => reportedExit(0)).catch((e) => { console.error("semantic-scan error:", e.message); reportedExit(1); });
