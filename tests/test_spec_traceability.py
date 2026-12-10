@@ -40,6 +40,33 @@ def test_parses_requirement_ids(tmp_path):
     assert "router-req-01" in result.stdout
 
 
+QUOTED_SPEC = """\
+## ADDED Requirements
+### Requirement: The coverage summary counts statements on both sides
+<!-- id: rule-denominator-01 -->
+The coverage summary SHALL count requirement statements on both sides.
+
+#### Scenario: a delta restates a sealed, covered requirement
+
+- **GIVEN** a sealed spec and a change package under a different capability name, both carrying `<!-- id: game-daily-04 -->`
+- **AND** a source marker covers `game-daily-04`
+- **WHEN** the gate runs
+- **THEN** the summary reports 2/2 requirements covered
+"""
+
+
+def test_quoted_marker_in_a_code_span_is_not_a_requirement(tmp_path):
+    """A scenario's GIVEN quoting a marker inside backticks is prose, not a
+    requirement — the discovery reads the marker LINES, not the quoted
+    examples (the game-daily-04 phantom: a scenario example parsed as a
+    requirement and counted against the gate)."""
+    write(tmp_path / "openspec/specs/rule-coverage-truth/spec.md", QUOTED_SPEC)
+    result = run(tmp_path, "--report")
+    assert result.returncode == 0
+    assert "rule-denominator-01: UNCOVERED" in result.stdout
+    assert "game-daily-04" not in result.stdout
+
+
 def test_marker_satisfies_requirement(tmp_path):
     write(tmp_path / "openspec/specs/router/spec.md", SPEC)
     write(tmp_path / "router/src/lib.rs", "// spec: router-req-01\nfn x() {}\n")

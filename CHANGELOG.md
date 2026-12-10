@@ -5,6 +5,53 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-10
+
+### Added
+
+- **The proof-realization wave** (`realize-hub-gap-items`, archived
+  2026-12-10): the hub's 45 recorded-absence entries realized — **17 code
+  builds with source markers** (`hub/monitor_recovery.py` — the monitor
+  local-state + recovery contract, mon-local-02 + mon-recovery-01..05;
+  `hub/adapters.py` — the identity-preserving ingestion + the AIGGP-02
+  loop-verdict contract with self-certification refusal;
+  `scripts/game_phase_gate.py` — the manifest-driven phase gate;
+  `hub/reviewer_sarif.py` — the SARIF 2.1.0 emitter + the parity
+  classification + the evidence-linked comment guard;
+  `scripts/runner_image_provenance.py` — the cryptographic binding + the
+  offline preflight; `scripts/secret_allowlist_review.py` — the
+  verification-date review), **26 records** (the drift setup note, the
+  gitlab adoption reviews OI-001/002/003, the fleet-app enrollment
+  verification, the business-readiness assessment, the consumer-delivery
+  qualification, the consumer-evidence boundary, the spec-state
+  dispositions, the 110-task archive reconciliation with RECON IDs), and
+  **the release cut** (release-main-coverage-01). **The hub 332/332 with
+  zero recorded absences.**
+- **The SGA-05 docs/openspec discovery** — find_spec_files walks
+  `docs/openspec/specs/` (the radicalopenmcpplatform layout); one
+  discovery, two consumers.
+- **The code-span mask** (`spec_discovery._mask_code_spans`) — a marker
+  quoted inside a code span (a scenario's example) is not a requirement;
+  the game-daily-04 phantom resolved (the implementation was already
+  there — rule-denominator-01).
+
+### Changed
+
+- Eleven archived change packages (dg-02, dg-04, dg-05, dg10, dg22,
+  gate-scope-honesty, qualify-consumer-delivery-evidence,
+  qualify-monitor-recovery, define-consumer-evidence-boundary,
+  qualify-dg02-hub-integration-gaps) + realize-hub-gap-items — the
+  archive-task disposition (spec-state-13/14: 110 tasks, RECON IDs,
+  still-open dispositions with owner + successor).
+- The placeholder Purposes (aiggp-main-release-coverage,
+  consumer-delivery-evidence) — real Purpose text; `openspec validate
+  --all --strict`: 102/102.
+- The corruption-allowlist ledger row (the rebuild rotates the sha256
+  proof lines — the flip signature is the proof).
+- FAIL-e1f581d5 (the gen-relay-certs breakage) moved to the
+  openagentplatform registry (base-own: the path + the fix commit are
+  OAP's).
+
 ## [Unreleased]
 
 ## [1.5.0] - 2026-12-06

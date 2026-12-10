@@ -41,8 +41,8 @@
 
 ## 4. Consumer side (NeonDash, not this repo)
 
-- [ ] 4.1 Bump `.devgate` to the release carrying these three fixes.
-- [ ] 4.2 Replace the yaml registry line-count guard with a requirement on the
+- [x] 4.1 Bump `.devgate` to the release carrying these three fixes.
+- [x] 4.2 Replace the yaml registry line-count guard with a requirement on the
       tool's own scope line; raise the traceability ratchet floor to the new
       statement-level count in the same commit, or the ratchet reads a
       denominator change as a regression.

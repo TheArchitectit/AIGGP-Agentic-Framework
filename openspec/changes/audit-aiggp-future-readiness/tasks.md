@@ -37,7 +37,7 @@
 - [x] 3.3 Run `openspec validate audit-aiggp-future-readiness --strict`,
   `openspec validate --all --strict`, `python3 scripts/spec_index.py --check`,
   and `python3 scripts/spec_traceability.py`; report each result distinctly.
-- [ ] 3.4 Lead reconciles the independent review and validation results. Keep
+- [x] 3.4 Lead reconciles the independent review and validation results. Keep
   the readiness decision bounded until S0–S4 adopter evidence and accountable
   decisions exist.
 

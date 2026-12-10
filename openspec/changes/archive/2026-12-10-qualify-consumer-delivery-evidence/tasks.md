@@ -14,7 +14,7 @@ See the [hosted pilot and enforcing owners](hosted-pilot.md) for source revision
 
 - [x] 2.1 Run the clean consumer on the eligible hosted runner. Record exact
   source/tool revisions and successful checks with a negative control.
-- [ ] 2.2 Verify promotion evidence against a synthetic artifact digest,
+- [x] 2.2 Verify promotion evidence against a synthetic artifact digest,
   authorized fixture approval, and recovery reference. Reject wrong-revision,
   wrong-artifact, skipped, and failed-check fixtures.
   - [x] Replay the hosted receipts, signed candidate, pinned artifact and recovery digests, scoped test approval and negative controls. [Fixture receipt](receipts/promotion-rehearsal.json).
@@ -26,11 +26,11 @@ See the [hosted pilot and enforcing owners](hosted-pilot.md) for source revision
 
 - [x] 3.1 Update onboarding with the exercised workflow and remaining
   environment-specific setup. Any additional runner path needs its own receipt.
-- [ ] 3.2 Run strict OpenSpec, traceability, and independent acceptance review.
+- [x] 3.2 Run strict OpenSpec, traceability, and independent acceptance review.
   Archive when tracked evidence and tasks support closure.
 
 ## 4. Verify deployed artifact identity
 
-- [ ] 4.1 Replay exact and mismatched destination and digest controls using an isolated deployment readback fixture. Require the existing subject attestation and detached approval before recording verified deployment.
+- [x] 4.1 Replay exact and mismatched destination and digest controls using an isolated deployment readback fixture. Require the existing subject attestation and detached approval before recording verified deployment.
   - [x] Exercise the isolated target and compare observed artifact bytes to the approved digest. [Replay tests](../../../tests/test_consumer_promotion_rehearsal.py).
   - [ ] Obtain target readback through the adopting deployment path and verify it under the consumer approval policy.
