@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T14:07:15Z",
+ "generated": "2026-12-10T15:52:14Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -6113,6 +6113,77 @@
     ]
    }
   },
+  "openspec-proof-gate": {
+   "rule-proof-01": {
+    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/openspec-proof-negative-control.sh",
+      "sha256": "d3246e886c62f4ffdd391d9974603137d657258c230ab7de2e637a0b53cc8807",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/openspec_proof_gate.py",
+      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "rule-proof-02": {
+    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/openspec-proof-negative-control.sh",
+      "sha256": "d3246e886c62f4ffdd391d9974603137d657258c230ab7de2e637a0b53cc8807",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/openspec_proof_gate.py",
+      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "rule-proof-03": {
+    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/openspec-proof-negative-control.sh",
+      "sha256": "d3246e886c62f4ffdd391d9974603137d657258c230ab7de2e637a0b53cc8807",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/openspec_proof_gate.py",
+      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "rule-proof-04": {
+    "spec": "openspec/changes/add-openspec-proof-gate-requirements/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/openspec_proof_gate.py",
+      "sha256": "9d219a2af1d5a21fecd9df85ead0c25bef38c9d66c998e9d6b39603547d8da6d",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   }
+  },
   "package-resolution": {
    "coh-pkg-01": {
     "spec": "openspec/specs/package-resolution/spec.md",
@@ -8201,8 +8272,8 @@
   }
  },
  "summary": {
-  "total": 332,
-  "proven": 305,
+  "total": 336,
+  "proven": 309,
   "unproven": 27
  }
 }
