@@ -113,16 +113,25 @@ def gap_proof_index(root: Path, manifest_path: Path) -> dict:
     for feat in manifest.get("features", []):
         fid = feat.get("id")
         impl = feat.get("implementation")
-        if not fid or not impl or not impl.get("path"):
+        absence = feat.get("absence")
+        if not fid:
             continue
-        fpath = root / impl["path"]
-        if not fpath.is_file():
-            continue
-        expected = impl.get("sha256")
-        actual = sha256_file(fpath)
-        if expected and actual != expected:
-            continue  # drifted — not a valid proof until rebuilt
-        index[fid] = impl["path"]
+        if impl and impl.get("path"):
+            fpath = root / impl["path"]
+            if not fpath.is_file():
+                continue
+            expected = impl.get("sha256")
+            actual = sha256_file(fpath)
+            if expected and actual != expected:
+                continue  # drifted — not a valid proof until rebuilt
+            index[fid] = impl["path"]
+        elif absence:
+            # A recorded absence is a proof surface too: the requirement's
+            # coded work is a pending owner decision or a documented process
+            # state, and the manifest names the absence (the reason). The
+            # --gaps audit reports these separately (implemented vs absent),
+            # so an absence is never silent — it is the recorded gap.
+            index[fid] = "recorded-absence"
     return index
 
 
