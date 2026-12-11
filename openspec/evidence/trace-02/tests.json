@@ -1,0 +1,1 @@
+{"tests":{"tests/test_findings_to_spec.py":"passed","tests/test_gitlab_template_bootstrap.py":"passed","tests/test_hub_coherence_traceability.py":"passed","tests/test_rule_marker_qualification.py":"passed"}}
