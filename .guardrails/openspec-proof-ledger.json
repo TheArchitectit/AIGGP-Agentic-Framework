@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T03:08:36Z",
+ "generated": "2026-12-11T04:04:47Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1156,7 +1156,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "f970ddf128c858f667acbf6a81ddda79d65970e9b5e03aaccb1cd8bc0b781e4d",
+      "sha256": "3f074386699f77a71a73a25cdeaaa42cb3d7d57cc4de39c805240ba3323e7e27",
       "lines": [
        1
       ]
@@ -1196,7 +1196,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "f970ddf128c858f667acbf6a81ddda79d65970e9b5e03aaccb1cd8bc0b781e4d",
+      "sha256": "3f074386699f77a71a73a25cdeaaa42cb3d7d57cc4de39c805240ba3323e7e27",
       "lines": [
        1
       ]
@@ -5163,6 +5163,10 @@
    }
   },
   "gate-execution-contract": {
+   "agent-procedure-01": {
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
+    "sources": []
+   },
    "gate-allwindow-01": {
     "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
@@ -6604,7 +6608,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "f970ddf128c858f667acbf6a81ddda79d65970e9b5e03aaccb1cd8bc0b781e4d",
+      "sha256": "3f074386699f77a71a73a25cdeaaa42cb3d7d57cc4de39c805240ba3323e7e27",
       "lines": [
        1
       ]
@@ -8540,8 +8544,8 @@
   }
  },
  "summary": {
-  "total": 342,
+  "total": 343,
   "proven": 315,
-  "unproven": 27
+  "unproven": 28
  }
 }

@@ -157,6 +157,25 @@ its behavior.
 - WHEN the gate runs where the reporter is unavailable
 - THEN the gate's verdict stands unchanged and the missing report is noted
 
+### Requirement: The agent procedure is recorded in the agent instructions
+<!-- id: agent-procedure-01 -->
+
+The OpenSpec work procedure SHALL be recorded in the agent instructions
+(AGENTS.md) and in a referenced document, and the agent instructions SHALL
+name the rules an agent must follow to claim, bind, classify and ledger
+openspec work. On a platform with no human reviewer the procedure is the
+only thing standing between an agent's claim and another agent's belief.
+
+#### Scenario: the agent reads the procedure before the work
+- WHEN an agent begins openspec work
+- THEN the agent instructions carry the procedure and name its rules
+
+#### Scenario: the procedure names the honesty rules
+- WHEN the procedure is read
+- THEN it states that the green is a binding certificate, that closure
+  states are earned, that a state change and its ledger row are one diff,
+  and that the acceptance claim is the audit role's
+
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
@@ -169,3 +188,4 @@ its behavior.
 | `gate-report-02` (The report binds what was checked and what enforced) | **EXERCISED** | `scripts/gate_report.py` | `tests/test_artifact_hygiene.py`, `tests/test_check_charset.py`, `tests/test_gate_report.py`, `tests/test_hub_coherence.py` |
 | `gate-report-03` (A zero-input run is never green) | **EXERCISED** | `scripts/gate_report.py` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py`, `tests/test_auth_selection_readback.py` |
 | `gate-script-01` (Every gate is a script) | **EXERCISED** | `scripts/lane/app-credential-pair-fleet-app-enroll.sh`, `scripts/lane/app-credential-pair-secret-fleet.sh`, `scripts/lane/app-credential-pair-spec-fleet.sh` | `tests/test_coherence_image_identity.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_game_reg_qualification.py`, `tests/test_game_regression.py` |
+| `agent-procedure-01` (The agent procedure is recorded in the agent instructions) | **EXERCISED** | `docs/OPEN-SPEC-WORK-PROCEDURE.md`, `AGENTS.md` | `docs/OPEN-SPEC-WORK-PROCEDURE.md` |

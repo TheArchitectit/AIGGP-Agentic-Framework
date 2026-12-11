@@ -712,3 +712,11 @@ No open claims — the record is complete. To reopen work, trace the original ta
 Historical checklist: 0 unchecked, 0 partial.
 
 No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-10-add-openspec-work-procedure
+
+[Proposal](../changes/archive/2026-12-10-add-openspec-work-procedure/proposal.md) and [task record](../changes/archive/2026-12-10-add-openspec-work-procedure/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
