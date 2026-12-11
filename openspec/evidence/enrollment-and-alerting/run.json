@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_hub_main.py::test_no_token_branch_says_so_loudly && tests/test_hub_main.py::test_load_enrollment_tokens_refuses_placeholder_and_says_why && tests/test_hub_services.py::test_no_secret_leaks_in_services_responses && tests/test_mon_session_rule_qualification.py::test_the_runbook_alone_documents_every_monitor_hub_machine_duty && tests/test_mon_session_rule_qualification.py::test_no_runbook_step_reads_a_secret_from_this_repository && tests/test_mon_session_rule_qualification.py::test_the_monitor_hub_surfaces_carry_no_committed_credential_token_or_host_detail",
+ "head": "fefdd36df0e7349560e985a99bbfdfaa91273c8e",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

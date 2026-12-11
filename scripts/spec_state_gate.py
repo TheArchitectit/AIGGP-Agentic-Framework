@@ -20,7 +20,8 @@ Checks (design section 2-6):
   3. the `opened..landed` diff touches a file carrying `spec: <req-id>`, and
      that file still exists at HEAD
   4. terminal rows carry a sealed bundle that `scripts/evidence-validate.py`
-     accepts, with a `passed` record for every test named
+     accepts, with a `passed` record for every test named — and the bundle
+     cites its run (`run.json`: the command + the base, G7)
   5. a terminal spec has no requirement left non-terminal
   6. ratchet: a spec carrying a ledger row cannot revert to a free-text
      `Status:` line; its latest row per requirement must be terminal before a
@@ -275,6 +276,31 @@ def evidence_problem(repo: Path, bundle: str, expected: str, tests: list[str]) -
             return f"{bundle!r} has no record for test {test!r}"
         if str(records[test]) != "passed":
             return f"{bundle!r} records test {test!r} as {records[test]!r}, not 'passed'"
+    # The run citation (G7): the records cite the run — the bundle carries a
+    # run.json citing the command + the base (the doc-truth precedent,
+    # 2026-11-15). New seals carry it as a manifest object; the pre-citation
+    # bundles carry the recorded sidecar — sealing it there would re-seal the
+    # bundle and move the row's manifest digest under the original row (the
+    # staleness class the full-range triage names). Typed JSON, never an
+    # execution receipt: the citation is the re-execution key.
+    run_path = bdir / "run.json"
+    if not run_path.is_file():
+        return (f"{bundle!r} carries no run citation (run.json) — the records "
+                f"cite the run (command + base), never a bare assertion")
+    try:
+        run_doc = json.loads(run_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return f"{bundle!r} run.json unreadable: {e}"
+    command = run_doc.get("command") if isinstance(run_doc, dict) else None
+    head = run_doc.get("head") if isinstance(run_doc, dict) else None
+    if not isinstance(command, str) or not command.strip():
+        return f"{bundle!r} run citation names no command"
+    if not isinstance(head, str) or not head.strip():
+        return f"{bundle!r} run citation names no base"
+    rc, _ = git(repo, "cat-file", "-e", f"{head.strip()}^{{commit}}")
+    if rc != 0:
+        return (f"{bundle!r} run citation's base {head.strip()[:12]} does not "
+                f"resolve in the repo")
     return None
 
 

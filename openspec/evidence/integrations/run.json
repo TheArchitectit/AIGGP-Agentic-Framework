@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_repo_isolation_qualification.py::test_two_registered_repositories_are_polled_independently && tests/test_repo_isolation_qualification.py::test_each_repo_consumes_its_own_watched_branches_only && tests/test_repo_isolation_qualification.py::test_empty_watched_branches_record_an_explicit_no_op_not_a_pass && tests/test_repo_isolation_qualification.py::test_alert_deduplication_follows_the_repo_check_class_runner_key",
+ "head": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

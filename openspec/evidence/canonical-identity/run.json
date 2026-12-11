@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_domain_separation_qualification.py::TestRoleSeparatedIdentities::test_a_cross_role_substitution_does_not_verify && tests/test_domain_separation_qualification.py::TestRoleSeparatedIdentities::test_identical_bytes_get_distinct_identities_in_every_role && tests/test_domain_separation_qualification.py::TestRoleSeparatedIdentities::test_the_role_vocabulary_is_versioned_and_closed && tests/test_domain_separation_qualification.py::TestRoleSeparatedIdentities::test_the_subject_identity_cannot_be_forged_from_another_role && tests/test_hub_coherence_golden.py::TestGoldenVectors::test_canon_rejects_profile_violations && tests/test_hub_coherence_golden.py::TestGoldenVectors::test_domain_separation && tests/test_hub_coherence.py::TestCanon::test_domain_separation",
+ "head": "895cdfe2284e8db866352127ac84fa16053f200a",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

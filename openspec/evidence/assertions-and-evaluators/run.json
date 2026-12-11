@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_finding_key_qualification.py::TestFindingKeyStability::test_identical_violations_share_a_key_and_distinct_ones_do_not && tests/test_finding_key_qualification.py::TestFindingKeyStability::test_the_finding_key_is_load_bearing_for_baseline_fingerprinting && tests/test_finding_key_qualification.py::TestFindingKeyStability::test_the_key_is_derived_only_from_the_three_deterministic_components && tests/test_finding_key_qualification.py::TestFindingKeyStability::test_the_same_violation_across_two_runs_carries_the_identical_key",
+ "head": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

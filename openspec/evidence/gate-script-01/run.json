@@ -1,0 +1,8 @@
+{
+ "command": "node tests/test_guardrails_scan.mjs",
+ "head": "6bc828c596c8b6f25839858d0b8a604120f553ff",
+ "ran_at": "2026-12-10T00:00:00Z",
+ "tool": "node",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

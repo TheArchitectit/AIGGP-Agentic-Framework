@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_game_session_start.py::test_a_refusal_is_two_and_a_malfunction_is_one && tests/test_game_session_start.py::test_no_manifest_supplied_cannot_say && tests/test_game_session_start.py::test_the_machine_result_carries_the_advisory_and_the_gap",
+ "head": "a596263f362662175175c792f740acca6e5ca142",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

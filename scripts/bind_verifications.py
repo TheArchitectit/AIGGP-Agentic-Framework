@@ -34,14 +34,36 @@ import spec_discovery  # noqa: E402
 
 SCENARIO = re.compile(r"^#### Scenario:\s*(.+?)\s*$", re.M)
 TEST_DIRS = ("tests", "test", "src", "crates", "hub", "web", "fleet-manager",
-             "mission-control-rs", "actions")
+             "mission-control-rs", "actions",
+             "plugin-signing", "plugin-signer", "plugin-runner", "tools")
 TEST_FILE = re.compile(r"(test_[A-Za-z0-9_.-]+\.py|[A-Za-z0-9_.-]+_test\.(go|rs|py|ts)|"
                        r"test_[A-Za-z0-9_.-]+\.(mjs|js)|[A-Za-z0-9_.-]+\.(test|spec)\.(ts|tsx|js|mjs))")
 CLOSURE_HEAD = "## Requirement Closure"
 
 
-def test_corpus(root: Path) -> list[Path]:
-    out = []
+def is_test_path(p: Path, root: Path) -> bool:
+    """The test-file predicate, shared by the corpus scan and the binder's
+    per-file check: the name conventions (TEST_FILE) PLUS the Rust test
+    layout — any `.rs` under a `tests/` directory (an integration test, any
+    name), a `*.test.rs` sibling module, or a `tests.rs` module file. The
+    fleet's Rust repos carry their closing tests in exactly those shapes;
+    the name-only regex saw none of them."""
+    if TEST_FILE.search(p.name):
+        return True
+    if p.suffix == ".rs" and (p.name == "tests.rs" or p.name.endswith(".test.rs")
+                              or "tests" in p.parts[:-1]):
+        return True
+    return False
+
+
+def test_corpus(root: Path) -> list[tuple[Path, bool]]:
+    """(path, inline) pairs: the name-convention test files, PLUS the inline
+    test modules — a `src`-side `.rs` carrying `#[cfg(test)]`, whose own test
+    module demonstrates the module (the test-of-module binding, in place).
+    An inline module matches on the requirement-id signal only: a source
+    file is not a scenario-word corpus."""
+    out: list[tuple[Path, bool]] = []
+    seen: set[Path] = set()
     for d in TEST_DIRS:
         base = root / d
         if not base.is_dir():
@@ -51,45 +73,70 @@ def test_corpus(root: Path) -> list[Path]:
                 continue
             if "__pycache__" in p.parts or p.suffix in (".pyc", ".pyo", ".so", ".class"):
                 continue
-            if TEST_FILE.search(p.name):
-                out.append(p)
+            if is_test_path(p, root):
+                out.append((p, False))
+                seen.add(p)
+    for d in ("src", "crates", "plugin-signing", "plugin-signer",
+              "plugin-runner", "tools"):
+        base = root / d
+        if not base.is_dir():
+            continue
+        for p in base.rglob("*.rs"):
+            if p in seen or "target" in p.parts or "__pycache__" in p.parts:
+                continue
+            try:
+                if "#[cfg(test)]" in p.read_text(encoding="utf-8", errors="replace"):
+                    out.append((p, True))
+                    seen.add(p)
+            except OSError:
+                continue
     return out
 
 
 def bind(root: Path, rid: str, scenarios: list[str],
-         corpus: list[Path], impls: list[str] | None = None,
+         corpus: list[tuple[Path, bool]], impls: list[str] | None = None,
          gaps_full: list[dict] | None = None) -> list[str]:
     """The test files that reference the requirement or its scenarios — or
     the requirement's implementation module (the test-of-module binding:
     a test that exercises the module demonstrates the requirement without
-    naming it)."""
+    naming it). An inline test module (the corpus's second element) matches
+    on the requirement id only.
+
+    Hits are RANKED by signal strength — the requirement id (strong), the
+    implementation-module stem (test-of-module), the scenario words (weak) —
+    and the cell's cap keeps the strongest: an alphabetical cap lets a
+    generic stem ("lib", "main") crowd out the id-referencing tests."""
     words = []
     for sc in scenarios:
         words += [w for w in re.findall(r"[a-z]{5,}", sc.lower())][:3]
     impl_stems = {Path(i).stem.lower() for i in (impls or [])
                   if Path(i).suffix in (".py", ".rs", ".go", ".ts", ".js", ".mjs", ".sh")}
-    hits = []
-    for p in corpus:
+    ranked: list[tuple[int, str]] = []
+    for p, inline in corpus:
         try:
             text = p.read_text(encoding="utf-8", errors="replace").lower()
         except OSError:
             continue
         rel = p.relative_to(root).as_posix()
-        if not TEST_FILE.search(p.name):
+        if not inline and not is_test_path(p, root):
             continue
         if rid.lower() in text:
-            hits.append(rel)
+            ranked.append((0, rel))
+        elif inline:
+            continue  # a source file earns the binding by id, not by stem/words
         elif impl_stems and any(
                 re.search(r"[A-Za-z0-9_./-]*" + re.escape(s) + r"[A-Za-z0-9_.-]*", text)
                 for s in impl_stems):
-            hits.append(rel)
+            ranked.append((1, rel))
         elif words and sum(1 for w in set(words) if w in text) >= 3:
-            hits.append(rel)
-    return sorted(set(hits))[:4]
+            ranked.append((2, rel))
+    ranked.sort()
+    return [rel for _, rel in ranked[:4]]
 
 
 def impl_claim(root: Path, rid: str, sources: dict, gaps: dict) -> list[str]:
-    out = [rel for rel, _ in sources.get(rid, []) if not TEST_FILE.search(rel)]
+    out = [rel for rel, _ in sources.get(rid, [])
+           if not is_test_path(root / rel, root)]
     if not out and rid in gaps:
         out = [gaps[rid]]
     return out

@@ -273,15 +273,15 @@ prevented the class, or SHALL propose a new one.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `art-done-01` (one definition of done) | **WIRED** | `scripts/art_check_outcome.py` | — |
-| `art-brief-01` (art brief before generation) | **WIRED** | `scripts/art_checks.py` | — |
+| `art-done-01` (one definition of done) | **EXERCISED** | `scripts/art_check_outcome.py` | `tests/test_art_contract_controls.py` |
+| `art-brief-01` (art brief before generation) | **EXERCISED** | `scripts/art_checks.py` | `tests/test_art_contract_controls.py` |
 | `art-brief-02` (shape language names a rule per class) | **EXERCISED** | `scripts/art_checks.py` | `fleet-manager/tests/test_contracts_v1.py`, `tests/test_check_charset.py`, `tests/test_check_corruption.py`, `tests/test_coh_eval_qualification.py` |
 | `art-stage-01` (every stage names its consumer) | **EXERCISED** | `scripts/art_checks.py` | `tests/test_artifact_hygiene.py`, `tests/test_check_corruption.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coherence_image_identity.py` |
 | `art-ledger-01` (provenance ledger is the inventory) | **EXERCISED** | `scripts/art_checks.py` | `fleet-manager/tests/test_contracts_v1.py`, `tests/test_coh_dec_qualification.py`, `tests/test_coh_eval_qualification.py`, `tests/test_gate_common.py` |
 | `art-bytes-01` (bytes are versioned and replicated) | **EXERCISED** | `scripts/art_check_outcome.py` | `tests/test_baseline_ownership_check.py` |
 | `art-accept-01` (fidelity gate) | **EXERCISED** | `scripts/art_check_outcome.py` | `tests/test_check_corruption.py`, `tests/test_hub_coherence_traceability.py`, `tests/test_python_root_anchor.py`, `tests/test_runner_enroll_sweep.py` |
-| `art-accept-02` (retention measured beside the verdict) | **WIRED** | `scripts/art_check_outcome.py` | — |
+| `art-accept-02` (retention measured beside the verdict) | **EXERCISED** | `scripts/art_check_outcome.py` | `tests/test_art_contract_controls.py` |
 | `art-draw-01` (every target must draw) | **EXERCISED** | `scripts/art_check_outcome.py` | `fleet-manager/tests/test_lifecycle_v1.py`, `tests/test_hub_coherence_exitcodes.py` |
-| `art-rights-01` (rights recorded at generation) | **WIRED** | `scripts/art_checks.py` | — |
+| `art-rights-01` (rights recorded at generation) | **EXERCISED** | `scripts/art_checks.py` | `tests/test_art_contract_controls.py` |
 | `art-qty-01` (quantity gates run last) | **EXERCISED** | `scripts/art_check_outcome.py` | `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `tests/test_hub_coherence_adoption_policy.py`, `tests/test_hub_spec_coherence.py`, `tests/test_mutation_harness.py` |
 | `art-evolve-01` (the contract grows from the failure registry) | **EXERCISED** | `scripts/art_checks.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py` |

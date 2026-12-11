@@ -1,0 +1,8 @@
+{
+ "command": "python3 -m pytest -q tests/test_open_item_gates.py",
+ "head": "f85129deb1a895c254f1976b0b5f52caa3407c4b",
+ "ran_at": "2026-12-10T00:00:00Z",
+ "tool": "pytest",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}
