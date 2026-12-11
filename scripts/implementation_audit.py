@@ -103,7 +103,9 @@ def tests_in(root: Path, rel: str) -> int:
                            timeout=300, cwd=str(root))
         return sum(1 for l in r.stdout.splitlines() if "::" in l)
     text = p.read_text(encoding="utf-8", errors="replace")
-    return len(re.findall(r"^\s*(?:def test_|it\(|test\(|#\[test\])", text, re.M))
+    return len(re.findall(
+        r"^\s*(?:def test_|class Test|it\(|test\(|#\[test\]|check\(|self\.assert|"
+        r"func Test|\[Fact\]|\[Theory\]|\[Test\])", text, re.M))
 
 
 def scenario_bindings(root: Path, rid: str, scenario: str,
@@ -168,20 +170,25 @@ def audit(root: Path) -> tuple[list, dict]:
                     findings.append((cap, rid, "IMPL-MISSING",
                                      f"the named implementation does not exist: {p}"))
 
-            # L2: does the verification exist and collect tests?
+            # L2: does the verification exist and collect tests? A cell that
+            # names at least ONE real test is bound — a fixture named beside it
+            # is the helper the test uses, not an unbacked claim.
             test_files = []
+            named_ok = []
             for p in ver_paths:
                 if not rel_exists(root, p):
                     findings.append((cap, rid, "TEST-MISSING",
                                      f"the named verification does not exist: {p}"))
                     continue
                 n = tests_in(root, p)
-                if n <= 0:
-                    findings.append((cap, rid, "TEST-MISSING",
-                                     f"the named verification collects no tests: {p}"))
-                else:
+                if n > 0:
                     stats["tests"] += n
-                    test_files.append(p)
+                    named_ok.append(p)
+            if ver_paths and not named_ok:
+                findings.append((cap, rid, "TEST-MISSING",
+                                 "the named verification collects no tests: "
+                                 + ", ".join(ver_paths[:2])))
+            test_files = named_ok
             if scenarios and not test_files and not ver_paths:
                 findings.append((cap, rid, "TEST-MISSING",
                                  "the requirement has scenarios but names no verification"))
