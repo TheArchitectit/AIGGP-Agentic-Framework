@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T23:21:59Z",
+ "generated": "2026-12-11T23:45:13Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1124,7 +1124,7 @@
      },
      {
       "path": "tests/test_coherence_image_identity.py",
-      "sha256": "3a33d9937b4cc085e746aa3df385c896b7e9d0869fc797ca1bab8ff19ef435b3",
+      "sha256": "25b67e1e1b635ba4bd3deab54fb55929509a8313b0c26a54839d42aed7bf4c5c",
       "lines": [
        1
       ]
@@ -1247,7 +1247,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "90ccb258d41276f65bf9c2f8839207aa0576b5cea42d88ec850c538ea1442982",
+      "sha256": "0246d816d13485296332dda9a5e53d68dc13c109ce53b818dc18fecd68a8bac9",
       "lines": [
        1
       ]
@@ -1287,7 +1287,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "90ccb258d41276f65bf9c2f8839207aa0576b5cea42d88ec850c538ea1442982",
+      "sha256": "0246d816d13485296332dda9a5e53d68dc13c109ce53b818dc18fecd68a8bac9",
       "lines": [
        1
       ]
@@ -1731,7 +1731,7 @@
      },
      {
       "path": "tests/test_coherence_image_identity.py",
-      "sha256": "3a33d9937b4cc085e746aa3df385c896b7e9d0869fc797ca1bab8ff19ef435b3",
+      "sha256": "25b67e1e1b635ba4bd3deab54fb55929509a8313b0c26a54839d42aed7bf4c5c",
       "lines": [
        1
       ]
@@ -6436,7 +6436,7 @@
      },
      {
       "path": "hub/coherence/oap_evidence.py",
-      "sha256": "aa6bb5b5bb093aa77c9b34f4b638362cec68deb7ce07a39ca1e3da7875288161",
+      "sha256": "7a387cf9e3b0f62c985b4fccd2f24833bcc02ea7286a0dfd394e4d7884692e2d",
       "lines": [
        1
       ]
@@ -6931,7 +6931,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "90ccb258d41276f65bf9c2f8839207aa0576b5cea42d88ec850c538ea1442982",
+      "sha256": "0246d816d13485296332dda9a5e53d68dc13c109ce53b818dc18fecd68a8bac9",
       "lines": [
        1
       ]
