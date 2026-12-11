@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T04:28:31Z",
+ "generated": "2026-12-11T05:43:45Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1156,7 +1156,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3f074386699f77a71a73a25cdeaaa42cb3d7d57cc4de39c805240ba3323e7e27",
+      "sha256": "90ccb258d41276f65bf9c2f8839207aa0576b5cea42d88ec850c538ea1442982",
       "lines": [
        1
       ]
@@ -1196,7 +1196,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3f074386699f77a71a73a25cdeaaa42cb3d7d57cc4de39c805240ba3323e7e27",
+      "sha256": "90ccb258d41276f65bf9c2f8839207aa0576b5cea42d88ec850c538ea1442982",
       "lines": [
        1
       ]
@@ -6616,7 +6616,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3f074386699f77a71a73a25cdeaaa42cb3d7d57cc4de39c805240ba3323e7e27",
+      "sha256": "90ccb258d41276f65bf9c2f8839207aa0576b5cea42d88ec850c538ea1442982",
       "lines": [
        1
       ]

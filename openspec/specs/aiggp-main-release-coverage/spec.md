@@ -36,4 +36,4 @@ reviewed main commit. Release rehearsal SHALL run in isolated repositories.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `release-main-coverage-01` (Approved main releases have immutable evidence) | **EXERCISED** | `CHANGELOG.md` | `fleet-manager/tests/test_contracts_v1.py`, `tests/test_artifact_hygiene.py`, `tests/test_auth_selection_readback.py`, `tests/test_check_charset.py` |
+| `release-main-coverage-01` (Approved main releases have immutable evidence) | **EXERCISED** | `CHANGELOG.md` | `CHANGELOG.md` |

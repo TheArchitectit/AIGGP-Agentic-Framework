@@ -2,7 +2,7 @@
   "actor": "writer-agent",
   "api_version": "devgate.verification.claim/v1",
   "bound_digests": {
-    "entries": "sha256:95bdc58b69e380833c0780534e6a2074615fca8cfb84178034da839b00b11df4"
+    "entries": "sha256:0a50cf0db23364265b8d193374b3c0351e59ca86503fb98dc75cee2deaab8e0d"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
@@ -45,7 +45,7 @@
   },
   "requirement": "the gap manifest's implementation entries are each realized by their cited artifact",
   "state": "VERIFIED",
-  "subject_digest": "sha256:95bdc58b69e380833c0780534e6a2074615fca8cfb84178034da839b00b11df4",
+  "subject_digest": "sha256:0a50cf0db23364265b8d193374b3c0351e59ca86503fb98dc75cee2deaab8e0d",
   "transitions": [
     {
       "reason": "created",
