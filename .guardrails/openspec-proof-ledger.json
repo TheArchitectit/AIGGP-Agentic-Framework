@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T23:45:13Z",
+ "generated": "2026-12-11T23:54:01Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -2939,7 +2939,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        195,
        213
@@ -2959,7 +2959,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        236
       ]
@@ -2978,7 +2978,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        251
       ]
@@ -2997,7 +2997,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        274,
        300
@@ -3018,7 +3018,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        322
       ]
@@ -3037,7 +3037,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        371,
        381,
@@ -3058,7 +3058,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        437
       ]
@@ -3078,7 +3078,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        352,
        463
@@ -3098,7 +3098,7 @@
      },
      {
       "path": "tests/test_fleet_app_enroll.py",
-      "sha256": "e655b8173b9f9f9c9d83ea2f421fc7d4a395956d23df54c2ca17c38b7c641263",
+      "sha256": "3d6bd8003941536efc69e93c7d0c03afce42a57a171153e566e491ea91b217fe",
       "lines": [
        335
       ]
@@ -5352,7 +5352,7 @@
      },
      {
       "path": "scripts/silent-success-scan.sh",
-      "sha256": "df16541e89e2025844e3460b57ce525c09bfd15be129ca1e2405e55c15072c66",
+      "sha256": "2c84e6d7bea835af93c198adc795adddd76841b385f8503bc1f5d9e6bf2f996e",
       "lines": [
        2
       ]
@@ -5378,7 +5378,7 @@
      },
      {
       "path": "scripts/silent-success-scan.sh",
-      "sha256": "df16541e89e2025844e3460b57ce525c09bfd15be129ca1e2405e55c15072c66",
+      "sha256": "2c84e6d7bea835af93c198adc795adddd76841b385f8503bc1f5d9e6bf2f996e",
       "lines": [
        2
       ]
@@ -5411,7 +5411,7 @@
     "sources": [
      {
       "path": "scripts/regression_check.py",
-      "sha256": "01c08237acdd424ed7b886e440b9c427323f943b1d098849867c140d60c8628d",
+      "sha256": "5719da216a64ab318095be6d2c2177950826c29d2ac7167321133db2fccb6d3c",
       "lines": [
        2
       ]
@@ -6091,7 +6091,7 @@
      },
      {
       "path": "tests/test_registry_hygiene_qualification.py",
-      "sha256": "7e95fb4e0f45dc96cc8b02b98ae3111197e180472749cfc9abc784f875ba50ac",
+      "sha256": "3bc5759b5bcafd612df58a803b2518957d5fc98060e23fdf7e4b77aaea638f9f",
       "lines": [
        1
       ]
@@ -7235,7 +7235,7 @@
      },
      {
       "path": "scripts/regression_check.py",
-      "sha256": "01c08237acdd424ed7b886e440b9c427323f943b1d098849867c140d60c8628d",
+      "sha256": "5719da216a64ab318095be6d2c2177950826c29d2ac7167321133db2fccb6d3c",
       "lines": [
        2
       ]
@@ -7455,7 +7455,7 @@
     "sources": [
      {
       "path": "scripts/rules_check.py",
-      "sha256": "51a4d3e7b2f005bf8f1fb5c85b436d748cf1a9ef1d84cdc3a3636bfc6902565c",
+      "sha256": "3bc772783c397ffa41ba9fa0eda4cb80013de79588ae2d3b930a55f491447319",
       "lines": [
        2
       ]
@@ -7533,7 +7533,7 @@
     "sources": [
      {
       "path": "scripts/rules_check.py",
-      "sha256": "51a4d3e7b2f005bf8f1fb5c85b436d748cf1a9ef1d84cdc3a3636bfc6902565c",
+      "sha256": "3bc772783c397ffa41ba9fa0eda4cb80013de79588ae2d3b930a55f491447319",
       "lines": [
        2
       ]
@@ -7994,7 +7994,7 @@
     "sources": [
      {
       "path": "scripts/secret-scan.sh",
-      "sha256": "337325df41603a7380a29db2071a10759f0ab01df52ff7a548bfffa77e91910d",
+      "sha256": "5a56fbb914a270b71b2bcd953b29ab8078219692c12f6a6859b5dcc31fd21763",
       "lines": [
        362
       ]
@@ -8013,7 +8013,7 @@
     "sources": [
      {
       "path": "scripts/secret-scan.sh",
-      "sha256": "337325df41603a7380a29db2071a10759f0ab01df52ff7a548bfffa77e91910d",
+      "sha256": "5a56fbb914a270b71b2bcd953b29ab8078219692c12f6a6859b5dcc31fd21763",
       "lines": [
        105,
        362
