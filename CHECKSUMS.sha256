@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-11T11:25:20Z
+# DevGate release checksums — generated 2026-12-11T11:48:59Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -191,7 +191,7 @@ d3343622996e52d68ed2796f7bf6c179088e8c0ecf16942214b603570cb14c52  scripts/runner
 3e721acda19bd8f1917855188333607d93ef231caba46e1b4fe747ce667a9ba6  scripts/runner_image_provenance.py
 0d108dde12791b63cb3e3efbd451e0960dd3891a432a19f079536026c5ccb0fc  scripts/scene_inventory.py
 3457acd841552844814b2b20afbfeb418c9cb47371660016900ddba9928810a6  scripts/schema-health-check.mjs
-56bf56cf3f32f087abe69b13cfd8e6e64da6c9ac3c92b09e082e0839883e55aa  scripts/seal-gap-acceptance.py
+61d05d895aa398b0bb80f2ea30c35860497d0ba57173b2d703237f4aa00ad5fa  scripts/seal-gap-acceptance.py
 a43e979759af694685f3324ec3d9f77101bd5ca752fc923306157ff8f40f803e  scripts/seal_binding_bundle.py
 f1de04b16e3745dfd2cab5dc1b8c42bddbf1aa4a02733253723388975fd599a6  scripts/secret-allowlist-review.py
 aeabab26a0c4a4216257a9a3740019b7e97ecb7ceeb5fa9399313b885f31868e  scripts/secret-scan-declared.sh

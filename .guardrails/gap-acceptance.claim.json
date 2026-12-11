@@ -2,7 +2,7 @@
   "actor": "writer-agent",
   "api_version": "devgate.verification.claim/v1",
   "bound_digests": {
-    "entries": "sha256:85c119577317ae2c88dea9e359a1406c149d8cc8abd35ba2e810412ea5fa66da"
+    "entries": "sha256:77cef1bb6e0c771a58e6da52587b99f0833d791cc30ece97de54dd4c133872f2"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
@@ -38,14 +38,14 @@
         "drift-setup-note-01",
         "agent-procedure-01"
       ],
-      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; the proof gate --check was run green against this manifest"
+      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular"
     },
     "ok": true,
     "verifier": "audit_verifier"
   },
   "requirement": "the gap manifest's implementation entries are each realized by their cited artifact",
   "state": "VERIFIED",
-  "subject_digest": "sha256:85c119577317ae2c88dea9e359a1406c149d8cc8abd35ba2e810412ea5fa66da",
+  "subject_digest": "sha256:77cef1bb6e0c771a58e6da52587b99f0833d791cc30ece97de54dd4c133872f2",
   "transitions": [
     {
       "reason": "created",

@@ -13,6 +13,24 @@ digest (the staleness anchor — any later entry change voids the acceptance).
 
 Run it as the auditor, after reviewing the manifest — not as the writer.
 
+The observation says what the audit ACTUALLY verified — the bindings
+(re-resolved entries: artifact exists, digest matches, artifact names
+the id, no citation is circular) — never a gate run the seal did not
+perform (procedure Sec. 5: the observation must say exactly that). The
+old default also asserted "the proof gate --check was run green against
+this manifest" — true only via regenerate_openspec.py's ordering
+(seal -> build -> check), asserted without running (the review's G2).
+The staleness anchor keys on the ENTRIES digest: a manifest change
+voids the claim; an artifact edited without an entry change does NOT
+void it — the gate's re-resolution (--gaps) is what catches artifact
+drift between seals.
+
+And the role boundary is a label: `--verifier` is process-enforced (the
+writer is never the only validator), not mechanic-enforced — the
+mechanical floor is that the verifier is not the actor (a writer
+passing `--verifier audit-agent` still satisfies it mechanically; the
+procedure Sec. 5 names the residual).
+
 Usage:
   python3 scripts/seal-gap-acceptance.py --root <repo> \\
       [--verifier <role>] [--observation <what was verified>]
@@ -95,6 +113,20 @@ def main() -> int:
     args = ap.parse_args()
     root = args.root.resolve()
 
+    # The mechanical floor of the role boundary (G3): the verifier is not
+    # the actor. `--verifier` is a LABEL (process-enforced — the writer is
+    # never the only validator), but a verifier equal to the actor is
+    # self-certification by label; it is refused at the door. A writer
+    # passing `--verifier audit-agent` still satisfies it mechanically —
+    # the procedure Sec. 5 names the residual.
+    verifier = args.verifier.strip()
+    if not verifier or verifier == "writer-agent":
+        print("seal-gap-acceptance: REFUSED — the verifier IS the actor "
+              f"({verifier!r}): independence is the audit role's; the "
+              "mechanical floor is a verifier that is not the actor",
+              file=sys.stderr)
+        return 1
+
     manifest_path = root / MANIFEST
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     features = manifest.get("features", [])
@@ -113,11 +145,12 @@ def main() -> int:
         subject_digest=digest, actor="writer-agent")
     verification.bind(claim, "entries", digest)
 
+    # The observation says what the audit actually verified — the bindings
+    # this script re-resolved — never a gate run it did not perform (G2).
     observation = args.observation or (
         f"the audit role re-resolved all {len(resolved)} entry/entries: each "
         f"artifact exists, its sha256 matches the entry, the artifact names "
-        f"the requirement id, and no citation is circular; the proof gate "
-        f"--check was run green against this manifest")
+        f"the requirement id, and no citation is circular")
 
     def audit_verifier(_c):
         return True, {"observation": observation, "entries": resolved}
@@ -125,7 +158,7 @@ def main() -> int:
     verification.verify_independently(claim, audit_verifier,
                                       observed_digests={"entries": digest})
     claim["actor"] = "writer-agent"
-    claim["verifier_role"] = args.verifier
+    claim["verifier_role"] = verifier
 
     claim_path = root / CLAIM_PATH
     claim_path.write_text(json.dumps(claim, indent=2, sort_keys=True) + "\n",
