@@ -8,6 +8,7 @@ Dual-runnable: pytest collects test_*.
 """
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -369,6 +370,19 @@ def test_curated_private_entries_are_readmitted_only_in_app_mode(tmp_path):
     assert "dropped 2 private repo(s)" in wf_res.stdout, wf_res.stdout
 
 
+def _step_shell(step) -> str:
+    """The step's shell contract — the run body itself, or the lane script
+    the v1.7.1 promotion moved it into (`run: bash scripts/lane/X.sh`): the
+    contract lives where the step lives now (the same class as the
+    readback simulation's cwd fix)."""
+    run = str(step["run"])
+    m = re.search(r"bash\s+(scripts/lane/[A-Za-z0-9_-]+\.sh)\s*$", run.strip())
+    if m:
+        return (WORKFLOW.parent.parent.parent / m.group(1)).read_text(
+            encoding="utf-8")
+    return run
+
+
 def test_app_mode_has_a_positive_control_that_cannot_leak_the_token():
     """The control is what turns a mis-scoped App installation into a named
     error at the top of the run instead of four `unscannable` repos at the
@@ -383,7 +397,7 @@ def test_app_mode_has_a_positive_control_that_cannot_leak_the_token():
 
     control = steps[pc_i]
     assert "token_mode == 'app'" in str(control.get("if", ""))
-    run = str(control["run"])
+    run = _step_shell(control)
     assert "TheArchitectit/rad-gateway" in run
     assert "ls-remote" in run
     assert "GIT_ASKPASS" in run
@@ -407,7 +421,7 @@ def test_no_comment_detaches_the_controls_env_assignments():
     wf = wr.read_workflow(WORKFLOW.read_text(encoding="utf-8"))
     control = next(s for s in wf.jobs["sweep"]["steps"]
                    if str(s.get("name", "")).startswith("Positive control"))
-    lines = str(control["run"]).splitlines()
+    lines = _step_shell(control).splitlines()
     start = next(i for i, l in enumerate(lines) if 'err="$(SPEC_FLEET_ASKPASS_TOKEN=' in l)
     end = next(i for i, l in enumerate(lines) if "ls-remote --heads" in l)
     body = lines[start:end + 1]

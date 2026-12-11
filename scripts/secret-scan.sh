@@ -438,6 +438,12 @@ if [ ! -f "$REPORTER" ]; then
   echo "gate-report: unavailable (no $REPORTER) — the verdict stands without the report" >&2
   exit "$rc"
 fi
+# The SUBJECT is the repository this gate scanned (--repo), not the caller's
+# working directory: the fleet invokes the gate from its own scratch dir, and
+# a vacuous subject there would force NOT_RUN over a real verdict (the
+# 2026-12-11 suite's UNSCANNABLE class). The standards are the gate script's
+# own bytes and the allowlist it enforced.
 python3 "$REPORTER" --name secret-scan --result "$RESULT" \
-  --subject-tree --standard scripts/secret-scan.sh --standard .guardrails/secret-allowlist.json
+  --root "$REPO" --subject-tree \
+  --standard "$(dirname "$0")/secret-scan.sh" --standard "$ALLOWLIST"
 exit $?

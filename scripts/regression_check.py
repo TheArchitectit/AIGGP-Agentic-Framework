@@ -477,7 +477,8 @@ def main():
         size_hard=size_hard_count, soft_as_hard=soft_as_hard_count,
         audit_blocking=audit_blocking,
         registry_regressions=len(registry_violations),
-        size_gaps=size_gap_count), standard=[__file__]))
+        size_gaps=size_gap_count), standard=[__file__],
+        checked=files_scanned))
 
 
 if __name__ == "__main__":

@@ -114,13 +114,27 @@ def registered_checkers() -> list[str] | None:
             capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.TimeoutExpired):
         return None
-    if result.returncode != 0:
+    if result.returncode not in (0, 3):
+        # rc 3 (NOT_RUN) still carries the payload: the scanner enumerated
+        # its checkers and the vacuity rule fired over the TREE's input
+        # count (a fixture tree has no git) — the list is the scanner's
+        # answer, not the scan's verdict.
         return None
     try:
-        parsed = json.loads(result.stdout)
+        # The scanner's uniform report line trails the payload (gate-report-01:
+        # every gate terminates with it) — the JSON is what precedes it.
+        payload = result.stdout.split("\ngate-report: ", 1)[0]
+        parsed = json.loads(payload)
     except json.JSONDecodeError:
         return None
     return parsed if isinstance(parsed, list) else None
+
+
+# The evaluated-input count for the uniform report: a rules-check that
+# evaluated rules reports THEM, never the subject tree's file count — the
+# fixture trees (no git) would otherwise read zero inputs and the vacuity
+# rule would force NOT_RUN over a real verdict (the 2026-12-11 suite).
+EVALUATED = {"count": 0}
 
 
 def main() -> int:
@@ -128,10 +142,13 @@ def main() -> int:
 
     pattern_doc = load_json(PATTERN_RULES, findings)
     schema_doc = load_json(PATTERN_SCHEMA, findings)
+    n_pattern = len((pattern_doc or {}).get("rules", []))
     if pattern_doc is not None and schema_doc is not None:
         validate(pattern_doc, schema_doc, schema_doc, "pattern-rules", findings)
 
     semantic_doc = load_json(SEMANTIC_RULES, findings)
+    n_semantic = len((semantic_doc or {}).get("rules", []))
+    EVALUATED["count"] = n_pattern + n_semantic
     if semantic_doc is not None:
         enabled = []
         for rule in semantic_doc.get("rules", []):
@@ -170,4 +187,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     import gate_report
-    sys.exit(gate_report.finish("rules-check", main(), standard=[__file__]))
+    sys.exit(gate_report.finish("rules-check", main(), standard=[__file__],
+                                checked=EVALUATED["count"]))

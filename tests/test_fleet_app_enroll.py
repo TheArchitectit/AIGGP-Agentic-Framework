@@ -473,5 +473,12 @@ def test_workflow_keeps_the_private_key_in_env_and_pins_actions():
     assert ("actions/upload-artifact@"
             "ea165f8d65b6e75b540449e92b4886f43607fa02") in text
     assert "PyNaCl==1.5.0" in text
+    # The fail-closed pair guard lives in the lane the v1.7.1 promotion moved
+    # it into: the contract is read where it lives now — the workflow AND the
+    # lane scripts it invokes.
+    import re as _re
+    for lane in sorted(set(_re.findall(r"scripts/lane/[A-Za-z0-9_-]+\.sh", text))):
+        text += "\n" + (WORKFLOW.parent.parent.parent / lane).read_text(
+            encoding="utf-8")
     assert 'secrets.DEVGATE_SWEEP_APP_PRIVATE_KEY is missing' in text
     assert 'vars.DEVGATE_SWEEP_APP_ID is missing' in text
