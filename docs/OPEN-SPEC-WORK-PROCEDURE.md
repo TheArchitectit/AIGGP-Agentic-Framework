@@ -68,7 +68,20 @@ audit role, and the claim ladder rejects self-certification. Any change to
 the manifest's entries voids the claim (the staleness anchor): re-seal it
 after reviewing the change. The claim verifies the BINDINGS (the artifact
 exists, the digest matches, the artifact names the id) — its observation
-must say exactly that, never "the behavior is verified".
+must say exactly that, never "the behavior is verified", and never a gate
+run the seal did not perform (the seal's old default asserted "the proof
+gate ran green" without running it — true only via the regeneration's
+ordering).
+
+The anchor keys on the ENTRIES digest: a manifest change voids the claim;
+an artifact edited without an entry change does NOT void it — the gate's
+re-resolution (`--gaps`) is what catches artifact drift between seals. And
+the role boundary itself is a LABEL: `--verifier` is process-enforced (the
+writer is never the only validator), not mechanic-enforced — the seal
+refuses a verifier equal to the actor, but a writer running
+`--verifier audit-agent` satisfies it mechanically. On a 100%-agent-run
+platform that is the truth check: the audit re-runs the gates independently
+and reads the artifacts, not the writer's reasoning.
 
 ## 6. An archive move re-bases every path-pinned record
 

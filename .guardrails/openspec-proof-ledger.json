@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T11:25:20Z",
+ "generated": "2026-12-11T11:48:59Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -6554,7 +6554,7 @@
      },
      {
       "path": "scripts/seal-gap-acceptance.py",
-      "sha256": "56bf56cf3f32f087abe69b13cfd8e6e64da6c9ac3c92b09e082e0839883e55aa",
+      "sha256": "61d05d895aa398b0bb80f2ea30c35860497d0ba57173b2d703237f4aa00ad5fa",
       "lines": [
        2
       ]
