@@ -58,7 +58,7 @@ campaign's standard: the real code path, the scenario's WHEN/THEN asserted).
 
 Each repo: the WIRED requirements — bind the tests (the test-of-module
 signal) or write them (the behavioral controls); the evidence-only
-classifications (the §4 judgment per item, the hub's exemplar:
+classifications (the Sec. 4 judgment per item, the hub's exemplar:
 `openspec/evidence/hub-evidence-only-classification.md`).
 
 | Repo | WIRED | Evidence-only | The bulk |

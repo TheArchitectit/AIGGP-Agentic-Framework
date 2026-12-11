@@ -25,7 +25,7 @@ a green it did not measure.**
 | **EXERCISED** | named tests are bound to the requirement's scenarios — the behavior is demonstrated | run the tests green at the recorded base; name them in the Verification cell; seal the evidence bundle |
 | **WIRED** | the implementation exists, no test is bound — asserted, not demonstrated | nothing more; do NOT claim EXERCISED |
 | **NOT_RUN** | nothing backs it | leave the claim out entirely |
-| **EVIDENCE-ONLY / DOC / RECORD** | the artifact is a document or record | classify per §4 before labeling |
+| **EVIDENCE-ONLY / DOC / RECORD** | the artifact is a document or record | classify per Sec. 4 before labeling |
 
 A cell says EXERCISED only when a named test references the requirement id
 OR its implementation module (the test-of-module binding) OR its scenario
