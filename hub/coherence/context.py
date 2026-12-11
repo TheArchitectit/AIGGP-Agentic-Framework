@@ -1,4 +1,4 @@
-# // spec: coh-ctx-01, coh-ctx-02, coh-ctx-03, coh-sec-01
+# // spec: coh-ctx-01, coh-ctx-02, coh-ctx-03, coh-sec-01, coh-consumer-evidence-04
 """Evaluation-context loading and validation. Time and stage come only from
 this control-plane-issued manifest, never from the host clock or request.
 Distinguishes fresh-promotion from replay semantics.
