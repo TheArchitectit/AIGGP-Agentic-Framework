@@ -22,3 +22,9 @@ from the reported state.
 #### Scenario: enroll output
 - **WHEN** enrollment returns its response
 - **THEN** the issued token is not written to stdout or CI logs
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `mon-sec-02` (Tokens are not stored or logged in plaintext) | **EXERCISED** | — | `tests/test_hub_registry_schema.py`, `tests/test_hub_security_qualification.py` |

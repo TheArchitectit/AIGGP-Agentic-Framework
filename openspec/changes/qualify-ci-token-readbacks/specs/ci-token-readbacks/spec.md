@@ -48,3 +48,10 @@ be presented as runtime evidence.
 
 - **WHEN** a fleet report is clean but the selected identity is T2
 - **THEN** the workflow refuses to claim full fleet reach and routes the failure
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `tier-01` (Credential selection reports tier and reason) | **EXERCISED** | `.github/workflows/ci.yml`, `.github/workflows/release.yml` | `tests/test_auth_selection_readback.py` |
+| `tier-02` (Selection failures do not widen identity) | **EXERCISED** | `.github/workflows/ci.yml`, `.github/workflows/release.yml` | `tests/test_auth_selection_readback.py` |

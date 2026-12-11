@@ -48,3 +48,10 @@ exclude credential values.
   supplied
 - **THEN** existing transport callers retain their static-token behavior, with
   no daemon renewal claim inferred
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `mon-auth-renewal-01` (Installation-token renewal is atomic and expiry-bound) | **EXERCISED** | `templates/runner-monitor/hub-token-refresh.sh` | `tests/test_hub_token_refresh.py` |
+| `mon-auth-expiry-01` (Monitor authentication refuses stale state and preserves com) | **EXERCISED** | `hub/auth.py`, `hub/github_client.py` | `tests/test_hub_token_lifetime.py`, `tests/test_hub_auth_integration.py` |

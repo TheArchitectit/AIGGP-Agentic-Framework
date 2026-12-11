@@ -40,3 +40,10 @@ the existing file-handling requirement SHALL include the issuer's transport.
 - **WHEN** the workflow receives a valid App installation token
 - **THEN** the reconciler receives it through its environment and workflow
   outputs, files, command arguments, logs, and reports omit credential values
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-enroll-auth-01` (Enrollment requires a minted installation token) | **EXERCISED** | `.github/workflows/fleet-app-enroll.yml` | `tests/test_fleet_app_enroll_workflow.py` |
+| `fleet-enroll-auth-02` (Reconciler credentials use the verified environment handoff) | **EXERCISED** | `.github/workflows/fleet-app-enroll.yml` | `tests/test_fleet_app_enroll_workflow.py` |

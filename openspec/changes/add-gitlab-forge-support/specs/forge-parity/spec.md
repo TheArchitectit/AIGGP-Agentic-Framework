@@ -64,3 +64,11 @@ GIVEN evidence arriving from any forge
 WHEN it is admitted to the coherence record
 THEN it SHALL pass the same validation as every other bundle
 AND no forge SHALL be trusted to self-certify its own evidence.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `GLF-01` (Gate behavior SHALL be identical across forges) | **EXERCISED** | `hub/forge/parity.py`, `scripts/forge_parity_drill.py` | `tests/test_gitlab_forge_support.py`, `tests/test_gitlab_forge_deployment.py` |
+| `GLF-02` (Gate logic SHALL be forge-neutral) | **EXERCISED** | `hub/forge/adapter.py`, `hub/forge/api.py` | `tests/test_gitlab_forge_support.py`, `tests/test_gitlab_forge_deployment.py` |
+| `GLF-03` (Evidence SHALL be uniform across forges) | **EXERCISED** | `hub/forge/parity.py` | `tests/test_gitlab_forge_support.py`, `tests/test_gitlab_forge_deployment.py` |

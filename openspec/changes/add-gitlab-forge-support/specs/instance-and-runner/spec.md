@@ -88,3 +88,12 @@ GIVEN a fresh deployment whose declaration names only a self-hosted instance
 WHEN the adapter initializes
 THEN GitLab.com SHALL NOT be enabled as a surface
 AND enabling it SHALL require an explicit declaration change.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `GLF-10` (Discovery SHALL precede reliance) | **EXERCISED** | `hub/forge/deployment.py`, `hub/forge/instance.py` | `tests/test_gitlab_forge_deployment.py`, `tests/test_gitlab_forge_support.py` |
+| `GLF-11` (GitLab runners SHALL meet the fleet runner standard) | **EXERCISED** | `hub/forge/adapter.py`, `hub/registry.py` | `tests/test_gitlab_forge_support.py` |
+| `GLF-12` (Mirrored templates SHALL be thin launchers) | **EXERCISED** | `hub/forge/instance.py` | `tests/test_gitlab_forge_support.py` |
+| `GLF-13` (Instance ownership SHALL be declared per instance) | **EXERCISED** | `hub/forge/api.py`, `hub/forge/fleet.py` | `tests/test_gitlab_forge_support.py`, `tests/test_gitlab_forge_deployment.py` |

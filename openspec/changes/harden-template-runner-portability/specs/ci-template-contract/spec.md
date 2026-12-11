@@ -42,3 +42,10 @@ MUST NOT be merged into one placement.
 #### Scenario: no declaration
 - **WHEN** `detect-host-ci.py` reports no labels
 - **THEN** the template resolves to `ubuntu-latest`
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `ci-tpl-01` (A fetched scanner is installed where the job can write) | **EXERCISED** | `templates/github-workflows/secret-validation.yml` | `tests/test_secret_validation_template.py` |
+| `ci-tpl-02` (A declared runner placement is consumed as a placement) | **EXERCISED** | `templates/github-workflows/drift-scan.yml` | `tests/test_drift_scan_template.py` |

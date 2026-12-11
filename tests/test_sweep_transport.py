@@ -1,4 +1,11 @@
-"""Synthetic behavioral coverage for the read-only sweep transport."""
+"""Synthetic behavioral coverage for the read-only sweep transport.
+
+sweep-01 (openspec/changes/qualify-sweep-hardening): the rate-limit
+classification, the header-driven delay, and the identity/backoff behavior
+— the transport controls below are the change's synthetic-evidence suite
+(its task 2.1).
+"""
+# spec: sweep-01
 from datetime import datetime, timezone
 
 from hub.github_client import (GitHubClient, PRIMARY, SECONDARY, UNKNOWN,

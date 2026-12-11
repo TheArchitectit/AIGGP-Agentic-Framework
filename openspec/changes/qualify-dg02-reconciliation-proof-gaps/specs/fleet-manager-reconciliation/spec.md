@@ -97,3 +97,10 @@ between them is not this layer's guess.
 
 - **WHEN** two observations carry the same host id
 - **THEN** reconciliation is refused naming the conflict
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-003-01` (Reconciliation is a deterministic diff, never a state) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py`, `fleet-manager/fleet_manager/reconcile_values.py` | `fleet-manager/tests/test_reconcile_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py` |
+| `fleet-003-03` (The reconciler never disturbs work it cannot prove finished) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py`, `fleet-manager/fleet_manager/reconcile_values.py` | `fleet-manager/tests/test_reconcile_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py` |

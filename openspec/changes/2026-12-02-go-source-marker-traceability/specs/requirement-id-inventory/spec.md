@@ -20,3 +20,9 @@ behavior.
 #### Scenario: Existing path exclusions remain in force
 - **WHEN** a Go marker appears only under an excluded scanner path
 - **THEN** none of the three consumers count it toward requirement coverage
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `spec-fmt-07` (Go source and test markers are discoverable) | **EXERCISED** | `scripts/lib/spec_discovery.py` | `tests/test_spec_traceability.py` |
