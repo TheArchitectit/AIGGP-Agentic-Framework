@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T22:52:11Z",
+ "generated": "2026-12-11T22:57:12Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -884,7 +884,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -903,7 +903,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -2762,7 +2762,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -2781,7 +2781,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -6465,7 +6465,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -6484,7 +6484,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -7846,7 +7846,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -7865,7 +7865,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -8451,7 +8451,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -8470,7 +8470,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -8666,7 +8666,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
@@ -8685,7 +8685,7 @@
      },
      {
       "path": "tests/test_open_item_gates.py",
-      "sha256": "a06aa5d6a3ecd36e8e0a9052d9e7f110ef2db468a37d1b66d08ba3b8155baedd",
+      "sha256": "8aab09b7db2c23e59d7fef6dcd2326d9f7fb8cf233cbb11d233649500f067064",
       "lines": [
        2
       ]
