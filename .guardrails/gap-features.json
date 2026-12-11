@@ -6,7 +6,7 @@
    "id": "release-main-coverage-01",
    "implementation": {
     "path": "CHANGELOG.md",
-    "sha256": "a8f5e5ebb5306c2299b6b71581b885f668ee82b7b92a55d5b6672c2df6500e5b"
+    "sha256": "cfd9bf2a15f2770cce154d7d8231caaf369e3e96c81362f3a0c035ac0ffefca9"
    }
   },
   {
@@ -195,12 +195,12 @@
    "id": "agent-procedure-01",
    "implementation": {
     "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
-    "sha256": "a8e5c424e3b10cea942ab42132852c2077eda39ce8148b176fd91ed8333d8bf9"
+    "sha256": "6a36e98630ad5506888e8f8e690c651a747acea33b70e71daf07573c119b83a5"
    }
   }
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:6679ee31c6a2a552e2730c0b0cbeeac51287022b115afd037c40a555befa461b"
+  "sha256": "sha256:ab1b9dbc85a5813c3d75a7535c470ea8d38cda98d5c11e28a39dbca58e8cf77e"
  }
 }
