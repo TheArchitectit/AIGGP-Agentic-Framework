@@ -277,6 +277,36 @@ The deploy pipeline auto-detects your package manager and runs the appropriate b
 | `project.godot` | Tag pushed (manual export) |
 | None of the above | Tag pushed, publish manually |
 
+## The OpenSpec work procedure (read before any spec work)
+
+**[docs/OPEN-SPEC-WORK-PROCEDURE.md](docs/OPEN-SPEC-WORK-PROCEDURE.md)** is
+the agent-facing contract for openspec work. The platform is 100%
+AI-agent-run: everything an agent writes into the spec surface is read as
+FACT by other agents and by the gates. The ten rules, in short:
+
+1. the green is a BINDING certificate (id -> artifact -> sha256), never a
+   completion certificate — never say "proven" where you mean "bound";
+2. the closure states are EARNED: EXERCISED only where named tests are
+   bound to the scenarios (run green at the recorded base + sealed bundle);
+   WIRED where only the implementation exists;
+3. a state change and its ledger row are ONE diff (the repair is a
+   follow-up pair — never a rewrite of main);
+4. classify every non-code implementation: DOC-DELIVERABLE /
+   RECORD-DELIVERABLE / BEHAVIOR-PENDING (the last is the red — write the
+   code or demote; never leave it EXERCISED);
+5. the acceptance claim is the AUDIT role's (`seal-gap-acceptance.py`) —
+   the writer cannot self-certify; any manifest change voids it (the
+   staleness anchor) and it must say what it verified (the bindings), not
+   what it did not (the behavior);
+6. an archive move re-bases EVERY path-pinned record in the same push;
+7. every gate reports through `gate_report.py` — zero evaluated inputs is
+   NEVER green, and the enforcement never depends on the reporter;
+8. a bug fix includes its registry record (the true fix SHA, THIS repo's
+   files, the regression pattern, the prevention rule);
+9. a pin bump carries the proof-ledger rebuild (the pin files carry
+   `spec:` markers);
+10. the four gates still apply: the writer is never the only validator.
+
 ## Key Principles
 
 - **DevGate is a tool, not the project** — your code lives in the parent directory
