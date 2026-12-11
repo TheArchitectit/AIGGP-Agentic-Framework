@@ -41,5 +41,28 @@
     "fleet-manager",
     "templates",
     "engines"
+  ],
+  "inventory_dirs": [
+    "scripts",
+    "hub",
+    "actions",
+    "fleet-manager",
+    "templates",
+    "engines"
+  ],
+  "anchor_exts": [
+    ".py",
+    ".mjs",
+    ".ts",
+    ".sh"
+  ],
+  "inventory_note": [
+    "The gap scanner's anchor scope (gate-anchor-scope-01, G8 2026-12-11): the",
+    "built-in anchors are Godot's (.gd under src/autoload..src/scenes + data/)",
+    "and this repo has none — the scanner exited 2 'unknown scope' forever, a",
+    "permanently ignorable refusal. This repo declares its own anchor surface:",
+    "the six first-party source roots (the same four extra_source_dirs names",
+    "plus scripts/ and hub/), anchored on .py/.mjs/.ts/.sh. Test-shaped files",
+    "are not anchors (they demonstrate capabilities, they are not capabilities)."
   ]
 }

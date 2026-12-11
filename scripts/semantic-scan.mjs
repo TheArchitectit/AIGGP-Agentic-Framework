@@ -17,6 +17,7 @@
 // Supports inline allow: // guardrails-allow <RULE-ID>: <reason>
 
 import { readFileSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,7 +41,14 @@ function reportedExit(code) {
 	// gets the gate's verdict — the report degrades to a note, never to a
 	// different exit code).
 	const here = dirname(fileURLToPath(import.meta.url));
-	const reporter = join(here, "..", "gate_report.py");
+	// The reporter lives BESIDE the scanner (scripts/gate_report.py in both
+	// layouts); the old `..` aimed one level above the scanner dir, where no
+	// reporter exists, and every run degraded to the note instead of the
+	// report line (the census's five gates that bound no sha256, G8). The
+	// `..` also masked a missing spawnSync import — the degrade path never
+	// reached the call, so the ReferenceError stayed latent until the path
+	// was fixed and the reporter was found.
+	const reporter = join(here, "gate_report.py");
 	if (!existsSync(reporter)) {
 		console.error(`gate-report: unavailable (no ${reporter}) — the verdict stands without the report`);
 		process.exit(code);

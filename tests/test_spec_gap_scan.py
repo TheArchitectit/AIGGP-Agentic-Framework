@@ -25,6 +25,16 @@ def run(args, root=None):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
+def report_json(stdout: str) -> dict:
+    """The --json payload: the uniform report line (gate-report-01..03)
+    rides stdout AFTER the JSON — the parse reads the JSON, not the
+    report. The report adoption (292ebf8, v1.7.0) changed the gate's
+    output contract; these parses predated it and read the combined
+    stdout as JSON (the 17-red class the 2026-12-11 census batch found)."""
+    head = stdout.split("\ngate-report: ", 1)[0]
+    return json.loads(head)
+
+
 def gd(path, body):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(body, encoding="utf-8")
@@ -65,7 +75,7 @@ def test_inventory_rows_all_have_evidence(tmp_path):
     make_repo(tmp_path)
     r = run(["--json"], root=tmp_path)
     assert r.returncode == 0, r.stderr
-    report = json.loads(r.stdout)
+    report = report_json(r.stdout)
     for row in report["inventory"]["unspaced"]:
         assert "economy-manager" == row["capability"]
         # anchor = first GD_CODE_START line (the `var coins` line)
@@ -74,7 +84,7 @@ def test_inventory_rows_all_have_evidence(tmp_path):
 
 def test_evidence_line_points_at_real_source(tmp_path):
     make_repo(tmp_path)
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     row = report["inventory"]["unspaced"][0]
     path, rng = row["evidence"].split(":")
     start = int(rng.split("-")[0])
@@ -90,7 +100,7 @@ def test_spaced_capability_is_not_listed_as_gap(tmp_path):
     gd(tmp_path / "openspec/specs/economy-manager/spec.md",
        "# economy-manager\n\n## ADDED Requirements\n\n### Requirement: x "
        "<!-- id: eco-01 -->\nSHALL.\n\n#### Scenario: y\nGIVEN/WHEN/THEN.\n")
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     assert report["summary"]["unspaced"] == 0
     assert report["coverage"]["requirement_ids"] == 1
     assert report["coverage"]["uncovered_ids"][0]["id"] == "eco-01"
@@ -102,7 +112,7 @@ def test_uncovered_id_marked_covered_disappears(tmp_path):
        "### Requirement: x <!-- id: eco-01 -->\n")
     gd(tmp_path / "src/autoload/economy_manager.gd",
        "# spec: eco-01\nextends Node\nvar coins = 0\n")
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     assert report["summary"]["uncovered_ids"] == 0
 
 
@@ -112,7 +122,7 @@ def test_dead_const_is_claimed_not_a_requirement(tmp_path):
     make_repo(tmp_path)
     gd(tmp_path / "src/autoload/hero_manager.gd",
        "extends Node\nconst HERO_UNUSED: int = 1\nvar x = 2\n")
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     cba = report["claimed_but_absent"]
     assert any(r["kind"] == "const-dead" and r["claim"] == "HERO_UNUSED"
                for r in cba)
@@ -126,7 +136,7 @@ def test_unspaced_gap_fails_the_gate_while_cba_is_separate(tmp_path):
        "extends Node\nconst DEAD: int = 1\nvar q = 2\n")
     r = run(["--fail-on-gaps"], root=tmp_path)
     assert r.returncode == 1  # unspaced capabilities DO fail
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     assert report["summary"]["unspaced"] == 2  # economy-manager, dead-manager
     assert report["summary"]["claimed_but_absent"] >= 1  # DEAD, separate
 
@@ -138,7 +148,7 @@ def test_pure_claim_no_gaps_exits_0(tmp_path):
        "### Requirement: x <!-- id: eco-01 -->\n")
     gd(tmp_path / "src/autoload/economy_manager.gd",
        "# spec: eco-01\nextends Node\nconst HERO_ENERGY_SURCHARGE: int = 12\n")
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     assert report["summary"]["claimed_but_absent"] >= 1  # HERO_ENERGY_SURCHARGE
     assert report["summary"]["unspaced"] == 0
     r = run(["--fail-on-gaps"], root=tmp_path)
@@ -153,7 +163,7 @@ def test_unspaced_ordered_by_surface_size(tmp_path):
     big = "extends Node\n" + "\n".join(f"func f{i}():\n\treturn {i}"
                                        for i in range(30))
     gd(tmp_path / "src/autoload/big_manager.gd", big)
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     caps = [c["capability"] for c in report["inventory"]["unspaced"]]
     assert caps.index("big-manager") < caps.index("tiny-manager")
 
@@ -193,7 +203,7 @@ def test_draft_scaffold_born_unreviewed_and_excluded(tmp_path):
     assert "<!-- draft: unreviewed -->" in stub
     assert "economy-manager-gap-01" in stub  # an id exists, but...
     # ...the scanner itself must not count it as coverage
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     assert report["coverage"]["requirement_ids"] == 0
     tr = subprocess.run([sys.executable, str(TRACE), "--root", str(tmp_path)],
                         capture_output=True, text=True)
@@ -206,7 +216,7 @@ def test_review_admits_the_draft(tmp_path):
     path = tmp_path / "openspec/specs/economy-manager/spec.md"
     # reviewing a draft means deleting the marker — nothing else
     path.write_text(path.read_text().replace("<!-- draft: unreviewed -->\n", ""))
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     assert report["coverage"]["requirement_ids"] == 1
     assert report["coverage"]["uncovered_ids"][0]["id"] == "economy-manager-gap-01"
 
@@ -246,7 +256,7 @@ def test_go_source_marker_coverage_agrees_with_traceability(tmp_path):
        "The router SHALL dispatch.\n\n#### Scenario: dispatch\n- WHEN a route is requested\n- THEN a route is selected\n")
     gd(tmp_path / "internal/router.go",
        "package internal\n// spec: go-route-01\nfunc route() {}\n")
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     assert report["coverage"]["uncovered_ids"] == []
     trace = subprocess.run([sys.executable, str(TRACE), "--root", str(tmp_path), "--report"],
                            capture_output=True, text=True)
@@ -261,7 +271,7 @@ def test_scanner_and_traceability_agree_on_coverage(tmp_path):
        "### Requirement: x <!-- id: eco-01 -->\n")
     gd(tmp_path / "src/autoload/economy_manager.gd",
        "# spec: eco-01\nextends Node\n")
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     tr = subprocess.run([sys.executable, str(TRACE), "--root", str(tmp_path)],
                         capture_output=True, text=True)
     assert report["coverage"]["uncovered_ids"] == []  # eco-01 covered
@@ -274,7 +284,7 @@ def test_parked_scratch_file_emits_no_claims(tmp_path):
     make_repo(tmp_path)
     gd(tmp_path / "src/_scratch_old_manager.gd",
        "extends Node\nconst DEADTH: int = 1\nsignal orphaned\n")
-    report = json.loads(run(["--json"], root=tmp_path).stdout)
+    report = report_json(run(["--json"], root=tmp_path).stdout)
     claims = [r["claim"] for r in report["claimed_but_absent"]]
     assert "DEADTH" not in claims
 
@@ -289,7 +299,7 @@ def test_write_report_writes_default_path_without_changing_stdout(tmp_path):
     dest = tmp_path / ".guardrails" / "spec-gap-report.json"
     assert dest.exists()
     written = json.loads(dest.read_text(encoding="utf-8"))
-    direct = json.loads(run(["--json"], root=tmp_path).stdout)
+    direct = report_json(run(["--json"], root=tmp_path).stdout)
     assert written == direct
 
 

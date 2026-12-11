@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T09:49:58Z",
+ "generated": "2026-12-11T11:02:35Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -428,7 +428,7 @@
     "sources": [
      {
       "path": "hub/coherence/attest.py",
-      "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c",
+      "sha256": "b34caaef6446e2e09879aa7529dcd49ce956bd1fc091893dcb29fc2ae62d62ee",
       "lines": [
        1
       ]
@@ -1488,129 +1488,31 @@
   "consumer-evidence-boundary": {
    "coh-consumer-evidence-01": {
     "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
-    "sources": [
-     {
-      "path": "hub/coherence/consumer_policy.py",
-      "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326",
-      "lines": [
-       1
-      ]
-     },
-     {
-      "path": "tests/test_consumer_evidence_boundary.py",
-      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96",
-      "lines": [
-       1
-      ]
-     }
-    ]
+    "sources": []
    },
    "coh-consumer-evidence-02": {
     "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
-    "sources": [
-     {
-      "path": "hub/coherence/attest.py",
-      "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c",
-      "lines": [
-       1
-      ]
-     },
-     {
-      "path": "tests/test_consumer_evidence_boundary.py",
-      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96",
-      "lines": [
-       1
-      ]
-     }
-    ]
+    "sources": []
    },
    "coh-consumer-evidence-03": {
     "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
-    "sources": [
-     {
-      "path": "hub/coherence/consumer_policy.py",
-      "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326",
-      "lines": [
-       1
-      ]
-     },
-     {
-      "path": "tests/test_consumer_evidence_boundary.py",
-      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96",
-      "lines": [
-       1
-      ]
-     }
-    ]
+    "sources": []
    },
    "coh-consumer-evidence-04": {
     "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
-    "sources": [
-     {
-      "path": "hub/coherence/context.py",
-      "sha256": "2e39b4a500244ec364723e6eb3ea55cb077601f79a108b7b1910065b439923f8",
-      "lines": [
-       1
-      ]
-     },
-     {
-      "path": "tests/test_consumer_evidence_boundary.py",
-      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96",
-      "lines": [
-       2
-      ]
-     }
-    ]
+    "sources": []
    },
    "coh-consumer-evidence-05": {
     "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
-    "sources": [
-     {
-      "path": "hub/sweep.py",
-      "sha256": "dda0e5063f24890b16f92b9a29a5b469533239873382fcba368c1a7fa9e68a1a",
-      "lines": [
-       1
-      ]
-     },
-     {
-      "path": "tests/test_consumer_evidence_boundary.py",
-      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96",
-      "lines": [
-       2
-      ]
-     }
-    ]
+    "sources": []
    },
    "coh-consumer-evidence-06": {
     "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
-    "sources": [
-     {
-      "path": "hub/coherence/evidence.py",
-      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4",
-      "lines": [
-       1
-      ]
-     },
-     {
-      "path": "tests/test_consumer_evidence_boundary.py",
-      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96",
-      "lines": [
-       2
-      ]
-     }
-    ]
+    "sources": []
    },
    "coh-consumer-evidence-07": {
     "spec": "openspec/specs/consumer-evidence-boundary/spec.md",
-    "sources": [
-     {
-      "path": "tests/test_consumer_evidence_boundary.py",
-      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96",
-      "lines": [
-       3
-      ]
-     }
-    ]
+    "sources": []
    }
   },
   "container-runtime": {
@@ -1739,7 +1641,7 @@
     "sources": [
      {
       "path": "hub/coherence/evidence.py",
-      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4",
+      "sha256": "d74e0d72c530da92328ac5fb669a4cfd920c03101dafcb56e1640c444e7faa5f",
       "lines": [
        1
       ]
@@ -1852,7 +1754,7 @@
      },
      {
       "path": "hub/coherence/evidence.py",
-      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4",
+      "sha256": "d74e0d72c530da92328ac5fb669a4cfd920c03101dafcb56e1640c444e7faa5f",
       "lines": [
        1
       ]
@@ -2243,7 +2145,7 @@
     "sources": [
      {
       "path": "hub/coherence/context.py",
-      "sha256": "2e39b4a500244ec364723e6eb3ea55cb077601f79a108b7b1910065b439923f8",
+      "sha256": "8cac9c0f5a48941617cd27ebb92baddc9f96ec40d13818dfd400035355ec746f",
       "lines": [
        1
       ]
@@ -2276,7 +2178,7 @@
     "sources": [
      {
       "path": "hub/coherence/context.py",
-      "sha256": "2e39b4a500244ec364723e6eb3ea55cb077601f79a108b7b1910065b439923f8",
+      "sha256": "8cac9c0f5a48941617cd27ebb92baddc9f96ec40d13818dfd400035355ec746f",
       "lines": [
        1
       ]
@@ -2316,7 +2218,7 @@
     "sources": [
      {
       "path": "hub/coherence/context.py",
-      "sha256": "2e39b4a500244ec364723e6eb3ea55cb077601f79a108b7b1910065b439923f8",
+      "sha256": "8cac9c0f5a48941617cd27ebb92baddc9f96ec40d13818dfd400035355ec746f",
       "lines": [
        1
       ]
@@ -2438,7 +2340,7 @@
      },
      {
       "path": "hub/coherence/attest.py",
-      "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c",
+      "sha256": "b34caaef6446e2e09879aa7529dcd49ce956bd1fc091893dcb29fc2ae62d62ee",
       "lines": [
        1
       ]
@@ -2478,7 +2380,7 @@
     "sources": [
      {
       "path": "hub/coherence/evidence.py",
-      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4",
+      "sha256": "d74e0d72c530da92328ac5fb669a4cfd920c03101dafcb56e1640c444e7faa5f",
       "lines": [
        1
       ]
@@ -2525,7 +2427,7 @@
     "sources": [
      {
       "path": "hub/coherence/evidence.py",
-      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4",
+      "sha256": "d74e0d72c530da92328ac5fb669a4cfd920c03101dafcb56e1640c444e7faa5f",
       "lines": [
        1
       ]
@@ -2605,7 +2507,7 @@
      },
      {
       "path": "hub/coherence/attest.py",
-      "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c",
+      "sha256": "b34caaef6446e2e09879aa7529dcd49ce956bd1fc091893dcb29fc2ae62d62ee",
       "lines": [
        1
       ]
@@ -2673,7 +2575,7 @@
     "sources": [
      {
       "path": "hub/coherence/evidence.py",
-      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4",
+      "sha256": "d74e0d72c530da92328ac5fb669a4cfd920c03101dafcb56e1640c444e7faa5f",
       "lines": [
        1
       ]
@@ -4532,7 +4434,7 @@
     "sources": [
      {
       "path": "hub/coherence/evidence.py",
-      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4",
+      "sha256": "d74e0d72c530da92328ac5fb669a4cfd920c03101dafcb56e1640c444e7faa5f",
       "lines": [
        1
       ]
@@ -5193,9 +5095,9 @@
     "sources": [
      {
       "path": "scripts/spec_gap_scan.py",
-      "sha256": "b1bc6aaf9e795d292332d0f9880648b713191cf440eb275f5f6df2bfa68b0653",
+      "sha256": "9337f4dae4f65b9445bfb9a0dd56ed2d0670bfd8d7af4631a362b46a5c9d288e",
       "lines": [
-       63
+       79
       ]
      }
     ]
@@ -6221,14 +6123,14 @@
     "sources": [
      {
       "path": "hub/coherence/attest.py",
-      "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c",
+      "sha256": "b34caaef6446e2e09879aa7529dcd49ce956bd1fc091893dcb29fc2ae62d62ee",
       "lines": [
        1
       ]
      },
      {
       "path": "hub/coherence/consumer_policy.py",
-      "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326",
+      "sha256": "2406723de6b505fe9209f5e76d8d5b6f1196f7d4e3f242ae68b70b8ec09b11b9",
       "lines": [
        1
       ]
@@ -6254,14 +6156,14 @@
     "sources": [
      {
       "path": "hub/coherence/attest.py",
-      "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c",
+      "sha256": "b34caaef6446e2e09879aa7529dcd49ce956bd1fc091893dcb29fc2ae62d62ee",
       "lines": [
        1
       ]
      },
      {
       "path": "hub/coherence/consumer_policy.py",
-      "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326",
+      "sha256": "2406723de6b505fe9209f5e76d8d5b6f1196f7d4e3f242ae68b70b8ec09b11b9",
       "lines": [
        1
       ]
@@ -7023,7 +6925,7 @@
     "sources": [
      {
       "path": "scripts/spec_id_inventory.py",
-      "sha256": "ebd5c0a9ffc74b189b5f6ec5b544826f82722f3124e4edb50eea7353196f1c84",
+      "sha256": "5241b81b1ef80bd43640e31fc1d4b1fc5baba71932512e950b64a0a0447a24b9",
       "lines": [
        2
       ]
@@ -7655,7 +7557,7 @@
     "sources": [
      {
       "path": "scripts/guardrails-scan.mjs",
-      "sha256": "7b0baaec850cf91c419a413eeed9b174b1e30468439a73719190241f78594bc3",
+      "sha256": "70b76cd53d82e4bc01816c64986c76fa4ce88183360a0a8d9e8e9f1cc04b6d38",
       "lines": [
        2
       ]
@@ -7735,9 +7637,9 @@
     "sources": [
      {
       "path": "scripts/secret-scan.sh",
-      "sha256": "f3cbdcc7a2f5b82af7b6a7397dbc5fa6d26e3ea3031c29444b56a3a5170f3b81",
+      "sha256": "337325df41603a7380a29db2071a10759f0ab01df52ff7a548bfffa77e91910d",
       "lines": [
-       356
+       362
       ]
      }
     ]
@@ -7747,10 +7649,10 @@
     "sources": [
      {
       "path": "scripts/secret-scan.sh",
-      "sha256": "f3cbdcc7a2f5b82af7b6a7397dbc5fa6d26e3ea3031c29444b56a3a5170f3b81",
+      "sha256": "337325df41603a7380a29db2071a10759f0ab01df52ff7a548bfffa77e91910d",
       "lines": [
        105,
-       356
+       362
       ]
      }
     ]
@@ -7845,7 +7747,7 @@
     "sources": [
      {
       "path": "hub/coherence/context.py",
-      "sha256": "2e39b4a500244ec364723e6eb3ea55cb077601f79a108b7b1910065b439923f8",
+      "sha256": "8cac9c0f5a48941617cd27ebb92baddc9f96ec40d13818dfd400035355ec746f",
       "lines": [
        1
       ]
@@ -8002,7 +7904,7 @@
      },
      {
       "path": "tests/test_spec_platform_qualification.py",
-      "sha256": "d00141c41c71361c07acab1b84f3367c7115ea847eda69a6631ae41b61c20031",
+      "sha256": "172ff45973971354c3908c506c3161e095a8f5dbbecf49f3edde7f1f6421f240",
       "lines": [
        1
       ]
@@ -8028,7 +7930,7 @@
      },
      {
       "path": "tests/test_spec_platform_qualification.py",
-      "sha256": "d00141c41c71361c07acab1b84f3367c7115ea847eda69a6631ae41b61c20031",
+      "sha256": "172ff45973971354c3908c506c3161e095a8f5dbbecf49f3edde7f1f6421f240",
       "lines": [
        1
       ]
@@ -8054,7 +7956,7 @@
      },
      {
       "path": "tests/test_spec_platform_qualification.py",
-      "sha256": "d00141c41c71361c07acab1b84f3367c7115ea847eda69a6631ae41b61c20031",
+      "sha256": "172ff45973971354c3908c506c3161e095a8f5dbbecf49f3edde7f1f6421f240",
       "lines": [
        1
       ]
@@ -8651,7 +8553,7 @@
  },
  "summary": {
   "total": 343,
-  "proven": 323,
-  "unproven": 20
+  "proven": 316,
+  "unproven": 27
  }
 }

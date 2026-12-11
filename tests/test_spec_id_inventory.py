@@ -15,8 +15,41 @@ def write_spec(root: Path, blocks: str) -> None:
 
 
 def check(root: Path, cli_names: list[str]) -> list[str]:
-    local, errors = inventory.canonical_inventory(root)
+    local, _local_ids, errors = inventory.canonical_inventory(root)
     return inventory.validate(local, {"demo": cli_names}, errors)
+
+
+def test_cli_identity_prefers_the_name_key():
+    assert inventory.cli_identity({"name": "first", "text": "x"}) == "first"
+
+
+def test_cli_identity_falls_back_to_the_text_id_marker():
+    # The hub's CLI shape (openspec 1.13+): requirements carry text +
+    # scenarios, no name — the text starts at the id marker the convention
+    # pins directly under the heading (the old req["name"] KeyError'd the
+    # whole gate on this shape, G8).
+    assert inventory.cli_identity(
+        {"text": "<!-- id: demo-01 -->\nThe requirement text."}) == "demo-01"
+
+
+def test_cli_identity_is_none_when_neither_carries_one():
+    assert inventory.cli_identity({"text": "prose with no marker"}) is None
+    assert inventory.cli_identity({}) is None
+
+
+def test_cli_axis_separates_ids_from_headings():
+    assert inventory.cli_axis({"demo": ["demo-01", "demo-02"]}) == "id"
+    assert inventory.cli_axis({"demo": ["first SHALL run"]}) == "name"
+    assert inventory.cli_axis({}) == "id"  # vacuous: nothing to contradict
+
+
+def test_validate_ids_reports_the_capability_and_both_lists():
+    errors = inventory.validate_ids({"demo": ["demo-01"]},
+                                    {"demo": ["demo-02"]}, ["err"])
+    assert any("demo: CLI requirement ids" in e and "demo-02" in e for e in errors)
+    assert "err" in errors
+    assert inventory.validate_ids({"demo": ["demo-01"]},
+                                  {"demo": ["demo-01"]}, []) == []
 
 
 def test_inventory_matches_cli_and_has_unique_ids(tmp_path):
