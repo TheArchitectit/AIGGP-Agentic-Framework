@@ -22,7 +22,7 @@ a green it did not measure.**
 
 | State | What it means | What an agent must have done |
 |---|---|---|
-| **EXERCISED** | named tests are bound to the requirement's scenarios — the behavior is demonstrated | run the tests green at the recorded base; name them in the Verification cell; seal the evidence bundle |
+| **EXERCISED** | named tests are bound to the requirement's scenarios — the behavior is demonstrated | run the tests green at the recorded base; name them in the Verification cell; seal the evidence bundle — and the bundle cites the run (`run.json`: the command + the base, G7; a sealed manifest object for new seals, the recorded sidecar for the pre-citation bundles) |
 | **WIRED** | the implementation exists, no test is bound — asserted, not demonstrated | nothing more; do NOT claim EXERCISED |
 | **NOT_RUN** | nothing backs it | leave the claim out entirely |
 | **EVIDENCE-ONLY / DOC / RECORD** | the artifact is a document or record | classify per Sec. 4 before labeling |

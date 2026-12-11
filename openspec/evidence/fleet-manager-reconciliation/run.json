@@ -1,0 +1,8 @@
+{
+ "command": "fleet-manager/tests/test_reconcile_v1.py::TestTheDiffIsDeterministic::test_every_fixture_matches_its_hand_written_expectation && fleet-manager/tests/test_reconcile_v1.py::TestTheDiffIsDeterministic::test_a_reconciliation_is_reproducible_byte_for_byte && fleet-manager/tests/test_reconcile_v1.py::TestObservationDocuments::test_a_missing_field_is_named && fleet-manager/tests/test_reconcile_v1.py::TestObservationDocuments::test_an_unknown_field_is_refused && fleet-manager/tests/test_reconcile_v1.py::TestObservationDocuments::test_the_document_declares_its_schema && fleet-manager/tests/test_reconcile_v1.py::TestObservationDocuments::test_a_report_round_trips && fleet-manager/tests/test_reconcile_v1.py::TestTheReconciliationIsAValueNotAState::test_a_converged_fixture_says_so_and_offers_nothing",
+ "head": "c98554e2e8a24cec6ccec7be08f1bea9a9a61b05",
+ "ran_at": "2026-12-05T00:20:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

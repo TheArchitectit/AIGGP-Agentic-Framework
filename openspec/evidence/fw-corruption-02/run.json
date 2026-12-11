@@ -1,0 +1,8 @@
+{
+ "command": "npx vitest run actions/stitcher-codereview/test/fixture-a-traceability.test.ts actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts actions/stitcher-codereview/test/fixture-d-sarif.test.ts",
+ "head": "d48e8ab7d95469d89dd38bc7ae800663cbe54559",
+ "ran_at": "2026-12-10T00:00:00Z",
+ "tool": "vitest",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

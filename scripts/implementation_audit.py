@@ -103,9 +103,12 @@ def tests_in(root: Path, rel: str) -> int:
                            timeout=300, cwd=str(root))
         return sum(1 for l in r.stdout.splitlines() if "::" in l)
     text = p.read_text(encoding="utf-8", errors="replace")
+    # The test ATTRIBUTE is the marker (a `fn test_` heuristic would count
+    # both the attribute and the definition, and helpers that merely carry
+    # the name); `#[tokio::test...]` rides the async runtime the same way.
     return len(re.findall(
-        r"^\s*(?:def test_|class Test|it\(|test\(|#\[test\]|check\(|self\.assert|"
-        r"func Test|\[Fact\]|\[Theory\]|\[Test\])", text, re.M))
+        r"^\s*(?:def test_|class Test|it\(|test\(|#\[test\]|#\[tokio::test|check\(|"
+        r"self\.assert|func Test|\[Fact\]|\[Theory\]|\[Test\])", text, re.M))
 
 
 def scenario_bindings(root: Path, rid: str, scenario: str,
@@ -131,10 +134,12 @@ def audit(root: Path) -> tuple[list, dict]:
                            "scenarios": 0, "evidence_only": 0}
     spec_files = spec_discovery.find_spec_files(root)
     gaps = {}
+    _gaps_full = []
     gm = root / ".guardrails" / "gap-features.json"
     if gm.is_file():
         try:
-            for f in json.loads(gm.read_text()).get("features", []):
+            _gaps_full = json.loads(gm.read_text()).get("features", [])
+            for f in _gaps_full:
                 impl = f.get("implementation") or {}
                 if f.get("id") and impl.get("path"):
                     gaps[f["id"]] = impl["path"]
@@ -172,8 +177,14 @@ def audit(root: Path) -> tuple[list, dict]:
 
             # L2: does the verification exist and collect tests? A cell that
             # names at least ONE real test is bound — a fixture named beside it
-            # is the helper the test uses, not an unbacked claim.
-            test_files = []
+            # is the helper the test uses, not an unbacked claim. A
+            # document-shaped gap binding (the binder's F8 rule — the C-list
+            # seam) is the second bound form: the gap entry's artifact names
+            # the requirement and the cell names it as its verification — a
+            # DOC/RECORD-DELIVERABLE's doc IS the verification (procedure
+            # §4). A class=evidence-record entry DEFERS: the record is
+            # evidence that the behavior exists, not the deliverable, and
+            # earns no binding.
             named_ok = []
             for p in ver_paths:
                 if not rel_exists(root, p):
@@ -184,11 +195,17 @@ def audit(root: Path) -> tuple[list, dict]:
                 if n > 0:
                     stats["tests"] += n
                     named_ok.append(p)
-            if ver_paths and not named_ok:
+            gap_bound = []
+            g = gaps.get(rid)
+            if g and Path(g).suffix in (".md", ".txt", ".rst") and g in ver_paths:
+                feat = next((x for x in _gaps_full if x["id"] == rid), None)
+                if feat is None or feat.get("class") != "evidence-record":
+                    gap_bound = [g]
+            if ver_paths and not named_ok and not gap_bound:
                 findings.append((cap, rid, "TEST-MISSING",
                                  "the named verification collects no tests: "
                                  + ", ".join(ver_paths[:2])))
-            test_files = named_ok
+            test_files = named_ok + gap_bound
             if scenarios and not test_files and not ver_paths:
                 findings.append((cap, rid, "TEST-MISSING",
                                  "the requirement has scenarios but names no verification"))

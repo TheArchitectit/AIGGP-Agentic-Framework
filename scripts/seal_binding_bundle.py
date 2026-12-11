@@ -4,12 +4,14 @@ state transition (the sealed half of the closure-cell ceremony).
 
 A terminal (EXERCISED) ledger row carries a sealed evidence bundle
 (`openspec/evidence/<bundle>`): closure.json (the audit role's observation of
-what was verified), tests.json (the run receipt — every named test and its
-recorded outcome), and the sealed evidence-manifest.json. The row's
+what was verified), tests.json (the recorded outcomes — every named test and
+its outcome), run.json (the run citation — the command + the base the run
+happened at, G7: the records cite the run, never a bare assertion), and the
+sealed evidence-manifest.json. The row's
 `evidence_digest` must equal the manifest's canonical digest
 (canon.digest_obj("evidence-manifest/v1", manifest)) and
-evidence-validate.py must accept the bundle — this tool writes the three
-files so the row, the digest, and the validator agree by construction.
+evidence-validate.py must accept the bundle — this tool writes the files
+so the row, the digest, and the validator agree by construction.
 
 The bundle directory is re-sealed in place (the R2 pattern: the re-seal is a
 new manifest over new objects — the ledger is append-only, the bundle records
@@ -24,7 +26,10 @@ Usage:
       --finding-key <the audit round that re-sealed> \
       --expected "<what the bundle attests>" \
       --observed "<what the audit role verified>" \
-      --test <test-path> [--status passed] [--test ...]
+      --test <test-path> [--status passed] [--test ...] \
+      --run-command "<the command that ran the tests>" \
+      --run-base <the base the run happened at> \
+      [--run-at <iso>] [--tool <version line>]
 
 Prints the manifest digest — the ledger row's `evidence_digest`.
 Exit: 0 sealed, 2 usage error.
@@ -34,6 +39,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -63,6 +69,17 @@ def main() -> int:
                     help="a named test of the transition (repeatable)")
     ap.add_argument("--status", default="passed",
                     help="the recorded outcome for every named test")
+    ap.add_argument("--run-command", required=True,
+                    help="the command that ran the named tests (the run "
+                         "citation, G7 — the records cite the run, never a "
+                         "bare assertion)")
+    ap.add_argument("--run-base", required=True,
+                    help="the base the run happened at (the recorded base — "
+                         "the run citation's head)")
+    ap.add_argument("--run-at", default=None,
+                    help="the run's timestamp (default: the seal's UTC now)")
+    ap.add_argument("--tool", default=None,
+                    help="the test tool's version line (optional)")
     args = ap.parse_args()
 
     bundle = args.root / args.bundle
@@ -84,8 +101,22 @@ def main() -> int:
         "observed": args.observed,
         "verdict": "ACCEPTED",
     }
+    # The run citation (G7): the records cite the run — command + base, the
+    # doc-truth precedent. Sealed as a manifest object (the new-seal shape;
+    # the pre-citation bundles carry the recorded sidecar instead — sealing
+    # it there would move the row's digest under the original row).
+    run_doc = {
+        "command": args.run_command,
+        "head": args.run_base,
+        "ran_at": args.run_at or datetime.now(timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"),
+        "result": args.status,
+    }
+    if args.tool:
+        run_doc["tool"] = args.tool
     objects = []
-    for name, doc in (("tests.json", tests_doc), ("closure.json", closure_doc)):
+    for name, doc in (("tests.json", tests_doc), ("closure.json", closure_doc),
+                      ("run.json", run_doc)):
         raw = canon.canon(doc)
         (bundle / name).write_bytes(raw)
         objects.append({

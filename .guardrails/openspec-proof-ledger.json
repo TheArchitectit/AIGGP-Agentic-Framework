@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T11:48:59Z",
+ "generated": "2026-12-11T21:59:57Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -481,6 +481,13 @@
       "lines": [
        47
       ]
+     },
+     {
+      "path": "tests/test_art_contract_controls.py",
+      "sha256": "b37bcd6fc8109a82c3f5694a85ed19399f293e929e18149018bb3632d9bcaaf7",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -492,6 +499,13 @@
       "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
        54
+      ]
+     },
+     {
+      "path": "tests/test_art_contract_controls.py",
+      "sha256": "b37bcd6fc8109a82c3f5694a85ed19399f293e929e18149018bb3632d9bcaaf7",
+      "lines": [
+       1
       ]
      }
     ]
@@ -528,6 +542,13 @@
       "sha256": "723aee83181a08ce9aae5bd461837c3e820ae352ad1743223e1902e8c2973731",
       "lines": [
        47
+      ]
+     },
+     {
+      "path": "tests/test_art_contract_controls.py",
+      "sha256": "b37bcd6fc8109a82c3f5694a85ed19399f293e929e18149018bb3632d9bcaaf7",
+      "lines": [
+       1
       ]
      }
     ]
@@ -588,6 +609,13 @@
       "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
        270
+      ]
+     },
+     {
+      "path": "tests/test_art_contract_controls.py",
+      "sha256": "b37bcd6fc8109a82c3f5694a85ed19399f293e929e18149018bb3632d9bcaaf7",
+      "lines": [
+       1
       ]
      }
     ]
@@ -8075,7 +8103,7 @@
     "sources": [
      {
       "path": "scripts/spec-state-validate-negative-control.sh",
-      "sha256": "9826b875623b57a9270f6d24eea75ec1708cc5f65876fd2b15b1f054876f8593",
+      "sha256": "e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc",
       "lines": [
        2
       ]
@@ -8087,9 +8115,16 @@
     "sources": [
      {
       "path": "scripts/spec-state-validate-negative-control.sh",
-      "sha256": "9826b875623b57a9270f6d24eea75ec1708cc5f65876fd2b15b1f054876f8593",
+      "sha256": "e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_spec_state_gate_controls.py",
+      "sha256": "d733d80e6efa29b35bc107c932d6f5b395d42f985c8e82b464e5671a560a7364",
+      "lines": [
+       1
       ]
      }
     ]
@@ -8099,7 +8134,7 @@
     "sources": [
      {
       "path": "scripts/spec-state-validate-negative-control.sh",
-      "sha256": "9826b875623b57a9270f6d24eea75ec1708cc5f65876fd2b15b1f054876f8593",
+      "sha256": "e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc",
       "lines": [
        2
       ]
@@ -8111,7 +8146,7 @@
     "sources": [
      {
       "path": "scripts/spec-state-validate-negative-control.sh",
-      "sha256": "9826b875623b57a9270f6d24eea75ec1708cc5f65876fd2b15b1f054876f8593",
+      "sha256": "e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc",
       "lines": [
        2
       ]
@@ -8123,9 +8158,23 @@
     "sources": [
      {
       "path": "scripts/spec-state-validate-negative-control.sh",
-      "sha256": "9826b875623b57a9270f6d24eea75ec1708cc5f65876fd2b15b1f054876f8593",
+      "sha256": "e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_seal_binding_bundle.py",
+      "sha256": "08f72d283a7765d52781ce49ba59f370ca2f1aa296cfbd5472f08c3390afcfc9",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_spec_state_gate_controls.py",
+      "sha256": "d733d80e6efa29b35bc107c932d6f5b395d42f985c8e82b464e5671a560a7364",
+      "lines": [
+       1
       ]
      }
     ]
@@ -8135,9 +8184,16 @@
     "sources": [
      {
       "path": "scripts/spec-state-validate-negative-control.sh",
-      "sha256": "9826b875623b57a9270f6d24eea75ec1708cc5f65876fd2b15b1f054876f8593",
+      "sha256": "e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_spec_state_gate_controls.py",
+      "sha256": "d733d80e6efa29b35bc107c932d6f5b395d42f985c8e82b464e5671a560a7364",
+      "lines": [
+       1
       ]
      }
     ]

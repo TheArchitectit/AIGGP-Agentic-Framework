@@ -109,8 +109,15 @@ def _commit(tmp: Path, msg: str) -> str:
     return _git(tmp, "rev-parse", "HEAD")
 
 
-def _seal_bundle(tmp: Path, rel: str, tests: dict) -> str:
-    """Seal a real bundle (the evidence contract) and return its digest."""
+def _seal_bundle(tmp: Path, rel: str, tests: dict, *,
+                 base: str | None = None) -> str:
+    """Seal a real bundle (the evidence contract) and return its digest.
+
+    `base`: the run's base — when given, the bundle seals the run citation
+    (run.json: the command + the base, the G7 contract: the records cite
+    the run, never a bare assertion); without it, the pre-citation shape
+    (the gate names the missing citation).
+    """
     bdir = tmp / rel
     bdir.mkdir(parents=True, exist_ok=True)
     tests_raw = canon.canon({"tests": tests})
@@ -121,6 +128,16 @@ def _seal_bundle(tmp: Path, rel: str, tests: dict) -> str:
         "finding_key": "spec-state-control",
         "observed": "The control's terminal row carries this sealed bundle.",
         "verdict": "ACCEPTED"})
+    docs: list[tuple[str, bytes]] = [("tests.json", tests_raw),
+                                     ("closure.json", closure_raw)]
+    if base is not None:
+        run_raw = canon.canon({
+            "command": "python3 -m pytest -q " + next(iter(tests)),
+            "head": base,
+            "ran_at": "2026-12-11T00:00:00Z",
+            "result": "passed"})
+        (bdir / "run.json").write_bytes(run_raw)
+        docs.append(("run.json", run_raw))
     (bdir / "tests.json").write_bytes(tests_raw)
     (bdir / "closure.json").write_bytes(closure_raw)
     manifest = {
@@ -131,8 +148,7 @@ def _seal_bundle(tmp: Path, rel: str, tests: dict) -> str:
              "media_type": "application/json",
              "assertion_id": "demo-req-01-rebinding-closure",
              "retention_class": "standard", "redacted": False}
-            for name, raw in (("tests.json", tests_raw),
-                              ("closure.json", closure_raw))],
+            for name, raw in docs],
     }
     digest = canon.digest_obj("evidence-manifest/v1", manifest)
     (bdir / "evidence-manifest.json").write_bytes(canon.canon(manifest))
@@ -195,9 +211,10 @@ def test_spec_state_05_terminal_row_without_a_sealed_bundle(tmp_path):
     assert rc == 1, out
     assert "evidence bundle" in out and "does not exist" in out, out
 
-    # The positive control: a real sealed bundle, the named test passed.
+    # The positive control: a real sealed bundle, the named test passed,
+    # the run cited (G7).
     digest = _seal_bundle(tmp, "openspec/evidence/demo-bundle",
-                          {"scripts/demo.py": "passed"})
+                          {"scripts/demo.py": "passed"}, base=sha2)
     _row(tmp, base=base, landed=sha2, to="EXERCISED",
          tests=["scripts/demo.py"],
          evidence="openspec/evidence/demo-bundle", digest=digest)
@@ -206,6 +223,37 @@ def test_spec_state_05_terminal_row_without_a_sealed_bundle(tmp_path):
     rc, out = _gate(tmp, base)
     assert rc == 0, out
     assert "reconciled" in out, out
+
+
+# --- spec-state-05 (G7): the records cite the run -------------------------------
+
+def test_spec_state_05_terminal_row_whose_bundle_cites_no_run(tmp_path):
+    """G7: the records cite the run — command + base.
+
+    A terminal row over a sealed bundle with NO run citation — the
+    pre-citation shape: the bare `passed` records assert green without
+    citing the run. The bundle validates and every record is passed, and
+    the gate still names the missing citation rather than accepting the
+    bare assertion (the negative control for the citation check).
+    """
+    tmp = tmp_path / "repo"
+    base = _repo(tmp, SPEC, closure=CLOSURE.format(state="WIRED"))
+
+    _write(tmp, "openspec/specs/demo/spec.md",
+           SPEC + CLOSURE.format(state="EXERCISED"))
+    _write(tmp, "scripts/demo.py", DEMO_SOURCE + "# sealed\n")
+    sha2 = _commit(tmp, "the terminal row")
+    digest = _seal_bundle(tmp, "openspec/evidence/demo-uncited",
+                          {"scripts/demo.py": "passed"})
+    _row(tmp, base=base, landed=sha2, to="EXERCISED",
+         tests=["scripts/demo.py"],
+         evidence="openspec/evidence/demo-uncited", digest=digest)
+    _commit(tmp, "the row's window")
+
+    rc, out = _gate(tmp, base)
+    assert rc == 1, out
+    assert "run citation" in out, out
+    assert "never a bare assertion" in out, out
 
 
 # --- spec-state-06: terminal only when every requirement is exercised ---------

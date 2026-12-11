@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_regression_scope.py::TestAllWindowCliContract::test_a_post_tag_critical_pattern_on_a_clean_tree_fails_pre_commit && tests/test_regression_scope.py::TestAllWindowCliContract::test_every_scan_arm_evaluates_the_same_window && tests/test_regression_scope.py::TestRealRepoEndToEnd::test_both_hunks_visible_under_all_scope && tests/test_regression_check.py::test_all_base_uses_tag_when_one_exists && tests/test_regression_check.py::test_all_base_falls_back_only_when_no_tag && tests/test_regression_check.py::test_all_scope_raises_when_base_diff_fails",
+ "head": "5f20fc73b26e9c98dcc1ad07f097bef3c0565c5b",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

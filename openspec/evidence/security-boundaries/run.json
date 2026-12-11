@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_hub_security_qualification.py::test_a_real_enrollment_prints_no_token_material_to_its_output_streams && tests/test_hub_security_qualification.py::test_the_registry_at_rest_holds_a_salted_hash_not_the_token && tests/test_hub_security_qualification.py::test_revocation_removes_the_stored_verifier && tests/test_hub_registry_schema.py::TestRegistrySchemaMatchesCode::test_real_saved_registry_validates && tests/test_hub_registry_schema.py::TestRegistrySchemaMatchesCode::test_revoked_registry_validates && tests/test_hub_registry_schema.py::TestRegistrySchemaMatchesCode::test_schema_rejects_plaintext_token_field",
+ "head": "6d65d8648667ad33be1084f8a8b1f460bd741bf5",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

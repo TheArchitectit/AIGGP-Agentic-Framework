@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_hub_coherence_3d_qualification.py::TestCaptureIdentity::test_the_result_records_which_capture_identity_it_evaluated && tests/test_hub_coherence_3d_qualification.py::TestCaptureIdentity::test_no_evaluator_module_imports_a_renderer_or_a_simulator && tests/test_hub_coherence_3d_slice.py::TestDeclaredCapturesNoEvaluatorRender::test_regenerated_capture_under_different_config_changes_identity && tests/test_hub_coherence_3d_slice.py::TestDeclaredCapturesNoEvaluatorRender::test_evaluator_never_invokes_subprocess_or_rendering",
+ "head": "9cd10c6aa38dc22a10910fa3290d7d95858b37ba",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

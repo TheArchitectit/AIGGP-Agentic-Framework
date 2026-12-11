@@ -1,0 +1,8 @@
+{
+ "command": "fleet-manager/tests/test_two_hosts_v1.py::TestTwoHosts::test_the_world_is_two_hosts_already_converged && fleet-manager/tests/test_two_hosts_v1.py::TestTwoHosts::test_two_test_hosts_reconcile_a_signed_no_op_desired_state && fleet-manager/tests/test_two_hosts_v1.py::TestTwoHosts::test_a_forged_report_costs_the_real_host_nothing && fleet-manager/tests/test_two_hosts_v1.py::TestTwoHosts::test_a_healthy_hosts_report_becomes_work && fleet-manager/tests/test_two_hosts_v1.py::TestTwoHosts::test_every_failure_fixture_fails_closed_on_the_rule_it_names && fleet-manager/tests/test_two_hosts_v1.py::TestTwoHosts::test_the_failure_fixtures_cover_both_directions && fleet-manager/tests/test_two_hosts_v1.py::TestTwoHosts::test_the_fixtures_carry_no_signature_of_their_own",
+ "head": "bcbfc369b3fb440b66c4d26000cdbf521d3d66bb",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

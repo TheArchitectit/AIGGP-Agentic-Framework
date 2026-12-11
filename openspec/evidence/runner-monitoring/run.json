@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_monitor_drift_qualification.py::test_an_hourly_schedule_two_hours_silent_alerts_naming_the_repo_and_last_run_time && tests/test_monitor_drift_qualification.py::test_a_multi_day_schedule_is_quiet_within_its_period_and_alerts_beyond_it && tests/test_monitor_drift_qualification.py::test_a_failed_scan_alerts_even_when_the_schedule_is_fresh && tests/test_monitor_drift_qualification.py::test_an_explicit_period_and_grace_configure_each_schedule && tests/test_monitor_drift_qualification.py::test_an_absent_schedule_is_surfaced_not_replaced_by_an_invented_window && tests/test_hub_monitor.py::test_check_drift_scan_alerts_on_overdue && tests/test_hub_monitor.py::test_check_drift_scan_alerts_on_failed && tests/test_hub_monitor.py::test_check_drift_scan_no_workflow_found",
+ "head": "a43cfb649e1e07144090511cd741ffabd583ef29",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

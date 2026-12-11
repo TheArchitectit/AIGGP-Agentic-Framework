@@ -30,6 +30,7 @@
 #  11 ratchet-revert    a ledgered spec drops its closure table and asserts a
 #                       terminal Status line while its latest rows demote it
 #  12 row-removal       deleting a ledger row is never a correction
+#  13 no-run-citation   a terminal row's bundle cites no run (G7)
 #
 # Exit: 0 = every case rejected for the designed reason; 1 = anything else,
 # including a case the gate accepted or rejected for a different reason.
@@ -56,11 +57,18 @@ fail() { printf 'FAIL %s\n' "$1"; failures=$((failures + 1)); }
 # A sealed bundle the gate will accept: manifest objects carry the
 # domain-tagged digest of their bytes, and the manifest digest is what a ledger
 # row pins. Built with the repository's own canon so the control cannot drift
-# from the validator's definition of "sealed". Prints the manifest digest.
-make_bundle() {  # $1 = bundle dir, $2 = recorded status for the named test
-  local dir="$1" status="${2:-passed}"
+# from the validator's definition of "sealed". $3 = the run's base — when
+# given, the bundle seals the run citation (run.json: command + base, G7:
+# the records cite the run); without it, the pre-citation shape. Prints the
+# manifest digest.
+make_bundle() {  # $1 = bundle dir, $2 = recorded status, $3 = run base (optional)
+  local dir="$1" status="${2:-passed}" head="${3:-}"
   mkdir -p "$dir"
   printf '{"tests": {"tests/test_demo.py::test_alpha": "%s"}}\n' "$status" > "$dir/tests.json"
+  if [ -n "$head" ]; then
+    printf '{"command":"python3 -m pytest -q tests/test_demo.py::test_alpha","head":"%s","ran_at":"2026-11-13T00:00:00Z","result":"%s"}\n' \
+      "$head" "$status" > "$dir/run.json"
+  fi
   python3 - "$devgate_root" "$dir" <<'PY'
 import sys
 from pathlib import Path
@@ -172,6 +180,9 @@ git -C "$repo" checkout -q --detach base
 printf '# spec: demo-01, demo-02\n\nvalue = 2\n' > "$repo/src/demo.py"
 git -C "$repo" commit -q -am "fixture: work - marked file changes"
 git -C "$repo" branch work
+# The work commit BEFORE the bundle: the run citation's base (the citation
+# inside the bundle cannot name the commit that contains the citation).
+PREWORK="$(git -C "$repo" rev-parse work)"
 
 # A window that touches no marked file at all (case 5).
 git -C "$repo" checkout -q --detach base
@@ -193,7 +204,7 @@ SIDE="$(git -C "$repo" rev-parse side)"
 # A sealed bundle, committed so the tree the gate reads carries it.
 git -C "$repo" checkout -q --detach work
 mkdir -p "$repo/evidence"
-DIGEST="$(make_bundle "$repo/evidence/bundle" passed | tail -1)"
+DIGEST="$(make_bundle "$repo/evidence/bundle" passed "$PREWORK" | tail -1)"
 git -C "$repo" add -A
 git -C "$repo" commit -q -m "fixture: sealed evidence bundle"
 git -C "$repo" branch -f work
@@ -281,7 +292,7 @@ run_case bad-digest "evidence-validate.py rejected" work
 # is re-sealed so the row's digest is correct and only the status is wrong.
 stage skipped-test work
 spec_text EXERCISED WIRED "WIRED - under construction" > "$repo/openspec/specs/demo/spec.md"
-SKIPPED_DIGEST="$(make_bundle "$repo/evidence/bundle" skipped | tail -1)"
+SKIPPED_DIGEST="$(make_bundle "$repo/evidence/bundle" skipped "$PREWORK" | tail -1)"
 row_json demo demo-01 WIRED EXERCISED "$BASE" "$WORK" "$SKIPPED_DIGEST" \
   '["tests/test_demo.py::test_alpha"]' >> "$repo/openspec/state-ledger.jsonl"
 git -C "$repo" commit -q -am "fixture: the named test is recorded as skipped"
@@ -348,6 +359,21 @@ stage row-removal case-valid
 printf '# devgate.spec-state-ledger/v1\n' > "$repo/openspec/state-ledger.jsonl"
 git -C "$repo" commit -q -am "fixture: a ledger row is deleted"
 run_case row-removal "the ledger is append-only; a correction is a new row, never a deletion" case-valid
+
+# ---------------------------------------------------- 13. no run citation
+# G7: the records cite the run. A terminal row over a sealed bundle with NO
+# run.json — the pre-citation shape: the bare passed records assert green
+# without citing the command + base. The bundle is re-sealed without the
+# citation (run.json removed first — the manifest seals the directory's
+# files) and the row's digest is correct: only the citation is missing.
+stage no-run-citation work
+rm -f "$repo/evidence/bundle/run.json"
+UNCITED_DIGEST="$(make_bundle "$repo/evidence/bundle" passed | tail -1)"
+spec_text EXERCISED WIRED "WIRED - under construction" > "$repo/openspec/specs/demo/spec.md"
+row_json demo demo-01 WIRED EXERCISED "$BASE" "$WORK" "$UNCITED_DIGEST" \
+  '["tests/test_demo.py::test_alpha"]' >> "$repo/openspec/state-ledger.jsonl"
+git -C "$repo" commit -q -am "fixture: the bundle cites no run"
+run_case no-run-citation "run citation" work
 
 if [ "$failures" -ne 0 ]; then
   printf '\nspec-state negative control: %d case(s) FAILED\n' "$failures" >&2

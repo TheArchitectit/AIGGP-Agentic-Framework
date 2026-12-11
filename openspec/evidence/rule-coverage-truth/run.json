@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_rule_marker_qualification.py::test_a_python_hash_marker_counts_in_blocking_mode && tests/test_rule_marker_qualification.py::test_a_js_slash_marker_counts_in_blocking_mode && tests/test_rule_marker_qualification.py::test_a_sql_dash_marker_counts_in_blocking_mode && tests/test_rule_marker_qualification.py::test_a_python_file_is_instructed_in_python_syntax && tests/test_rule_marker_qualification.py::test_a_rust_file_is_instructed_in_slash_syntax && tests/test_rule_marker_qualification.py::test_a_sql_file_is_instructed_in_dash_syntax && tests/test_rule_marker_qualification.py::test_a_shell_file_is_instructed_in_hash_syntax && tests/test_rule_marker_qualification.py::test_each_affected_file_is_instructed_in_its_own_syntax && tests/test_rule_marker_qualification.py::test_the_scaffold_never_leaves_the_marker_id_empty && tests/test_spec_traceability.py::test_hash_marker_blocks_clean_when_present && tests/test_spec_traceability.py::test_dash_marker_covers_sql_or_lua_requirement && tests/test_spec_traceability.py::test_blocking_fails_on_uncovered",
+ "head": "f84cfc87eec4187a0bfc6c28be3c6ed3358d0b87",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

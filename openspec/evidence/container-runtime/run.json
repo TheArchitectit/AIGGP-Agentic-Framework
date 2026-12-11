@@ -1,0 +1,8 @@
+{
+ "command": "tests/test_hub_coherence_runtime.py::TestAtomicArtifactExport::test_emit_is_complete_or_absent && tests/test_hub_coherence_runtime.py::TestAtomicArtifactExport::test_interrupted_result_emit_leaves_no_canonical_partial && tests/test_hub_coherence_runtime.py::TestAtomicArtifactExport::test_interrupted_seal_leaves_no_canonical_partial && tests/test_hub_coherence_container.py::TestContainerExec::test_missing_result_bundle_is_error && tests/test_hub_coherence_container.py::TestContainerExec::test_unparseable_result_is_error_not_pass && tests/test_hub_coherence_container.py::TestContainerExec::test_no_result_file_is_error_not_pass && tests/test_hub_coherence_container.py::TestContainerExec::test_noncontract_exit_code_is_error && tests/test_hub_coherence_container.py::TestContainerExec::test_staged_request_written_atomically && tests/test_hub_coherence_container.py::TestContainerExec::test_outputs_inside_mount_source_rejected && tests/test_hub_coherence_launcher.py::TestLauncherPodmanArgs::test_every_writable_target_is_bounded && tests/test_hub_coherence_launcher.py::TestLauncherValidation::test_writable_mount_rejected",
+ "head": "2a7a97dc1fa1abdb26a8b56049251bbc77652fc7",
+ "ran_at": "2026-12-05T00:00:00Z",
+ "tool": "raw",
+ "result": "passed",
+ "citation": "sidecar \u2014 the pre-citation bundle's re-execution key (G7, 2026-12-11): the command the named tests run under, at the base the ledger row records. Adjacent, not sealed: sealing it would re-seal the bundle and move the row's manifest digest under the original row (the staleness class the full-range triage names); the citation-era seals carry run.json as a manifest object (seal_binding_bundle.py)."
+}

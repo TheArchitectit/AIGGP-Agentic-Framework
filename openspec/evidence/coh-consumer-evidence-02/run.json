@@ -1,0 +1,1 @@
+{"command": "python3 -m pytest tests/test_consumer_evidence_boundary.py -q", "head": "ea44e4fcb61a19072d3da79f65396a1a2d25c3ed", "ran_at": "2026-12-11T09:05:00Z", "result": "passed"}
