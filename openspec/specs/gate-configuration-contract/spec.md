@@ -72,5 +72,5 @@ a configuration error.
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `rule-config-01` (Configuration lives in the project overlay) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/schema-health-check.mjs`, `scripts/silent-success-scan.sh` | `fleet-manager/tests/test_operations_v1.py`, `hub/coherence/attest_detached.py`, `tests/test_adoption_policy_qualification.py`, `tests/test_baseline_ownership_check.py` |
-| `rule-fresh-01` (Fresh installs are green) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/silent-success-scan.sh` | `tests/test_check_charset.py`, `tests/test_evidence_integrity.py`, `tests/test_github_workflow_bootstrap.py`, `tests/test_hub_coherence_compat.py` |
+| `rule-fresh-01` (Fresh installs are green) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/silent-success-scan.sh` | `tests/test_check_charset.py`, `tests/test_dg02_batch_attributes.py`, `tests/test_evidence_integrity.py`, `tests/test_game_session_start.py` |
 | `gate-anchor-scope-01` (A scanner's swept surface is declared in the scope contract) | **EXERCISED** | `scripts/spec_gap_scan.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py` |

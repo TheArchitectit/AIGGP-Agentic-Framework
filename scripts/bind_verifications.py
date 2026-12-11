@@ -57,11 +57,16 @@ def test_corpus(root: Path) -> list[Path]:
 
 
 def bind(root: Path, rid: str, scenarios: list[str],
-         corpus: list[Path]) -> list[str]:
-    """The test files that reference the requirement or its scenarios."""
+         corpus: list[Path], impls: list[str] | None = None) -> list[str]:
+    """The test files that reference the requirement or its scenarios — or
+    the requirement's implementation module (the test-of-module binding:
+    a test that exercises the module demonstrates the requirement without
+    naming it)."""
     words = []
     for sc in scenarios:
         words += [w for w in re.findall(r"[a-z]{5,}", sc.lower())][:3]
+    impl_stems = {Path(i).stem.lower() for i in (impls or [])
+                  if Path(i).suffix in (".py", ".rs", ".go", ".ts", ".js", ".mjs", ".sh")}
     hits = []
     for p in corpus:
         try:
@@ -72,6 +77,10 @@ def bind(root: Path, rid: str, scenarios: list[str],
         if not TEST_FILE.search(p.name):
             continue
         if rid.lower() in text:
+            hits.append(rel)
+        elif impl_stems and any(
+                re.search(r"[A-Za-z0-9_./-]*" + re.escape(s) + r"[A-Za-z0-9_.-]*", text)
+                for s in impl_stems):
             hits.append(rel)
         elif words and sum(1 for w in set(words) if w in text) >= 3:
             hits.append(rel)
@@ -121,9 +130,12 @@ def main() -> int:
     corpus = test_corpus(root)
     stats = {"requirements": 0, "exercised": 0, "wired": 0, "not_run": 0,
              "tests_found": 0}
-    # published specs ONLY — change-package deltas are drafts; a closure
+    # published specs ONLY (both layouts: openspec/specs and
+    # docs/openspec/specs) — change-package deltas are drafts; a closure
     # table in a delta is not carried into the main spec by archive.
-    for spec in sorted((root / "openspec" / "specs").glob("*/spec.md")):
+    for spec in spec_discovery.find_spec_files(root):
+        if "/changes/" in spec.as_posix():
+            continue
         text = spec.read_text(encoding="utf-8", errors="replace")
         rows = []
         for rid, block in spec_discovery._requirement_blocks(text):
@@ -135,7 +147,7 @@ def main() -> int:
             hm = re.findall(r"### Requirement:\s*(.+)", head)
             title = (hm[-1].strip() if hm else rid)[:60]
             scenarios = SCENARIO.findall(block)
-            tests = bind(root, rid, scenarios, corpus)
+            tests = bind(root, rid, scenarios, corpus, impl_claim(root, rid, sources, gaps))
             impls = impl_claim(root, rid, sources, gaps)
             stats["tests_found"] += len(tests)
             impl_cell = ", ".join(f"`{p}`" for p in impls[:3]) or "—"

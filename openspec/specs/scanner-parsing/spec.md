@@ -63,5 +63,5 @@ directories and SHALL apply TEST_HARD to files matching test naming
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `gate-tscn-01` (Godot scene parsing) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_check_boundary.py`, `tests/test_game_reg_qualification.py`, `tests/test_game_regression.py`, `tests/test_game_session_start.py` |
-| `gate-rstest-01` (Rust test-scope exemption) | **EXERCISED** | `scripts/guardrails-scan.mjs` | `tests/test_check_charset.py`, `tests/test_check_corruption.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_coherence_workflow_template.py` |
-| `gate-size-01` (Test file sizing) | **EXERCISED** | `scripts/regression_sizes.py` | `tests/test_coh_ev_qualification.py`, `tests/test_regression_sizes.py`, `tests/test_release_pipeline_qualification.py`, `tests/test_runner_enroll_sweep.py` |
+| `gate-rstest-01` (Rust test-scope exemption) | **EXERCISED** | `scripts/guardrails-scan.mjs` | `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-g-external-tools.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_contracts_v1.py` |
+| `gate-size-01` (Test file sizing) | **EXERCISED** | `scripts/regression_sizes.py` | `tests/test_coh_ev_qualification.py`, `tests/test_hub_toolchain_requests_wire.py`, `tests/test_python_root_anchor.py`, `tests/test_regression_check.py` |

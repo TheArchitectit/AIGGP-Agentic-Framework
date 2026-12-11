@@ -58,5 +58,5 @@ report success.
 | --- | --- | --- | --- |
 | `oia-01` (An aged open item must carry a triage disposition) | **EXERCISED** | `scripts/open_item_aging_check.py` | `tests/test_open_item_gates.py` |
 | `oia-02` (Deferral expires and carries a reason) | **EXERCISED** | `scripts/open_item_aging_check.py` | `tests/test_open_item_gates.py` |
-| `oia-03` (An unparseable age fails rather than defaulting) | **WIRED** | `scripts/open_item_aging_check.py` | — |
-| `oia-04` (A vacuous scan is never a pass) | **WIRED** | `scripts/open_item_aging_check.py` | — |
+| `oia-03` (An unparseable age fails rather than defaulting) | **EXERCISED** | `scripts/open_item_aging_check.py` | `tests/test_open_item_gates.py` |
+| `oia-04` (A vacuous scan is never a pass) | **EXERCISED** | `scripts/open_item_aging_check.py` | `tests/test_open_item_gates.py` |

@@ -32,4 +32,4 @@ verdicts.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `GLF-14` (Hermetic parity seed paths are portable) | **EXERCISED** | `hub/forge/parity.py` | `tests/test_check_charset.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_ev_qualification.py`, `tests/test_coherence_image_identity.py` |
+| `GLF-14` (Hermetic parity seed paths are portable) | **EXERCISED** | `hub/forge/parity.py` | `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `tests/test_auth_selection_readback.py`, `tests/test_check_charset.py`, `tests/test_coh_ctx_ev_qualification.py` |

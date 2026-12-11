@@ -49,5 +49,5 @@ dependency; otherwise it SHALL warn.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `rel-target-01` (Gates evaluate the project being deployed) | **EXERCISED** | `scripts/deploy.sh`, `scripts/regression_check.py` | `tests/test_bundle_size_check.mjs`, `tests/test_check_corruption.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_dec_qualification.py` |
-| `rel-audit-01` (Runtime vulnerability classification) | **EXERCISED** | `scripts/regression_audit.py` | `tests/test_release_audit_qualification.py` |
+| `rel-target-01` (Gates evaluate the project being deployed) | **EXERCISED** | `scripts/deploy.sh`, `scripts/regression_check.py` | `fleet-manager/tests/test_plan_apply_v1.py`, `fleet-manager/tests/test_plan_capacity_controls_v1.py`, `tests/test_bundle_size_check.mjs`, `tests/test_check_corruption.py` |
+| `rel-audit-01` (Runtime vulnerability classification) | **EXERCISED** | `scripts/regression_audit.py` | `tests/test_python_root_anchor.py`, `tests/test_regression_audit.py`, `tests/test_regression_scope.py`, `tests/test_release_audit_qualification.py` |

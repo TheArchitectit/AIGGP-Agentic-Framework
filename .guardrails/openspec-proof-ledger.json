@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T22:36:02Z",
+ "generated": "2026-12-11T03:08:36Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
