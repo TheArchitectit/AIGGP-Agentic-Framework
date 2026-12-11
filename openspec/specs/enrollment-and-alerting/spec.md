@@ -68,6 +68,6 @@ any committed credential, token, or host detail.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `mon-enroll-01` (Talk-home enrollment over the local network) | **EXERCISED** | `hub/registry.py`, `hub/tokens.py` | `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_operations_qualification_v1.py`, `fleet-manager/tests/test_operations_v1.py` |
-| `mon-alert-01` (Deduplicated failure alerts, outbound-only) | **EXERCISED** | `hub/alerts.py`, `scripts/hub_alert.py` | `tests/test_hub_alerts.py`, `tests/test_mon_session_rule_qualification.py` |
-| `mon-monitor-hub-01` (monitor-hub machine duties stay off-repo) | **EXERCISED** | `hub/main.py` | `tests/test_hub_main.py`, `tests/test_mon_session_rule_qualification.py` |
+| `mon-enroll-01` (Talk-home enrollment over the local network) | **EXERCISED** | `hub/registry.py`, `hub/tokens.py` | `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py`, `fleet-manager/tests/test_operations_qualification_v1.py` |
+| `mon-alert-01` (Deduplicated failure alerts, outbound-only) | **EXERCISED** | `hub/alerts.py`, `scripts/hub_alert.py` | `tests/test_auth_selection_readback.py`, `tests/test_hub_alert.py`, `tests/test_hub_alerts.py`, `tests/test_hub_auth_integration.py` |
+| `mon-monitor-hub-01` (monitor-hub machine duties stay off-repo) | **EXERCISED** | `hub/main.py` | `actions/stitcher-codereview/test/fixture-a-traceability.test.ts`, `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py` |

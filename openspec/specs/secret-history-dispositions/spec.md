@@ -51,5 +51,5 @@ existing exact rule-plus-path semantics of legacy records.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `scan-history-01` (history-only dispositions are exact) | **EXERCISED** | `scripts/secret-scan.sh` | `fleet-manager/tests/test_reconcile_partition_v1.py`, `tests/test_check_corruption.py`, `tests/test_check_encoding.py`, `tests/test_check_manifest_join.py` |
-| `scan-history-02` (disposition validation fails closed) | **EXERCISED** | `scripts/secret-scan.sh`, `scripts/secret-scan.sh` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py`, `tests/test_artifact_hygiene.py`, `tests/test_coherence_workflow_template.py` |
+| `scan-history-01` (history-only dispositions are exact) | **EXERCISED** | `scripts/secret-scan.sh` | `actions/stitcher-codereview/test/fixture-g-external-tools.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_reconcile_partition_v1.py`, `tests/test_check_corruption.py` |
+| `scan-history-02` (disposition validation fails closed) | **EXERCISED** | `scripts/secret-scan.sh`, `scripts/secret-scan.sh` | `actions/stitcher-codereview/test/fixture-g-external-tools.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py` |

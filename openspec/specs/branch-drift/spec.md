@@ -59,5 +59,5 @@ nothing-scanned code and MUST NOT report success.
 | --- | --- | --- | --- |
 | `bd-01` (A commit that exists only on local disk is a failure) | **EXERCISED** | `scripts/branch_drift_check.py` | `tests/test_coherence_workflow_template.py`, `tests/test_hub_auth_integration.py`, `tests/test_hub_spec_coherence.py`, `tests/test_monitor_channels_qualification.py` |
 | `bd-02` (Archiving is a recorded decision, not silence) | **EXERCISED** | `scripts/branch_drift_check.py` | `tests/test_open_item_gates.py` |
-| `bd-03` (Scale is reported, not flattened) | **WIRED** | `scripts/branch_drift_check.py` | — |
-| `bd-04` (No repositories scanned is never a pass) | **WIRED** | `scripts/branch_drift_check.py` | — |
+| `bd-03` (Scale is reported, not flattened) | **EXERCISED** | `scripts/branch_drift_check.py` | `tests/test_open_item_gates.py` |
+| `bd-04` (No repositories scanned is never a pass) | **EXERCISED** | `scripts/branch_drift_check.py` | `tests/test_open_item_gates.py` |

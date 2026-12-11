@@ -68,7 +68,7 @@ Render captures or sensor outputs used by assertions MUST be produced under a de
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `coh-3d-01` (3D subject manifest) | **EXERCISED** | `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-02` (repair invalidates prior results) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-03` (pipeline consumes the common contract) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_gate_common.py`, `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |
-| `coh-3d-04` (captures are declared inputs) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `tests/test_hub_coherence_3d_qualification.py`, `tests/test_hub_coherence_3d_slice.py` |
+| `coh-3d-01` (3D subject manifest) | **EXERCISED** | `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py`, `tests/test_check_boundary.py`, `tests/test_check_manifest_join.py` |
+| `coh-3d-02` (repair invalidates prior results) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_coh_eval_qualification.py`, `tests/test_coherence_workflow_template.py`, `tests/test_hub_coherence.py`, `tests/test_hub_coherence_3d_qualification.py` |
+| `coh-3d-03` (pipeline consumes the common contract) | **EXERCISED** | `hub/coherence/evaluators.py`, `scripts/world_slice_tool.py` | `tests/test_coh_eval_qualification.py`, `tests/test_coherence_workflow_template.py`, `tests/test_gate_common.py`, `tests/test_hub_coherence.py` |
+| `coh-3d-04` (captures are declared inputs) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/manifest.py`, `scripts/world_slice_tool.py` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py`, `tests/test_check_boundary.py`, `tests/test_check_manifest_join.py` |

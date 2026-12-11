@@ -166,7 +166,7 @@ Every row in the unproven roster reviewed for reconciliation SHALL receive a sep
 | `spec-state-04` (Work must land at the requirement's declared location) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_game_regression.py` |
 | `spec-state-05` (Terminal closure requires verifiable evidence) | **WIRED** | `scripts/spec-state-validate-negative-control.sh` | — |
 | `spec-state-06` (A spec is terminal only when every requirement is exercised) | **WIRED** | `scripts/spec-state-validate-negative-control.sh` | — |
-| `spec-state-07` (The published index is generated, and drift fails) | **WIRED** | `scripts/lib/spec_catalog.py`, `scripts/spec_index.py` | — |
+| `spec-state-07` (The published index is generated, and drift fails) | **EXERCISED** | `scripts/lib/spec_catalog.py`, `scripts/spec_index.py` | `tests/test_spec_catalog.py` |
 | `spec-state-08` (Migration proves what is provable and marks the rest) | **EXERCISED** | `scripts/spec_state_backfill.py` | `tests/test_semantic_scan.mjs` |
 | `spec-state-09` (Enforcement placement is stated honestly) | **EXERCISED** | `docs/spec-state-dispositions.md` | `fleet-manager/tests/test_state_v1.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_corruption_reviews.py`, `tests/test_github_workflow_bootstrap.py` |
 | `spec-state-12` (Unproven requirements receive an immutable evidence disposit) | **EXERCISED** | `docs/spec-state-dispositions.md` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py`, `fleet-manager/tests/test_operations_v1.py` |

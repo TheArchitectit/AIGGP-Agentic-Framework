@@ -55,5 +55,5 @@ When no repositories are discovered, the gate MUST exit with the nothing-scanned
 | --- | --- | --- | --- |
 | `tc-01` (Unclassified working-tree dirt fails the gate) | **EXERCISED** | `scripts/tree_clean_check.py` | `tests/test_check_charset.py`, `tests/test_github_workflow_bootstrap.py`, `tests/test_gitlab_template_bootstrap.py`, `tests/test_guardrails_scan.mjs` |
 | `tc-02` (Generated churn is reported, not failed) | **EXERCISED** | `scripts/tree_clean_check.py` | `tests/test_hub_queue_read_fields.py`, `tests/test_hub_toolchain_requests.py`, `tests/test_hub_toolchain_requests_wire.py`, `tests/test_open_item_gates.py` |
-| `tc-03` (File-mode-only churn is its own class) | **EXERCISED** | `scripts/tree_clean_check.py` | `tests/test_hub_operator_auth.py`, `tests/test_hub_toolchain_requests.py` |
+| `tc-03` (File-mode-only churn is its own class) | **EXERCISED** | `scripts/tree_clean_check.py` | `tests/test_hub_operator_auth.py`, `tests/test_hub_toolchain_requests.py`, `tests/test_open_item_gates.py` |
 | `tc-04` (No repositories scanned is never a pass) | **EXERCISED** | `scripts/tree_clean_check.py` | `tests/test_hub_operator_auth.py`, `tests/test_hub_queue_read_fields.py`, `tests/test_hub_toolchain_evidence.py`, `tests/test_hub_toolchain_record.py` |

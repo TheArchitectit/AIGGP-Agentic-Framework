@@ -49,5 +49,5 @@ project-root `.guardrails/` overlay or the relevant contract file.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `doc-version-01` (Version artifacts agree) | **EXERCISED** | `scripts/check_version_truth.py`, `scripts/deploy.sh` | `tests/test_check_version_truth.py`, `tests/test_template_supply_chain.py` |
+| `doc-version-01` (Version artifacts agree) | **EXERCISED** | `scripts/check_version_truth.py`, `scripts/deploy.sh` | `fleet-manager/tests/test_plan_apply_v1.py`, `fleet-manager/tests/test_plan_capacity_controls_v1.py`, `tests/test_check_version_truth.py`, `tests/test_gitlab_forge_deployment.py` |
 | `doc-overlay-01` (Instructions follow the overlay contract) | **EXERCISED** | — | `tests/test_template_supply_chain.py` |

@@ -59,7 +59,7 @@ or when the latest completed scan failed.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `mon-online-01` (Runner online detection) | **EXERCISED** | `hub/monitor.py`, `tests/fixtures/runner_spoke.py` | `tests/test_hub_monitor.py`, `tests/test_monitor_online_qualification.py` |
-| `mon-queue-01` (Queue-drain detection) | **EXERCISED** | `hub/monitor.py`, `hub/monitor_policies.py` | `tests/test_hub_monitor.py`, `tests/test_monitor_queue_qualification.py` |
-| `mon-gates-01` (Gate-result tracking) | **EXERCISED** | `hub/monitor.py` | `tests/test_hub_monitor.py`, `tests/test_monitor_gates_qualification.py` |
-| `mon-drift-01` (Drift-scan recency) | **EXERCISED** | `hub/monitor.py`, `hub/monitor_policies.py` | `tests/test_hub_monitor.py`, `tests/test_hub_monitor_default_deny.py`, `tests/test_monitor_drift_qualification.py` |
+| `mon-online-01` (Runner online detection) | **EXERCISED** | `hub/monitor.py`, `tests/fixtures/runner_spoke.py` | `tests/test_fw_guards.py`, `tests/test_gitlab_forge_deployment.py`, `tests/test_gitlab_forge_support.py`, `tests/test_hub_alerts.py` |
+| `mon-queue-01` (Queue-drain detection) | **EXERCISED** | `hub/monitor.py`, `hub/monitor_policies.py` | `tests/test_fw_guards.py`, `tests/test_gitlab_forge_deployment.py`, `tests/test_hub_alerts.py`, `tests/test_hub_auth_integration.py` |
+| `mon-gates-01` (Gate-result tracking) | **EXERCISED** | `hub/monitor.py` | `tests/test_fw_guards.py`, `tests/test_gitlab_forge_deployment.py`, `tests/test_hub_alerts.py`, `tests/test_hub_auth_integration.py` |
+| `mon-drift-01` (Drift-scan recency) | **EXERCISED** | `hub/monitor.py`, `hub/monitor_policies.py` | `tests/test_fw_guards.py`, `tests/test_gitlab_forge_deployment.py`, `tests/test_hub_alerts.py`, `tests/test_hub_auth_integration.py` |
