@@ -1,4 +1,11 @@
-"""Hermetic checks for GitLab mirror bootstrap; no live GitLab or network."""
+# // spec: glf-template-bootstrap-01
+"""Hermetic checks for GitLab mirror bootstrap; no live GitLab or network.
+
+The requirement's scenarios, one control each: the clean consumer with no
+submodule, the invalid/incomplete checkout (malformed pin, partial root,
+dirty reuse), the missing required rule file, the mirror pointing at the
+canonical rule files, and the hermetic template validation.
+"""
 
 from __future__ import annotations
 

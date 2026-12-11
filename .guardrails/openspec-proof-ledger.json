@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T23:02:07Z",
+ "generated": "2026-12-11T23:05:43Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -5689,6 +5689,13 @@
      {
       "path": "templates/gitlab-ci/includes/devgate-bootstrap.yml",
       "sha256": "385d3349333fbb2b52c5a05756206f26c403ba044fa9f80b961770c0959597dc",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_gitlab_template_bootstrap.py",
+      "sha256": "8c333a719bdeca714cf5a318bdb0b0e2e0e2b8f85ba56f2a0af92052cdafb37a",
       "lines": [
        1
       ]

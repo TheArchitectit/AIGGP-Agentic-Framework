@@ -83,6 +83,6 @@ planned, unbuilt game-repo work.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `game-matrix-01` (Manifest-driven phase gate (planned)) | **EXERCISED** | `scripts/game_phase_gate.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py` |
+| `game-matrix-01` (Manifest-driven phase gate (planned)) | **EXERCISED** | `scripts/game_phase_gate.py` | `tests/test_game_phase_gate.py` |
 | `game-matrix-02` (Phase gating follows the matrix row (planned — NOT IMPLEMENT) | **EXERCISED** | `scripts/game_phase_gate.py` | `tests/test_game_phase_gate.py` |
 | `game-matrix-03` (Unknown game types fail closed (planned — NOT IMPLEMENTED)) | **EXERCISED** | `scripts/game_phase_gate.py` | `tests/test_game_phase_gate.py` |

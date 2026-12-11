@@ -33,4 +33,4 @@ A GitLab CI template that invokes DevGate SHALL provision and verify an ignored 
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `glf-template-bootstrap-01` (GitLab mirror provisions pinned DevGate) | **EXERCISED** | `templates/gitlab-ci/includes/devgate-bootstrap.yml` | `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py` |
+| `glf-template-bootstrap-01` (GitLab mirror provisions pinned DevGate) | **EXERCISED** | `templates/gitlab-ci/includes/devgate-bootstrap.yml` | `tests/test_gitlab_template_bootstrap.py` |
