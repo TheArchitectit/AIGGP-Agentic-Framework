@@ -17,4 +17,4 @@ An overdue GitLab instance deferral SHALL have an owner decision record stating 
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `glf-oi-001` (GitLab instance adoption review records a bounded owner deci) | **WIRED** | `docs/gitlab-adoption-reviews.md` | — |
+| `glf-oi-001` (GitLab instance adoption review records a bounded owner deci) | **EXERCISED** | `docs/gitlab-adoption-reviews.md` | `docs/gitlab-adoption-reviews.md` |

@@ -14,49 +14,56 @@
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
     "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   }
+   },
+   "class": "evidence-record"
   },
   {
    "id": "coh-consumer-evidence-02",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
     "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   }
+   },
+   "class": "evidence-record"
   },
   {
    "id": "coh-consumer-evidence-03",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
     "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   }
+   },
+   "class": "evidence-record"
   },
   {
    "id": "coh-consumer-evidence-04",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
     "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   }
+   },
+   "class": "evidence-record"
   },
   {
    "id": "coh-consumer-evidence-05",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
     "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   }
+   },
+   "class": "evidence-record"
   },
   {
    "id": "coh-consumer-evidence-06",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
     "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   }
+   },
+   "class": "evidence-record"
   },
   {
    "id": "coh-consumer-evidence-07",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
     "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   }
+   },
+   "class": "evidence-record"
   },
   {
    "id": "ci-consumer-qual-01",
@@ -195,12 +202,12 @@
    "id": "agent-procedure-01",
    "implementation": {
     "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
-    "sha256": "280db44321ec999903f49daa58854258645851121b5c9550b5f7bc15a663c5c3"
+    "sha256": "0e8db5128d31c18624f8cd805547c3815513242845a8ca1e4217655d0a9fe634"
    }
   }
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:c26185e441821ea4796a8f0e487247a3570286d56f461d292a6c482865a6f3d8"
+  "sha256": "sha256:94c5f175338dd3e6d207855195d31671c05bfaa5f0c1ee754fa19dd8772d938e"
  }
 }

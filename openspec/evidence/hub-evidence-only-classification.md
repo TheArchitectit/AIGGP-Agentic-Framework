@@ -31,7 +31,9 @@ record IS the product), BEHAVIOR-PENDING (the record stands in for behavior
 | --- | --- | --- |
 | `coh-consumer-evidence-01..07` | the consumer-evidence-boundary record | the requirements demand the boundary BEHAVIOR (the evidence class, the mandatory-effect invocation, the classification, the tenant/tool context, the surface identification, the redaction, the acceptance tests). The behavior lives in `hub/coherence/*` — UNBOUND (no `spec:` markers, no tests named). The fix: bind the code (the markers + the tests) or demote the cells to NOT_RUN. |
 
-**The count: 20 RECORD/DOC-DELIVERABLE (the honest labels land), 7
-BEHAVIOR-PENDING (the boundary family — the named work).** The class is now
+**The count: 21 RECORD/DOC-DELIVERABLE (the honest labels land — the 20
+plus `agent-procedure-01`, DOC-DELIVERABLE: the procedure document IS the
+product), 7 BEHAVIOR-PENDING (the boundary family — the named work; the
+D5 demotion landed their cells at WIRED).** The class is now
 recorded per item; the auditor distinguishes the classes, and no
 BEHAVIOR-PENDING item is claimed EXERCISED.

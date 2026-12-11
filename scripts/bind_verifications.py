@@ -57,7 +57,8 @@ def test_corpus(root: Path) -> list[Path]:
 
 
 def bind(root: Path, rid: str, scenarios: list[str],
-         corpus: list[Path], impls: list[str] | None = None) -> list[str]:
+         corpus: list[Path], impls: list[str] | None = None,
+         gaps_full: list[dict] | None = None) -> list[str]:
     """The test files that reference the requirement or its scenarios — or
     the requirement's implementation module (the test-of-module binding:
     a test that exercises the module demonstrates the requirement without
@@ -117,10 +118,12 @@ def main() -> int:
     for rid, entries in marker_files.items():
         sources[rid] = entries
     gaps = {}
+    _gaps_full = []
     gm = root / ".guardrails" / "gap-features.json"
     if gm.is_file():
         try:
-            for f in json.loads(gm.read_text()).get("features", []):
+            _gaps_full = json.loads(gm.read_text()).get("features", [])
+            for f in _gaps_full:
                 impl = f.get("implementation") or {}
                 if f.get("id") and impl.get("path"):
                     gaps[f["id"]] = impl["path"]
@@ -149,9 +152,36 @@ def main() -> int:
             scenarios = SCENARIO.findall(block)
             tests = bind(root, rid, scenarios, corpus, impl_claim(root, rid, sources, gaps))
             impls = impl_claim(root, rid, sources, gaps)
+            # A document-side implementation (the gap manifest's entry — a
+            # DOC/RECORD deliverable): the document IS the verification. The
+            # binder's scenario-words heuristic is a weak signal for a doc —
+            # the gap entry's artifact names the requirement (the F8
+            # binding), and that is the honest verification.
+            # A document-shaped gap implementation (.md/.txt — a DOC or
+            # RECORD deliverable): the document IS the verification. The
+            # scenario-words matches are noise over a doc — the gap entry
+            # wins (the F8 binding names the requirement).
+            g = gaps.get(rid)
+            gap_doc = None
+            if g and Path(g).suffix in (".md", ".txt", ".rst"):
+                feat = next((x for x in _gaps_full if x["id"] == rid), None)
+                if feat is None or feat.get("class") != "evidence-record":
+                    gap_doc = g
+            if gap_doc:
+                impls = [gap_doc]
+                tests = [gap_doc]
             stats["tests_found"] += len(tests)
             impl_cell = ", ".join(f"`{p}`" for p in impls[:3]) or "—"
-            if tests:
+            # A class=evidence-record entry (the D5 judgment, encoded): the
+            # record is EVIDENCE that the behavior exists, not the deliverable
+            # — the scenario-words matches over a record are weak; the state
+            # is WIRED until the behavior itself is bound (the real tests).
+            feat = next((x for x in _gaps_full if x["id"] == rid), None)
+            if tests and feat and feat.get("class") == "evidence-record":
+                state = "WIRED"
+                stats["wired"] += 1
+                ver_cell = ", ".join(f"`{p}`" for p in impls[:3]) or "—"
+            elif tests:
                 state = "EXERCISED"
                 stats["exercised"] += 1
                 ver_cell = ", ".join(f"`{p}`" for p in tests)
