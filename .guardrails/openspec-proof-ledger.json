@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T04:04:47Z",
+ "generated": "2026-12-11T04:28:31Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -5165,7 +5165,15 @@
   "gate-execution-contract": {
    "agent-procedure-01": {
     "spec": "openspec/specs/gate-execution-contract/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/regenerate_openspec.py",
+      "sha256": "7de7bda98cd7ba53d991894a3ffab12c0c42fcf0d4894418392daff037d388c5",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "gate-allwindow-01": {
     "spec": "openspec/specs/gate-execution-contract/spec.md",
@@ -8545,7 +8553,7 @@
  },
  "summary": {
   "total": 343,
-  "proven": 315,
-  "unproven": 28
+  "proven": 316,
+  "unproven": 27
  }
 }
