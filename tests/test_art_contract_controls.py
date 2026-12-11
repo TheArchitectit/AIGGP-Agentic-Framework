@@ -1,4 +1,6 @@
-# // spec: art-brief-01, art-accept-02, art-done-01, art-rights-01
+# // spec: art-brief-01, art-brief-02, art-stage-01, art-ledger-01
+# // spec: art-accept-01, art-accept-02, art-done-01, art-draw-01
+# // spec: art-qty-01, art-rights-01, art-bytes-01
 """The art-creation contract's behavioral controls (art-brief-01, art-accept-02,
 art-done-01, art-rights-01) — the real check functions against synthetic
 titles: the refusal of generation without a brief, the measurement that never
@@ -19,8 +21,9 @@ SCRIPTS = REPO / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from art_checks import check_brief, check_ledger, check_rights  # noqa: E402
-from art_check_outcome import check_acceptance, check_draw, check_quantity
+from art_checks import check_brief, check_ledger, check_rights, check_stages  # noqa: E402
+from art_check_outcome import (check_acceptance, check_bytes, check_draw,  # noqa: E402
+                               check_quantity)
 
 BRIEF_SECTIONS = ("Readability brief: the asset reads at a distance.\n"
                   "Art direction pillars: three pillars, named.\n"
@@ -271,3 +274,150 @@ def test_art_rights_01_blank_rights_is_invalid():
     check_rights([_row(rights="unknown"), _row("asset-2", rights="cc-by-4.0")],
                  out)
     assert "art-rights-01" not in _reqs(out), out
+
+# --- art-brief-02: the shape language names a rule per class ------------------
+
+def test_art_brief_02_a_concept_outside_its_class_rule(tmp_path):
+    """art-brief-02 scenarios: a concept outside its class rule; acceptance
+    with no rule named.
+
+    The brief declares a geometric rule per class and every acceptance names
+    THE declared rule for its class: a concept accepted under some other
+    rule is outside its class rule, an acceptance naming no rule is not an
+    acceptance at all, and a class the brief never gave a rule to is a
+    declared gap — each is its own finding.
+    """
+    _brief(tmp_path)
+    (tmp_path / "renderer.py").write_text("# reader\n", encoding="utf-8")
+    cfg = _cfg(tmp_path, shape_rules={"furniture": "the-3-4-ratio"})
+
+    out: list = []
+    check_acceptance(cfg, [_row(fidelity={"verdict": "accept",
+                                          "rule": "free-form"})], [], out)
+    assert any(f.req == "art-accept-01"
+               and "not the declared rule for class 'furniture'" in f.msg
+               for f in out), out
+
+    out = []
+    check_acceptance(cfg, [_row(fidelity={"verdict": "accept", "rule": ""})],
+                     [], out)
+    assert any(f.req == "art-accept-01" and "names no class rule" in f.msg
+               for f in out), out
+
+    # The brief side: a class with no declared rule, and a rule declared
+    # blank — the declaration is checked, not just the usage.
+    out = []
+    check_brief(cfg, tmp_path, [_row("asset-2", **{"class": "vehicles"})], out)
+    assert any(f.req == "art-brief-02" and "no geometric rule declared"
+               in f.msg and "vehicles" in f.msg for f in out), out
+
+    out = []
+    check_brief(_cfg(tmp_path, shape_rules={"furniture": "  "}), tmp_path,
+                [_row()], out)
+    assert any(f.req == "art-brief-02" and "has no geometric rule" in f.msg
+               for f in out), out
+
+
+# --- art-stage-01: every stage names its consumer ------------------------------
+
+def test_art_stage_01_terminal_artifact_with_no_reader(tmp_path):
+    """art-stage-01 scenario: a terminal artifact with no reader.
+
+    A stage is four declarations: input, output, the code that READS the
+    output, determinism. A stage naming no consumer is not a stage, and a
+    consumer that is a directory (or absent) reads nothing — neither enters
+    the stage enum, so nothing downstream can claim the terminal stage.
+    """
+    _brief(tmp_path)
+    (tmp_path / "renderer.py").write_text("# reader\n", encoding="utf-8")
+    (tmp_path / "empty-reader").mkdir()
+
+    cfg = _cfg(tmp_path, stages=[
+        {"name": "packed", "input": "prepared", "output": "packed.bin",
+         "consumer": "renderer.py", "determinism": "seeded"},
+        {"name": "shipped", "input": "packed", "output": "ship.bin",
+         "determinism": "seeded"},                      # no consumer
+        {"name": "delivered", "input": "shipped", "output": "d.bin",
+         "consumer": "empty-reader", "determinism": "seeded"},
+    ])
+    out: list = []
+    enum = check_stages(cfg, tmp_path, out)
+    assert enum == ["packed"], (enum, out)
+    msgs = [f.msg for f in out if f.req == "art-stage-01"]
+    assert any("stage 'shipped' names no consumer" in m for m in msgs), msgs
+    assert any("consumer is not a file: empty-reader" in m for m in msgs), msgs
+
+
+# --- art-accept-01: the fidelity gate ------------------------------------------
+
+def test_art_accept_01_a_score_is_not_a_verdict(tmp_path):
+    """art-accept-01 scenarios: an automated score without a verdict;
+    perfect retention on the wrong shape.
+
+    The measurement is recorded BESIDE the verdict, never instead of it: a
+    perfect retention score with no verdict gates nothing, and a verdict
+    that accepts under a rule the class does not declare fails even at 0.99
+    retention — the shape rule is the contract, the score is the evidence.
+    """
+    _brief(tmp_path)
+    cfg = _cfg(tmp_path)
+
+    out: list = []
+    check_acceptance(cfg, [_row(fidelity={},
+                                measurement={"name": "retention",
+                                             "value": 0.99, "threshold": 0.9})],
+                     ["packed"], out)
+    assert any(f.req == "art-accept-01" and "no fidelity verdict" in f.msg
+               for f in out), out
+
+    # Perfect retention, wrong shape: the verdict names a rule the class
+    # never declared — the score does not rescue it.
+    out = []
+    check_acceptance(cfg, [_row(fidelity={"verdict": "accept",
+                                          "rule": "golden-ratio"})],
+                     ["packed"], out)
+    assert any(f.req == "art-accept-01"
+               and "not the declared rule for class 'furniture'" in f.msg
+               for f in out), out
+    # The positive control: the declared rule, accepted at the terminal
+    # stage, with a meaning-bearing measurement — no accept-01 finding.
+    out = []
+    check_acceptance(cfg, [_row()], ["packed"], out)
+    assert not [f for f in out if f.req == "art-accept-01"], out
+
+
+# --- art-bytes-01: bytes are versioned and replicated --------------------------
+
+def test_art_bytes_01_cleanup_deletes_the_only_copy(tmp_path):
+    """art-bytes-01 scenario: cleanup deletes the only copy.
+
+    Replication is a DECLARATION (present: true — not a truthy stand-in) and
+    the restore path is EXERCISED (a non-blank timestamp). A row deleted
+    with no recorded reason is the only copy gone with no record; the
+    positive control declares both and the deletion carries its reason.
+    """
+    cfg = _cfg(tmp_path)
+
+    out: list = []
+    check_bytes(cfg, [_row(deleted=True)], out)
+    reqs_msgs = [(f.req, f.msg) for f in out]
+    assert any("no second copy" in m for _, m in reqs_msgs), reqs_msgs
+    assert any("restore path has never been exercised" in m
+               for _, m in reqs_msgs), reqs_msgs
+    assert any("deletion with no recorded reason" in m for _, m in reqs_msgs), \
+        reqs_msgs
+
+    out = []
+    check_bytes(_cfg(tmp_path, replication={
+        "present": True, "restore_exercised_at": "2026-12-11T00:00:00Z"}),
+        [_row(deleted=True, deletion_reason="superseded by asset-2")], out)
+    assert [f for f in out if f.req == "art-bytes-01"] == [], out
+
+    # `"false"` is a non-empty string and `1` is truthy: neither is a
+    # declaration — the trust-the-boolean contract holds.
+    out = []
+    check_bytes(_cfg(tmp_path, replication={"present": "false",
+                                            "restore_exercised_at": "   "}),
+                [_row()], out)
+    assert any("no second copy" in f.msg for f in out), out
+    assert any("restore path" in f.msg for f in out), out

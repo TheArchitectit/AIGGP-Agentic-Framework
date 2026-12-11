@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# spec: bd-01, bd-02, evc-01, evc-02, oia-01, oia-02, sr-01, sr-02, srch-01, srch-02, tc-01, tc-02
+# spec: bd-01, bd-02, bd-03, evc-01, evc-02, evc-04, evc-05, evc-07, oia-01, oia-02, oia-03, sr-01, sr-02, sr-04, srch-01, srch-02, tc-01, tc-02
 """Behavioral fixtures for the six open-item gates (add-open-item-gates 2.9 / 4.3).
 
 Task 2.9 claimed each gate "was demonstrated failing on a fixture before the
@@ -121,6 +121,28 @@ class BranchDrift(unittest.TestCase):
         empty.mkdir()
         r = run("branch_drift_check.py", "--root", empty, "--max-depth", "1")
         self.assertEqual(r.returncode, EXIT_EMPTY, r.stdout + r.stderr)
+
+    def test_large_divergence_reports_the_count_not_a_flattened_verdict(self) -> None:
+        """bd-03 scenario: large divergence.
+
+        A branch 180 commits ahead of every remote: the report states the
+        count alongside the branch name — a branch one commit ahead and a
+        branch 180 ahead are different problems, and the gate never reduces
+        both to a bare "drift".
+        """
+        for i in range(180):
+            git(self.clone, "commit", "-q", "--allow-empty",
+                "-m", f"stranded work {i}")
+        r = run("branch_drift_check.py", "--root", self.tmp, "--max-depth", "1",
+                "--json")
+        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
+        result = json.loads(r.stdout)["results"][0]
+        drift = {entry["ref"]: entry for entry in result["drift"]}
+        self.assertIn("main", drift, drift)
+        self.assertEqual(drift["main"]["ahead"], 180, drift["main"])
+        # And the count rides the report's prose next to the branch name.
+        self.assertIn("main", r.stdout)
+        self.assertIn("180", r.stdout)
 
 
 class EvidenceClaim(unittest.TestCase):
@@ -272,6 +294,56 @@ class EvidenceClaim(unittest.TestCase):
         r = self._run()
         self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
         self.assertIn(".github/workflows/sample.yml", r.stdout)
+
+    def test_documentation_mentioning_the_word_does_not_flag(self) -> None:
+        """evc-04 scenario: documentation mentioning the word.
+
+        A comment DESCRIBES marker handling without itself being a marker:
+        the words appear mid-sentence, opening no comment and followed by no
+        colon/paren. The gate does not flag it — a gate with that
+        signal-to-noise ratio gets allowlisted into uselessness. The control
+        pair: the same file with the marker OPENING a comment does flag.
+        """
+        self._write(
+            "def ready():\n"
+            "    return True\n"
+            "# The scanner distinguishes a body that is a TODO from a\n"
+            "# sentence about TODO handling: the marker must open the comment\n"
+            "# or carry an annotation. XXX and FIXME behave the same way.\n")
+        (self.root / "docs.md").write_text(
+            "The ledger records an example of a TODO marker in prose, and a\n"
+            "FIXME note describing how FIXME handling works.\n",
+            encoding="utf-8")
+        r = self._run()
+        self.assertEqual(r.returncode, EXIT_OK, r.stdout + r.stderr)
+        # The positive control: the same words opening a comment ARE a marker.
+        self._write("# TODO: replace the fake repository here\n")
+        r = self._run()
+        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
+
+    def test_allowlisted_fixtures_are_not_counted(self) -> None:
+        """evc-05 scenario: allowlisted fixtures.
+
+        A fixtures directory carrying a real marker is declared in the
+        allowlist file: the markers within it are not counted, and the scan
+        stays green over the declared paths. The exemption is declared, not
+        inferred — remove the declaration and the same fixture fails.
+        """
+        fx = self.root / "fixtures"
+        fx.mkdir()
+        (fx / "orders.json").write_text("# TODO: backed by the vendor sandbox\n",
+                                        encoding="utf-8")
+        (self.root / "work.py").write_text("def ready():\n    return True\n",
+                                           encoding="utf-8")
+        allow = self.root / "allowlist.txt"
+        allow.write_text("fixtures/*\n", encoding="utf-8")
+        r = run("evidence_claim_check.py", "--root", self.root, "--allow", allow)
+        self.assertEqual(r.returncode, EXIT_OK, r.stdout + r.stderr)
+        # The undeclared same fixture is a violation (the exemption is the
+        # declaration, never the directory's name).
+        r = self._run()
+        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
+        self.assertIn("fixtures/orders.json", r.stdout)
 
     def test_empty_root_is_not_green(self) -> None:
         empty = self.root / "empty"

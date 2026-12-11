@@ -65,5 +65,5 @@ The checksum generator and verifier SHALL enumerate supported tracked scripts fr
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `fw-ci-06` (Checksum manifest records are unambiguous and well-formed) | **EXERCISED** | `scripts/gen-checksums.py` | `tests/test_gen_checksums.py` |
-| `fw-ci-05` (The shipped script checksum manifest matches tracked scripts) | **EXERCISED** | `scripts/gen-checksums.py` | `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `actions/stitcher-codereview/test/stages-wiring.test.ts`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py` |
+| `fw-ci-05` (The shipped script checksum manifest matches tracked scripts) | **EXERCISED** | `scripts/gen-checksums.py` | `tests/test_checksum_manifest_control.py` |
 | `fw-ci-07` (The checksum inventory preserves supported Git paths) | **EXERCISED** | `scripts/gen-checksums.py` | `tests/test_gen_checksums.py` |

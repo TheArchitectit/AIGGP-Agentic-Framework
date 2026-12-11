@@ -1,3 +1,4 @@
+// spec: trace-02
 import { describe, expect, it } from 'vitest';
 import { checkSpecCompliance } from '../src/checks/specCompliance.js';
 import { decideVerdict } from '../src/reporter.js';

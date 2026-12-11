@@ -1,7 +1,8 @@
-# // spec: spec-state-02, spec-state-05, spec-state-06
-"""The spec-state gate's behavioral controls (spec-state-02, spec-state-05,
-spec-state-06) — the real gate (scripts/spec_state_gate.py) driven against
-synthetic git trees in tmp.
+# // spec: spec-state-01, spec-state-02, spec-state-03, spec-state-05,
+# // spec: spec-state-06, spec-state-07
+"""The spec-state gate's behavioral controls (spec-state-01, spec-state-02,
+spec-state-03, spec-state-05, spec-state-06, spec-state-07) — the real gate
+(scripts/spec_state_gate.py) driven against synthetic git trees in tmp.
 
 The gate is the implementation; these controls build the trees it must judge:
 a hand-edited `Status:` line that tries to establish a transition without
@@ -280,3 +281,130 @@ def test_spec_state_06_terminal_spec_with_a_wired_requirement(tmp_path):
     assert "Status line says terminal" in out, out
     assert "demo-req-01" in out, out
     assert "not EXERCISED" in out, out
+
+# --- spec-state-01: the two records are ONE diff ------------------------------
+
+def test_spec_state_01_cell_edit_without_a_row(tmp_path):
+    """spec-state-01 scenario: closure cell edited without a ledger row.
+
+    The cell moves WIRED -> EXERCISED between base and HEAD with no ledger
+    row in the range: the gate fails naming the requirement — a transition
+    without recorded authority. The reverse pair: a row added while the
+    state stays put fails the same way (the two records disagree and
+    neither can be trusted alone).
+    """
+    tmp = tmp_path / "cell-only"
+    base = _repo(tmp, SPEC, closure=CLOSURE.format(state="WIRED"))
+    _write(tmp, "openspec/specs/demo/spec.md",
+           SPEC + CLOSURE.format(state="EXERCISED"))
+    head = _commit(tmp, "the cell promotes itself")
+    rc, out = _gate(tmp, base, head)
+    assert rc == 1, out
+    assert "demo-req-01: state changed" in out and "no ledger row" in out, out
+
+    # The reverse: the row lands, the cell never moves.
+    tmp = tmp_path / "row-only"
+    base = _repo(tmp, SPEC, closure=CLOSURE.format(state="WIRED"))
+    _write(tmp, "openspec/state-ledger.jsonl", json.dumps({
+        "schema": "v1", "spec": "demo", "req": "demo-req-01",
+        "from": "EXERCISED", "to": "WIRED", "opened_commit": base,
+        "landed_commit": "", "tests": ["scripts/demo.py"],
+        "at": "2026-12-11T00:00:00Z",
+    }, sort_keys=True) + "\n")
+    # The landed commit must differ from the opened one and touch the
+    # marker-carrying source: the row commit rewrites the demo source.
+    (tmp / "scripts" / "demo.py").write_text(
+        DEMO_SOURCE + "# the marker stays resident\n", encoding="utf-8")
+    head = _commit(tmp, "a row with nothing to show for")
+    # Rewrite the row now that both commits exist (landed = head).
+    row = json.loads((tmp / "openspec" / "state-ledger.jsonl")
+                     .read_text(encoding="utf-8"))
+    row["landed_commit"] = head
+    _write(tmp, "openspec/state-ledger.jsonl", json.dumps(row, sort_keys=True) + "\n")
+    head = _commit(tmp, "the row names its landing")
+    rc, out = _gate(tmp, base, head)
+    assert rc == 1, out
+    assert "did not change" in out and "a row with no state edit" in out, out
+
+
+# --- spec-state-03: the citation resolves, orders, and is distinct ------------
+
+def test_spec_state_03_unresolvable_citation_fails_closed(tmp_path):
+    """spec-state-03 scenario: unresolvable citation.
+
+    A row citing a commit that does not resolve in reachable history: the
+    gate fails closed and the requirement cannot be terminal. And a row
+    whose opened and landed commits are the SAME commit is rejected too —
+    declared-at-write cannot masquerade as planned-then-delivered.
+    """
+    tmp = tmp_path / "unresolvable"
+    base = _repo(tmp, SPEC, closure=CLOSURE.format(state="WIRED"))
+    _write(tmp, "openspec/specs/demo/spec.md",
+           SPEC + CLOSURE.format(state="EXERCISED"))
+    head = _commit(tmp, "promote")
+    dead = "f" * 40
+    _row(tmp, base=dead, landed=head, to="EXERCISED",
+         tests=["scripts/demo.py"], evidence="openspec/evidence/demo",
+         digest="sha256:" + "0" * 64)
+    _commit(tmp, "the row")
+    rc, out = _gate(tmp, base, "HEAD")
+    assert rc == 1, out
+    assert "opened_commit" in out and "does not resolve" in out, out
+
+    # The single-commit declaration: opened == landed.
+    tmp = tmp_path / "same-commit"
+    base = _repo(tmp, SPEC, closure=CLOSURE.format(state="WIRED"))
+    _write(tmp, "openspec/specs/demo/spec.md",
+           SPEC + CLOSURE.format(state="EXERCISED"))
+    head = _commit(tmp, "promote")
+    _row(tmp, base=head, landed=head, to="EXERCISED",
+         tests=["scripts/demo.py"], evidence="openspec/evidence/demo",
+         digest="sha256:" + "0" * 64)
+    _commit(tmp, "the row")
+    rc, out = _gate(tmp, base, "HEAD")
+    assert rc == 1, out
+    assert "equals landed_commit" in out, out
+
+
+# --- spec-state-07: the index is generated, and drift fails -------------------
+
+def test_spec_state_07_hand_edited_index_fails_the_check(tmp_path):
+    """spec-state-07 scenario: hand-edited index.
+
+    The generator writes openspec/INDEX.md; a status changed by hand in the
+    committed file without a corresponding spec or ledger change makes the
+    check mode regenerate to a temporary path, find the divergence, and
+    fail — the file's claim about being generated must match how it is
+    actually produced.
+    """
+    tmp = tmp_path / "index"
+    _repo(tmp, SPEC, closure=CLOSURE.format(state="EXERCISED"))
+    index = REPO / "scripts" / "spec_index.py"
+
+    def check() -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, str(index), "--repo", str(tmp), "--check"],
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=120)
+
+    # The generated state: the index file must exist for the generator to
+    # address (its contract rewrites the committed file), so the placeholder
+    # is replaced by --write.
+    (tmp / "openspec" / "INDEX.md").write_text("# placeholder\n",
+                                               encoding="utf-8")
+    written = subprocess.run(
+        [sys.executable, str(index), "--repo", str(tmp), "--write"],
+        capture_output=True, text=True, timeout=120)
+    assert written.returncode == 0, written.stderr
+    assert check().returncode == 0, "the generated index checks clean"
+
+    # The hand edit: one status changed, no spec or ledger change behind it.
+    path = tmp / "openspec" / "INDEX.md"
+    text = path.read_text(encoding="utf-8")
+    tampered = text.replace("EXERCISED", "CLOSED", 1)
+    assert tampered != text
+    path.write_text(tampered, encoding="utf-8")
+    r = check()
+    assert r.returncode == 1, (r.returncode, r.stdout, r.stderr)
+    combined = (r.stdout or "") + (r.stderr or "")
+    assert "INDEX" in combined or "index" in combined, combined

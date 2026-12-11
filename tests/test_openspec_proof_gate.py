@@ -1,3 +1,5 @@
+# // spec: rule-proof-01, rule-proof-02, rule-proof-03, rule-proof-04,
+# // spec: rule-proof-05, rule-proof-06
 """Behavioral controls for the openspec sha256 proof gate (rule-proof-01..06).
 
 The 2026-12-10 reviews (the vacuous-green review + the 100%-agent-run

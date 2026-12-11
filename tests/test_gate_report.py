@@ -6,6 +6,7 @@ commitments in the line, the result vocabulary is OK|FAIL|NOT_RUN, and a
 zero-input run is NEVER green (NOT_RUN, exit 3 — the vacuous-green rule the
 2026-12-10 census measured on every gate).
 """
+# // spec: gate-report-01, gate-report-02, gate-report-03
 import subprocess
 import sys
 from pathlib import Path
@@ -72,3 +73,49 @@ def test_tree_subject_binds_the_tree_and_counts_it():
     assert "subject sha256:" in r.stdout
     # the count comes from the tree itself — a tree with files is not empty
     assert "0 checked" not in r.stdout
+
+
+def test_a_single_artifact_subject_is_its_own_digest():
+    """gate-report-02 scenario: a single artifact subject is its own digest.
+
+    The subject commitment IS the sha256 of the named artifact — the report
+    line binds what was checked by the artifact's own bytes, and the same
+    artifact presented twice binds the same commitment (the digest is a
+    property of the bytes, never of the invocation).
+    """
+    import hashlib
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        artifact = Path(td) / "policy.json"
+        artifact.write_text('{"verdict": "hold"}\n', encoding="utf-8")
+        expected = "sha256:" + hashlib.sha256(
+            artifact.read_bytes()).hexdigest()
+        r = run("--name", "probe", "--result", "OK", "--checked", "1",
+                "--subject-file", str(artifact))
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert expected[:19] in r.stdout, r.stdout
+        r2 = run("--name", "probe", "--result", "OK", "--checked", "1",
+                 "--subject-file", str(artifact))
+        assert r2.returncode == 0, r2.stdout + r2.stderr
+        assert expected[:19] in r2.stdout, r2.stdout
+
+
+def test_a_changed_artifact_changes_the_commitment():
+    """gate-report-02's contract from the other side: the commitment tracks
+    the bytes — a changed artifact binds a different digest, so the report
+    can never outlive what it checked."""
+    import hashlib
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        artifact = Path(td) / "policy.json"
+        artifact.write_text('{"verdict": "hold"}\n', encoding="utf-8")
+        first = run("--name", "probe", "--result", "OK", "--checked", "1",
+                    "--subject-file", str(artifact))
+        before = hashlib.sha256(artifact.read_bytes()).hexdigest()
+        artifact.write_text('{"verdict": "release"}\n', encoding="utf-8")
+        second = run("--name", "probe", "--result", "OK", "--checked", "1",
+                     "--subject-file", str(artifact))
+        after = hashlib.sha256(artifact.read_bytes()).hexdigest()
+        assert before != after
+        assert "sha256:" + before[:12] in first.stdout, first.stdout
+        assert "sha256:" + after[:12] in second.stdout, second.stdout
