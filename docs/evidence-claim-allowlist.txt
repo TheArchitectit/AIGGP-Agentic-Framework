@@ -51,7 +51,7 @@ openspec/changes/*/tasks.md
 # Spec and QA prose that documents marker shapes by example (the evidence-claims
 # spec itself; an archived plan quoting the stub idiom it chose; a QA disposition
 # table quoting markers that live in other repositories).
-openspec/changes/add-open-item-gates/specs/evidence-claims/spec.md
+openspec/changes/archive/2026-11-20-add-open-item-gates/specs/evidence-claims/spec.md
 openspec/changes/archive/2026-10-03-ai01-runner-monitor-impl/plan.md
 docs/qa/2026-11-05-sgr16-d3-disposition.md
 

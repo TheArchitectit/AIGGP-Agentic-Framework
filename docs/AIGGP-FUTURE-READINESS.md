@@ -20,7 +20,7 @@ dispositions, not a product certification. DG-02 has 17 review batches for
 all 182 baseline requirements; all 182 are still UNPROVEN because review
 dispositions and synthetic tests do not substitute for accepted,
 requirement-specific evidence bundles and provenance. See the [OpenSpec
-index](../openspec/INDEX.md) and [DG-02 review index](../openspec/changes/dg-02-evidence-ledger-reconciliation/README.md).
+index](../openspec/INDEX.md) and [DG-02 review index](../openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/README.md).
 
 ## Readiness decision
 
@@ -44,11 +44,11 @@ operator-owned work.
 
 | Area | What the repository establishes now | Business-readiness gap and accountable handoff |
 | --- | --- | --- |
-| Reference delivery | CI, pinned tool bootstrap, hosted-pilot receipts, protected-path fixtures, and local negative controls exist. | A consumer must qualify the exact runner, check set, branch protection, artifact, approval, and recovery reference on its own deployment path. Delivery and release owners own this evidence. See [delivery tasks](../openspec/changes/qualify-consumer-delivery-evidence/tasks.md). |
-| Runtime trust and effects | OAP is observe-only; evidence and decision contracts exist; a proposed consumer boundary keeps authorization at the receiver. | A consumer must prove trusted identity/context, exact subject and policy binding, mandatory fail-closed behavior, bounded route coverage, revocation, and durable audit before any effect. Runtime, identity, data, and target owners own separate decisions. See [consumer-boundary tasks](../openspec/changes/define-consumer-evidence-boundary/tasks.md). |
+| Reference delivery | CI, pinned tool bootstrap, hosted-pilot receipts, protected-path fixtures, and local negative controls exist. | A consumer must qualify the exact runner, check set, branch protection, artifact, approval, and recovery reference on its own deployment path. Delivery and release owners own this evidence. See [delivery tasks](../openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/tasks.md). |
+| Runtime trust and effects | OAP is observe-only; evidence and decision contracts exist; a proposed consumer boundary keeps authorization at the receiver. | A consumer must prove trusted identity/context, exact subject and policy binding, mandatory fail-closed behavior, bounded route coverage, revocation, and durable audit before any effect. Runtime, identity, data, and target owners own separate decisions. See [consumer-boundary tasks](../openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/tasks.md). |
 | Security and privacy | A threat model and scoped security policy describe evaluator and monitor trust surfaces. | The index still marks security boundaries UNPROVEN. No customer-specific identity, data entitlement, retention, residency, privacy review, penetration assessment, or compliance attestation is established by these repository artifacts. Security and data owners provide the selected deployment's evidence. |
-| Operations and recovery | Runbooks describe operations; monitor state has an inventory and a proposed recovery qualification package. | Backup/restore schemas, atomic restore, writer fencing, post-restore heartbeat reconciliation, alert continuity, and agreed recovery objectives are still tasks. The monitor maintainer and operator must rehearse these on the intended host. See [monitor recovery tasks](../openspec/changes/qualify-monitor-recovery/tasks.md). |
-| Release and supply chain | Release checks, immutable action references, checksum inventory, source-candidate records, and a release-coverage workflow exist. | The DG-22 release package still needs owner selection/approval and independent review. A consumer must bind reviewed source, required checks, approved digest, and recovery/rollback evidence at its enforcement point. See [DG-22 tasks](../openspec/changes/dg22-prepare-approved-main-release/tasks.md). |
+| Operations and recovery | Runbooks describe operations; monitor state has an inventory and a proposed recovery qualification package. | Backup/restore schemas, atomic restore, writer fencing, post-restore heartbeat reconciliation, alert continuity, and agreed recovery objectives are still tasks. The monitor maintainer and operator must rehearse these on the intended host. See [monitor recovery tasks](../openspec/changes/archive/2026-12-10-qualify-monitor-recovery/tasks.md). |
+| Release and supply chain | Release checks, immutable action references, checksum inventory, source-candidate records, and a release-coverage workflow exist. | The DG-22 release package still needs owner selection/approval and independent review. A consumer must bind reviewed source, required checks, approved digest, and recovery/rollback evidence at its enforcement point. See [DG-22 tasks](../openspec/changes/archive/2026-12-10-dg22-prepare-approved-main-release/tasks.md). |
 | Requirements and claims | The OpenSpec catalog, evidence ledgers, validators, and 17 DG-02 batches make uncertainty visible. | All 182 DG-02 rows remain UNPROVEN; the generated index also contains UNKNOWN specs and active qualification changes. Never turn checked tasks, passing fixtures, or batch seals into product-wide maturity claims. DG-02 and each capability owner own their row-level evidence. |
 | Customer acceptance and service ownership | The bank fit package maps a technical plan to owning functions and next receipts. | No customer, named service owner, support/on-call SLA, contractual terms, live runtime integration, or production change approval is evidenced here. The adopter's business, security, platform, data, and service owners must supply these; source maintainers cannot sign for them. See [bank fit tasks](../openspec/changes/audit-bank-ai-tooling-platform-fit/tasks.md). |
 | Optional integrations | GitLab forge and fleet-manager paths have fixture-based contracts and explicit adoption boundaries. | Optional integrations require their own pinned live instance, authorization, parity, operations, recovery, and owner acceptance when adopted. They do not gate a narrow hosted engineering-governance evaluation. |
@@ -100,11 +100,11 @@ receipts.
 
 - [Audit AIGGP future readiness](../openspec/changes/audit-aiggp-future-readiness/tasks.md)
   maintains the source baseline and readiness record.
-- [Qualify consumer delivery evidence](../openspec/changes/qualify-consumer-delivery-evidence/tasks.md)
+- [Qualify consumer delivery evidence](../openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/tasks.md)
   owns the reference workflow, required gate verification, and artifact evidence.
-- [Define the consumer evidence boundary](../openspec/changes/define-consumer-evidence-boundary/tasks.md)
+- [Define the consumer evidence boundary](../openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/tasks.md)
   owns compatible evidence handling and receiving-side trust boundaries.
-- [Qualify monitor recovery](../openspec/changes/qualify-monitor-recovery/tasks.md)
+- [Qualify monitor recovery](../openspec/changes/archive/2026-12-10-qualify-monitor-recovery/tasks.md)
   owns the single-writer recovery rehearsal and evidence.
 
 The source of truth for task status and current workstream routing remains the

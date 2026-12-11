@@ -65,7 +65,6 @@ WHEN it is admitted to the coherence record
 THEN it SHALL pass the same validation as every other bundle
 AND no forge SHALL be trusted to self-certify its own evidence.
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

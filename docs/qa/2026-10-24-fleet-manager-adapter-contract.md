@@ -1,7 +1,7 @@
 # QA: Fleet Manager adapter contract (Sprint 4.1, FLEET-007)
 
 Date: 2026-10-24
-Change: `openspec/changes/add-fleet-manager-adapter-contract`
+Change: `openspec/changes/archive/2026-11-06-add-fleet-manager-adapter-contract`
 Box: `devgate-product-tiers-fleet-manager` 4.1 — stable adapter contract;
 pinned ephemeral runner image; warm-pool behavior.
 

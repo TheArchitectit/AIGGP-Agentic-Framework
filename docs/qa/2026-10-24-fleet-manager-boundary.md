@@ -16,7 +16,7 @@ taken 2026-09-29; this change implements only what they leave standing.
   under the root, core importing the boundary, product-tiers code outside the
   root, unreadable manifest).
 - `tests/test_check_boundary.py` — 12 tests.
-- `openspec/changes/add-fleet-manager-boundary/` — proposal, design, spec
+- `openspec/changes/archive/2026-11-06-add-fleet-manager-boundary/` — proposal, design, spec
   (requirements `repo-002-01` .. `repo-002-04`), tasks.
 
 ## Gate runs (this tree)

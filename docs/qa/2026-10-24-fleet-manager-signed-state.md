@@ -1,7 +1,7 @@
 # QA: Fleet Manager signed desired state (Sprint 3.3, FLEET-006)
 
 Date: 2026-10-24
-Change: `openspec/changes/add-fleet-manager-signed-state`
+Change: `openspec/changes/archive/2026-11-06-add-fleet-manager-signed-state`
 Box: `devgate-product-tiers-fleet-manager` 3.3 — failure and revocation
 fixtures; two test hosts reconcile signed no-op desired state.
 

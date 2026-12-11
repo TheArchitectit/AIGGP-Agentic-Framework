@@ -1,7 +1,7 @@
 # // spec: coh-oap-01, coh-oap-07
 """Strict raw-bytes ingestion for the `devgate.oap-evidence/v2` wire object.
 
-Gate 1.3/1.4 (openspec/changes/harden-oap-evidence-verification/contract-v2.md).
+Gate 1.3/1.4 (openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/contract-v2.md).
 
 `json.loads` erases duplicate object keys and accepts UTF-16/32, a BOM and
 unbounded nesting, so a dict handed to a verifier has already lost the facts a

@@ -4,7 +4,7 @@ Effect-bearing submission admission is scoped to (producer, tenant,
 direction, audience, operation, subject, payload digest) and the idempotency
 key; duplicates, altered retries, expired submissions, and stale revocation
 snapshots are non-authorizing. See hub/coherence/replay_guard.py and
-openspec/changes/harden-oap-evidence-verification/spec.md
+openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/specs/oap-evidence-hardening/spec.md
 (coh-oap-hard-06).
 """
 import sys

@@ -1,7 +1,7 @@
 # // spec: coh-oap-hard-04
 """Independently provisioned trust store for OAP evidence verification.
 
-Gate 2.2 (openspec/changes/harden-oap-evidence-verification): signer
+Gate 2.2 (openspec/changes/archive/2026-10-13-harden-oap-evidence-verification): signer
 registrations and revocation state are trust material. They MUST come from an
 authenticated authority outside the artifact and outside untrusted caller
 input — an arbitrary caller-supplied keyring or revocation snapshot is not

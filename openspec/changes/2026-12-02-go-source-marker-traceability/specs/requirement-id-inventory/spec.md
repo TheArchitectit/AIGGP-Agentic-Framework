@@ -21,7 +21,6 @@ behavior.
 - **WHEN** a Go marker appears only under an excluded scanner path
 - **THEN** none of the three consumers count it toward requirement coverage
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

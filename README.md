@@ -85,7 +85,7 @@ holds the gates listed under [Components](#components), and `hub/` holds the
 runner-monitor and coherence services.
 
 The [OpenSpec index](openspec/INDEX.md) links published requirements, active
-changes and archived packages. The [DG-02 batch index](openspec/changes/dg-02-evidence-ledger-reconciliation/README.md)
+changes and archived packages. The [DG-02 batch index](openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/README.md)
 links the evidence for 160 detailed reviews. The next row is `DG02-U-161`. All 182 baseline rows remain
 `UNPROVEN`.
 

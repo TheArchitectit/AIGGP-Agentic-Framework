@@ -76,7 +76,6 @@ The control plane SHALL constrain records and bindings by UTC validity. The eval
 - **WHEN** a selected record is invalid by time or schema
 - **THEN** reviewed mode fails closed instead of silently skipping it
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

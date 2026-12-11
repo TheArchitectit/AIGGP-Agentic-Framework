@@ -101,7 +101,6 @@ returns exit 1.
 - **WHEN** every reachable repository finishes and at least one has findings
 - **THEN** coverage may be complete while the sweep returns exit 1 rather than clean success
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

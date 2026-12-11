@@ -1,7 +1,7 @@
 # Secret-scan fleet — first run over the declared public repositories
 
 Date: 2026-09-29T05:06:59Z (per-report `scanned_at`)
-Package: `openspec/changes/add-secret-scanning` task 6.2
+Package: `openspec/changes/archive/2026-10-03-add-secret-scanning` task 6.2
 Scanner: gitleaks `8.30.1`, the same pin as the `secrets` CI job
 (`linux_x64` tarball `sha256:551f6fc8…470eb`; checksum verified `OK` before
 install). Host path was `~/.local/bin/gitleaks` because `/usr/local/bin` is

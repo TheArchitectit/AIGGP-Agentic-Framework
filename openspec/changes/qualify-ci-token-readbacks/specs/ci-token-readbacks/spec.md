@@ -49,7 +49,6 @@ be presented as runtime evidence.
 - **WHEN** a fleet report is clean but the selected identity is T2
 - **THEN** the workflow refuses to claim full fleet reach and routes the failure
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

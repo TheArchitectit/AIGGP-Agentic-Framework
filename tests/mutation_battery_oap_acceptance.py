@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mutation battery for OAP evidence acceptance (Gate 3.3, task T134).
 
-Gate 3 exit criteria (openspec/changes/harden-oap-evidence-verification) demand
+Gate 3 exit criteria (openspec/changes/archive/2026-10-13-harden-oap-evidence-verification) demand
 that "mutation tests kill reintroduced identity-key and duplicate-key
 acceptance". This battery is that control, made operational: it reintroduces
 each unsafe acceptance into the verifier/parser and asserts that the existing

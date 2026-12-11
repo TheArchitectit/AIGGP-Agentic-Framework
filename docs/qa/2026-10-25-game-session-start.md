@@ -1,7 +1,7 @@
 # gameSessionStart, step 1 - exit evidence
 
 Date: 2026-10-25 (UTC). Change package:
-`openspec/changes/add-game-session-start/` (this repo). Design:
+`openspec/changes/archive/2026-11-06-add-game-session-start/` (this repo). Design:
 `docs/superpowers/specs/2026-09-29-game-session-start-design.md` (approved for
 implementation planning, 2026-09-29, rollout step 1 of 5).
 

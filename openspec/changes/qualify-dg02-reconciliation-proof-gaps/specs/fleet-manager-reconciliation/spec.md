@@ -98,7 +98,6 @@ between them is not this layer's guess.
 - **WHEN** two observations carry the same host id
 - **THEN** reconciliation is refused naming the conflict
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

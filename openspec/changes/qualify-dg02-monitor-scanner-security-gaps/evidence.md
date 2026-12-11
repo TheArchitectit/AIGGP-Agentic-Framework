@@ -559,7 +559,7 @@ Nine append-only entries were written with `scripts/log_failure.py`, all with
 Reviewed leads, none of which is an accepted requirement-specific historical
 bundle with an expected digest:
 
-- `openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-009/`
+- `openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/batches/batch-009/`
   (findings, disposition, test receipt) — the measured observations this
   package's controls reproduce and close.
 - `docs/qa/2026-10-24-*` narratives and the archived runner-monitor/registration

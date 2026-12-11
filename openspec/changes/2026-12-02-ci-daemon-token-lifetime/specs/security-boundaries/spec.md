@@ -23,7 +23,6 @@ from the reported state.
 - **WHEN** enrollment returns its response
 - **THEN** the issued token is not written to stdout or CI logs
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

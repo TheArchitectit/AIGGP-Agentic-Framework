@@ -2,7 +2,7 @@
 
 Companion to tests/test_oap_evidence_schema.py: that file pins the observe-only
 envelope SHAPE; this file pins the canonical-bytes signing/verification half of
-the peer-side method (openspec/changes/add-oap-evidence-consumer/secure-method.md).
+the peer-side method (openspec/changes/archive/2026-10-13-add-oap-evidence-consumer/secure-method.md).
 
 The signature is Ed25519 implemented in stdlib (`hub.coherence.ed25519`, no
 third-party dependency); its correctness is pinned here against the RFC 8032

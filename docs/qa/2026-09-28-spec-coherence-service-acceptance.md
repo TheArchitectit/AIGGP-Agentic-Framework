@@ -4,7 +4,7 @@
 **Act:** Owner acceptance of the package for DEP-001 (predecessor gate of
 `devgate-product-tiers-fleet-manager`).
 **Accepted SHA:** `30aa60d505a36e75e46ae5a72b96f3ea2125eabb`
-**Package:** `openspec/changes/devgate-spec-coherence-service/`
+**Package:** `openspec/changes/archive/2026-10-01-devgate-spec-coherence-service/`
 **Contract freeze:** `design.md` v2 (`s1-freeze-record.md`)
 **Decision/exit matrix:** `decision-exit-matrix.md` (frozen)
 

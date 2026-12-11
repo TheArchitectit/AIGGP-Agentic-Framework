@@ -8,7 +8,7 @@ assertions a person typed. This gate makes the two records — the spec edit and
 the ledger row — have to agree, and requires that a terminal closure be backed
 by two resolved commits and a sealed bundle rather than by prose.
 
-Contract: `openspec/changes/add-spec-state-ledger/design.md`.
+Contract: `openspec/changes/archive/2026-11-20-add-spec-state-ledger/design.md`.
 Row schema and vocabulary are frozen there (sections 1 and 1.1); the row format
 is `{"schema":"v1","spec":...,"req":...,"from":...,"to":...,"opened_commit":...,
 "landed_commit":...,"tests":[...],"evidence":...,"at":...}`.

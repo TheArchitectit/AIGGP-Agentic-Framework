@@ -52,7 +52,6 @@ proposed. Unsupported claims SHALL remain `UNPROVEN`.
 - **WHEN** a historical bundle or expected digest is absent
 - **THEN** the row SHALL remain `UNPROVEN` and the state gate SHALL create no transition
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

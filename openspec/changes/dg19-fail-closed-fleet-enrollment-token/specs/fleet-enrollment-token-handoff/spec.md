@@ -41,7 +41,6 @@ the existing file-handling requirement SHALL include the issuer's transport.
 - **THEN** the reconciler receives it through its environment and workflow
   outputs, files, command arguments, logs, and reports omit credential values
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

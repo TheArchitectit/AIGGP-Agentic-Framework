@@ -3,7 +3,7 @@
 The receiver's signer registrations and revocation state come from a
 provisioned trust file, never from the artifact and never from untrusted
 caller input. See hub/coherence/trust_store.py and
-openspec/changes/harden-oap-evidence-verification/spec.md
+openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/specs/oap-evidence-hardening/spec.md
 (coh-oap-hard-04).
 """
 import json

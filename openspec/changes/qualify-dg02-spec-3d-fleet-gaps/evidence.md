@@ -299,7 +299,7 @@ tests/test_hub_coherence_3d_slice.py::TestBoundedRepairAndCommonContract::test_f
 
 The downstream consumer entry is `hub.coherence.attest.verify_promotion` —
 the exact call the delivery consumer makes (`promotion_rehearsal.evaluate`,
-`openspec/changes/qualify-consumer-delivery-evidence/lab/promotion_rehearsal.py`).
+`openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/lab/promotion_rehearsal.py`).
 The control runs the real CLI on D1 (defective build, FAIL) and D2 (bounded
 repair), then shows: the pre-repair attestation is a *valid* signed record of
 D1 (verify_run passes) but cannot advance D2; D2's attestation promotes the
@@ -535,7 +535,7 @@ Reviewed for rows 116–120 (DG02-U-116..120, the five fleet-manager rows):
 - every row's `citation` is empty and the sealed disposition carries "The
   historical record cites no implementation path or commit range; provenance
   remains rejected.";
-- `openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-010/`
+- `openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/batches/batch-010/`
   (README, disposition, evidence manifest `sha256:b4156064…`, test receipt) is
   the review record, not an accepted requirement-specific bundle;
 - the historical QA narratives under `docs/qa/` and the archived

@@ -364,7 +364,7 @@ The DG-02 counts describe the evidence ledger. Future-readiness acceptance remai
 - Added [sprint plans and role assignments](openspec/SPRINTS.md) for published capabilities and active changes, with routing for archived packages.
 
 - Expanded the [OpenSpec index](openspec/INDEX.md) to include published requirements and change packages.
-- Recorded [DG-02 batch 012](openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-012/README.md) and the [fleet contract qualification gap](openspec/changes/qualify-dg02-boundary-contract-domain-gaps/proposal.md). The twelve reviewed claims remain UNPROVEN.
+- Recorded [DG-02 batch 012](openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/batches/batch-012/README.md) and the [fleet contract qualification gap](openspec/changes/qualify-dg02-boundary-contract-domain-gaps/proposal.md). The twelve reviewed claims remain UNPROVEN.
 - Published the bank AI tooling assessment, its qualification tasks, and the
   integration record for PRs #32, #33, and #46 through #49.
 - Added an opt-in protected transition review mode for committed corruption ranges. It reads a protected external catalog and per-run binding, matches only the exact reviewed substitution, keeps matched findings visible as `EXCEPTION-ADVISORY`, and leaves ordinary invocations strict. A rootless Podman smoke step in the evaluator-image CI job exercises synthetic protected-store inputs, including matching, revocation, and rejection cases. Production controller provisioning, independent security review, upstream approval, and protected-CI rollout remain pending.
@@ -963,13 +963,13 @@ The DG-02 counts describe the evidence ledger. Future-readiness acceptance remai
   open_item_aging_check.py`, `branch_drift_check.py`, `tree_clean_check.py`,
   `secret_rotation_check.py`, `surface_reach_check.py`, and
   `evidence_claim_check.py`, each with its own capability spec
-  (`openspec/changes/add-open-item-gates/specs/`, 26 requirement IDs) and
+  (`openspec/changes/archive/2026-11-20-add-open-item-gates/specs/`, 26 requirement IDs) and
   `// spec:` markers. Every gate reuses DevGate's nothing-scanned contract
   (exit 3, never a bare green) and the frozen exit codes 0/1/2/3. **Not wired
   into CI**: enforcement placement is an owner decision, recorded as the open
   task in the change's `tasks.md`.
 - **A specification-only proposal binding spec state transitions to commits and
-  evidence** — `openspec/changes/add-spec-state-ledger/` (proposal, design,
+  evidence** — `openspec/changes/archive/2026-11-20-add-spec-state-ledger/` (proposal, design,
   9-requirement delta, tasks). It proposes an append-only
   `openspec/state-ledger.jsonl`, a diff-driven gate, and a generated index. No
   gate, hook, or ledger is implemented by the package, and no existing spec is
@@ -1847,7 +1847,7 @@ The DG-02 counts describe the evidence ledger. Future-readiness acceptance remai
   session / `1` cannot say, the inverse of the secret-scan family; the contrast
   is stated in the spec (session-06), not unified. Adapters and the Godot hook
   are later rollout steps and are stated as out of scope. Spec:
-  `openspec/changes/add-game-session-start/`. Tests:
+  `openspec/changes/archive/2026-11-06-add-game-session-start/`. Tests:
   `tests/test_game_session_start.py` (37).
 
 - **Reasoned size overrides.** scope.json `size_overrides`
@@ -2115,7 +2115,7 @@ The DG-02 counts describe the evidence ledger. Future-readiness acceptance remai
   read-only, non-root, network-none Podman execution with an
   execution-profile identity registry. 13 frozen JSON schemas ship with the
   service (`hub/coherence/schemas/`); 60+ `coh-*` requirements live under
-  `openspec/changes/devgate-spec-coherence-service/` (S1-S4 of 8 sprints
+  `openspec/changes/archive/2026-10-01-devgate-spec-coherence-service/` (S1-S4 of 8 sprints
   delivered; S5 signing, S6 fleet integration, S7 3D slice, S8 release
   remain). ~4k lines of stdlib-only Python with behavioral conformance,
   exit-code, ladder, launcher, and container test suites.

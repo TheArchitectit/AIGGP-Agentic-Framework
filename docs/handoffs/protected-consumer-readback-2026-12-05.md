@@ -27,14 +27,14 @@ fixture and it does not claim an artifact approval or deployment readback.
 
 - [Repository instructions](../../AGENTS.md), especially mandatory pre-work,
   gate honesty, and the OpenSpec index rules.
-- [Consumer delivery tasks](../../openspec/changes/qualify-consumer-delivery-evidence/tasks.md),
+- [Consumer delivery tasks](../../openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/tasks.md),
   especially the still-open authority connection in 2.2 and adopting-target
   readback in 4.1.
-- [Hosted consumer pilot](../../openspec/changes/qualify-consumer-delivery-evidence/hosted-pilot.md),
-  [prior protected-branch receipt](../../openspec/changes/qualify-consumer-delivery-evidence/receipts/protected-branch.json),
-  and [current lab handoff](../../openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md).
+- [Hosted consumer pilot](../../openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/hosted-pilot.md),
+  [prior protected-branch receipt](../../openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/receipts/protected-branch.json),
+  and [current lab handoff](../../openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/lab-handoff.md).
 - The existing synthetic promotion/readback rehearsal is already recorded in
-  [the 2026-12-05 receipt](../../openspec/changes/qualify-consumer-delivery-evidence/receipts/current-source-replay-2026-12-05.json).
+  [the 2026-12-05 receipt](../../openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/receipts/current-source-replay-2026-12-05.json).
   It verifies fixture controls; do not replay it as the new deliverable.
 
 ## Steps and commands
@@ -96,7 +96,7 @@ fixture and it does not claim an artifact approval or deployment readback.
    endpoint configuration and do not print authentication headers.
 
 4. Write a redacted receipt at
-   `openspec/changes/qualify-consumer-delivery-evidence/receipts/protected-reference-consumer-readback-<YYYY-MM-DD>.json`.
+   `openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/receipts/protected-reference-consumer-readback-<YYYY-MM-DD>.json`.
    Include framework SHA/tree, promotion branch name/head SHA, protection
    boolean and required check names (or `NOT_RUN` reason), exact-head check
    summary, collection time, commands, tool version, and evidence limits.

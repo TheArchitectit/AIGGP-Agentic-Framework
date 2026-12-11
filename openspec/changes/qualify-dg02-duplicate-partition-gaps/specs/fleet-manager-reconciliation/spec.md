@@ -64,7 +64,6 @@ SHALL be refused naming the list at fault.
   deferrals are not listed in candidate order
 - **THEN** it is refused naming the list that is out of order
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
