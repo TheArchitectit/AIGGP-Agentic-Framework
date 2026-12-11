@@ -1,3 +1,4 @@
+# // spec: coh-consumer-evidence-05
 """Durable, credential-free monitor sweep state.
 
 The sweep is deliberately a small policy layer around the transport client.

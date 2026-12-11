@@ -1,4 +1,4 @@
-# // spec: coh-ev-01, coh-ev-05, coh-pol-07, coh-int-03, coh-int-04
+# // spec: coh-ev-01, coh-ev-05, coh-pol-07, coh-int-03, coh-int-04, coh-consumer-evidence-02
 """Detached attestation: sign and verify bound statements.
 
 Two cooperating chains (both load-bearing; both stay):

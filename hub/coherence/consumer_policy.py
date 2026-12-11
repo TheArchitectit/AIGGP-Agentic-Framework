@@ -1,4 +1,4 @@
-# // spec: coh-int-03, coh-int-04
+# // spec: coh-int-03, coh-int-04, coh-consumer-evidence-01, coh-consumer-evidence-03
 """hub.coherence.consumer_policy — the consumer decision-level gate.
 
 Every pipeline consumer applies this before advancing a candidate. It

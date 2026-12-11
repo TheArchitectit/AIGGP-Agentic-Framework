@@ -1,4 +1,4 @@
-# // spec: coh-ev-02, coh-ev-03, coh-ev-06, coh-rt-07, coh-rt-04, GLF-02
+# // spec: coh-ev-02, coh-ev-03, coh-ev-06, coh-rt-07, coh-rt-04, GLF-02, coh-consumer-evidence-06
 """Evidence bundle: minimum-disclosure capture, redaction, sealing, manifest
 digest. Every artifact is written atomically: fsync to a same-directory temp
 file, then rename onto the canonical path (coh-rt-07 — a canonical path never
