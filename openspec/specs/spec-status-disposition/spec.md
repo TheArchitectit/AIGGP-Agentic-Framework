@@ -29,5 +29,5 @@ An evidence disposition SHALL identify an external owner and the awaited evidenc
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `spec-state-10` (Unknown specs have an explicit evidence disposition) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md` |
-| `spec-state-11` (External-owner disposition remains distinct from deferred li) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md` |
+| `spec-state-10` (Unknown specs have an explicit evidence disposition) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md`, `tests/test_record_deliverables.py` |
+| `spec-state-11` (External-owner disposition remains distinct from deferred li) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md`, `tests/test_record_deliverables.py` |

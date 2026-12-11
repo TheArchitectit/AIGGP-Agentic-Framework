@@ -23,4 +23,4 @@ and require a reviewed full commit for `DEVGATE_SHA`.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `drift-setup-note-01` (Drift setup records the required location and pin) | **EXERCISED** | `docs/drift-workflow-setup-instructions.md` | `docs/drift-workflow-setup-instructions.md` |
+| `drift-setup-note-01` (Drift setup records the required location and pin) | **EXERCISED** | `docs/drift-workflow-setup-instructions.md` | `docs/drift-workflow-setup-instructions.md`, `tests/test_record_deliverables.py` |

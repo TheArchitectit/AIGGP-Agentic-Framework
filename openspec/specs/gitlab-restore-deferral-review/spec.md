@@ -17,4 +17,4 @@ An OI-003 review SHALL state whether backup/restore work is dormant or activated
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `glf-oi-003` (Restore review follows the selected-instance decision) | **EXERCISED** | `docs/gitlab-adoption-reviews.md` | `docs/gitlab-adoption-reviews.md` |
+| `glf-oi-003` (Restore review follows the selected-instance decision) | **EXERCISED** | `docs/gitlab-adoption-reviews.md` | `docs/gitlab-adoption-reviews.md`, `tests/test_record_deliverables.py` |
