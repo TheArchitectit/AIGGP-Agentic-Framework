@@ -27,5 +27,5 @@ Given a loop presenting its own prior output as verified input, when evaluated, 
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `adapter-01` (identity-preserving ingestion) | **EXERCISED** | `hub/adapters.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_operations_qualification_v1.py` |
-| `adapter-02` (agent-loop verdict contract) | **EXERCISED** | `hub/adapters.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_operations_qualification_v1.py` |
+| `adapter-01` (identity-preserving ingestion) | **EXERCISED** | `hub/adapters.py` | `tests/test_hub_adapters.py` |
+| `adapter-02` (agent-loop verdict contract) | **EXERCISED** | `hub/adapters.py` | `tests/test_hub_adapters.py` |

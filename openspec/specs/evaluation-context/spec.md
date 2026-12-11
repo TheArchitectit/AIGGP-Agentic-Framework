@@ -92,8 +92,8 @@ Signed cached results MUST be reused only when every bound identity matches exac
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `coh-ctx-01` (versioned evaluation context) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-f-comments.test.ts`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py` |
-| `coh-ctx-02` (trusted context issuance) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-f-comments.test.ts`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py` |
-| `coh-ctx-03` (replay versus fresh promotion) | **EXERCISED** | `hub/coherence/context.py` | `actions/stitcher-codereview/test/fixture-f-comments.test.ts`, `fleet-manager/tests/test_state_v1.py`, `hub/coherence/attest_base.py`, `hub/coherence/attest_detached.py` |
-| `coh-ctx-04` (bound external facts) | **EXERCISED** | `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_adoption_policy_qualification.py`, `tests/test_artifact_hygiene.py`, `tests/test_baseline_ownership_check.py`, `tests/test_check_corruption.py` |
-| `coh-ctx-05` (cache key completeness) | **EXERCISED** | `hub/coherence/cache.py`, `hub/coherence/store.py` | `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py` |
+| `coh-ctx-01` (versioned evaluation context) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_coh_ctx_ev_qualification.py` |
+| `coh-ctx-02` (trusted context issuance) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/issue.py` | `tests/test_hub_coherence_modes.py` |
+| `coh-ctx-03` (replay versus fresh promotion) | **EXERCISED** | `hub/coherence/context.py` | `tests/test_coh_ctx_ev_qualification.py` |
+| `coh-ctx-04` (bound external facts) | **EXERCISED** | `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_coh_ctx_ev_qualification.py` |
+| `coh-ctx-05` (cache key completeness) | **EXERCISED** | `hub/coherence/cache.py`, `hub/coherence/store.py` | `tests/test_hub_coherence_cache.py` |

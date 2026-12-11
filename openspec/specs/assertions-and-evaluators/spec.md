@@ -110,9 +110,9 @@ Each finding MUST carry a stable finding key derived from deterministic content 
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `coh-assert-01` (assertion schema is operational) | **EXERCISED** | `hub/coherence/plan.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py` |
-| `coh-assert-02` (identity assertions compare against approved values) | **EXERCISED** | `hub/coherence/evaluators.py` | `tests/test_coh_ev_qualification.py`, `tests/test_coh_eval_qualification.py`, `tests/test_coherence_image_identity.py`, `tests/test_coherence_local_wrapper.py` |
-| `coh-assert-03` (release-claim binding order) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/release_claim.py` | `fleet-manager/tests/test_operations_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py`, `tests/test_artifact_hygiene.py`, `tests/test_check_version_truth.py` |
-| `coh-assert-04` (traceability checks are separated by phase) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/plan.py` | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_operations_v1.py`, `fleet-manager/tests/test_plan_apply_v1.py` |
-| `coh-assert-05` (model-generated advice is non-canonical) | **EXERCISED** | `hub/coherence/adoption.py`, `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts`, `actions/stitcher-codereview/test/fixture-f-comments.test.ts` |
+| `coh-assert-01` (assertion schema is operational) | **EXERCISED** | `hub/coherence/plan.py` | `tests/test_hub_coherence_assertion_schema.py` |
+| `coh-assert-02` (identity assertions compare against approved values) | **EXERCISED** | `hub/coherence/evaluators.py` | `tests/test_hub_coherence.py` |
+| `coh-assert-03` (release-claim binding order) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/release_claim.py` | `tests/test_release_claim_qualification.py` |
+| `coh-assert-04` (traceability checks are separated by phase) | **EXERCISED** | `hub/coherence/evaluators.py`, `hub/coherence/plan.py` | `tests/test_evidence_completeness_qualification.py` |
+| `coh-assert-05` (model-generated advice is non-canonical) | **EXERCISED** | `hub/coherence/adoption.py`, `hub/coherence/evaluate.py`, `hub/coherence/evaluators.py` | `tests/test_hub_coherence_3d_slice.py` |
 | `coh-assert-06` (finding key stability) | **EXERCISED** | `hub/coherence/evaluators.py` | `tests/test_coh_eval_qualification.py`, `tests/test_coherence_workflow_template.py`, `tests/test_finding_key_qualification.py`, `tests/test_hub_coherence.py` |

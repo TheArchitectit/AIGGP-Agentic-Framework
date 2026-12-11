@@ -86,7 +86,7 @@ SHALL be a single canonical form that the shipped unit files actually parse.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `coh-sec-01` (Repository-supplied paths are contained) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/manifest.py`, `hub/coherence/store.py` | `actions/stitcher-codereview/test/fixture-f-comments.test.ts`, `fleet-manager/tests/test_channel_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
+| `coh-sec-01` (Repository-supplied paths are contained) | **EXERCISED** | `hub/coherence/context.py`, `hub/coherence/manifest.py`, `hub/coherence/store.py` | `tests/test_coherence_security_qualification.py` |
 | `mon-sec-01` (Hub request and shutdown contracts) | **EXERCISED** | — | `tests/test_hub_auth_integration.py`, `tests/test_hub_enroll_heartbeat.py`, `tests/test_hub_hardening.py`, `tests/test_hub_main.py` |
 | `mon-sec-02` (Tokens are not stored or logged in plaintext) | **EXERCISED** | — | `tests/test_hub_registry.py`, `tests/test_hub_registry_schema.py`, `tests/test_hub_security_qualification.py`, `tests/test_hub_toolchain_requests_wire.py` |
 | `ci-sec-01` (Template actions and images are immutably referenced) | **EXERCISED** | — | `tests/test_registry_hygiene_qualification.py`, `tests/test_runner_scan_report.py`, `tests/test_secret_scan.py`, `tests/test_secret_validation_template.py` |

@@ -98,8 +98,8 @@ The set of normative files MUST be fixed by an authenticated inventory in the pa
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `coh-pkg-01` (explicit package resolution) | **EXERCISED** | `hub/coherence/package.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
-| `coh-pkg-02` (package structural validity) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_qualification_v1.py` |
-| `coh-pkg-03` (normative boundary) | **EXERCISED** | `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
-| `coh-pkg-04` (frozen import closure) | **EXERCISED** | `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py` |
-| `coh-pkg-05` (authenticated normative inventory) | **EXERCISED** | `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
+| `coh-pkg-01` (explicit package resolution) | **EXERCISED** | `hub/coherence/package.py` | `tests/test_package_resolution_qualification.py` |
+| `coh-pkg-02` (package structural validity) | **EXERCISED** | `hub/coherence/__main__.py`, `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `tests/test_package_resolution_qualification.py` |
+| `coh-pkg-03` (normative boundary) | **EXERCISED** | `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `tests/test_package_resolution_qualification.py` |
+| `coh-pkg-04` (frozen import closure) | **EXERCISED** | `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `tests/test_package_resolution_qualification.py` |
+| `coh-pkg-05` (authenticated normative inventory) | **EXERCISED** | `hub/coherence/package.py`, `hub/coherence/package_rules.py` | `tests/test_package_resolution_qualification.py` |
