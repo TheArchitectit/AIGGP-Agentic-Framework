@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
+# // spec: repo-002-01, repo-002-04, repo-005-03
 """Tests for scripts/check_boundary.py — the fleet-manager boundary gate.
 
 Planted violations, one per exit-code path, plus the direction that must NOT
 red (boundary -> core) and the exempt-list pin that keeps the gate from
 quietly growing a hole. Dual-runnable: pytest collects test_*.
+
+The requirement map (the planted violation per scenario): repo-002-01 —
+an undeclared file under the boundary, product-tiers code placed outside
+it; repo-002-04 — the clean tree exits zero (fails closed, never open);
+repo-005-03 — the allowance is declared for a file inside the boundary
+(a manifest error), a core module names the boundary, and CI runs the
+gate on the change range.
 """
 import json
 import subprocess
