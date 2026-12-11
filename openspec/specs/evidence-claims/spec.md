@@ -109,8 +109,8 @@ the existing marker checks and nothing-scanned failure.
 | --- | --- | --- | --- |
 | `evc-01` (A deferred marker must name owner, reason, and expiry) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
 | `evc-02` (A mock must point at the real thing it stands in for) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
-| `evc-03` (A stub must reference a tracked issue) | **WIRED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
-| `evc-04` (A bare marker is a violation, but prose is not) | **WIRED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
-| `evc-05` (Exemptions are declared, not inferred) | **WIRED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
-| `evc-06` (No files scanned is never a pass) | **WIRED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
-| `evc-07` (Evidence-claim scan exclusions are explicit and portable) | **WIRED** | `scripts/evidence_claim_check.py` | `tests/test_check_corruption.py`, `tests/test_coh_ev_qualification.py`, `tests/test_game_reg_qualification.py`, `tests/test_github_workflow_bootstrap.py` |
+| `evc-03` (A stub must reference a tracked issue) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
+| `evc-04` (A bare marker is a violation, but prose is not) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
+| `evc-05` (Exemptions are declared, not inferred) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
+| `evc-06` (No files scanned is never a pass) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
+| `evc-07` (Evidence-claim scan exclusions are explicit and portable) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_check_corruption.py`, `tests/test_coh_ev_qualification.py`, `tests/test_game_reg_qualification.py`, `tests/test_github_workflow_bootstrap.py` |
