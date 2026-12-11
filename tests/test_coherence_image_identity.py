@@ -136,13 +136,22 @@ def _step_body(text: str, name: str) -> str:
             break
     step = lines[first:stop]
     for k, ln in enumerate(step):
-        if re.match(r"^ {8}run:\s*[|>]", ln):
+        m = re.match(r"^ {8}run:\s*[|>]", ln)
+        if m:
             body = []
             for b in step[k + 1:]:
                 if b.strip() and not b.startswith(" " * 10):
                     break
                 body.append(b[10:] if b.strip() else "")
             return "\n".join(body)
+        # A promoted step (`run: bash scripts/lane/X.sh`): the v1.7.1
+        # promotion moved the gate into the lane — the body IS the lane
+        # script's bytes, executed exactly as CI executes it.
+        m = re.match(r"^ {8}run:\s+bash\s+(scripts/lane/[A-Za-z0-9_-]+\.sh)\s*$", ln)
+        if m:
+            lane = REPO / m.group(1)
+            assert lane.is_file(), f"the promoted step names {m.group(1)}, which is absent"
+            return lane.read_text(encoding="utf-8")
     raise AssertionError(f"step {name!r} has no run block")
 
 
@@ -190,10 +199,17 @@ class TestIdentityChainInCI(unittest.TestCase):
         self.text = CI.read_text(encoding="utf-8")
 
     def test_ci_verifies_the_recorded_identity_is_fetchable(self):
-        self.assertIn("container/execution-profiles.json", self.text,
+        # The v1.7.1 promotion moved the identity check into
+        # scripts/lane/identity-bytes.sh: the contract is read where it
+        # lives now — the workflow AND every lane script it invokes.
+        text = self.text
+        for lane in sorted(set(re.findall(r"scripts/lane/[A-Za-z0-9_-]+\.sh",
+                                          text))):
+            text += "\n" + (REPO / lane).read_text(encoding="utf-8")
+        self.assertIn("container/execution-profiles.json", text,
                       "CI never reads the identity registry")
         self.assertRegex(
-            self.text, r'podman pull[^\n]*"\$IMAGE@\$RECORDED"',
+            text, r'podman pull[^\n]*"\$IMAGE@\$RECORDED"',
             "CI does not pull the recorded image@digest: nothing in the "
             "pipeline proves the pinned identity resolves from a registry")
 
