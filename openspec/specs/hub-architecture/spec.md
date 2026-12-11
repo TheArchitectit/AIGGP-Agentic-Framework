@@ -178,14 +178,14 @@ automatic failover.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `mon-hub-01` (Single hub on monitor-hub) | **EXERCISED** | `hub/config.py`, `hub/main.py`, `hub/request_limits.py` | `actions/stitcher-codereview/test/fixture-a-traceability.test.ts`, `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts` |
-| `mon-channels-01` (Dual evidence channels) | **EXERCISED** | `hub/github_client.py`, `hub/monitor.py` | `tests/test_fw_guards.py`, `tests/test_gitlab_forge_deployment.py`, `tests/test_hub_alerts.py`, `tests/test_hub_auth_integration.py` |
-| `mon-registry-01` (Registry is instance state, never committed) | **EXERCISED** | `hub/registry.py` | `fleet-manager/tests/test_extraction_phase_controls_v1.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_rt_qualification.py`, `tests/test_coherence_image_identity.py` |
-| `mon-deadman-01` (Hub death is detected by a spoke) | **EXERCISED** | `hub/server.py`, `scripts/hub-watchdog.sh`, `scripts/lib/runner-units.sh` | `actions/stitcher-codereview/test/fixture-h-verdict.test.ts`, `tests/test_check_boundary.py`, `tests/test_consumer_policy_qualification.py`, `tests/test_dg02_batch_attributes.py` |
-| `mon-local-01` (Local-only network posture) | **EXERCISED** | `hub/bind_policy.py`, `hub/config.py`, `hub/server.py` | `actions/stitcher-codereview/test/fixture-a-traceability.test.ts`, `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-e-parity.test.ts` |
-| `mon-local-02` (Hub listener address validation) | **EXERCISED** | `hub/monitor_recovery.py` | `fleet-manager/tests/test_contracts_v1.py`, `hub/coherence/attest_detached.py`, `tests/test_check_charset.py`, `tests/test_check_corruption.py` |
-| `mon-recovery-01` (Monitor backups describe a complete state generation) | **EXERCISED** | `hub/monitor_recovery.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_model_v1.py` |
+| `mon-hub-01` (Single hub on monitor-hub) | **EXERCISED** | `hub/config.py`, `hub/main.py`, `hub/request_limits.py` | `tests/test_hub_deployment_qualification.py` |
+| `mon-channels-01` (Dual evidence channels) | **EXERCISED** | `hub/github_client.py`, `hub/monitor.py` | `tests/test_monitor_channels_qualification.py` |
+| `mon-registry-01` (Registry is instance state, never committed) | **EXERCISED** | `hub/registry.py` | `tests/test_registry_hygiene_qualification.py` |
+| `mon-deadman-01` (Hub death is detected by a spoke) | **EXERCISED** | `hub/server.py`, `scripts/hub-watchdog.sh`, `scripts/lib/runner-units.sh` | `tests/test_watchdog_deadman_qualification.py` |
+| `mon-local-01` (Local-only network posture) | **EXERCISED** | `hub/bind_policy.py`, `hub/config.py`, `hub/server.py` | `tests/test_hub_local_network_qualification.py` |
+| `mon-local-02` (Hub listener address validation) | **EXERCISED** | `hub/monitor_recovery.py` | `tests/test_hub_monitor_recovery.py` |
+| `mon-recovery-01` (Monitor backups describe a complete state generation) | **EXERCISED** | `hub/monitor_recovery.py` | `tests/test_hub_monitor_recovery.py` |
 | `mon-recovery-02` (Monitor backups exclude deployment secrets) | **EXERCISED** | `hub/monitor_recovery.py` | `tests/test_hub_monitor_recovery.py` |
-| `mon-recovery-03` (Recovery validates state before replacement) | **EXERCISED** | `hub/monitor_recovery.py` | `tests/test_coherence_local_wrapper.py`, `tests/test_evidence_integrity.py`, `tests/test_failure_registry_check.py`, `tests/test_fixcommit_verification_qualification.py` |
+| `mon-recovery-03` (Recovery validates state before replacement) | **EXERCISED** | `hub/monitor_recovery.py` | `tests/test_hub_monitor_recovery.py` |
 | `mon-recovery-04` (Unreconciled runners remain unknown after restore) | **EXERCISED** | `hub/monitor_recovery.py` | `tests/test_gitlab_forge_support.py`, `tests/test_hub_coherence_3d_slice.py`, `tests/test_hub_monitor_recovery.py`, `tests/test_mutation_harness.py` |
-| `mon-recovery-05` (Recovery preserves one writer and proves convergence) | **EXERCISED** | `hub/monitor_recovery.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py`, `fleet-manager/tests/test_model_v1.py` |
+| `mon-recovery-05` (Recovery preserves one writer and proves convergence) | **EXERCISED** | `hub/monitor_recovery.py` | `tests/test_hub_monitor_recovery.py` |
