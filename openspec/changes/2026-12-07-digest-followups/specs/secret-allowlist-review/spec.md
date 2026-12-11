@@ -18,3 +18,9 @@ Each allowlist entry SHALL have a verification date, taken from `reviewed` or fr
 #### Scenario: Undatable entry is refused
 - **WHEN** an entry has no reviewed date and no dated recorded field
 - **THEN** the script exits 2
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `allowlist-review-01` (Allowlist entries carry a verification date and are reported) | **EXERCISED** | `scripts/secret_allowlist_review.py` | `tests/test_secret_allowlist_review.py` |

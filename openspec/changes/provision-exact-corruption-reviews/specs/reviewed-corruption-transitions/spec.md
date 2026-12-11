@@ -75,3 +75,13 @@ The control plane SHALL constrain records and bindings by UTC validity. The eval
 #### Scenario: Record is expired or malformed
 - **WHEN** a selected record is invalid by time or schema
 - **THEN** reviewed mode fails closed instead of silently skipping it
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `scan-corruption-reviewed-default-01` (Strict corruption checking remains the default) | **EXERCISED** | `scripts/corruption_diff.py` | `tests/test_corruption_reviews.py` |
+| `scan-corruption-reviewed-authority-01` (Reviewed mode uses protected external authority) | **EXERCISED** | `scripts/corruption_reviews.py` | `tests/test_corruption_reviews.py` |
+| `scan-corruption-reviewed-exact-01` (Exception records identify one exact finding transition) | **EXERCISED** | `scripts/corruption_reviews.py` | `tests/test_corruption_reviews.py` |
+| `scan-corruption-reviewed-visible-01` (Reviewed findings remain visible and other gates remain acti) | **EXERCISED** | `scripts/check_corruption.py` | `tests/test_corruption_reviews.py` |
+| `scan-corruption-reviewed-lifecycle-01` (Trust inputs expire and revocation invalidates stale binding) | **EXERCISED** | `scripts/corruption_reviews.py` | `tests/test_corruption_reviews.py` |

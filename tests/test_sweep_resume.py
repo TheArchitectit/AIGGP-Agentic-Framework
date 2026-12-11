@@ -1,4 +1,11 @@
-"""Synthetic durable-sweep tests; no network or production identifiers."""
+"""Synthetic durable-sweep tests; no network or production identifiers.
+
+sweep-02..04 (openspec/changes/qualify-sweep-hardening): the durable
+progress, the reach-vs-scan accounting, and the coverage-completeness
+contract — the resume, checkpoint, blind-spot and findings controls below
+are the change's synthetic-evidence suite (its task 2.1).
+"""
+# spec: sweep-02, sweep-03, sweep-04
 from __future__ import annotations
 
 import json
@@ -194,3 +201,53 @@ def test_monitor_runs_registry_alerts_for_later_repo_when_first_repo_is_limited(
     report = json.loads((tmp_path / "hubdata" / "github-sweep-report.json").read_text())
     assert report["coverage_complete"] is False
     assert report["unfinished"] == ["owner/a", "owner/b"]
+
+
+def test_sweep_04_six_repository_blind_spot_fails_coverage(tmp_path):
+    """sweep-04 scenario: a six-repository blind spot fails coverage.
+
+    Six declared project entries, limiting on the first: the pass returns
+    exit 4 with `coverage_complete=false`, all six are named unfinished,
+    and the checkpoint keeps the cursor resumable. A later pass that
+    finishes everything from the checkpoint may then set
+    `coverage_complete=true` — and a complete pass WITH findings returns
+    exit 1, never clean success and never a coverage claim (sweep-04
+    scenarios: resume, findings-do-not-erase-coverage).
+    """
+    declared = [f"owner/p{i}" for i in range(6)]
+    checkpoint = tmp_path / "checkpoint.json"
+    report = tmp_path / "report.json"
+    now = [1.0]
+    sweep = ResumableSweep(checkpoint, report, clock=lambda: now[0])
+
+    limited_result = SimpleNamespace(attempts=2, not_before=99.0,
+                                     rate_limit={"classification": "SECONDARY"})
+
+    def limited_scan(name):
+        raise RateLimited(limited_result)
+
+    first = sweep.run(declared, declared, limited_scan,
+                      reach_identity="synthetic-registry")
+    assert first["coverage_complete"] is False
+    assert sorted(first["unfinished"]) == sorted(declared), first["unfinished"]
+    assert sweep_exit_code(first) == 4, first
+    persisted = json.loads(report.read_text())
+    assert persisted["coverage_complete"] is False
+
+    # The later pass, after the recorded wait/reset: no limiting, one
+    # repository reports findings — the coverage completes and the findings
+    # remain a cleanliness result.
+    now[0] = 100.0
+
+    def findings_scan(name):
+        if name == "owner/p2":
+            return {"state": "findings", "locations": ["README.md"]}
+        return {"state": "clean"}
+
+    second = sweep.run(declared, declared, findings_scan,
+                       reach_identity="synthetic-registry")
+    assert second["coverage_complete"] is True, second
+    assert second["unfinished"] == []
+    assert sweep_exit_code(second) == 1, "findings with complete coverage: exit 1"
+    states = {r["name"]: r["state"] for r in second["repos"]}
+    assert states["owner/p2"] == "findings"

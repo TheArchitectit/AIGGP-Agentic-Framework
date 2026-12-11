@@ -64,3 +64,11 @@ accepted.
 - **WHEN** any required claim is missing, stale, unproven, not run, or denied
 - **THEN** the assessment identifies that blocker and does not report the
   selected use case as accepted
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `doc-readiness-01` (A business-readiness record identifies its evidence scope) | **EXERCISED** | `openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md` | `openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md` |
+| `doc-readiness-02` (Unknown accountable decisions block acceptance) | **EXERCISED** | `openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md` | `openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md` |
+| `gate-readiness-01` (Readiness status is derived from required claims) | **EXERCISED** | `openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md` | `openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md` |

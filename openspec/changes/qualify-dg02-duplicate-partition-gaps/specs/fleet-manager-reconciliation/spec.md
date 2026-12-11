@@ -63,3 +63,9 @@ SHALL be refused naming the list at fault.
 - **WHEN** a reconciliation is constructed whose submitted changes or
   deferrals are not listed in candidate order
 - **THEN** it is refused naming the list that is out of order
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-003-02` (Convergence is bounded and every deferral is named) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py`, `fleet-manager/fleet_manager/reconcile_values.py` | `fleet-manager/tests/test_reconcile_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py` |

@@ -25,3 +25,9 @@ Each art failure class that reaches a human SHALL be appended to the failure reg
 - **GIVEN** the contract obligation requires human judgment and no function enforces it
 - **WHEN** traceability is reported
 - **THEN** the requirement remains visibly uncovered and no unrelated source marker is added
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `art-evolve-01` (the contract grows from the failure registry) | **EXERCISED** | `scripts/art_checks.py`, `scripts/log_failure.py` | `tests/test_art_evolve_control.py` |

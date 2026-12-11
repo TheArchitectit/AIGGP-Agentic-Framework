@@ -100,3 +100,12 @@ returns exit 1.
 #### Scenario: Findings do not erase scan coverage
 - **WHEN** every reachable repository finishes and at least one has findings
 - **THEN** coverage may be complete while the sweep returns exit 1 rather than clean success
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `sweep-01` (Rate-limit class governs retry and identity selection) | **EXERCISED** | `hub/github_client.py` | `tests/test_sweep_transport.py` |
+| `sweep-02` (Backoff uses response headers and resumes durable progress) | **EXERCISED** | `hub/github_client.py`, `hub/sweep.py` | `tests/test_sweep_transport.py`, `tests/test_sweep_resume.py` |
+| `sweep-03` (Every pass reports declared reached and scanned separately) | **EXERCISED** | `hub/sweep.py`, `scripts/installation_reach.py` | `tests/test_sweep_resume.py` |
+| `sweep-04` (Partial coverage cannot be published as complete) | **EXERCISED** | `hub/sweep.py` | `tests/test_sweep_resume.py` |

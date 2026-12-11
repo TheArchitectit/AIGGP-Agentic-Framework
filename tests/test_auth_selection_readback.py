@@ -61,7 +61,12 @@ def _run_block(path: Path, step_id: str, token: str, output: Path, tmp_path: Pat
     return subprocess.run(
         ["bash", "-euo", "pipefail", "-c", shell],
         env=_clean_env(tmp_path, token, output, app_id),
-        cwd=tmp_path,
+        # The step's cwd is the REPO ROOT, not the fixture: a promoted step
+        # (`bash scripts/lane/credentialed-clone.sh`) resolves its script
+        # relative to the workspace, exactly as Actions runs it. The
+        # simulation's writable state is the whitelisted HOME/GITHUB_OUTPUT
+        # under tmp_path — nothing writes to the cwd (FAIL-9C44A21B).
+        cwd=ROOT,
         text=True, capture_output=True, check=False,
     )
 
@@ -108,6 +113,11 @@ def test_each_site_reports_deliberate_app_and_fallback_without_secret_bytes(tmp_
 def test_workflows_remove_unsupported_fixed_quota_claims_and_keep_fail_closed_contract():
     for relative in SITES:
         text = (ROOT / relative).read_text(encoding="utf-8")
+        # The v1.7.1 promotion moved part of the fail-closed contract into the
+        # lane scripts the workflow invokes: the contract is read where it
+        # lives now — the workflow AND every lane script it calls.
+        for lane in sorted(set(re.findall(r"scripts/lane/[A-Za-z0-9_-]+\.sh", text))):
+            text += "\n" + (ROOT / lane).read_text(encoding="utf-8")
         assert "5,000 req/h" not in text and "1,000 req/h" not in text
         assert "DEVGATE_SWEEP_APP_ID is set but" in text
         assert "Failing closed" in text
@@ -130,7 +140,7 @@ def test_empty_workflow_token_fails_closed_at_each_site(tmp_path):
         result = subprocess.run(["bash", "-euo", "pipefail", "-c", shell],
                                 env={**_clean_env(tmp_path, "", output),
                                      "DEFAULT_TOKEN": "", "WORKFLOW_TOKEN": ""},
-                                cwd=tmp_path,
+                                cwd=ROOT,  # the promoted lane script resolves from the workspace root
                                 text=True, capture_output=True, check=False)
         assert result.returncode != 0, relative
         assert "workflow token is empty" in result.stderr or "workflow token is empty" in result.stdout

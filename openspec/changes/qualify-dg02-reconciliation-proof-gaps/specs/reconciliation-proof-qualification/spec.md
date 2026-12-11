@@ -51,3 +51,11 @@ proposed. Unsupported claims SHALL remain `UNPROVEN`.
 
 - **WHEN** a historical bundle or expected digest is absent
 - **THEN** the row SHALL remain `UNPROVEN` and the state gate SHALL create no transition
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `dg02-recon-proof-01` (Identity inputs are explicit and immutable) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py` | `tests/test_dg02_recon_proof.py` |
+| `dg02-recon-proof-02` (Missing observation evidence is fail-safe) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py` | `tests/test_dg02_recon_proof.py` |
+| `dg02-recon-proof-03` (Qualification evidence is independently sealed) | **EXERCISED** | `scripts/spec_index.py`, `scripts/spec_state_gate.py` | `tests/test_dg02_recon_proof.py` |

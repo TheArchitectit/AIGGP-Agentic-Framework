@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T21:59:57Z",
+ "generated": "2026-12-11T22:31:17Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -573,6 +573,13 @@
       "sha256": "cafba4ef56f83e2a858cd94fa3dd8e2672a0ab24fb2e515008e0c14734ef5840",
       "lines": [
        18
+      ]
+     },
+     {
+      "path": "tests/test_art_evolve_control.py",
+      "sha256": "2ae08a4d6b1b38cc3592f2e0866398cb1d614633de91d1df426aaad9d7caf502",
+      "lines": [
+       1
       ]
      }
     ]
@@ -1212,7 +1219,7 @@
      },
      {
       "path": "tests/test_auth_selection_readback.py",
-      "sha256": "4268499db947cb1689ce2738f86e8229e717a4951a6c84f9a7795caa1e63f3e6",
+      "sha256": "bf71f7ba4d134f8d7cc1f33c6e874b187e43cb74eda74735cc2e7127a90b970d",
       "lines": [
        3
       ]
@@ -1252,7 +1259,7 @@
      },
      {
       "path": "tests/test_auth_selection_readback.py",
-      "sha256": "4268499db947cb1689ce2738f86e8229e717a4951a6c84f9a7795caa1e63f3e6",
+      "sha256": "bf71f7ba4d134f8d7cc1f33c6e874b187e43cb74eda74735cc2e7127a90b970d",
       "lines": [
        3
       ]
@@ -6899,6 +6906,13 @@
       "lines": [
        2
       ]
+     },
+     {
+      "path": "tests/test_dg02_recon_proof.py",
+      "sha256": "a9a7cb34250907b96178cde9c16f5ba4cd151773f82726f6312fe689134806a3",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -6911,6 +6925,13 @@
       "lines": [
        2
       ]
+     },
+     {
+      "path": "tests/test_dg02_recon_proof.py",
+      "sha256": "a9a7cb34250907b96178cde9c16f5ba4cd151773f82726f6312fe689134806a3",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -6922,6 +6943,13 @@
       "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_dg02_recon_proof.py",
+      "sha256": "a9a7cb34250907b96178cde9c16f5ba4cd151773f82726f6312fe689134806a3",
+      "lines": [
+       1
       ]
      }
     ]
@@ -8470,6 +8498,13 @@
       "lines": [
        5
       ]
+     },
+     {
+      "path": "tests/test_sweep_transport.py",
+      "sha256": "245e2060225cd7dfb8d79c8c5cbfbe09f84dc754f0fb97dc528c416582f694c4",
+      "lines": [
+       8
+      ]
      }
     ]
    },
@@ -8481,6 +8516,13 @@
       "sha256": "fe94b213b5ed93788c8ce633a6fe12b8ae3c680e167c2400786a4319c787368e",
       "lines": [
        3
+      ]
+     },
+     {
+      "path": "tests/test_sweep_resume.py",
+      "sha256": "80cb055c68791788bc4e17aeef3c9da0956872b7f4ad51f4f22f5a57307c6561",
+      "lines": [
+       8
       ]
      }
     ]
@@ -8501,6 +8543,13 @@
       "lines": [
        49
       ]
+     },
+     {
+      "path": "tests/test_sweep_resume.py",
+      "sha256": "80cb055c68791788bc4e17aeef3c9da0956872b7f4ad51f4f22f5a57307c6561",
+      "lines": [
+       8
+      ]
      }
     ]
    },
@@ -8519,6 +8568,13 @@
       "sha256": "6e0c44f16eb981f9c88be6021a0525b74f8fca5cd7ff5778c4902d0afdea72c3",
       "lines": [
        49
+      ]
+     },
+     {
+      "path": "tests/test_sweep_resume.py",
+      "sha256": "80cb055c68791788bc4e17aeef3c9da0956872b7f4ad51f4f22f5a57307c6561",
+      "lines": [
+       8
       ]
      }
     ]
