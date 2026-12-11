@@ -202,12 +202,12 @@
    "id": "agent-procedure-01",
    "implementation": {
     "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
-    "sha256": "0e8db5128d31c18624f8cd805547c3815513242845a8ca1e4217655d0a9fe634"
+    "sha256": "54efc2e8fb016358ecd4d88136da3838f2890a9c169adcab8aa6e4dd112f6619"
    }
   }
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:94c5f175338dd3e6d207855195d31671c05bfaa5f0c1ee754fa19dd8772d938e"
+  "sha256": "sha256:7056ec1a0c168c76bc027f54880fa9fd850837be0e75bbfaf6458c0f47fd14c4"
  }
 }

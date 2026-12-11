@@ -2,7 +2,7 @@
 
 **Role:** AUDIT (independent session; not the writer).
 **Reviewed at:** `1cbe4d5` (main), VERSION 1.8.1, tag `v1.8.1` at `c3d5fe8`.
-The handoff itself was committed by `1cbe4d5`; its §2 state table names head
+The handoff itself was committed by `1cbe4d5`; its Sec. 2 state table names head
 `1611f695` — the head at the moment of writing, one commit before the
 handoff's own commit.
 **Method:** every claim re-measured first-hand. The fleet was read-only; the
@@ -15,7 +15,7 @@ actually run on 2026-12-10/11.
 
 ---
 
-## 1. The claims (§2 — the fleet at handoff)
+## 1. The claims (Sec. 2 — the fleet at handoff)
 
 ### 1.1 The heads and releases
 
@@ -73,13 +73,13 @@ actually run on 2026-12-10/11.
 | radicalopenmcpplatform | 124 / 147 | 124 / 147 | **VERIFIED** |
 
 The red column says "N WIRED" per repo; gateway/RADCA/OAP also carry NOT_RUN
-cells (3/14/3) that belong in the work list (§3 Unit 3 says "bind or write"
+cells (3/14/3) that belong in the work list (Sec. 3 Unit 3 says "bind or write"
 for everything, so nothing is lost — but the red column under-reports).
 
 ### 1.3 The hub's red — "7 BEHAVIOR-PENDING + 50 unbound + 378 scenarios"
 
 `python3 scripts/implementation_audit.py --root . --report --json red.json`
-(§4's exact command; exit 1, as the red demands):
+(Sec. 4's exact command; exit 1, as the red demands):
 
 ```
 implementation-audit: 349 requirement(s), 767 scenario(s) — 23140 named test(s), 28 evidence-only implementation(s)
@@ -92,7 +92,7 @@ implementation-audit: 349 requirement(s), 767 scenario(s) — 23140 named test(s
 |---|---|---|
 | 378 scenarios | 378 exactly | **VERIFIED** |
 | 50 unbound | 50 "names no verification" (the 51st TEST-MISSING is agent-procedure-01, "collects no tests") | **VERIFIED** (with the 51st noted) |
-| 7 BEHAVIOR-PENDING | the audit reports 28 EVIDENCE-ONLY (no class split); the class split lives in the classification doc: 20 DOC/RECORD + 7 BEHAVIOR-PENDING (the boundary family) | **VERIFIED** against the classification doc; the audit's raw count is 28 (see §4.1 — the doc predates agent-procedure-01's publication as evidence-only) |
+| 7 BEHAVIOR-PENDING | the audit reports 28 EVIDENCE-ONLY (no class split); the class split lives in the classification doc: 20 DOC/RECORD + 7 BEHAVIOR-PENDING (the boundary family) | **VERIFIED** against the classification doc; the audit's raw count is 28 (see Sec. 4.1 — the doc predates agent-procedure-01's publication as evidence-only) |
 
 ### 1.4 "The fleet's 136 EVIDENCE-ONLY classifications pending"
 
@@ -105,7 +105,7 @@ now 28 (agent-procedure-01), so the pending total is 137 today.
 
 ---
 
-## 2. The commands (§4) — all run, all work
+## 2. The commands (Sec. 4) — all run, all work
 
 | # | Command | Result | Verdict |
 |---|---|---|---|
@@ -115,10 +115,10 @@ now 28 (agent-procedure-01), so the pending total is 137 today.
 | 3 | `regenerate_openspec.py --root .` | exit 0: 28 entries re-pinned, acceptance re-sealed (28 verified), proof ledger rebuilt, index written, checksums generated; trailing gates OK; names the manual steps | **WORKS** |
 | 4 | `seal-gap-acceptance.py --root . --verifier audit-agent` | standalone: **REFUSED** — `agent-procedure-01: sha256 drift (docs/OPEN-SPEC-WORK-PROCEDURE.md)`, exit 1, nothing written. After the ceremony's re-pin: ACCEPTED — 28 entries | **WORKS** (the refusal is the staleness anchor, verified in production) |
 | 5 | `openspec_proof_gate.py --root . --check` | OK — "316/343 requirements proven … 316 source-marked, 27 gap-manifest-bound … OK — every requirement is BOUND … NOTE: this is a binding certificate, not a completion certificate" | **WORKS** |
-| 5b | `openspec_proof_gate.py --root . --gaps --report` | **pre-ceremony: 27 implemented + 1 DRIFT** (agent-procedure-01 — the manifest entry pins pre-`1611f69` bytes of the procedure doc). Post-ceremony: 28/28 | **WORKS** (the pre-ceremony DRIFT is a head finding, §5.2) |
-| 6 | `spec_state_gate.py --repo .` | OK — "HEAD^..HEAD reconciled (1 commit)" | **WORKS** (range caveat, §5.4) |
+| 5b | `openspec_proof_gate.py --root . --gaps --report` | **pre-ceremony: 27 implemented + 1 DRIFT** (agent-procedure-01 — the manifest entry pins pre-`1611f69` bytes of the procedure doc). Post-ceremony: 28/28 | **WORKS** (the pre-ceremony DRIFT is a head finding, Sec. 5.2) |
+| 6 | `spec_state_gate.py --repo .` | OK — "HEAD^..HEAD reconciled (1 commit)" | **WORKS** (range caveat, Sec. 5.4) |
 | 7 | `spec_index.py --check` | OK — INDEX.md matches the generator | **WORKS** |
-| 8 | `gen-checksums.py verify` | **FAILS at the head**: "scripts/regenerate_openspec.py: shipped script missing from manifest" (exit 1). Green only after running command 3 | **WORKS — but RED at the claimed head** (§5.1) |
+| 8 | `gen-checksums.py verify` | **FAILS at the head**: "scripts/regenerate_openspec.py: shipped script missing from manifest" (exit 1). Green only after running command 3 | **WORKS — but RED at the claimed head** (Sec. 5.1) |
 
 ### 2.1 The binder's `--write` overwrites a hand-crafted cell
 
@@ -134,13 +134,13 @@ The one cell the binder rewrites is `agent-procedure-01`
 
 Two facts: (a) the committed cell was never the binder's output — the binder
 was not re-run with `--write` after the procedure was published (procedure
-§9b: "the surface is either regenerated as one or left honest about what was
+Sec. 9b: "the surface is either regenerated as one or left honest about what was
 not"); (b) the binder's replacement claims EXERCISED via weak word-matching
 for a requirement the audit says "collects no tests". Both states are
-defensible readings of §2's binding rule; the drift between committed cell
+defensible readings of Sec. 2's binding rule; the drift between committed cell
 and binder output is not.
 
-### 2.2 The receipt (§6)
+### 2.2 The receipt (Sec. 6)
 
 - `infra-info/openspec-proof-realization-program.md` exists; its "receipt
   round (2026-12-10) — final heads" table records the **v1.6.x wave** heads
@@ -148,27 +148,27 @@ and binder output is not.
   they are the *previous* wave's — there is no receipt round recorded for
   the honesty wave / v1.8.x / the handoff head. **VERIFIED (exists) /
   CANNOT-VERIFY (receipts at the current heads)** — and CI says why that
-  matters (§5.5).
+  matters (Sec. 5.5).
 - `python3 /home/user001/.cache/tmp/opencode/gate-census.py` exists and runs
-  (24 gates, real tree + empty tree). Result in §5.3.
+  (24 gates, real tree + empty tree). Result in Sec. 5.3.
 
 ---
 
-## 3. The ten rules (procedure §1–§10 + handoff §5) — mechanics verified
+## 3. The ten rules (procedure Sec. 1–Sec. 10 + handoff Sec. 5) — mechanics verified
 
 | Rule | Mechanism found | Verdict |
 |---|---|---|
 | **1. Green = binding certificate** | `openspec_proof_gate.py --check`'s OK line literally says "BOUND … a binding certificate, not a completion certificate — implementation_audit.py checks whether the work is demonstrated" (line 463-467). The gate's three checks: entry binds sha256 (F5), not circular (F3), artifact names the id (F8) — all read in code and exercised | **TRUE** |
-| **2. Closure states earned** | `bind_verifications.py::bind()` implements exactly the three signals §2 names: requirement id in test text (strong), implementation-module stem (test-of-module), ≥3 scenario words (weak); WIRED/NOT_RUN fallbacks match the table. **Caveat:** the weak signal is loose — all 7 boundary EXERCISED cells bind on it (§4.2) | **TRUE as written; weak in practice** |
-| **3. State change + ledger row = ONE diff** | `spec_state_gate.py` enforces: changed-cell ⇄ added-row pairing (either side alone fails), commit-pair resolution + ancestry, marker/gap-artifact window, sealed bundle for terminal rows, append-only, terminal-status ratchet. Probed: full-range run produces the pairing violations when rows and cells disagree (§5.4); default HEAD^..HEAD run is green | **TRUE** (range-local — see §5.4) |
-| **4. Acceptance is the audit role's; staleness anchor** | Read `seal-gap-acceptance.py` + `hub/coherence/verification.py` + `check_acceptance`. **Three probes run:** (1) `transition(claim, VERIFIED)` without `_independent` raises "an actor cannot certify itself" — the ladder refuses self-certification; (2) mutating one manifest feature voids the claim ("acceptance claim is stale"); (3) editing the sealed claim while the manifest keeps the old digest → "acceptance claim digest drift". Plus the live refusal (§2 #4). **Caveats:** the seal script's independence is a closure it supplies itself (`audit_verifier` returns `True`); the audit-role boundary is the `--verifier` CLI label — conventional, not enforced (the procedure admits this: "on a 100%-agent-run platform that claim … is the truth check"). And the default observation hard-codes "the proof gate --check was run green against this manifest" — the script never runs it (true only when invoked via `regenerate_openspec.py`, whose order seals → builds → checks) | **TRUE mechanically; independence is conventional** |
+| **2. Closure states earned** | `bind_verifications.py::bind()` implements exactly the three signals Sec. 2 names: requirement id in test text (strong), implementation-module stem (test-of-module), ≥3 scenario words (weak); WIRED/NOT_RUN fallbacks match the table. **Caveat:** the weak signal is loose — all 7 boundary EXERCISED cells bind on it (Sec. 4.2) | **TRUE as written; weak in practice** |
+| **3. State change + ledger row = ONE diff** | `spec_state_gate.py` enforces: changed-cell ⇄ added-row pairing (either side alone fails), commit-pair resolution + ancestry, marker/gap-artifact window, sealed bundle for terminal rows, append-only, terminal-status ratchet. Probed: full-range run produces the pairing violations when rows and cells disagree (Sec. 5.4); default HEAD^..HEAD run is green | **TRUE** (range-local — see Sec. 5.4) |
+| **4. Acceptance is the audit role's; staleness anchor** | Read `seal-gap-acceptance.py` + `hub/coherence/verification.py` + `check_acceptance`. **Three probes run:** (1) `transition(claim, VERIFIED)` without `_independent` raises "an actor cannot certify itself" — the ladder refuses self-certification; (2) mutating one manifest feature voids the claim ("acceptance claim is stale"); (3) editing the sealed claim while the manifest keeps the old digest → "acceptance claim digest drift". Plus the live refusal (Sec. 2 #4). **Caveats:** the seal script's independence is a closure it supplies itself (`audit_verifier` returns `True`); the audit-role boundary is the `--verifier` CLI label — conventional, not enforced (the procedure admits this: "on a 100%-agent-run platform that claim … is the truth check"). And the default observation hard-codes "the proof gate --check was run green against this manifest" — the script never runs it (true only when invoked via `regenerate_openspec.py`, whose order seals → builds → checks) | **TRUE mechanically; independence is conventional** |
 | **5. Zero inputs never green; enforcement never depends on the reporter** | `gate_report.report()`: `checked <= 0` → forced NOT_RUN, exit 3 — probed live (`--result OK --checked 0` → NOT_RUN/3). Census: **all 24 gates refuse green on an empty tree** (zero vacuous greens). The Node gates degrade gracefully ("gate-report: unavailable … the verdict stands" — observed live in the census). **Caveat:** all 28 `scripts/lane/*.sh` end `python3 gate_report.py …; exit $?` — the lane's exit code *is* the reporter's; a missing/crashing top-level reporter replaces the gate's verdict at lane level (the 1.7.1 fix covered the fixture-internal reporter, not the lane tail) | **TRUE for the report + the vacuity rule; the lane tail still lets the reporter's exit stand in** |
 | **6. Registry is per-repo** | `failure_registry_check.py` resolves every 7–40-hex `fix_commit` via `git cat-file -t` **in the owning repo** (rel-fixcommit-01); registry = 131 lines, gate green (census) | **TRUE** |
 | **7. Green = binding cert; completion = implementation_audit** | Same as rule 1; the audit's four levels (L1–L4) read in code and exercised | **TRUE** |
 | **8. The record is part of the fix** | `log_failure.py` (append-entry shape, comma-split normalization, gameplay-crash evidence gate) + `failure_registry_check.py` (fix SHA + affected paths validated against THIS tree) — mechanism present, gate green | **TRUE** |
 | **9. Pin bump carries the ledger rebuild** | The pin surfaces carry markers: `.github/workflows/ci.yml`, `release.yml`, `fleet-app-enroll.yml` headers carry `# spec:` markers; templates carry markers too. The rebuild tooling exists (`regenerate_openspec.py` steps 1–5) | **TRUE (markers present; the lesson is historical)** |
-| **9b. Regeneration is ONE command** | `regenerate_openspec.py` run end-to-end (§2 #3): re-pin → re-seal → ledger → index → checksums → gates; exit 0; names the manual judgments. **It would have caught the head's own checksum red** — the writer committed it at `1611f69` without running it (command 8 failed at that very head) | **TRUE as a tool; unexercised by its own author** |
-| **10. The four gates** | Process rule; this review is an instance. The procedure's §10 text matches AGENTS.md's | **TRUE** |
+| **9b. Regeneration is ONE command** | `regenerate_openspec.py` run end-to-end (Sec. 2 #3): re-pin → re-seal → ledger → index → checksums → gates; exit 0; names the manual judgments. **It would have caught the head's own checksum red** — the writer committed it at `1611f69` without running it (command 8 failed at that very head) | **TRUE as a tool; unexercised by its own author** |
+| **10. The four gates** | Process rule; this review is an instance. The procedure's Sec. 10 text matches AGENTS.md's | **TRUE** |
 
 AGENTS.md's pointer section ("The OpenSpec work procedure", line 280) exists
 and matches the procedure document's ten rules. **VERIFIED.**
@@ -238,12 +238,12 @@ the CHANGELOG but the exemplar was not updated).**
     **weak WORDS signal** (≥3 shared scenario words; no id hits, no module
     stems — the impl claim is a .md). Example: `coh-consumer-evidence-01`
     binds `tests/test_bundle_size_check.mjs` (a bundle-size test) on the
-    words {check, consumer, effect}. Procedure §2 technically admits
+    words {check, consumer, effect}. Procedure Sec. 2 technically admits
     scenario-word binding, so the cells are not *rule-breaking* — but the
     writer's own classification says the family has no named tests. **One of
     the two artifacts is wrong, and the audit cannot tell which from the
     tree alone: the cells (EXERCISED via words) or the doc (BEHAVIOR-PENDING,
-    no tests). The handoff repeats the doc's side in §3 Unit 1 while §2's red
+    no tests). The handoff repeats the doc's side in Sec. 3 Unit 1 while Sec. 2's red
     column and the closure table repeat the cells' side.**
 
 **Exemplar verdict:** 26 of 27 classifications sound (one noted), the count
@@ -252,7 +252,7 @@ it sits beside.
 
 ---
 
-## 5. The work list (§3) and what the audit found around it
+## 5. The work list (Sec. 3) and what the audit found around it
 
 ### 5.1 Unit 1 — the boundary family: really the next unit?
 
@@ -260,10 +260,10 @@ it sits beside.
 requirements, behavior-shaped, code present, markers/tests absent — all
 verified above). But:
 
-1. **The cells already read EXERCISED** (weak-bound, §4.2). Unit 1's
+1. **The cells already read EXERCISED** (weak-bound, Sec. 4.2). Unit 1's
    instruction — "bind it … land the cell + the ledger row + the sealed
    bundle in ONE diff" — does not mention that the repair must follow the
-   handoff's own rule 1/§5.1: **demote with rows, then re-promote with rows**
+   handoff's own rule 1/Sec. 5.1: **demote with rows, then re-promote with rows**
    (never rewrite main). The work list omits the demote leg.
 2. The named tests in the current cells are word-bindings; writing the real
    behavioral controls (Unit 1's actual work) will change the Verification
@@ -271,12 +271,12 @@ verified above). But:
 
 ### 5.2 The gate state at the claimed head — the handoff never says it
 
-The handoff's §2 row for the hub says nothing about the gates at `1611f69`/
+The handoff's Sec. 2 row for the hub says nothing about the gates at `1611f69`/
 `1cbe4d5`. Measured (census + individual runs, pre-ceremony):
 
 - **`gen-checksums.py verify` RED** — `scripts/regenerate_openspec.py`
   missing from CHECKSUMS.sha256 (committed at `1611f69` without the checksum
-  generate; procedure §9b's own tool, never run by its author). Confirmed by
+  generate; procedure Sec. 9b's own tool, never run by its author). Confirmed by
   CI (failing step "Release checksums").
 - **`openspec_proof_gate --gaps` RED** — agent-procedure-01 entry DRIFT
   (`--check` masks it: the requirement is proven by `regenerate_openspec.py`'s
@@ -285,7 +285,7 @@ The handoff's §2 row for the hub says nothing about the gates at `1611f69`/
   open-core references `fleet-manager/` (direction violation). Same failure
   in CI.
 - **`check_charset.py` RED — the handoff artifacts themselves**: 8 non-ASCII
-  `§` occurrences in `docs/HANDOFF-2026-12-10.md` (3),
+  `Sec.` occurrences in `docs/HANDOFF-2026-12-10.md` (3),
   `docs/OPEN-SPEC-WORK-PROCEDURE.md` (1),
   `openspec/evidence/hub-evidence-only-classification.md` (1),
   `scripts/regenerate_openspec.py` (2). The documents that mandate "never
@@ -353,16 +353,16 @@ full-range re-audit is red, and nothing in the handoff says so.
   audit 349 (published + active change packages), proof gate 343 (dict
   dedupe), binder 311 (published, closure-bearing). Three "requirements"
   numbers for one tree.
-- The fleet's NOT_RUN cells (3/14/3) omitted from §2's red column (§1.2).
+- The fleet's NOT_RUN cells (3/14/3) omitted from Sec. 2's red column (Sec. 1.2).
 - Unit 3's "the fleet's **274** + 136": the fleet WIRED total measured today
-  is **374** (12+120+6+23+66+147) — and the handoff's own §2 table sums to
+  is **374** (12+120+6+23+66+147) — and the handoff's own Sec. 2 table sums to
   374. "274" is the `cc9781e`-era number ("the residual (12 hub + 274
-  fleet)"), stale by the fleet demotions. **DISAGREES** (internal: §3 vs §2).
+  fleet)"), stale by the fleet demotions. **DISAGREES** (internal: Sec. 3 vs Sec. 2).
 - The sealed bundles' `tests.json` `passed` records are typed JSON with no
   execution receipt — "the tests ran green at the recorded base" is asserted
   by the bundle, not demonstrated by it. The spec-state gate validates the
   bundle's digests and the presence of `passed` records, never a run.
-- §5's rule 2 (archive re-basing) and rule 3 (pin bumps) are historical
+- Sec. 5's rule 2 (archive re-basing) and rule 3 (pin bumps) are historical
   lessons; the mechanics they describe exist (`.gitattributes` archive rules,
   marker-carrying pin files) — spot-verified, not re-litigated.
 
@@ -376,7 +376,7 @@ full-range re-audit is red, and nothing in the handoff says so.
 honest: all 8 fleet heads, both releases, all six fleet EXERCISED/WIRED
 pairs, the 378 scenarios, the 50 unbound, the 136 evidence-only, the
 boundary family's marker/test absence — every one reproduces first-hand, and
-every §4 command works. The ten rules are mechanically true of the gates
+every Sec. 4 command works. The ten rules are mechanically true of the gates
 (probed, not just read). What drags the score:
 
 1. **The headline hub number is transcribed, not measured** (324/28 vs
@@ -397,15 +397,15 @@ every §4 command works. The ten rules are mechanically true of the gates
 
 | # | Where | Claim | Measured | Fix |
 |---|---|---|---|---|
-| D1 | §2 hub row | 324 EXERCISED / 28 WIRED | 299 / 12 at the claimed head (285/25 at 51344d2) | re-measure; correct §2 + CHANGELOG 1.8.0 prose |
-| D2 | §3 Unit 3 | "the fleet's 274" | 374 (and §2's own table sums to 374) | correct to 374 |
-| D3 | §4 cmd 8 | `gen-checksums verify` presented as a working gate | RED at the head (regenerate_openspec.py unmanifested) | run the ceremony / `generate` + commit (done in this audit — see below) |
+| D1 | Sec. 2 hub row | 324 EXERCISED / 28 WIRED | 299 / 12 at the claimed head (285/25 at 51344d2) | re-measure; correct Sec. 2 + CHANGELOG 1.8.0 prose |
+| D2 | Sec. 3 Unit 3 | "the fleet's 274" | 374 (and Sec. 2's own table sums to 374) | correct to 374 |
+| D3 | Sec. 4 cmd 8 | `gen-checksums verify` presented as a working gate | RED at the head (regenerate_openspec.py unmanifested) | run the ceremony / `generate` + commit (done in this audit — see below) |
 | D4 | classification doc | "27 verdicts" | 28 evidence-only (agent-procedure-01 missing) | add the 28th row (DOC-DELIVERABLE) |
 | D5 | classification doc vs closure table | "no BEHAVIOR-PENDING item is claimed EXERCISED" | all 7 boundary cells ARE EXERCISED (weak-word-bound, rows + bundles landed) | pick one truth: demote the 7 cells with rows (rule 1's pair), or re-state the doc |
-| D6 | §2 red column | "N WIRED" per fleet repo | + 3/14/3 NOT_RUN (gateway/RADCA/OAP) | add the NOT_RUN cells |
-| D7 | §5 ratchet (ci.yml) | "the red may shrink, never grow" | BASELINE=286 unreproducible; red = 429 at head; step skipped in CI | recalibrate from a measured head; fix the skip masking |
-| D8 | §6 receipts | receipts "at the wave heads" | infra-info records the v1.6.x wave heads only | record the honesty-wave heads (or stop implying current receipts) |
-| D9 | §2 hub head | `1611f695` | `1cbe4d5` (its own commit) | cosmetic; name the head or say "at writing" |
+| D6 | Sec. 2 red column | "N WIRED" per fleet repo | + 3/14/3 NOT_RUN (gateway/RADCA/OAP) | add the NOT_RUN cells |
+| D7 | Sec. 5 ratchet (ci.yml) | "the red may shrink, never grow" | BASELINE=286 unreproducible; red = 429 at head; step skipped in CI | recalibrate from a measured head; fix the skip masking |
+| D8 | Sec. 6 receipts | receipts "at the wave heads" | infra-info records the v1.6.x wave heads only | record the honesty-wave heads (or stop implying current receipts) |
+| D9 | Sec. 2 hub head | `1611f695` | `1cbe4d5` (its own commit) | cosmetic; name the head or say "at writing" |
 
 ### Gaps found (not claimed wrong, but found)
 
@@ -448,7 +448,7 @@ commit is the lead's):
 
 Post-ceremony state: proof gate OK (27→28 gap-bound), `--gaps` 28/28,
 checksums OK, spec-state OK (HEAD^..HEAD), index OK. The binder's rewritten
-cell (D/§2.1) is the lead's judgment call: keep the binder's output, or
+cell (D/Sec. 2.1) is the lead's judgment call: keep the binder's output, or
 restore the hand-crafted DOC-DELIVERABLE cell and teach the binder to respect
 document-side implementations.
 

@@ -420,9 +420,18 @@ print("[secret-scan] OK: nothing to fix in the scanned scope")
 PY
 
 # The uniform gate report (gate-report-01..03): the verdict becomes the
-# digest-bound report line every gate prints.
+# digest-bound report line every gate prints. The report is the record,
+# never the verdict (procedure Sec. 7): the reporter's exit code must
+# never replace the lane's. A missing reporter degrades to a note and
+# the lane's own verdict stands — the Node gates' guard (gate-script-01's
+# fixture fix), the lane tail's same class (the 2026-12-11 census, G4).
 rc=$?
 if [ "$rc" = "0" ]; then RESULT=OK; elif [ "$rc" = "3" ]; then RESULT=NOT_RUN; else RESULT=FAIL; fi
-python3 "$(dirname "$0")/gate_report.py" --name secret-scan --result "$RESULT" \
+REPORTER="$(dirname "$0")/gate_report.py"
+if [ ! -f "$REPORTER" ]; then
+  echo "gate-report: unavailable (no $REPORTER) — the verdict stands without the report" >&2
+  exit "$rc"
+fi
+python3 "$REPORTER" --name secret-scan --result "$RESULT" \
   --subject-tree --standard scripts/secret-scan.sh --standard .guardrails/secret-allowlist.json
 exit $?

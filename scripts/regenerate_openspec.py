@@ -22,7 +22,7 @@ Steps (the regenerable):
 
 Steps this tool REPORTS (the manual — the ceremony's human/agent judgments):
   * the closure table cells + the ledger rows + the sealed bundles (the
-    state transitions carry authority in the SAME diff — procedure §3),
+    state transitions carry authority in the SAME diff — procedure Sec. 3),
   * the CHANGELOG/VERSION + the tag (the release cut — the gate reads
     VERSION and demands HEAD == the tag).
 
@@ -112,7 +112,7 @@ def main() -> int:
         codes.append(run([sys.executable, str(idx), "--check"], root, "index check"))
 
     print("regenerate-openspec: the MANUAL steps this tool reports (the "
-          "ceremony's judgments — procedure §3 and §4):")
+          "ceremony's judgments — procedure Sec. 3 and Sec. 4):")
     print("  * the closure table cells + the ledger rows + the sealed evidence "
           "bundles (a state change and its row are ONE diff)")
     print("  * the CHANGELOG/VERSION + the annotated tag (the release cut: the "

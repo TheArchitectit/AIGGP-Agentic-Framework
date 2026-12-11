@@ -2,7 +2,7 @@
 
 **Requirement id:** `agent-procedure-01` (the procedure's classification rule,
 applied). The claim-vs-tree audit flagged 27 hub requirements whose
-"implementation" is prose/record. The procedure (§4) requires the class per
+"implementation" is prose/record. The procedure (Sec. 4) requires the class per
 item: DOC-DELIVERABLE (the doc IS the product), RECORD-DELIVERABLE (the
 record IS the product), BEHAVIOR-PENDING (the record stands in for behavior
 — the red).
