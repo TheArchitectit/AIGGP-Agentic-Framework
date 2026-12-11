@@ -33,5 +33,5 @@ A terminal evidence record for an enrollment requirement SHALL reference a bundl
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `fleet-app-10` (Enrollment requirements have exact implementation and test t) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` |
-| `fleet-app-11` (Enrollment proof outputs are sealed and credential-safe) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` |
+| `fleet-app-10` (Enrollment requirements have exact implementation and test t) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md`, `tests/test_record_deliverables.py` |
+| `fleet-app-11` (Enrollment proof outputs are sealed and credential-safe) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md` | `openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md`, `tests/test_record_deliverables.py` |

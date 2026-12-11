@@ -17,4 +17,4 @@ A review of the OI-002 live parity deferral SHALL state its readiness in relatio
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `glf-oi-002` (Live parity readiness is reviewed conditionally) | **EXERCISED** | `docs/gitlab-adoption-reviews.md` | `docs/gitlab-adoption-reviews.md` |
+| `glf-oi-002` (Live parity readiness is reviewed conditionally) | **EXERCISED** | `docs/gitlab-adoption-reviews.md` | `docs/gitlab-adoption-reviews.md`, `tests/test_record_deliverables.py` |

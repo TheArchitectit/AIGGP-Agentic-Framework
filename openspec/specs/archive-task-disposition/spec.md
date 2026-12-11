@@ -29,5 +29,5 @@ A task disposition of still-open SHALL identify an owner and a successor active 
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `spec-state-13` (Archived tasks receive separate evidence-backed dispositions) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` |
-| `spec-state-14` (Live archived work is carried forward without false completi) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` |
+| `spec-state-13` (Archived tasks receive separate evidence-backed dispositions) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md`, `tests/test_record_deliverables.py` |
+| `spec-state-14` (Live archived work is carried forward without false completi) | **EXERCISED** | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md` | `openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md`, `tests/test_record_deliverables.py` |
