@@ -318,6 +318,14 @@ PY
 
 rc=$?
 if [ "$rc" = "0" ]; then RESULT=OK; elif [ "$rc" = "3" ]; then RESULT=NOT_RUN; else RESULT=FAIL; fi
-python3 "$(dirname "$0")/gate_report.py" --name silent-success --result "$RESULT" \
+# The uniform gate report (gate-report-01..03): the reporter is the record,
+# never the verdict — a missing reporter degrades to a note and the scan's
+# own verdict stands (the G4 lane-tail class, the same guard as scripts/lane/).
+REPORTER="$(dirname "$0")/gate_report.py"
+if [ ! -f "$REPORTER" ]; then
+  echo "gate-report: unavailable (no $REPORTER) — the verdict stands without the report" >&2
+  exit "$rc"
+fi
+python3 "$REPORTER" --name silent-success --result "$RESULT" \
   --subject-tree --standard scripts/silent-success-scan.sh
 exit $?

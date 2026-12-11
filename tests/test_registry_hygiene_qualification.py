@@ -46,6 +46,26 @@ _TOKEN = re.compile(
     r"|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}"
     r"|BEGIN [A-Z ]*PRIVATE KEY)")
 _CRED_URL = re.compile(r"https?://[^\s/\"'`>]+:[^\s/\"'`>@]+@")
+# The credential slot of a printf format string carries the value at RUNTIME
+# ("%s" is the placeholder, the token rides argv) — a template, never
+# committed host data (the credentialed-clone lane's git-credentials write).
+_FORMAT_PLACEHOLDER = re.compile(r"%[0-9.]*[svd@%]|\{\}")
+
+
+def _host_data_findings(text: str) -> list:
+    """The three classes mon-registry-01 names: tokens, host IPs, and
+    credentialed hostnames (URLs with credentials)."""
+    found = [f"token:{m.group(1)[:12]}" for m in _TOKEN.finditer(text)]
+    found += [f"host-ip:{ip}" for ip in _host_ips(text)]
+    for m in _CRED_URL.finditer(text):
+        whole = m.group(0)
+        authority = whole.split("//", 1)[1].rstrip("@")
+        if ":" in authority:
+            secret = authority.split(":", 1)[1]
+            if _FORMAT_PLACEHOLDER.fullmatch(secret):
+                continue  # a format string: the value is not in the bytes
+        found.append(f"credentialed-url:{whole[:24]}")
+    return found
 _V4 = re.compile(
     r"(?<![0-9A-Za-z.])([0-9]{1,3}(?:\.[0-9]{1,3}){3})(?![0-9A-Za-z.\-])")
 
@@ -74,15 +94,6 @@ def _host_ips(text: str) -> list:
             continue  # a network declaration (CIDR), not a host address
         out.append(str(addr))
     return out
-
-
-def _host_data_findings(text: str) -> list:
-    """The three classes mon-registry-01 names: tokens, host IPs, and
-    credentialed hostnames (URLs with credentials)."""
-    found = [f"token:{m.group(1)[:12]}" for m in _TOKEN.finditer(text)]
-    found += [f"host-ip:{ip}" for ip in _host_ips(text)]
-    found += [f"credentialed-url:{m.group(0)[:24]}" for m in _CRED_URL.finditer(text)]
-    return found
 
 
 def _tracked(paths: tuple) -> list:

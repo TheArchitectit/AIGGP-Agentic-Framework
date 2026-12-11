@@ -23,6 +23,7 @@ These drive the real harness against a synthetic repository whose outcomes are
 known by construction.
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -357,6 +358,14 @@ def test_every_battery_runs_in_the_suite():
             break
         body.append(line)
     step = "\n".join(body)
+    # The v1.7.1 promotion moved the batteries into the lane: the contract is
+    # read where the step lives now — the workflow step AND the lane script
+    # it invokes (the same class as the readback simulation's fix).
+    lane = re.search(r"bash\s+(scripts/lane/[A-Za-z0-9_-]+\.sh)\s*$",
+                     step.strip())
+    if lane:
+        step += "\n" + (here.parent / lane.group(1)).read_text(
+            encoding="utf-8")
     for battery in sorted(here.glob("mutation_battery_*.py")):
         assert f"tests/{battery.name}" in step, \
             f"{battery.name} is never run by CI — add it to the batteries step"
