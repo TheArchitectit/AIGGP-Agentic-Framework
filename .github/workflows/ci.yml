@@ -242,6 +242,26 @@ jobs:
           python3 scripts/check_corruption.py --repo . --range "$BASE..HEAD"
       # fw-floor-01 (R9): a suite that silently shrinks below its recorded
       # floor FAILS. Floors are data (tests/expected-counts.json).
+      # The completion check (the claim-vs-tree audit): every requirement's
+      # implementation / verification / scenarios checked against the tree.
+      # The red is the honest debt — it may SHRINK, never grow (the ratchet).
+      - name: Completion audit (the claim-vs-tree red)
+        run: |
+          set -euo pipefail
+          python3 scripts/implementation_audit.py --root . --report \
+            --json "$RUNNER_TEMP/impl-audit.json" > "$RUNNER_TEMP/impl-audit.txt" || true
+          cat "$RUNNER_TEMP/impl-audit.txt"
+          WIRED=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/impl-audit.json'));print(sum(1 for f in d['findings'] if f['kind'] in ('TEST-MISSING','SCENARIO-UNBOUND')))")
+          echo "completion-red: $WIRED unbacked claim(s)"
+          # the ratchet: the red may shrink, never grow
+          BASELINE=286
+          if [ "$WIRED" -gt "$BASELINE" ]; then
+            echo "::error::the completion red GREW ($WIRED > $BASELINE) — the debt may shrink, never grow"
+            exit 1
+          fi
+          python3 scripts/gate_report.py --name completion-audit --result OK \
+            --checked "$WIRED" --surfaces "unbacked claims (baseline $BASELINE)" \
+            --standard scripts/implementation_audit.py
       - name: Test-count floors
         run: bash scripts/lane/test-floors.sh
 

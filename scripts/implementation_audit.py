@@ -50,12 +50,29 @@ SCENARIO = re.compile(r"^#### Scenario:\s*(.+?)\s*$", re.M)
 def rel_exists(root: Path, rel: str) -> bool:
     """A named path backs a claim when the file exists OR the directory does
     (a closure cell may name a directory of templates — the implementation
-    is the tree it names). A glob claim is backed when it matches."""
+    is the tree it names). A glob claim is backed when it matches. A
+    workspace-relative claim (a cell naming `src/api/a2a.rs` inside the
+    `router/` crate) is backed when any tracked path ENDS with it — the
+    closure cells name paths relative to their crate, not the repo root."""
     r = rel.strip().strip("`")
     if any(ch in r for ch in "*?["):
-        return any(root.glob(r))
+        return any(root.glob(r)) or any(root.glob("**/" + r))
     p = root / r
-    return p.is_file() or (p.is_dir() and any(p.iterdir()))
+    if p.is_file() or (p.is_dir() and any(p.iterdir())):
+        return True
+    # the crate-relative suffix search
+    suffix = r.strip("/")
+    for cand in root.rglob("*"):
+        if not cand.is_file() and not cand.is_dir():
+            continue
+        if "__pycache__" in cand.parts or ".git" in cand.parts or ".devgate" in cand.parts:
+            continue
+        try:
+            if cand.relative_to(root).as_posix().endswith(suffix):
+                return True
+        except ValueError:
+            continue
+    return False
 
 
 def paths_in(cell: str) -> list[str]:
