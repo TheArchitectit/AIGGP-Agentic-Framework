@@ -59,7 +59,11 @@ def run_gap(root: Path, all_ids: set[str]) -> tuple[set[str], set[str]]:
         capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    report = json.loads(result.stdout)
+    # The gate's uniform report line trails the JSON (gate-report-01: every
+    # gate terminates with it) — the payload is what precedes it, the same
+    # split test_spec_gap_scan.py makes.
+    payload = result.stdout.split("\ngate-report: ", 1)[0]
+    report = json.loads(payload)
     uncovered = {row["id"] for row in report["coverage"]["uncovered_ids"]}
     requirement_ids = report["coverage"]["requirement_ids"]
     assert requirement_ids == len(all_ids)

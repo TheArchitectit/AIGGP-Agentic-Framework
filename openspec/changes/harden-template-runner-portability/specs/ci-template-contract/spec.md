@@ -43,7 +43,6 @@ MUST NOT be merged into one placement.
 - **WHEN** `detect-host-ci.py` reports no labels
 - **THEN** the template resolves to `ubuntu-latest`
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

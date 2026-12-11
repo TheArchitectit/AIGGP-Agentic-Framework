@@ -24,7 +24,7 @@ constant-time. It is unsuitable where an attacker can time the signing process
 on the same host; it is adequate for detached artifact verification. Do not
 present it as more than that.
 
-GATE 0 QUARANTINE (openspec/changes/harden-oap-evidence-verification):
+GATE 0 QUARANTINE (openspec/changes/archive/2026-10-13-harden-oap-evidence-verification):
 every artifact produced or checked through this path is NON-AUTHORIZING.
 A True return from `verify` is a mathematical equation check only — it is
 not authenticity, not authorization, and MUST NOT satisfy a mandatory,

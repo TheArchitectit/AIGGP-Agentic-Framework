@@ -22,7 +22,6 @@ The hub SHALL evaluate each registered runner's online state from its declared f
 - **WHEN** an activated GitLab status observation is missing, unknown, or returns an API error
 - **THEN** the hub reports the check as unverified/error and raises an alert; it does not treat the heartbeat alone as proof that GitLab reports the runner online
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

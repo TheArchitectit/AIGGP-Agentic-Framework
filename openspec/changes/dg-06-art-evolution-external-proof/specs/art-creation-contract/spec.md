@@ -26,7 +26,6 @@ Each art failure class that reaches a human SHALL be appended to the failure reg
 - **WHEN** traceability is reported
 - **THEN** the requirement remains visibly uncovered and no unrelated source marker is added
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

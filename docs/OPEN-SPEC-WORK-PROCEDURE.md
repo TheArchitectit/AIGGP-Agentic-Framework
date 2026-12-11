@@ -108,6 +108,15 @@ sha256 commitments. Zero evaluated inputs is NEVER green. If the reporter
 is unavailable, the verdict stands and the missing report is a note — the
 reporter's exit code must never replace the gate's.
 
+The spec-state gate reconciles **the push** — its default range is
+`HEAD^..HEAD`, and the statement is "reconciled per push", never
+"reconciled" in perpetuity: a full-range re-audit re-checks every ledger
+row against the range's NET state, and a demote/re-promote pair inside one
+range can never cancel against a net. The full-range classes (prior-state
+artifacts, pair-cancellation, marker-window rows, stale digests under
+re-seals) are triaged in `docs/qa/UNIT3-HUB-RECONCILIATION.md` (G1); a
+full-range green is not the contract, the per-push reconciliation is.
+
 ## 8. When you fix a bug, the record is part of the fix
 
 `log_failure.py` with the true fix SHA (the registry validates it against

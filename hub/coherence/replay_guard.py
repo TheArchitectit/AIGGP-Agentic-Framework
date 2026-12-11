@@ -1,7 +1,7 @@
 # // spec: coh-oap-hard-06
 """Durable, atomic replay and idempotency guard for effect-bearing submissions.
 
-Gate 2.5 (openspec/changes/harden-oap-evidence-verification): every
+Gate 2.5 (openspec/changes/archive/2026-10-13-harden-oap-evidence-verification): every
 effect-bearing receiver MUST atomically enforce scoped nonce/request/
 evaluation and idempotency uniqueness over trusted tenant, direction,
 audience, operation, subject, and payload. Altered retries, duplicates,

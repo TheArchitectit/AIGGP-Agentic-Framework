@@ -1,6 +1,6 @@
 # Fleet Manager one-job lifecycle (Sprint 4.2)
 
-Change: `openspec/changes/add-fleet-manager-job-lifecycle/`
+Change: `openspec/changes/archive/2026-11-06-add-fleet-manager-job-lifecycle/`
 Requirements: `fleet-008-01` .. `fleet-008-05` (RUN-001, RUN-002)
 Boundary: `fleet-manager/` (REPO-002)
 

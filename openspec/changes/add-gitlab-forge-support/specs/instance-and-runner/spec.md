@@ -89,7 +89,6 @@ WHEN the adapter initializes
 THEN GitLab.com SHALL NOT be enabled as a surface
 AND enabling it SHALL require an explicit declaration change.
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

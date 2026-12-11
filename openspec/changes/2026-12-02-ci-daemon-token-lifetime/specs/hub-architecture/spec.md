@@ -49,7 +49,6 @@ exclude credential values.
 - **THEN** existing transport callers retain their static-token behavior, with
   no daemon renewal claim inferred
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

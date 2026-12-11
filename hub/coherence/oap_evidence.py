@@ -2,7 +2,7 @@
 """Detached Ed25519 signing/verification for the OAP evidence envelope.
 
 Implements the signing half of the peer-side method in
-`openspec/changes/add-oap-evidence-consumer/secure-method.md`:
+`openspec/changes/archive/2026-10-13-add-oap-evidence-consumer/secure-method.md`:
 
   - CANONICAL BYTES: the signed bytes are the canonical JSON of the envelope's
     frozen field list — sorted keys, UTF-8, no duplicate keys — reusing
@@ -27,7 +27,7 @@ HONEST SCOPE — bounded slice:
     never the host clock — a producer timestamp is never proof of
     pre-revocation issuance, so freshness is the consumer's decision.
 
-GATE 0 QUARANTINE (openspec/changes/harden-oap-evidence-verification):
+GATE 0 QUARANTINE (openspec/changes/archive/2026-10-13-harden-oap-evidence-verification):
 every envelope verified through this path is NON-AUTHORIZING. A True
 return from `verify_envelope` means the detached signature and local key
 window checks passed; it is not authenticity, not authorization, and MUST

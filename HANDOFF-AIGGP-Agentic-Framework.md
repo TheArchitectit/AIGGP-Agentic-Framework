@@ -13,7 +13,7 @@
 > boundaries. Its active [OpenSpec change](openspec/changes/audit-aiggp-future-readiness/sprint-plan.md)
 > carries the qualification sequence and writer/auditor/lead handoffs.
 >
-> **Continuing in the lab?** The [consumer delivery handoff](openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md)
+> **Continuing in the lab?** The [consumer delivery handoff](openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/lab-handoff.md)
 > links the hosted pilot, synthetic promotion receipt and the remaining owner approval, deployment readback and bank acceptance work.
 >
 > **Cheaper-agent pickup:** use the bounded [protected consumer readback packet](docs/handoffs/protected-consumer-readback-2026-12-05.md).
@@ -23,7 +23,7 @@
 DG-02 now has 17 reviewed batches for rows 001–182. Every baseline row
 remains UNPROVEN because no row has an accepted requirement-specific evidence
 bundle and trusted expected digest. Start from the [current batch index and
-aggregate evidence](openspec/changes/dg-02-evidence-ledger-reconciliation/README.md),
+aggregate evidence](openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/README.md),
 not the older row-161 checkpoint. Review the current
 [reconciliation proof qualification](openspec/changes/qualify-dg02-reconciliation-proof-gaps/sprint-plan.md)
 for its distinct active follow-up.
@@ -37,8 +37,8 @@ Fresh candidate: main@a97976181461ea7cfec61a7f859f49957f20eb85
 rehearsal replays at this source: `python3 -m pytest -q
 tests/test_consumer_promotion_rehearsal.py` passed 11 tests and 8 subtests.
 The revision-bound receipt and limits are recorded in
-[the consumer package replay receipt](openspec/changes/qualify-consumer-delivery-evidence/receipts/current-source-replay-2026-12-05.json)
-and its [lab handoff](openspec/changes/qualify-consumer-delivery-evidence/lab-handoff.md).
+[the consumer package replay receipt](openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/receipts/current-source-replay-2026-12-05.json)
+and its [lab handoff](openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/lab-handoff.md).
 This is synthetic fixture evidence only; it is not a new hosted consumer run,
 protected-path proof, adopter readback, Codex retrieval profile, or business
 acceptance.

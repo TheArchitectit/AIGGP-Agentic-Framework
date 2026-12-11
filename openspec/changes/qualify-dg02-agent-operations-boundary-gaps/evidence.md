@@ -388,7 +388,7 @@ allowed placeholder for the gate, not a durable fix reference.
 Reviewed leads, none of which is an accepted requirement-specific historical
 bundle with an expected digest:
 
-- `openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-011/`
+- `openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/batches/batch-011/`
   (findings, disposition, test receipt) — records the empty citations and the
   behavioral observations used here.
 - `docs/qa/2026-10-24-fleet-manager-agent-channel.md` and

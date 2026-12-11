@@ -19,7 +19,6 @@ Each allowlist entry SHALL have a verification date, taken from `reviewed` or fr
 - **WHEN** an entry has no reviewed date and no dated recorded field
 - **THEN** the script exits 2
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

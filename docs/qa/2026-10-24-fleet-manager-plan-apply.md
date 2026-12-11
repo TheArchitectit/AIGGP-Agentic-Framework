@@ -123,7 +123,7 @@ check-charset: FAIL - 3 file(s) exceed their charset baseline (fw-charset-01)
   docs/qa/2026-10-24-fleet-manager-domain-models.md:117  U+00A7  -> 'Sec.'
   fleet-manager/fleet_manager/model.py:205:50           U+00A7  -> 'Sec.'
   fleet-manager/fleet_manager/model.py:283:11           U+00A7  -> 'Sec.'
-  openspec/changes/add-fleet-manager-domain-models/design.md:68  U+00A7  -> 'Sec.'
+  openspec/changes/archive/2026-11-06-add-fleet-manager-domain-models/design.md:68  U+00A7  -> 'Sec.'
 ```
 
 Both defects are mine, from the 2.1 slice: I wrote the program's section marker

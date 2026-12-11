@@ -65,7 +65,6 @@ accepted.
 - **THEN** the assessment identifies that blocker and does not report the
   selected use case as accepted
 
-## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

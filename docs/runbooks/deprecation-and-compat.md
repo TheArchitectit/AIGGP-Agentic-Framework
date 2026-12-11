@@ -3,7 +3,9 @@
 Scope: the coherence service's wire `api_version`
 (`devgate.spec-coherence/vN`, `hub/coherence/__main__.py` `SUPPORTED_API`)
 and the schema family it governs
-(`openspec/changes/devgate-spec-coherence-service/schemas/`).
+(`hub/coherence/schemas/` — moved there from the
+`2026-10-01-devgate-spec-coherence-service` change package by the S8 move; the
+package's `SCHEMAS-MOVED.md` records it).
 
 ## The compatibility rule
 
