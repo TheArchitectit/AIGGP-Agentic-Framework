@@ -111,6 +111,17 @@ the upstream-devgate pin) carry `spec:` markers — editing them IS a source
 edit. A pin bump requires the proof-ledger rebuild in the same push. This
 pattern cost three follow-up commits; do it right the first time.
 
+## 9b. The regeneration is ONE command
+
+After any spec work, run `python3 scripts/regenerate_openspec.py --root .`.
+It runs the regenerable ceremony (the gap-manifest re-pin, the acceptance
+re-seal, the proof-ledger rebuild, the spec index, the checksums) and names
+the manual judgments (the closure cells + rows + bundles in ONE diff; the
+CHANGELOG/VERSION + the tag). The gates (the index check, the catalog
+control, the spec-state, the proof, the checksums) then see a tree
+regenerated on purpose. Never hand-regenerate the pieces — the surface is
+either regenerated as one or left honest about what was not.
+
 ## 10. The four gates still apply
 
 Write (the agent) → AUDIT (an independent session) → Review (the lead) →
