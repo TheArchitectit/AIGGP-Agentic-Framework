@@ -39,4 +39,4 @@ count SHALL fail the test lane.
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `gate-test-launch-01` (Per-file process launch failures are visible) | **EXERCISED** | `scripts/run-tests.mjs` | `tests/test_run_tests_runner.mjs` |
-| `gate-test-count-01` (CI checks the original runner invocation for non-vacuity) | **EXERCISED** | `.github/workflows/ci.yml` | `fleet-manager/tests/test_contracts_v1.py`, `tests/test_hub_security_qualification.py`, `tests/test_hub_spec_coherence.py`, `tests/test_mon_session_rule_qualification.py` |
+| `gate-test-count-01` (CI checks the original runner invocation for non-vacuity) | **EXERCISED** | `.github/workflows/ci.yml` | `tests/test_runner_nonvacuity_control.py` |

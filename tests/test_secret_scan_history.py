@@ -1,4 +1,12 @@
-"""Focused controls for exact, history-only secret dispositions."""
+"""Focused controls for exact, history-only secret dispositions.
+
+scan-history-01: the history-only disposition binds rule + exact path +
+full source commit SHA + exact positive lines — and covers NOTHING else
+(a different line, commit, rule, path, or the working tree is not covered).
+scan-history-02: malformed, partial, duplicate or legacy-mixed records fail
+closed BEFORE the scanner runs, and unmatched records stay visible as stale.
+"""
+# // spec: scan-history-01, scan-history-02
 
 import json
 import os
