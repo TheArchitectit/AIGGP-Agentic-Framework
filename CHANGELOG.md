@@ -5,6 +5,29 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.1] - 2026-12-10
+
+### Added
+
+- **The agent-facing OpenSpec work procedure (agent-procedure-01)** — the
+  user: "we also need to build in what the agents need to do to correctly
+  re follow the openspec work in these cases." The claim-vs-tree lessons
+  live in the agent instructions now:
+  - `docs/OPEN-SPEC-WORK-PROCEDURE.md` — the ten-rule contract: the green
+    is a binding certificate (never completion), the closure states are
+    earned, a state change and its ledger row are one diff, every non-code
+    implementation is classified (DOC-DELIVERABLE / RECORD-DELIVERABLE /
+    BEHAVIOR-PENDING), the acceptance claim is the audit role's (the
+    staleness anchor), the archive re-bases every path-pinned record,
+    every gate reports through gate_report (zero inputs never green), a
+    bug fix carries its registry record, a pin bump carries the ledger
+    rebuild, the four gates still apply.
+  - AGENTS.md carries the section + the pointer — every agent reads it
+    before any work.
+  - published as agent-procedure-01 (the gate-execution-contract
+    capability: DOC-DELIVERABLE — the document IS the product; the
+    closure cell + the ledger row + the sealed bundle).
+
 ## [1.8.0] - 2026-12-10
 
 ### Added

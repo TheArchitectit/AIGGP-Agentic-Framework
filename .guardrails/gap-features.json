@@ -6,7 +6,7 @@
    "id": "release-main-coverage-01",
    "implementation": {
     "path": "CHANGELOG.md",
-    "sha256": "fe8caeedcee938c21b0937d32190d20d1cd8bebfb93dd1740ff06a49bf369ba5"
+    "sha256": "a8f5e5ebb5306c2299b6b71581b885f668ee82b7b92a55d5b6672c2df6500e5b"
    }
   },
   {
@@ -190,10 +190,17 @@
     "path": "docs/drift-workflow-setup-instructions.md",
     "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
    }
+  },
+  {
+   "id": "agent-procedure-01",
+   "implementation": {
+    "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
+    "sha256": "280db44321ec999903f49daa58854258645851121b5c9550b5f7bc15a663c5c3"
+   }
   }
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:251e12275bd75bee5a9f7d75100828cc49ec4b1ac3f466c2111e65c68ba79c61"
+  "sha256": "sha256:c26185e441821ea4796a8f0e487247a3570286d56f461d292a6c482865a6f3d8"
  }
 }

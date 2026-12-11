@@ -1,5 +1,7 @@
 # The OpenSpec work procedure — what agents MUST do (and must not)
 
+**Requirement id:** `agent-procedure-01`
+
 > This is the agent-facing contract for openspec work on this platform. The
 > platform is 100% AI-agent-run: there is no human reviewer to catch a
 > wrong claim. Everything an agent writes into the spec surface is read by
