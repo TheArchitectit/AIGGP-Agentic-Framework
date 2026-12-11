@@ -69,5 +69,5 @@ direction check.
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `repo-005-01` (The boundary package builds and tests from declared inputs a) | **EXERCISED** | `fleet-manager/scripts/extraction_rehearsal.py` | `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py` |
-| `repo-005-02` (The open core builds and tests with the boundary absent) | **EXERCISED** | `fleet-manager/scripts/extraction_rehearsal.py` | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_contracts_consumer_controls_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
-| `repo-005-03` (Files allowed to name the boundary are declared and pinned) | **EXERCISED** | `scripts/check_boundary.py` | `fleet-manager/tests/test_adapters_qualification_v1.py`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py` |
+| `repo-005-02` (The open core builds and tests with the boundary absent) | **EXERCISED** | `fleet-manager/scripts/extraction_rehearsal.py` | `fleet-manager/tests/test_extraction_phase_controls_v1.py` |
+| `repo-005-03` (Files allowed to name the boundary are declared and pinned) | **EXERCISED** | `scripts/check_boundary.py` | `tests/test_check_boundary.py` |
