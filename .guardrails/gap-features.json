@@ -12,58 +12,51 @@
   {
    "id": "coh-consumer-evidence-01",
    "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
-    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   },
-   "class": "evidence-record"
+    "path": "hub/coherence/consumer_policy.py",
+    "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326"
+   }
   },
   {
    "id": "coh-consumer-evidence-02",
    "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
-    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   },
-   "class": "evidence-record"
+    "path": "hub/coherence/attest.py",
+    "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c"
+   }
   },
   {
    "id": "coh-consumer-evidence-03",
    "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
-    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   },
-   "class": "evidence-record"
+    "path": "hub/coherence/consumer_policy.py",
+    "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326"
+   }
   },
   {
    "id": "coh-consumer-evidence-04",
    "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
-    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   },
-   "class": "evidence-record"
+    "path": "hub/coherence/context.py",
+    "sha256": "2e39b4a500244ec364723e6eb3ea55cb077601f79a108b7b1910065b439923f8"
+   }
   },
   {
    "id": "coh-consumer-evidence-05",
    "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
-    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   },
-   "class": "evidence-record"
+    "path": "hub/sweep.py",
+    "sha256": "dda0e5063f24890b16f92b9a29a5b469533239873382fcba368c1a7fa9e68a1a"
+   }
   },
   {
    "id": "coh-consumer-evidence-06",
    "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
-    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   },
-   "class": "evidence-record"
+    "path": "hub/coherence/evidence.py",
+    "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4"
+   }
   },
   {
    "id": "coh-consumer-evidence-07",
    "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-define-consumer-evidence-boundary/evidence/consumer-evidence-boundary.md",
-    "sha256": "a111bcb56343442ed1537c7b55d798e13b4380556b978d610c035cdfd16571ae"
-   },
-   "class": "evidence-record"
+    "path": "tests/test_consumer_evidence_boundary.py",
+    "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96"
+   }
   },
   {
    "id": "ci-consumer-qual-01",
@@ -208,6 +201,6 @@
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:7056ec1a0c168c76bc027f54880fa9fd850837be0e75bbfaf6458c0f47fd14c4"
+  "sha256": "sha256:55a0b62d34eb23da2eb09ca18f36347b1691ec715a64768df1fc8b525977c2bb"
  }
 }
