@@ -57,6 +57,6 @@ tags SHALL NOT appear in the framework's own CI files.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `fw-ci-01` (The framework runs its own tests in CI) | **EXERCISED** | — | `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_extraction_phase_controls_v1.py` |
+| `fw-ci-01` (The framework runs its own tests in CI) | **EXERCISED** | — | `tests/test_template_supply_chain.py`, `tests/test_hub_coherence_golden.py` |
 | `fw-ci-02` (The framework applies its own gates to itself) | **EXERCISED** | — | `tests/test_template_supply_chain.py` |
 | `fw-ci-03` (Workflow actions are digest or SHA pinned) | **EXERCISED** | — | `tests/test_template_supply_chain.py` |

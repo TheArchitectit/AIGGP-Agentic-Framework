@@ -45,4 +45,4 @@ Exact mode SHALL scan committed ranges without consumer-controlled suppressions.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `fw-corruption-02` (Range findings require detached exact review) | **EXERCISED** | `scripts/corruption_git.py`, `scripts/corruption_review.py` | `actions/stitcher-codereview/test/fixture-a-traceability.test.ts`, `actions/stitcher-codereview/test/fixture-b-spec-diff.test.ts`, `actions/stitcher-codereview/test/fixture-c-reverse-drift.test.ts`, `actions/stitcher-codereview/test/fixture-d-sarif.test.ts` |
+| `fw-corruption-02` (Range findings require detached exact review) | **EXERCISED** | `scripts/corruption_git.py`, `scripts/corruption_review.py` | `tests/test_corruption_review.py` |

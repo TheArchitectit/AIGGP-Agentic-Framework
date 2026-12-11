@@ -55,4 +55,4 @@ operator's private infra repo for machine-specific details.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `fleet-add-01` (Documented N+1th runner procedure) | **EXERCISED** | — | `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_channel_boundary_qualification_v1.py`, `fleet-manager/tests/test_channel_v1.py`, `fleet-manager/tests/test_lifecycle_v1.py` |
+| `fleet-add-01` (Documented N+1th runner procedure) | **EXERCISED** | — | `tests/test_mon_session_rule_qualification.py`, `tests/test_template_supply_chain.py` |

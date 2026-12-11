@@ -33,5 +33,5 @@ Offline preflight SHALL reject a missing provenance record or digest mismatch an
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `glf-image-prov-01` (GitLab runner image provenance is cryptographically bound) | **EXERCISED** | `scripts/runner_image_provenance.py`, `scripts/runner_image_provenance.py` | `hub/coherence/attest_base.py`, `hub/coherence/attest_detached.py`, `tests/test_coh_ctx_ev_qualification.py`, `tests/test_coh_dec_qualification.py` |
-| `glf-image-prov-02` (Offline preflight rejects unverifiable image references) | **EXERCISED** | `scripts/runner_image_provenance.py`, `scripts/runner_image_provenance.py` | `actions/stitcher-codereview/test/fixture-d-sarif.test.ts`, `actions/stitcher-codereview/test/fixture-g-external-tools.test.ts`, `fleet-manager/tests/test_adapters_v1.py`, `fleet-manager/tests/test_contracts_v1.py` |
+| `glf-image-prov-01` (GitLab runner image provenance is cryptographically bound) | **EXERCISED** | `scripts/runner_image_provenance.py`, `scripts/runner_image_provenance.py` | `tests/test_runner_image_provenance.py` |
+| `glf-image-prov-02` (Offline preflight rejects unverifiable image references) | **EXERCISED** | `scripts/runner_image_provenance.py`, `scripts/runner_image_provenance.py` | `tests/test_runner_image_provenance.py` |

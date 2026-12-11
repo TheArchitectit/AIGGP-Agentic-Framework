@@ -67,6 +67,6 @@ warning-clean on its own scanners.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `ci-run-01` (Templates run the gates they name) | **EXERCISED** | — | `fleet-manager/tests/test_contracts_v1.py`, `fleet-manager/tests/test_operations_v1.py`, `tests/test_artifact_hygiene.py`, `tests/test_auth_selection_readback.py` |
+| `ci-run-01` (Templates run the gates they name) | **EXERCISED** | — | `tests/test_template_supply_chain.py` |
 | `ci-match-01` (Blocking checks match what they describe) | **EXERCISED** | — | `tests/test_template_supply_chain.py` |
 | `ci-self-01` (The framework gates itself) | **EXERCISED** | — | `tests/test_template_supply_chain.py` |
