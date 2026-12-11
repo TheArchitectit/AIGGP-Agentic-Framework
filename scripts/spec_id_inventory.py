@@ -16,9 +16,11 @@ SUPPORTED_ID = re.compile(r"[A-Za-z0-9-]+\Z")
 UNSUPPORTED_ID = {"...", "…"}
 
 
-def canonical_inventory(root: Path) -> tuple[dict[str, list[str]], list[str]]:
-    """Return capability -> headings and actionable local format errors."""
+def canonical_inventory(root: Path) -> tuple[dict[str, list[str]], dict[str, list[str]], list[str]]:
+    """Return capability -> headings, capability -> ids, and actionable
+    local format errors."""
     headings: dict[str, list[str]] = {}
+    ids_by_cap: dict[str, list[str]] = {}
     errors: list[str] = []
     seen_ids: dict[str, str] = {}
     for path in sorted((root / "openspec/specs").glob("*/spec.md")):
@@ -75,7 +77,31 @@ def canonical_inventory(root: Path) -> tuple[dict[str, list[str]], list[str]]:
             errors.append(
                 f"{capability}: shared parser IDs {shared_ids!r} differ from heading IDs {local_ids!r}"
             )
-    return headings, errors
+        ids_by_cap[capability] = local_ids
+    return headings, ids_by_cap, errors
+
+
+def cli_identity(req: dict) -> str | None:
+    """The CLI requirement's identity — the axis the CLI shape carries.
+
+    The pinned CLI's `name` key when it has one; else the id marker the
+    hub convention pins directly under the requirement heading — the CLI
+    `text` starts at that marker (this file's own local rule, spec-fmt-05).
+    A requirement carrying neither is a rejection, never a silent skip:
+    the old `req["name"]` KeyError'd the whole gate on the hub's shape
+    (openspec 1.13+: requirements carry text+scenarios, no name) —
+    exit 2 "ERROR: 'name'", a gate that only worked in one CLI shape (G8).
+    """
+    name = req.get("name")
+    if isinstance(name, str) and name.strip():
+        return name.strip()
+    text = req.get("text") or ""
+    lines = text.splitlines()
+    if lines:
+        m = ID_LINE.fullmatch(lines[0].strip())
+        if m:
+            return m.group(1).strip()
+    return None
 
 
 def cli_inventory(executable: str = "openspec") -> tuple[dict[str, list[str]], list[str]]:
@@ -93,11 +119,31 @@ def cli_inventory(executable: str = "openspec") -> tuple[dict[str, list[str]], l
     for spec in listed:
         capability = spec["id"]
         detail = run("show", capability, "--type", "spec", "--json")
-        names = [req["name"] for req in detail["requirements"]]
+        names = []
+        for req in detail["requirements"]:
+            ident = cli_identity(req)
+            if ident is None:
+                raise RuntimeError(
+                    f"{capability}: a CLI requirement carries neither a name "
+                    f"nor an id marker at the start of its text — an unknown "
+                    f"shape, not an empty one")
+            names.append(ident)
         if detail["requirementCount"] != len(names) or spec["requirementCount"] != len(names):
             errors.append(f"{capability}: CLI count disagrees with returned requirements")
         inventory[capability] = names
     return inventory, errors
+
+
+def cli_axis(cli: dict[str, list[str]]) -> str:
+    """The comparison axis the CLI names carry: 'id' when every name is
+    id-shaped (the hub's text-derived markers), 'name' otherwise (the
+    heading-bearing shape). The axes never mix — a heading carries spaces
+    and SHALLs, an id does not."""
+    for names in cli.values():
+        for name in names:
+            if not SUPPORTED_ID.fullmatch(name):
+                return "name"
+    return "id"
 
 
 def validate(local: dict[str, list[str]], cli: dict[str, list[str]], errors: list[str]) -> list[str]:
@@ -109,15 +155,33 @@ def validate(local: dict[str, list[str]], cli: dict[str, list[str]], errors: lis
     return failures
 
 
+def validate_ids(local_ids: dict[str, list[str]], cli: dict[str, list[str]],
+                 errors: list[str]) -> list[str]:
+    """The id-axis comparison: same capabilities, same requirement ids,
+    in order (the local ids exclude drafts; the CLI's text carries every
+    id marker — a draft in the tree would surface as a mismatch, which is
+    the honest reading of the two surfaces)."""
+    failures = list(errors)
+    for capability in sorted(set(local_ids) | set(cli)):
+        ours, theirs = local_ids.get(capability, []), cli.get(capability, [])
+        if ours != theirs:
+            failures.append(f"{capability}: CLI requirement ids {theirs!r} differ from marker inventory {ours!r}")
+    return failures
+
+
 def main() -> int:
     executable = sys.argv[1] if len(sys.argv) > 1 else "openspec"
     try:
-        local, errors = canonical_inventory(ROOT)
+        local, local_ids, errors = canonical_inventory(ROOT)
         cli, cli_errors = cli_inventory(executable)
     except (OSError, RuntimeError, ValueError, KeyError) as exc:
         print(f"spec ID inventory: ERROR: {exc}", file=sys.stderr)
         return 2
-    failures = validate(local, cli, errors + cli_errors)
+    axis = cli_axis(cli)
+    if axis == "id":
+        failures = validate_ids(local_ids, cli, errors + cli_errors)
+    else:
+        failures = validate(local, cli, errors + cli_errors)
     if failures:
         print("spec ID inventory: FAILED")
         for failure in failures:

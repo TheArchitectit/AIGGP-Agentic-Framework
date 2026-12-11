@@ -248,7 +248,13 @@ done
 GATE_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 export GATE_DIR
 
-python3 - "$ALLOWLIST" "$REPORT" "$TREE_RC:$TMPD/tree.json" "$HIST_RC:$HIST_JSON" "$SCOPE" "$HISTORY_MODE" <<'PY'
+# The summarizer's verdict must reach the report tail: under `set -e` a bare
+# `python3 ... <<'PY'` that exits 1 (findings to fix) kills the script BEFORE
+# `rc=$?` — the FAIL verdict never became a report line and the gate bound no
+# sha256 on its red runs (the census's secret-scan finding, G8). The `||`
+# makes the exit a captured value, not a set -e trigger.
+PY_RC=0
+python3 - "$ALLOWLIST" "$REPORT" "$TREE_RC:$TMPD/tree.json" "$HIST_RC:$HIST_JSON" "$SCOPE" "$HISTORY_MODE" <<'PY' || PY_RC=$?
 import json, os, sys
 
 allow_path, report_path, *rest = sys.argv[1:]
@@ -425,7 +431,7 @@ PY
 # never replace the lane's. A missing reporter degrades to a note and
 # the lane's own verdict stands — the Node gates' guard (gate-script-01's
 # fixture fix), the lane tail's same class (the 2026-12-11 census, G4).
-rc=$?
+rc=$PY_RC
 if [ "$rc" = "0" ]; then RESULT=OK; elif [ "$rc" = "3" ]; then RESULT=NOT_RUN; else RESULT=FAIL; fi
 REPORTER="$(dirname "$0")/gate_report.py"
 if [ ! -f "$REPORTER" ]; then

@@ -34,11 +34,18 @@ MALFORMED_SPEC = REPO / "tests" / "fixtures" / "malformed-spec" / "spec.md"
 
 
 def _worktree() -> Path:
-    """A disposable copy of scripts/ + openspec/ — the gate's whole input."""
+    """A disposable copy of scripts/ + openspec/ — the gate's whole input.
+
+    hub/ rides along: the uniform report's SUBJECT commitment (gate_report
+    -> hub.coherence.verification.content_commitment) imports it, and a
+    worktree without it reports "sha256:unavailable" — zero checked,
+    NOT_RUN, exit 3: every traceability precondition in this file failed
+    on the adoption's contract (the 17-red class, 2026-12-11)."""
 
     root = Path(tempfile.mkdtemp(prefix="dg02-specfmt-"))
     shutil.copytree(REPO / "scripts", root / "scripts")
     shutil.copytree(REPO / "openspec", root / "openspec")
+    shutil.copytree(REPO / "hub", root / "hub")
     return root
 
 

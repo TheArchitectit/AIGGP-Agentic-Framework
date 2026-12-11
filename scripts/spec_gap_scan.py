@@ -32,7 +32,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
-from spec_discovery import collect_markers, collect_requirements, find_spec_files  # noqa: E402
+from spec_discovery import (ID, MARKER, collect_markers,  # noqa: E402
+                            collect_requirements, find_spec_files)
+from gate_common import load_skip_dirs  # noqa: E402
 
 GD_CODE_START = re.compile(r"^(const|var|signal|enum|func|static func|@export)\b")
 FUNC_DEF = re.compile(r"^static func |^func ")
@@ -44,6 +46,20 @@ MARKER_IN_FILE = re.compile(r"(?://|#)\s*spec:")
 # spec" unless it truly found no anchors, SGA-04).
 INVENTORY_DIRS = ("src/autoload", "src/core", "src/models", "src/ui",
                   "src/scenes", "data")
+# The anchor file extensions. The built-in default is Godot's (the fleet's
+# dominant repo class); a repo that declares its own inventory_dirs declares
+# its anchor surface with them — a Python/TS repo's capabilities live in
+# .py/.mjs/.ts/.sh, and a Godot-only anchor scan of such a repo finds
+# nothing and exits 2 "unknown scope" forever (the hub's finding, G8: the
+# gate that only worked in one repo shape). Same scope-file contract as
+# inventory_dirs: absent file, absent key, or null -> the built-in.
+ANCHOR_EXTS = (".gd",)
+# A test-shaped file is not a capability anchor — it demonstrates a
+# capability, it is not one (the declared roots carry their tests under
+# tests/ trees or with the test_ name; an anchor inventory of them is
+# noise, not leads).
+TEST_SHAPED = re.compile(r"^(?:test_[^/]+|conftest\.[^/]+|[^/]+_test\.[A-Za-z0-9]+)$")
+TEST_PARTS = frozenset({"tests", "test", "__tests__", "fixtures", "testfixtures"})
 # A project whose tree is not game-shaped declares its own anchors in the
 # fleet's existing scope contract, e.g. {"inventory_dirs": ["scripts"]}.
 # NeonDash keeps its code under scripts/ and tools/, so the game-shaped
@@ -57,8 +73,8 @@ INVENTORY_DIRS = ("src/autoload", "src/core", "src/models", "src/ui",
 ANCHOR_SCOPE_FILE = ".guardrails/scope.json"
 
 
-def anchor_dirs(root: Path) -> tuple[tuple[str, ...], str]:
-    """(dirs, where they came from) - gate-anchor-scope-01.
+def anchor_dirs(root: Path) -> tuple[tuple[str, ...], tuple[str, ...], str]:
+    """(dirs, exts, where they came from) - gate-anchor-scope-01.
 
     # spec: gate-anchor-scope-01
     The source travels with the dirs because SGA-04's honest empty has to say
@@ -68,14 +84,24 @@ def anchor_dirs(root: Path) -> tuple[tuple[str, ...], str]:
     """
     cfg = root / ANCHOR_SCOPE_FILE
     if not cfg.is_file():
-        return INVENTORY_DIRS, "built-in game defaults"
+        return INVENTORY_DIRS, ANCHOR_EXTS, "built-in game defaults"
     data = json.loads(cfg.read_text(encoding="utf-8"))
     dirs = data.get("inventory_dirs")
+    exts = data.get("anchor_exts")
     if dirs is None:
-        return INVENTORY_DIRS, "built-in game defaults"
+        dirs = list(INVENTORY_DIRS)
+    if exts is None:
+        exts = list(ANCHOR_EXTS)
     if not isinstance(dirs, list) or not dirs:
         raise ValueError(f"{cfg}: inventory_dirs must be a non-empty list"
                          " (or absent for the built-in defaults)")
+    if not isinstance(exts, list) or not exts:
+        raise ValueError(f"{cfg}: anchor_exts must be a non-empty list"
+                         " (or absent for the built-in '.gd' default)")
+    for e in exts:
+        if not (isinstance(e, str) and e.startswith(".") and len(e) > 1):
+            raise ValueError(f"{cfg}: bad anchor_exts entry {e!r}"
+                             " (an extension like '.py')")
     cleaned = []
     for d in dirs:
         name = str(d).strip().rstrip("/")
@@ -89,7 +115,7 @@ def anchor_dirs(root: Path) -> tuple[tuple[str, ...], str]:
             raise ValueError(f"{cfg}: inventory_dirs entry refused: {name!r} "
                              "escapes the repo root")
         cleaned.append(name)
-    return tuple(cleaned), ANCHOR_SCOPE_FILE
+    return tuple(cleaned), tuple(exts), ANCHOR_SCOPE_FILE
 
 
 def kebab(stem: str) -> str:
@@ -104,7 +130,25 @@ def file_anchor(path: Path, root: Path) -> dict:
             "end_line": len(lines), "lines": len(lines)}
 
 
-def build_inventory(root: Path, dirs: tuple[str, ...] = INVENTORY_DIRS) -> list[dict]:
+def _anchor_row(caps: dict, path: Path, root: Path) -> None:
+    """One anchor file -> its capability row (evidence pointer + the marker
+    count + the marker-carried requirement ids — the hub's coverage axis: a
+    file's markers name the requirements it implements, and the spec surface
+    may live under a different name than the file stem)."""
+    cap = kebab(path.stem)
+    row = caps.setdefault(cap, {"capability": cap, "anchors": [],
+                                "markers": 0, "funcs": 0, "ids": []})
+    row["anchors"].append(file_anchor(path, root))
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    row["markers"] += len(MARKER_IN_FILE.findall(text))
+    row["funcs"] += len(FUNC_DEF.findall(text))
+    for group in MARKER.findall(text):
+        row["ids"].extend(ID.findall(group))
+
+
+def build_inventory(root: Path, dirs: tuple[str, ...] = INVENTORY_DIRS,
+                    exts: tuple[str, ...] = ANCHOR_EXTS,
+                    skip_dirs: frozenset[str] = frozenset()) -> list[dict]:
     """Capability candidates named from files that exist — never invented."""
     caps = {}
     for d in dirs:
@@ -114,21 +158,25 @@ def build_inventory(root: Path, dirs: tuple[str, ...] = INVENTORY_DIRS) -> list[
         for path in sorted(base.rglob("*")):
             if not path.is_file():
                 continue
+            if skip_dirs.intersection(path.parts):
+                continue  # the scope contract's walk exclusions (fw-scope-01)
+            if "__pycache__" in path.parts:
+                continue
             if path.suffix == ".gd":
                 stem = path.stem
                 if stem in ("main",):  # scene entry points are not capabilities
                     continue
-                cap = kebab(stem)
-                caps.setdefault(cap, {"capability": cap, "anchors": [],
-                                      "markers": 0, "funcs": 0})
-                caps[cap]["anchors"].append(file_anchor(path, root))
-                text = path.read_text(encoding="utf-8", errors="ignore")
-                caps[cap]["markers"] += len(MARKER_IN_FILE.findall(text))
-                caps[cap]["funcs"] += len(FUNC_DEF.findall(text))
+                _anchor_row(caps, path, root)
+            elif path.suffix in exts:
+                # the declared anchor surface: test-shaped files demonstrate
+                # capabilities, they are not capabilities (the noise rail).
+                if TEST_SHAPED.search(path.name) or TEST_PARTS.intersection(path.parts):
+                    continue
+                _anchor_row(caps, path, root)
             elif path.suffix == ".json" and base.name == "data":
                 cap = kebab(path.stem)
                 caps.setdefault(cap, {"capability": cap, "anchors": [],
-                                      "markers": 0, "funcs": 0})
+                                      "markers": 0, "funcs": 0, "ids": []})
                 caps[cap]["anchors"].append(file_anchor(path, root))
     return list(caps.values())
 
@@ -203,16 +251,29 @@ def claimed_but_absent(root: Path) -> list[dict]:
 
 def scan(root: Path) -> dict:
     # gate-anchor-scope-01: the anchor set is configuration, not destiny.
-    dirs, anchor_source = anchor_dirs(root)
-    inventory = build_inventory(root, dirs)
+    dirs, exts, anchor_source = anchor_dirs(root)
+    # The walk exclusions ride the same scope contract (fw-scope-01): the
+    # declared roots' node_modules/vendor trees are not capability anchors.
+    skip_dirs = load_skip_dirs()
+    inventory = build_inventory(root, dirs, exts, skip_dirs)
     covered_caps = spec_capabilities(root)
     requirements = collect_requirements(root)
+    # The hub's coverage axis (G8): a source file's markers name the
+    # requirements it implements — the spec surface may live under a
+    # different name than the file stem (scripts/spec_state_gate.py IS the
+    # spec-state-ledger capability's implementation). A row is spaced when
+    # its stem names a spec directory OR any marker-carried id resolves to
+    # a declared requirement.
+    covered_ids = {rid for reqs in requirements.values() for rid in reqs}
     markers = collect_markers(root)
 
-    unspaced = [c for c in inventory
-                if c["capability"] not in covered_caps and c["markers"] == 0]
+    def _spaced(c: dict) -> bool:
+        return (c["capability"] in covered_caps
+                or any(i in covered_ids for i in c.get("ids", ())))
+
+    unspaced = [c for c in inventory if not _spaced(c) and c["markers"] == 0]
     partially_tracked = [c for c in inventory
-                         if c["capability"] not in covered_caps and c["markers"] > 0]
+                         if not _spaced(c) and c["markers"] > 0]
     for row in unspaced + partially_tracked:
         row["evidence"] = "; ".join(f"{a['path']}:{a['line']}-{a['end_line']}"
                                     for a in row["anchors"])
@@ -235,6 +296,7 @@ def scan(root: Path) -> dict:
         "inventory": {
             "capabilities": len(inventory),
             "anchor_dirs": list(dirs),
+            "anchor_exts": list(exts),
             "anchor_source": anchor_source,
             "unspaced": unspaced,
             "partially_tracked": partially_tracked,
