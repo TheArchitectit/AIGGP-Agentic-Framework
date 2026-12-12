@@ -23,4 +23,4 @@ Every tracked file that declares a shebang entry point SHALL be committed with G
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `fw-ci-04` (Tracked shebang entry points match their index mode) | **EXERCISED** | `scripts/check_exec_bits.py` | `fleet-manager/tests/test_operations_v1.py`, `tests/test_check_corruption.py`, `tests/test_coherence_local_wrapper.py`, `tests/test_coherence_workflow_template.py` |
+| `fw-ci-04` (Tracked shebang entry points match their index mode) | **EXERCISED** | `scripts/check_exec_bits.py` | `tests/test_fw_guards.py` |

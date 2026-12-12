@@ -1,3 +1,4 @@
+# spec: mon-enroll-01
 """Tests for hub/server.py (Sprint 2.3): enroll -> heartbeat -> stale cycle.
 
 Spawns a fixture hub on an EPHEMERAL port (bind 0, read back) so tests never

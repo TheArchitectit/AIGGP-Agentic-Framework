@@ -1,3 +1,4 @@
+# spec: fw-ci-04
 # fw-noise-01 (R8) + fw-prov-01 (R11): allowlist-growth monitor and
 # exec-bit integrity — both guards must be proven able to FAIL.
 import json

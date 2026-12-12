@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# // spec: gate-allwindow-01
 """Scope-contract tests for the regression gate's per-file diff collection.
 
 Regression tests for the 2026-09-27 audit findings:

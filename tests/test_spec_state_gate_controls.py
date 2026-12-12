@@ -1,4 +1,4 @@
-# // spec: spec-state-01, spec-state-02, spec-state-03, spec-state-05,
+# // spec: spec-state-01, spec-state-02, spec-state-03, spec-state-04, spec-state-05,
 # // spec: spec-state-06, spec-state-07
 """The spec-state gate's behavioral controls (spec-state-01, spec-state-02,
 spec-state-03, spec-state-05, spec-state-06, spec-state-07) — the real gate
@@ -366,6 +366,52 @@ def test_spec_state_03_unresolvable_citation_fails_closed(tmp_path):
     rc, out = _gate(tmp, base, "HEAD")
     assert rc == 1, out
     assert "equals landed_commit" in out, out
+
+
+# --- spec-state-04: the window must touch a marked file -----------------------
+
+def test_spec_state_04_window_without_a_marked_file_fails(tmp_path):
+    """spec-state-04 scenario: unrelated commit cited.
+
+    The cell promotes and the row lands, but the opened..landed window
+    touches only files that carry no `spec: demo-req-01` marker (here, the
+    spec's own closure table): the gate fails naming the requirement and the
+    empty marker intersection, so a state edit cannot stand in for work at
+    the declared location. The positive control is the spec-state-05 sealed
+    bundle case, whose landing commit rewrites scripts/demo.py, which does
+    carry the marker.
+    """
+    tmp = tmp_path / "no-marker"
+    base = _repo(tmp, SPEC, closure=CLOSURE.format(state="WIRED"))
+    _write(tmp, "openspec/specs/demo/spec.md",
+           SPEC + CLOSURE.format(state="EXERCISED"))
+    landed = _commit(tmp, "the cell promotes with no work at the location")
+    _row(tmp, base=base, landed=landed, to="EXERCISED",
+         tests=["scripts/demo.py"], evidence="openspec/evidence/demo",
+         digest="sha256:" + "0" * 64)
+    _commit(tmp, "the row")
+    rc, out = _gate(tmp, base, "HEAD")
+    assert rc == 1, out
+    assert "carries 'spec: demo-req-01'" in out, out
+    assert "no file changed" in out, out
+
+    # The control: the same row over a window that DOES touch the marked
+    # source reaches the evidence check instead (a different verdict).
+    tmp = tmp_path / "marked-window"
+    base = _repo(tmp, SPEC, closure=CLOSURE.format(state="WIRED"))
+    _write(tmp, "openspec/specs/demo/spec.md",
+           SPEC + CLOSURE.format(state="EXERCISED"))
+    _write(tmp, "scripts/demo.py", DEMO_SOURCE + "# the work lands here\n")
+    landed = _commit(tmp, "the work lands at the declared location")
+    digest = _seal_bundle(tmp, "openspec/evidence/demo-bundle",
+                          {"scripts/demo.py": "passed"}, base=landed)
+    _row(tmp, base=base, landed=landed, to="EXERCISED",
+         tests=["scripts/demo.py"], evidence="openspec/evidence/demo-bundle",
+         digest=digest)
+    _commit(tmp, "the row and its bundle")
+    rc, out = _gate(tmp, base, "HEAD")
+    assert rc == 0, out
+    assert "reconciled" in out, out
 
 
 # --- spec-state-07: the index is generated, and drift fails -------------------

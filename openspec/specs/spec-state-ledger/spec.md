@@ -163,10 +163,10 @@ Every row in the unproven roster reviewed for reconciliation SHALL receive a sep
 | `spec-state-01` (State transitions are recorded in an append-only ledger) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_spec_state_gate_controls.py` |
 | `spec-state-02` (The gate derives transitions from the diff, not from prose) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_spec_state_gate_controls.py` |
 | `spec-state-03` (Bounding commits resolve, are ordered, and are distinct) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_spec_state_gate_controls.py` |
-| `spec-state-04` (Work must land at the requirement's declared location) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_game_regression.py` |
+| `spec-state-04` (Work must land at the requirement's declared location) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_spec_state_gate_controls.py` |
 | `spec-state-05` (Terminal closure requires verifiable evidence) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_spec_state_gate_controls.py` |
 | `spec-state-06` (A spec is terminal only when every requirement is exercised) | **EXERCISED** | `scripts/spec-state-validate-negative-control.sh` | `tests/test_spec_state_gate_controls.py` |
 | `spec-state-07` (The published index is generated, and drift fails) | **EXERCISED** | `scripts/lib/spec_catalog.py`, `scripts/spec_index.py` | `tests/test_spec_state_gate_controls.py` |
-| `spec-state-08` (Migration proves what is provable and marks the rest) | **EXERCISED** | `scripts/spec_state_backfill.py` | `tests/test_semantic_scan.mjs` |
+| `spec-state-08` (Migration proves what is provable and marks the rest) | **EXERCISED** | `scripts/spec_state_backfill.py` | `tests/test_spec_state_backfill_control.py` |
 | `spec-state-09` (Enforcement placement is stated honestly) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md`, `tests/test_record_deliverables.py` |
 | `spec-state-12` (Unproven requirements receive an immutable evidence disposit) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md`, `tests/test_record_deliverables.py` |
