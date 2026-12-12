@@ -80,6 +80,7 @@ API, and SHALL print the JSON payload alone on stdout with its report line on
 stderr. Its evaluated-input count SHALL be the checkers it enumerated.
 `rules_check.py` SHALL bound the listing and name the cause it hit — node
 absent, a timeout, or an unusable payload.
+
 #### Scenario: a consumer with an 88 GB build tree
 - **WHEN** `--list-checkers` runs on a tree holding 150,582 files
 - **THEN** it answers in interactive time from the registry, its report counts
