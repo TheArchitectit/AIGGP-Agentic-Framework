@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: The regeneration discovers specs in both layouts
-<!-- id: spec-state-14 -->
+<!-- id: spec-state-15 -->
 `regenerate_openspec.py` SHALL discover spec files through the same discovery
 the traceability, proof and spec-state gates use: the standard layout
 (`openspec/specs/...` plus active change deltas) and the docs-tree layout
@@ -25,4 +25,4 @@ The tool SHALL name the discovered count; an empty tree SHALL still exit 3.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `spec-state-14` (The regeneration discovers specs in both layouts) | **EXERCISED** | `scripts/regenerate_openspec.py` | `tests/test_regenerate_discovery.py` |
+| `spec-state-15` (The regeneration discovers specs in both layouts) | **EXERCISED** | `scripts/regenerate_openspec.py` | `tests/test_regenerate_discovery.py` |

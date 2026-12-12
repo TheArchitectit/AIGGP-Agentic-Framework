@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: agent-procedure-01, spec-state-14
+# // spec: agent-procedure-01, spec-state-15
 """regenerate_openspec.py — the one command that regenerates the openspec
 surface after spec work.
 
@@ -52,7 +52,7 @@ import spec_discovery  # noqa: E402  (one discovery, both layouts)
 def discover_specs(root: Path) -> list[Path]:
     """Every spec this tool must regenerate against, in BOTH OpenSpec layouts.
 
-    spec-state-14: the pre-2026-12-12 scan was `root/openspec/**/spec.md`
+    spec-state-15: the pre-2026-12-12 scan was `root/openspec/**/spec.md`
     only, so a docs-tree repo (specs under `docs/openspec/specs/`) evaluated
     nothing and the tool reported NOT_RUN — an honest zero-input verdict
     that hid a tree with a full spec universe. The discovery is the shipped

@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T07:01:38Z",
+ "generated": "2026-12-12T07:08:00Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -456,22 +456,7 @@
    },
    "spec-state-14": {
     "spec": "openspec/specs/archive-task-disposition/spec.md",
-    "sources": [
-     {
-      "path": "scripts/regenerate_openspec.py",
-      "sha256": "193150500b624cd8a5c6a023afe98a2dc2712f056102ca404c24198e72658732",
-      "lines": [
-       2
-      ]
-     },
-     {
-      "path": "tests/test_regenerate_discovery.py",
-      "sha256": "15c9c08152b0e5aaefec4d2ffec5ea1cbc289d32291dbcc0d42db13d7b0dcdf3",
-      "lines": [
-       25
-      ]
-     }
-    ]
+    "sources": []
    }
   },
   "art-creation-contract": {
@@ -4883,7 +4868,7 @@
     ]
    },
    "fw-ci-08": {
-    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/framework-ci/spec.md",
+    "spec": "openspec/specs/framework-ci/spec.md",
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
@@ -4909,7 +4894,7 @@
     ]
    },
    "fw-gate-suite-01": {
-    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/framework-ci/spec.md",
+    "spec": "openspec/specs/framework-ci/spec.md",
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
@@ -4936,7 +4921,7 @@
     ]
    },
    "fw-gate-suite-02": {
-    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/framework-ci/spec.md",
+    "spec": "openspec/specs/framework-ci/spec.md",
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
@@ -5549,7 +5534,7 @@
     "sources": [
      {
       "path": "scripts/regenerate_openspec.py",
-      "sha256": "193150500b624cd8a5c6a023afe98a2dc2712f056102ca404c24198e72658732",
+      "sha256": "95fcba9aa19a022902fcc265d874cd9d4760fac7f5de090140ceef91317c761a",
       "lines": [
        2
       ]
@@ -5557,7 +5542,7 @@
     ]
    },
    "audit-impl-04": {
-    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/gate-execution-contract/spec.md",
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
       "path": "scripts/implementation_audit.py",
@@ -5576,7 +5561,7 @@
     ]
    },
    "audit-impl-05": {
-    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/gate-execution-contract/spec.md",
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
       "path": "scripts/implementation_audit.py",
@@ -7023,7 +7008,7 @@
     ]
    },
    "rule-proof-07": {
-    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/openspec-proof-gate/spec.md",
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
     "sources": [
      {
       "path": "scripts/seal-gap-acceptance.py",
@@ -8808,19 +8793,19 @@
     "spec": "openspec/specs/spec-state-ledger/spec.md",
     "sources": []
    },
-   "spec-state-14": {
-    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/spec-state-ledger/spec.md",
+   "spec-state-15": {
+    "spec": "openspec/specs/spec-state-ledger/spec.md",
     "sources": [
      {
       "path": "scripts/regenerate_openspec.py",
-      "sha256": "193150500b624cd8a5c6a023afe98a2dc2712f056102ca404c24198e72658732",
+      "sha256": "95fcba9aa19a022902fcc265d874cd9d4760fac7f5de090140ceef91317c761a",
       "lines": [
        2
       ]
      },
      {
       "path": "tests/test_regenerate_discovery.py",
-      "sha256": "15c9c08152b0e5aaefec4d2ffec5ea1cbc289d32291dbcc0d42db13d7b0dcdf3",
+      "sha256": "3cf26e5ad432874467abbe106055b588452115c9c658a73b6d3cde7b4188ce4e",
       "lines": [
        25
       ]
@@ -9367,7 +9352,7 @@
  },
  "summary": {
   "total": 350,
-  "proven": 331,
-  "unproven": 19
+  "proven": 330,
+  "unproven": 20
  }
 }

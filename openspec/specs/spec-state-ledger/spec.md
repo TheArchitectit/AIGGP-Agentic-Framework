@@ -156,6 +156,27 @@ Every row in the unproven roster reviewed for reconciliation SHALL receive a sep
 - **WHEN** a disposition record or its evidence reference changes after sealing
 - **THEN** evidence validation fails and the report cannot be accepted as a reconciliation result
 
+### Requirement: The regeneration discovers specs in both layouts
+<!-- id: spec-state-15 -->
+`regenerate_openspec.py` SHALL discover spec files through the same discovery
+the traceability, proof and spec-state gates use: the standard layout
+(`openspec/specs/...` plus active change deltas) and the docs-tree layout
+(`docs/openspec/specs/...`). A tree whose specs live only under
+`docs/openspec/specs/` SHALL NOT be reported as having nothing to regenerate.
+The tool SHALL name the discovered count; an empty tree SHALL still exit 3.
+
+#### Scenario: a docs-tree repo runs the ceremony
+- **WHEN** `regenerate_openspec.py --root <repo>` runs against a repository whose published specs are under `docs/openspec/specs/`
+- **THEN** the tool discovers those spec files and does not report NOT_RUN
+
+#### Scenario: an empty tree
+- **WHEN** the tree carries no spec files in either layout
+- **THEN** the tool exits 3 and says the scan was empty, never that the tree is regenerated
+
+#### Scenario: an active change delta
+- **WHEN** a capability exists only as an active change's spec delta
+- **THEN** the discovery includes it, and archived change specs are excluded
+
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
@@ -170,3 +191,4 @@ Every row in the unproven roster reviewed for reconciliation SHALL receive a sep
 | `spec-state-08` (Migration proves what is provable and marks the rest) | **EXERCISED** | `scripts/spec_state_backfill.py` | `tests/test_spec_state_backfill_control.py` |
 | `spec-state-09` (Enforcement placement is stated honestly) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md`, `tests/test_record_deliverables.py` |
 | `spec-state-12` (Unproven requirements receive an immutable evidence disposit) | **EXERCISED** | `docs/spec-state-dispositions.md` | `docs/spec-state-dispositions.md`, `tests/test_record_deliverables.py` |
+| `spec-state-15` (The regeneration discovers specs in both layouts) | **EXERCISED** | `scripts/regenerate_openspec.py` | `tests/test_regenerate_discovery.py` |
