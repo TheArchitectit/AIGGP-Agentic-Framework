@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T09:33:08Z",
+ "generated": "2026-12-12T10:19:48Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -7339,7 +7339,7 @@
     "sources": [
      {
       "path": "fleet-manager/tests/test_dg02_recon_proof.py",
-      "sha256": "25d3d13f4ea38fa0e8361b46a3fdb7d0eadd1cc7efc3b713cdaa5c66ac3cf5d8",
+      "sha256": "8bb07aaa3c83e956fee43a777e5f1ecf4b1176697ffaaac9e525f2bd0183507c",
       "lines": [
        1
       ]
@@ -7350,6 +7350,13 @@
       "lines": [
        2
       ]
+     },
+     {
+      "path": "tests/test_dg02_recon_proof.py",
+      "sha256": "906c52d149171c3f384d9bcd3dbc39a3ab2d22ea39a721a6aec0fe36f4a43105",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -7358,7 +7365,7 @@
     "sources": [
      {
       "path": "fleet-manager/tests/test_dg02_recon_proof.py",
-      "sha256": "25d3d13f4ea38fa0e8361b46a3fdb7d0eadd1cc7efc3b713cdaa5c66ac3cf5d8",
+      "sha256": "8bb07aaa3c83e956fee43a777e5f1ecf4b1176697ffaaac9e525f2bd0183507c",
       "lines": [
        1
       ]
@@ -7376,17 +7383,17 @@
     "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
     "sources": [
      {
-      "path": "fleet-manager/tests/test_dg02_recon_proof.py",
-      "sha256": "25d3d13f4ea38fa0e8361b46a3fdb7d0eadd1cc7efc3b713cdaa5c66ac3cf5d8",
-      "lines": [
-       1
-      ]
-     },
-     {
       "path": "scripts/lib/spec_catalog.py",
       "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_dg02_recon_proof.py",
+      "sha256": "906c52d149171c3f384d9bcd3dbc39a3ab2d22ea39a721a6aec0fe36f4a43105",
+      "lines": [
+       1
       ]
      }
     ]

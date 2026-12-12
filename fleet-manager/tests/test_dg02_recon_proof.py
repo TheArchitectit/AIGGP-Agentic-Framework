@@ -1,4 +1,4 @@
-# spec: dg02-recon-proof-01, dg02-recon-proof-02, dg02-recon-proof-03
+# spec: dg02-recon-proof-01, dg02-recon-proof-02
 """The reconciliation proof qualification's behavioral controls
 (dg02-recon-proof-01..03) — the design's qualification controls, driven
 through the REAL code paths.
@@ -6,7 +6,10 @@ through the REAL code paths.
 The identity contract lives in `fleet_manager.reconcile`
 (`reconciliation_id_for`, the `Reconciliation` value); the fail-safe
 evidence policy in the same reconciler (`drain_blocked`); the UNPROVEN
-accounting in `spec_index.classify` + the spec-state gate's row schema.
+accounting this file exercises lives beside the code; the OPEN CORE half
+(`spec_index.classify` + the spec-state gate's row schema, and the delta's own
+text) is `tests/test_dg02_recon_proof.py`, because a control that reads the
+core catalog may not run inside the extracted package.
 Each control names the requirement it demonstrates and asserts the
 scenario's WHEN/THEN against the outcome — never a scenario-words match.
 
@@ -43,13 +46,7 @@ from fleet_manager.reconcile import (  # noqa: E402
     reconcile,
     reconciliation_id_for,
 )
-import spec_index  # noqa: E402
-import spec_state_gate  # noqa: E402
-
 CASES_PATH = PKG_ROOT / "tests" / "fixtures" / "reconcile" / "cases.json"
-DELTA_SPEC = (REPO / "openspec" / "changes"
-              / "qualify-dg02-reconciliation-proof-gaps" / "specs"
-              / "reconciliation-proof-qualification" / "spec.md")
 
 
 def _cases() -> dict:
@@ -97,11 +94,9 @@ def test_dg02_recon_proof_01_halted_is_an_identity_input():
     doc = reconcile(state, reports, limits=limits, halted=True).document()
     assert doc["reconciliation_id"] == halted
     assert doc["halted"] is True
-    # And the specification names the input (the contract is explicit).
-    text = DELTA_SPEC.read_text(encoding="utf-8")
-    block = text[text.index("<!-- id: dg02-recon-proof-01 -->"):]
-    block = block[:block.index("<!-- id: dg02-recon-proof-02 -->")]
-    assert "halted" in block, "the identity contract must name `halted`"
+    # The specification half (the contract names `halted`) is asserted in the
+    # open-core control: a repo-root read does not belong in the extracted
+    # package's suite.
 
 
 def test_dg02_recon_proof_01_existing_identity_compatibility_is_preserved():
@@ -208,51 +203,3 @@ def test_dg02_recon_proof_02_silent_draining_host():
     assert ChangeKind.COMPLETE_DRAIN in {c.kind for c in observed.changes}, \
         observed.document()
     assert not [d for d in observed.drifts if d.kind is DriftKind.DRAIN_BLOCKED]
-
-
-# --- dg02-recon-proof-03: qualification evidence is independently sealed ----
-
-def test_dg02_recon_proof_03_incomplete_proof_stays_unproven():
-    """Scenario: incomplete proof.
-
-    A requirement claiming EXERCISED whose proof is incomplete — no proving
-    ledger row (and with it no sealed bundle, no expected digest) — stays
-    UNPROVEN in the catalog, and the spec-state gate's row schema refuses a
-    terminal transition that carries no sealed evidence: a claim without a
-    bundle can never become a transition. A malformed migration marker is an
-    error, never a silent drop.
-    """
-    cells = {"proof-row-01": "EXERCISED"}
-    reqs = ["proof-row-01"]
-    # No ledger row: the claim is unproved — UNPROVEN, whatever the cell says.
-    status, detail = spec_index.classify("fake-cap", cells, None, reqs, {}, {})
-    assert status == "UNPROVEN", (status, detail)
-    assert "lack a proving ledger row" in detail, detail
-    # A proving ledger row is what promotes it — the row, never the claim.
-    rows = {("fake-cap", "proof-row-01"): "EXERCISED"}
-    status, _ = spec_index.classify("fake-cap", cells, None, reqs, rows, {})
-    assert status == "CLOSED", status
-    # The gate's schema: a terminal row without its sealed bundle + digest is
-    # a violation — no transition without the evidence.
-    bare = {"schema": "v1", "spec": "fake-cap", "req": "proof-row-01",
-            "from": "OPEN", "to": "EXERCISED",
-            "opened_commit": "a" * 40, "landed_commit": "b" * 40,
-            "tests": ["tests/test_dg02_recon_proof.py"], "at": "2026-12-11T00:00:00Z"}
-    problems = spec_state_gate.validate_row(bare, 0)
-    assert any("sealed bundle" in p for p in problems), problems
-    sealed = dict(bare,
-                  evidence="openspec/evidence/proof-row-01",
-                  evidence_digest="sha256:" + "0" * 64)
-    assert spec_state_gate.validate_row(sealed, 0) == [], \
-        spec_state_gate.validate_row(sealed, 0)
-    # The migration marker file: a malformed row is an error, never dropped.
-    import tempfile
-    with tempfile.TemporaryDirectory() as td:
-        bad = Path(td) / "unproven.jsonl"
-        bad.write_text('{"schema":"unproven-v1","spec":"c","req":"r"}\n',
-                       encoding="utf-8")
-        try:
-            spec_index.unproven_states(bad)
-            raise AssertionError("a malformed marker must be an error")
-        except ValueError as e:
-            assert "unproven-v1" in str(e) or "missing" in str(e), e

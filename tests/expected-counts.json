@@ -34,6 +34,7 @@
   "test_detect_host_ci": 8,
   "test_dg02_batch_014_integrity": 1,
   "test_dg02_batch_attributes": 1,
+  "test_dg02_recon_proof": 1,
   "test_diff_pattern_allow": 6,
   "test_domain_separation_qualification": 3,
   "test_drift_scan_template": 4,
@@ -230,5 +231,5 @@
   "test_watchdog_deadman_qualification": 6,
   "test_workflow_read": 15
  },
- "total_floor": 2518
+ "total_floor": 2520
 }
