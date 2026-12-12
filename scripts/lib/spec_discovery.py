@@ -188,6 +188,7 @@ def collect_markers(root: Path) -> set:
     for path in root.rglob("*"):
         if not path.is_file():
             continue
+        relative = path.relative_to(root)
         if path.suffix.lower() in YAML_EXTS:
             if not _is_owned_yaml_source(root, path):
                 continue
@@ -198,7 +199,10 @@ def collect_markers(root: Path) -> set:
             continue
         if path.suffix not in SCAN_EXTS:
             continue
-        if any(part in SCAN_SKIP for part in path.parts):
+        # Skip by the path RELATIVE to the root. An absolute path carries the
+        # root's own ancestors, and a framework checked out as `.devgate/`
+        # sits under its own skip list — every file would be skipped.
+        if any(part in SCAN_SKIP for part in relative.parts):
             continue
         try:
             text = path.read_text(errors="ignore")
@@ -251,7 +255,9 @@ def collect_marker_files(root: Path) -> dict:
             continue
         if path.suffix not in SCAN_EXTS:
             continue
-        if any(part in SCAN_SKIP for part in path.parts):
+        # Relative parts only — see collect_markers (a root named `.devgate`
+        # must not skip its own tree via an ancestor path component).
+        if any(part in SCAN_SKIP for part in path.relative_to(root).parts):
             continue
         try:
             text = path.read_text(errors="ignore")
