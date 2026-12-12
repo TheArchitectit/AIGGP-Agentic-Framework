@@ -91,13 +91,20 @@ class FixcommitQualification(unittest.TestCase):
         self.assertEqual(code, 0, findings)
 
     def test_a_bundled_short_sha_absent_from_history_errors(self):
+        # rel-fixcommit-02: the verdict is split by who can repair the row.
+        # The OWNER (this checkout owns the bundled registry) must fail; a
+        # consumer reports the same row NOT_RUN rather than failing another
+        # repository's data.
         dg, proj = self._layout()
         self._git_repo(dg)
         self._write(dg, self._entry(fix_commit="0badc0d"))
-        code, findings = frc.check(devgate_root=dg, project_root=proj)
+        code, findings = frc.check(devgate_root=dg, project_root=dg)
         self.assertEqual(code, 1, findings)
         self.assertTrue(any("not found in git history" in f for f in findings),
                         findings)
+        code, findings = frc.check(devgate_root=dg, project_root=proj)
+        self.assertEqual(code, 3, findings)
+        self.assertTrue(any("bundled row" in f for f in findings), findings)
 
     # --- overlay entries: verified against the OVERLAY owner repository -----
 
@@ -148,14 +155,18 @@ class FixcommitQualification(unittest.TestCase):
         # The old leniency ("a copy/tarball install may only warn") let the
         # gate report success for an unverified claim. Verification is
         # mandatory: no history at the owner means the gate FAILS and says
-        # why. Documented sentinels remain the exemption.
+        # why. Documented sentinels remain the exemption. rel-fixcommit-02:
+        # a consumer of a bundled row gets the same reason as a NOT_RUN.
         dg, proj = self._layout()  # no git history to ask
         self._write(dg, self._entry(fix_commit="0badc0d"))
-        code, findings = frc.check(devgate_root=dg, project_root=proj)
+        code, findings = frc.check(devgate_root=dg, project_root=dg)
         self.assertEqual(code, 1, findings)
         combined = "\n".join(findings)
         self.assertIn("CANNOT BE VERIFIED", combined)
         self.assertIn("no git history", combined)
+        code, findings = frc.check(devgate_root=dg, project_root=proj)
+        self.assertEqual(code, 3, findings)
+        self.assertTrue(any("bundled row" in f for f in findings), findings)
 
     def test_missing_history_never_passes_for_overlay_entries(self):
         dg, proj = self._layout()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: base-own-01, rel-fixcommit-01
+# // spec: base-own-01, rel-fixcommit-01, rel-fixcommit-02
 """
 failure_registry_check.py — hygiene gate for .guardrails/failure-registry.jsonl.
 
@@ -70,6 +70,12 @@ REQUIRED_FIELDS = frozenset({
 
 VALID_STATUSES = frozenset({"active", "resolved", "deprecated"})
 
+# How many finding lines main() prints before summarizing. A consumer whose
+# checkout simply lacks the history (a re-inited .devgate, a shallow clone) can
+# legitimately produce one NOT_RUN line per row; the SCOPE line above carries
+# the count, so a capped detail list hides nothing.
+NOT_RUN_PRINT_CAP = 25
+
 
 def _git_cat_file_t(repo_root: Path, sha: str) -> bool:
     """Return True when `git cat-file -t <sha>` exits 0 in repo_root."""
@@ -81,6 +87,65 @@ def _git_cat_file_t(repo_root: Path, sha: str) -> bool:
         )
         return result.returncode == 0
     except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def _sha_state(repo_root: Path, sha: str) -> str:
+    """How a fix_commit resolves against the repo that OWNS the row (rel-fixcommit-02).
+
+    Object PRESENCE is not verification. The two bundled rows the fleet
+    reported (`FAIL-85c13236`, `FAIL-e2521720`) cited commits that a rebase had
+    orphaned: the objects still existed in a developer clone, so
+    `git cat-file -t` said "yes", and no ref carried them — a fresh clone got
+    "could not get object info" and every consumer's gate failed on another
+    repository's data. The states are distinguished because they demand
+    different actions:
+
+      "verified"         reachable from a ref here — the claim is checkable
+      "unreachable"      the object exists but no ref carries it: a fresh
+                         clone will not have it (re-base the row)
+      "absent"           a non-shallow checkout does not have it at all
+      "shallow-absent"   this checkout is shallow, so absence proves nothing
+      "no-git"           there is no history here to ask
+    """
+    if not _is_git_repo(repo_root):
+        return "no-git"
+    if _git_cat_file_t(repo_root, sha):
+        # `rev-list <sha> --not --all` prints the sha only when no ref reaches
+        # it — the dangling-object test, without walking the whole history.
+        try:
+            r = subprocess.run(
+                ["git", "rev-list", "-1", sha, "--not", "--all"],
+                capture_output=True, text=True, encoding="utf-8",
+                errors="replace", cwd=str(repo_root), timeout=20)
+        except (OSError, subprocess.TimeoutExpired):
+            return "unreachable"
+        return "unreachable" if (r.stdout or "").strip() else "verified"
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--is-shallow-repository"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            cwd=str(repo_root), timeout=10)
+        shallow = (r.stdout or "").strip() == "true"
+    except (OSError, subprocess.TimeoutExpired):
+        shallow = False
+    return "shallow-absent" if shallow else "absent"
+
+
+def _is_owner(owner: Path, label: str, project_root: Path, devgate_root: Path) -> bool:
+    """May THIS checkout repair the row's claim?
+
+    A bundled ("devgate") row is another repository's record when the framework
+    runs as a submodule inside a consumer: the consumer cannot re-base it and
+    must not be failed for it. The owner is the framework's own checkout
+    (standalone layout, where project root IS the devgate root), or the
+    project's own overlay row in any layout.
+    """
+    if label != "devgate":
+        return True
+    try:
+        return Path(project_root).resolve() == Path(devgate_root).resolve()
+    except OSError:
         return False
 
 
@@ -260,32 +325,59 @@ def check(registry_path: Path | None = None, *,
     # 4. fix_commit via git — in the repo that OWNS the entry (rel-fixcommit-01).
     # EVERY hex fix_commit of 7-40 characters, bundled or overlay, is resolved
     # against the owner repository's history; documented sentinel values are
-    # the only exemption. The old leniencies — overlay short SHAs skipped
-    # entirely, missing history only a warning — let the gate report success
-    # for an unverified claim. Verification is mandatory: an owner with no git
-    # history CANNOT verify anything, so unverifiable FAILS closed with its
-    # own reason rather than passing silently.
+    # the only exemption. rel-fixcommit-02 splits the cannot-verify cases by
+    # WHO CAN REPAIR THEM:
+    #
+    #   * this checkout owns the row (standalone layout, or any overlay row) ->
+    #     an absent, unreachable or unaskable commit is an ERROR. The owner
+    #     must re-base the row; a fresh clone cannot resolve it.
+    #   * the row is bundled and this checkout is a CONSUMER (a submodule) ->
+    #     the consumer cannot re-base another repository's record, so the
+    #     claim is NOT_RUN with the row, the sha and the owner named. Exit 3,
+    #     never 0: an unverifiable claim is not a verified one.
+    not_run: list[str] = []
     for entry, owner, label, lineno in merged:
         fix = (entry.get("fix_commit") or "").strip()
+        eid = entry.get("failure_id", "?")
         if not fix:
             errors.append(
-                f"{label}:line {lineno} [{entry.get('failure_id','?')}]: empty fix_commit"
+                f"{label}:line {lineno} [{eid}]: empty fix_commit"
             )
         elif fix in DUMMY_COMMITS:
             pass  # documented sentinel — exempt from verification
         elif _looks_like_sha(fix):
-            if not _is_git_repo(owner):
-                errors.append(
-                    f"{label}:line {lineno} [{entry.get('failure_id','?')}]: "
+            state = _sha_state(owner, fix)
+            if state == "verified":
+                continue
+            consumer_row = not _is_owner(owner, label, project_root, devgate_root)
+            reason = {
+                "unreachable":
+                    f"fix_commit '{fix}' exists as an object but no ref carries "
+                    f"it — a fresh clone cannot resolve it (a rebase orphaned "
+                    f"the row; re-base it to the commit on a branch)",
+                "absent":
+                    f"fix_commit '{fix}' not found in git history of {owner}",
+                "shallow-absent":
+                    f"fix_commit '{fix}' is not in this shallow checkout "
+                    f"(fetch-depth is bounded, so absence is not evidence)",
+                "no-git":
                     f"fix_commit '{fix}' CANNOT BE VERIFIED — no git history "
                     f"at {owner} (rel-fixcommit-01: verification is mandatory; "
                     f"use a documented sentinel such as 'pending' for a fix "
-                    f"that is not landed)")
-            elif not _git_cat_file_t(owner, fix):
-                errors.append(
-                    f"{label}:line {lineno} [{entry.get('failure_id','?')}]: "
-                    f"fix_commit '{fix}' not found in git history of {owner}"
-                )
+                    f"that is not landed)",
+            }[state]
+            line = f"{label}:line {lineno} [{eid}]: {reason}"
+            if consumer_row:
+                not_run.append(
+                    line + f"  (rel-fixcommit-02 — bundled row: the owner "
+                           f"({owner.name or owner}) must repair it; this "
+                           f"checkout cannot, and does not read it as a "
+                           f"verification)")
+            elif state == "shallow-absent":
+                not_run.append(line + "  (rel-fixcommit-02 — a shallow "
+                                     "checkout cannot verify; fetch the history)")
+            else:
+                errors.append(line)
         # else: unusual value — accept but don't validate
 
     # 5. affected_files: path existence. base-own-01 makes a stale path in the
@@ -314,8 +406,16 @@ def check(registry_path: Path | None = None, *,
 
     findings = errors + warnings
     if scope is not None:
-        scope.update(entries=len(merged), errors=len(errors), warnings=len(warnings))
-    return (0 if not errors else 1), findings
+        scope.update(entries=len(merged), errors=len(errors), warnings=len(warnings),
+                     not_run=not_run)
+    if errors:
+        return 1, findings + not_run
+    if not_run:
+        # rel-fixcommit-02: nothing FAILED, and nothing was verified either.
+        # NOT_RUN (exit 3) is the honest verdict — a green here would be a
+        # claim about another repository's data that this checkout cannot read.
+        return 3, findings + not_run
+    return 0, findings
 
 
 def main() -> int:
@@ -329,9 +429,20 @@ def main() -> int:
     note = f" ({scope['note']})" if scope.get("note") else ""
     print(f"failure-registry: scope: {scope.get('entries', 0)} merged entries"
           f" [{breakdown}]; {scope.get('errors', 0)} error(s), "
-          f"{scope.get('warnings', 0)} warning(s){note}")
+          f"{scope.get('warnings', 0)} warning(s), "
+          f"{len(scope.get('not_run', []))} not-run claim(s){note}")
+    if scope.get("not_run"):
+        print("failure-registry: NOT_RUN (rel-fixcommit-02) — these fix_commit "
+              "claims cannot be verified from this checkout; the verdict on "
+              "them is 'not checked', never 'checked and clean'.")
+    shown = 0
     for f in findings:
+        if shown >= NOT_RUN_PRINT_CAP:
+            print(f"  ... and {len(findings) - NOT_RUN_PRINT_CAP} more "
+                  f"(the scope line carries the count)", file=sys.stderr)
+            break
         print(f, file=sys.stderr if "not found" in f or "not found in git" in f else sys.stdout)
+        shown += 1
     return exit_code
 
 

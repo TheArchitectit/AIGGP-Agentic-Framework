@@ -129,6 +129,14 @@ def main() -> int:
         ("proof check", [sys.executable, str(SCRIPTS / "openspec_proof_gate.py"), "--root", str(root), "--check"]),
     ):
         codes.append(run(cmd, root, name))
+    # rule-proof-08: the acceptance seal is re-derived, not re-read. The seal
+    # records the commands an auditor must run; this is the first of them, run
+    # here so a manifest/artifact drift since the last seal is a red on the
+    # push that caused it (and a tree with no seal reports NOT_RUN, not exit 0).
+    seal = SCRIPTS / "seal-gap-acceptance.py"
+    if seal.is_file() and (root / ".guardrails" / "gap-acceptance.claim.json").is_file():
+        codes.append(run([sys.executable, str(seal), "--root", str(root), "--check"],
+                         root, "acceptance re-derivation"))
     idx = root / "scripts" / "spec_index.py"
     if idx.is_file():
         codes.append(run([sys.executable, str(idx), "--check"], root, "index check"))

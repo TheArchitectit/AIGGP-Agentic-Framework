@@ -32,6 +32,7 @@
   "test_corruption_review": 11,
   "test_corruption_reviews": 15,
   "test_detect_host_ci": 8,
+  "test_detector_honesty": 10,
   "test_dg02_batch_014_integrity": 1,
   "test_dg02_batch_attributes": 1,
   "test_dg02_recon_proof": 1,
@@ -199,6 +200,7 @@
   "test_schema_eol_guard": 2,
   "test_schema_health_exitcodes": 6,
   "test_scope_contract": 5,
+  "test_scope_honoring_gates": 10,
   "test_seal_binding_bundle": 1,
   "test_secret_allowlist_review": 8,
   "test_secret_scan": 21,
@@ -219,7 +221,7 @@
   "test_spec_platform_qualification": 5,
   "test_spec_state_backfill_control": 1,
   "test_spec_state_gate_controls": 9,
-  "test_spec_traceability": 24,
+  "test_spec_traceability": 37,
   "test_spec_yaml_workflow_markers": 4,
   "test_specs_negative_control": 2,
   "test_storage_hygiene_template": 10,
@@ -231,5 +233,5 @@
   "test_watchdog_deadman_qualification": 6,
   "test_workflow_read": 15
  },
- "total_floor": 2520
+ "total_floor": 2555
 }
