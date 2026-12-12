@@ -54,14 +54,22 @@ What changed is that the claim is now RE-DERIVABLE: it records its bindings
 `seal-gap-acceptance.py --check` re-resolves them without writing (exit 0
 clean, 1 on drift, 3 with no seal). The regeneration runs it on every push.
 
-## Verdicts at the pushed head
+## Verdicts, each at the head named beside it
 
-Every gate below was run at `305b060`/the batch head; see the final message of
-the batch for the pushed SHA and the re-run.
-
-- pytest: 2,836 passed, 3 skipped; per-file runner: 3,383 passed across 270 files.
-- openspec validate --all --strict: 103/103.
-- spec-state: reconciled (HEAD^..HEAD and origin/main..HEAD).
-- completion audit: 363 requirements, 0 unbacked (ratchet 0), 0 NOT_RUN.
-- spec traceability: 337/357 covered, 20 advisory-uncovered (the same 20 ids).
-- gate suite: 29/29 named and shipped (0 gaps).
+- pytest: 2,836 passed / 3 skipped (`9291dd5`). Per-file runner: 3,383 passed
+  across 270 files (`305b060`). The two later commits are a test-fixture
+  compaction (its own suite re-ran green) and a blank line in three spec
+  files (the spec suites re-ran green).
+- `openspec validate --all --strict`: 103/103 (`1f2e3b5`).
+- spec-state: reconciled, 5 commits (`1f2e3b5`, `--base HEAD~5`).
+- completion audit: 363 requirements, 0 unbacked (ratchet 0), 0 NOT_RUN
+  (`1f2e3b5`).
+- spec traceability: 337/357 covered, 20 advisory-uncovered - the same 20 ids
+  as the base (`1f2e3b5`).
+- gate suite: 29/29 named and shipped, 0 gaps (`1f2e3b5`).
+- checksums, proof check, index check, acceptance re-derivation, regeneration
+  `--check`: OK (`1f2e3b5`).
+- a fresh clone of the pushed head: `failure_registry_check` 0 errors /
+  0 not-run claim(s) over 166 entries, checksums OK, proof OK, seal `--check`
+  OK, both control files 24 passed (`6e52995`, the registry content is
+  unchanged since).
