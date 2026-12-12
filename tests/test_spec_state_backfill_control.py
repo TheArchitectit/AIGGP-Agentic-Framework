@@ -116,3 +116,8 @@ def test_a_resolvable_marked_window_is_accepted(tmp_path):
     for rev in (window["opened_commit"], window["landed_commit"]):
         _git(tmp, "cat-file", "-e", rev + "^{commit}")
     assert report["summary"]["accepted"] == 1, report["summary"]
+
+
+if __name__ == "__main__":
+    import pytest
+    raise SystemExit(pytest.main([__file__, "-q"]))
