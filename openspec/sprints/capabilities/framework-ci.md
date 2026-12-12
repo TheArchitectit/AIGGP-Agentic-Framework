@@ -23,6 +23,9 @@ Route acceptance to the **framework and consumer ci owners**. Bring a scoped fix
 | [`fw-ci-01`](../../specs/framework-ci/spec.md#requirement-the-framework-runs-its-own-tests-in-ci) The framework runs its own tests in CI | a test file stops being collected / pull request gating |
 | [`fw-ci-02`](../../specs/framework-ci/spec.md#requirement-the-framework-applies-its-own-gates-to-itself) The framework applies its own gates to itself | self-scan warning / vacuous gate run |
 | [`fw-ci-03`](../../specs/framework-ci/spec.md#requirement-workflow-actions-are-digest-or-sha-pinned) Workflow actions are digest or SHA pinned | unpinned action introduced |
+| [`fw-ci-08`](../../specs/framework-ci/spec.md#requirement-a-skipped-self-gate-step-fails-the-job) A skipped self-gate step fails the job | an early gate fails and later gates are skipped / the ratchet never ran / a gate step is added without the contract / every gate evaluated and passed |
+| [`fw-gate-suite-01`](../../specs/framework-ci/spec.md#requirement-the-gate-suites-coverage-is-enforced-in-the-hubs-ci) The gate suite's coverage is enforced in the hub's CI | a workflow edit drops a gate / a named gate is not shipped / the generated runner is used from another directory |
+| [`fw-gate-suite-02`](../../specs/framework-ci/spec.md#requirement-the-fleets-gate-suite-gaps-are-reported-never-charged) The fleet's gate-suite gaps are reported, never charged | a sibling repo is missing gates / no fleet tree is mounted |
 
 ## Evidence handoff
 
