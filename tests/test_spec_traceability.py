@@ -500,3 +500,16 @@ def test_ratchet_counts_markers_not_dispositions(tmp_path):
     result = run(tmp_path, "--ratchet")
     assert result.returncode == 0
     assert "0/1 requirements covered" in result.stdout
+
+
+def test_root_under_a_skip_listed_ancestor_still_scans(tmp_path):
+    """The framework checkout is itself `.devgate/` in every consumer, and
+    absolute paths carry the root's ancestors. The skip list must read the
+    relative path, or a self-run scans zero files and rebuilds an empty proof
+    ledger (found 2026-12-12: 335 requirement bindings wiped)."""
+    root = tmp_path / ".devgate"
+    write(root / "openspec/specs/router/spec.md", SPEC)
+    write(root / "src/router.rs", "// spec: router-req-01\nfn x() {}\n")
+    result = run(root, "--report")
+    assert result.returncode == 0, result.stdout
+    assert "router-req-01: covered" in result.stdout
