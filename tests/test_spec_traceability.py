@@ -392,3 +392,111 @@ def test_reused_id_still_blocks_when_the_marker_is_absent(tmp_path):
     result = run(tmp_path)
     assert result.returncode == 1, result.stdout
     assert "BLOCKING failures: router-req-01" in result.stdout, result.stdout
+
+
+def ledger(root: Path, rows: dict) -> None:
+    write(root / ".guardrails/spec-dispositions.json",
+          json.dumps({"schema": 1, "dispositions": rows}))
+
+
+def test_dispositions_accept_a_recorded_gap(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    ledger(tmp_path, {"router-req-01": {
+        "state": "ABSENT", "owner": "forge", "reason": "not built yet"}})
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "1 dispositioned, 0 unhandled" in result.stdout
+
+
+def test_require_dispositions_fails_without_a_ledger(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 2
+    assert "dispositions" in result.stderr.lower()
+
+
+def test_require_dispositions_fails_on_an_unhandled_id(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    ledger(tmp_path, {})
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 1
+    assert "router-req-01" in result.stdout
+    assert "0 unhandled" not in result.stdout
+
+
+def test_wired_requires_a_marker(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    ledger(tmp_path, {"router-req-01": {
+        "state": "WIRED", "owner": "forge", "evidence": "src/router.rs:1"}})
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 1
+    assert "WIRED but no source marker" in result.stdout
+
+
+def test_wired_with_a_marker_passes(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / "src/router.rs", "// spec: router-req-01\nfn x() {}\n")
+    ledger(tmp_path, {"router-req-01": {
+        "state": "WIRED", "owner": "forge", "evidence": "src/router.rs:1"}})
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "0 unhandled" in result.stdout
+
+
+def test_a_marker_contradicts_an_absent_disposition(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / "src/router.rs", "// spec: router-req-01\nfn x() {}\n")
+    ledger(tmp_path, {"router-req-01": {
+        "state": "ABSENT", "owner": "forge", "reason": "not built"}})
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 1
+    assert "ABSENT but a source marker claims it is built" in result.stdout
+
+
+def test_stale_disposition_id_fails(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    ledger(tmp_path, {
+        "router-req-01": {"state": "ABSENT", "owner": "forge", "reason": "x"},
+        "deleted-req-99": {"state": "ABSENT", "owner": "forge", "reason": "x"},
+    })
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 1
+    assert "deleted-req-99" in result.stdout
+
+
+def test_absent_disposition_needs_owner_and_reason(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    ledger(tmp_path, {"router-req-01": {
+        "state": "ABSENT", "owner": "", "reason": ""}})
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 2
+    assert "owner" in result.stderr
+    assert "reason" in result.stderr
+
+
+def test_differing_disposition_needs_evidence(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / "src/router.rs", "// spec: router-req-01\nfn x() {}\n")
+    ledger(tmp_path, {"router-req-01": {
+        "state": "DIFFERS", "owner": "forge", "evidence": ""}})
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 2
+    assert "evidence" in result.stderr
+
+
+def test_dispositions_are_inert_without_the_flag(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    ledger(tmp_path, {"router-req-01": {
+        "state": "ABSENT", "owner": "forge", "reason": "not built"}})
+    result = run(tmp_path, "--report")
+    assert result.returncode == 0
+    assert "router-req-01: UNCOVERED" in result.stdout
+
+
+def test_ratchet_counts_markers_not_dispositions(tmp_path):
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    ledger(tmp_path, {"router-req-01": {
+        "state": "ABSENT", "owner": "forge", "reason": "not built"}})
+    result = run(tmp_path, "--ratchet")
+    assert result.returncode == 0
+    assert "0/1 requirements covered" in result.stdout
