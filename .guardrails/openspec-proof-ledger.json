@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T08:41:29Z",
+ "generated": "2026-12-12T09:33:08Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -9234,7 +9234,7 @@
      },
      {
       "path": "tests/test_tree_clean_control.py",
-      "sha256": "701be2a2dca1243f6fded913a670d7ad2959afc0676ee67d1c33214b005d0bbe",
+      "sha256": "4c83fbafd096558eb61db12509cbdec81c757069662f2a81eb4e1cb291c85cd8",
       "lines": [
        1
       ]
@@ -9253,7 +9253,7 @@
      },
      {
       "path": "tests/test_tree_clean_control.py",
-      "sha256": "701be2a2dca1243f6fded913a670d7ad2959afc0676ee67d1c33214b005d0bbe",
+      "sha256": "4c83fbafd096558eb61db12509cbdec81c757069662f2a81eb4e1cb291c85cd8",
       "lines": [
        1
       ]

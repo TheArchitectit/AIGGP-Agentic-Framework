@@ -115,10 +115,14 @@ class TreeClean(unittest.TestCase):
         import os
         for i in range(3):
             (self.repo / f"work-{i}.txt").write_text("v1\n", encoding="utf-8")
-        subprocess.run(["git", "-C", str(self.repo), "add",
-                        "work-0.txt", "work-1.txt", "work-2.txt"], check=True)
-        subprocess.run(["git", "-C", str(self.repo), "commit", "-qm", "seed"],
-                       check=True)
+        # the module's git() carries GIT_ENV (fixture identity +
+        # GIT_CONFIG_GLOBAL/SYSTEM=/dev/null): a bare subprocess.run inherits
+        # the runner's git config, and a runner whose config differs (no
+        # identity, signing on, ownership rules) failed this control with
+        # exit 128 on every CI push (measured 2026-12-12 at b8e0b20 and at
+        # 1a96d9e).
+        git(self.repo, "add", "work-0.txt", "work-1.txt", "work-2.txt")
+        git(self.repo, "commit", "-q", "-m", "seed")
         for i in range(3):  # the three real entries: modified tracked work
             (self.repo / f"work-{i}.txt").write_text("v2\n", encoding="utf-8")
         for i in range(3000):  # the generated churn: build output at scale
