@@ -114,9 +114,11 @@ only to a test that fails when the requirement breaks.
 - [x] Run the touched suites green (the targeted pytest files + the stitcher's
       reverse-drift fixture): 331 passed, 3 subtests passed; the stitcher
       fixture 4 passed.
-- [ ] `python3 scripts/regenerate_openspec.py --root .` (the proof ledger, the
-      index, the acceptance seal, the checksums).
-- [ ] `openspec validate --all --strict`; `python3 scripts/spec_state_gate.py
-      --repo .` -> OK; re-measure the audit after (the numbers are measured,
-      never asserted).
-- [ ] Archive this package and update the routing record.
+- [x] `python3 scripts/regenerate_openspec.py --root .` (the proof ledger, the
+      index, the acceptance seal, the checksums): re-pin 28, re-seal 28,
+      proof/index/checksums gate OK.
+- [x] `openspec validate --all --strict` (104/104); `python3
+      scripts/spec_state_gate.py --repo .` -> OK; the completion audit after:
+      UNCITED-BINDING 25 -> 0, TEST-MISSING 0, SCENARIO-UNBOUND 0,
+      EVIDENCE-ONLY 21 (unchanged — the classification work, not this item).
+- [x] Archive this package and update the routing record.

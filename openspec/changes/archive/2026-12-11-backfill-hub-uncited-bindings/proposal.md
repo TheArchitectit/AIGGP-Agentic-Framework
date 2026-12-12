@@ -1,4 +1,4 @@
-# The hub's 25 uncited bindings, reviewed (backfill-hub-uncited-bindings)
+# The hub's 25 uncited bindings, reviewed
 
 ## Why
 
