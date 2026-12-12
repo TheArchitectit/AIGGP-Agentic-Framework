@@ -210,7 +210,7 @@ def audit(root: Path) -> tuple[list, dict]:
             # seam) is the second bound form: the gap entry's artifact names
             # the requirement and the cell names it as its verification — a
             # DOC/RECORD-DELIVERABLE's doc IS the verification (procedure
-            # §4). A class=evidence-record entry DEFERS: the record is
+            # Sec. 4). A class=evidence-record entry DEFERS: the record is
             # evidence that the behavior exists, not the deliverable, and
             # earns no binding.
             named_ok = []
