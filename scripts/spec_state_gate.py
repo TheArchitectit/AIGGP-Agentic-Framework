@@ -330,8 +330,10 @@ def reconcile(repo: Path, base: str, head: str, ledger: str) -> list[str]:
         ids = [r for r, block in spec_discovery._requirement_blocks(text)
                if not spec_discovery.DRAFT.search(block)]
         if not ids:
+            _p = Path(path)
+            _cap = _p.parent.name if _p.name == "spec.md" else _p.stem
             violations.append(
-                f"{Path(path).parent.name}: no requirement identifiers in the supported "
+                f"{_cap}: no requirement identifiers in the supported "
                 f"format — reported as unsupported, never as nothing to check")
     changed = {k for k in set(base_sig) | set(head_sig)
                if base_sig.get(k, "absent") != head_sig.get(k, "absent")}
