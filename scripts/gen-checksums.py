@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# spec: fw-ci-05, fw-ci-06, fw-ci-07
+# spec: fw-ci-05, fw-ci-06, fw-ci-07, fw-ci-09
 """gen-checksums.py — release-artifact checksums with a verify mode (R12).
 
 Generates sha256 checksums for every shipped script (the gate surface a
@@ -70,6 +70,30 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
+def _digest_available(repo: Path, files: list[str]) -> tuple[dict[str, str], list[tuple[str, str]]]:
+    """Digest each tracked path; return (digests, [(rel, why_it_is_absent)]).
+
+    A tracked path that is not on disk is a NAMED failure, never a traceback
+    (the 2026-12-13 consumer report: RADCA's verify run died with
+    ``FileNotFoundError`` from this loop when a manifest-listed file had been
+    deleted). ``git ls-files`` reads the INDEX, so a file removed from the
+    working tree — or staged-as-deleted — still arrives here; the honest
+    answer is "this manifest names a script that is not in the tree", which
+    is exactly the drift the manifest is supposed to detect.
+    """
+    current: dict[str, str] = {}
+    absent: list[tuple[str, str]] = []
+    for rel in files:
+        try:
+            current[rel] = digest(repo / rel)
+        except FileNotFoundError:
+            absent.append((rel, "tracked and manifest-listed but absent from"
+                                " the working tree (deleted, or staged as deleted)"))
+        except OSError as exc:
+            absent.append((rel, f"cannot be read ({exc.__class__.__name__}: {exc})"))
+    return current, absent
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="gen-checksums",
                                  description="generate/verify release checksums")
@@ -85,13 +109,20 @@ def main() -> int:
         return EXIT_MISMATCH
 
     if args.mode == "generate":
+        current, absent = _digest_available(repo, files)
+        if absent:
+            print(f"gen-checksums: FAIL — {len(absent)} tracked script(s) cannot "
+                  f"be digested, so the manifest would ship a hole:", file=sys.stderr)
+            for rel, why in absent:
+                print(f"  {rel}: {why}", file=sys.stderr)
+            return EXIT_MISMATCH
         lines = [
             f"# DevGate release checksums — generated "
             f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}",
             "# Verify before use: python3 scripts/gen-checksums.py verify",
         ]
         for rel in files:
-            lines.append(f"{digest(repo / rel)}  {rel}")
+            lines.append(f"{current[rel]}  {rel}")
         out.write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(f"gen-checksums: wrote {len(files)} checksums to {MANIFEST}")
         return EXIT_OK
@@ -117,10 +148,13 @@ def main() -> int:
                   file=sys.stderr)
             return EXIT_MISMATCH
         recorded[rel] = parts[0].lower()
-    current = {rel: digest(repo / rel) for rel in files}
+    current, absent = _digest_available(repo, files)
+    absent_names = {rel for rel, _why in absent}
 
-    problems = []
+    problems = [f"{rel}: {why}" for rel, why in absent]
     for rel, want in recorded.items():
+        if rel in absent_names:
+            continue  # already reported, by name, above
         if rel not in current:
             problems.append(f"{rel}: in manifest but no longer tracked")
         elif current[rel] != want:

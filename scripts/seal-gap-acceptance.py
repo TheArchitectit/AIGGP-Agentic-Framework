@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: rule-proof-06, rule-proof-07
+# // spec: rule-proof-06, rule-proof-07, rule-proof-08
 """seal-gap-acceptance.py — the audit role's acceptance claim for a gap manifest.
 
 The 2026-12-10 agent-run closure (rule-proof-06): on a platform with no human
@@ -115,16 +115,100 @@ def resolve_entries(root: Path, features: list) -> tuple[list, list]:
     return resolved, problems
 
 
+def audit_commands() -> list[str]:
+    """The commands a LATER auditor must re-run (rule-proof-08).
+
+    The claim's independence is a process label (procedure Sec. 5), so the one
+    cheap mechanical improvement available is to make the claim re-derivable:
+    the record names the exact commands that re-resolve it, and `--check`
+    executes the same resolution without writing. An auditor who runs these
+    gets the same answer from the artifacts, never from this seal's say-so.
+    They run from the repository root (the path the regeneration uses), so the
+    record carries no machine-specific absolute path.
+    """
+    return [
+        "python3 scripts/seal-gap-acceptance.py --root . --check",
+        "python3 scripts/openspec_proof_gate.py --root . --check",
+        "python3 scripts/openspec_proof_gate.py --root . --gaps",
+        "python3 scripts/evidence-validate.py <each bundle named by the ledger>",
+    ]
+
+
+def check_seal(root: Path) -> int:
+    """Re-derive the recorded claim without writing (rule-proof-08).
+
+    Exit 0 when the manifest's entries still digest to the sealed anchor AND
+    every recorded binding still resolves to the same sha256; 1 when the
+    record no longer describes the tree (stale seal — re-seal it after the
+    audit); 3 when there is no seal to check (nothing measured).
+    """
+    manifest_path = root / MANIFEST
+    claim_path = root / CLAIM_PATH
+    if not manifest_path.is_file() or not claim_path.is_file():
+        print(f"seal-gap-acceptance: NOT_RUN — no sealed acceptance to check "
+              f"({MANIFEST} and {CLAIM_PATH} must both exist)", file=sys.stderr)
+        return 3
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    claim = json.loads(claim_path.read_text(encoding="utf-8"))
+    features = manifest.get("features", [])
+    digest = canon.digest_obj("subject-manifest/v1", features)
+    problems: list[str] = []
+    anchored = (claim.get("subject_digest") or "")
+    if anchored and anchored != digest and anchored != "sha256:" + digest:
+        problems.append("the manifest's entries no longer digest to the claim's "
+                        "anchor — the manifest changed after the seal (re-seal)")
+    recorded = claim.get("bindings")
+    if not isinstance(recorded, list) or not recorded:
+        problems.append("the claim records no bindings — it cannot be re-derived "
+                        "(re-seal with this version of the tool)")
+        recorded = []
+    for entry in recorded:
+        rel = entry.get("path")
+        want = entry.get("sha256")
+        if not rel or not want:
+            problems.append(f"recorded binding is incomplete: {entry!r}")
+            continue
+        path = root / rel
+        if not path.is_file():
+            problems.append(f"{rel}: the artifact the claim bound is gone")
+            continue
+        if sha256_file(path) != want:
+            problems.append(f"{rel}: sha256 drift since the seal")
+    print(f"seal-gap-acceptance: re-derivable check — {len(recorded)} recorded "
+          f"binding(s), {len(features)} manifest entr(ies)")
+    print("  sealed_by=" + str(claim.get("sealed_by", "?"))
+          + ", independence_scope=" + str(claim.get("independence_scope", "?")))
+    print("  an independent auditor re-runs:")
+    for command in claim.get("audit_commands") or audit_commands():
+        print(f"    {command}")
+    if problems:
+        print(f"seal-gap-acceptance: CHECK FAILED — {len(problems)} problem(s):")
+        for p in problems:
+            print(f"  {p}")
+        return 1
+    print("seal-gap-acceptance: CHECK OK — the claim's bindings still resolve as "
+          "recorded. This proves the claim is RE-DERIVABLE, not that the "
+          "behavior is verified (independence remains the audit role's).")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", type=Path, default=Path.cwd())
     ap.add_argument("--verifier", default="audit-agent")
+    ap.add_argument("--check", action="store_true",
+                    help="re-derive the recorded claim (rule-proof-08): no "
+                         "writes, exit 0 when the bindings still resolve as "
+                         "recorded, 1 on drift, 3 when there is no seal")
     ap.add_argument("--observation", default=None)
     ap.add_argument("--invoked-by", default="seal-gap-acceptance.py",
                     help="who ran this seal (recorded as the claim's "
                          "sealed_by; the regeneration names itself)")
     args = ap.parse_args()
     root = args.root.resolve()
+
+    if args.check:
+        return check_seal(root)
 
     # The mechanical floor of the role boundary (G3): the verifier is not
     # the actor. `--verifier` is a LABEL (process-enforced — the writer is
@@ -183,6 +267,16 @@ def main() -> int:
     claim["verifier_role"] = verifier
     claim["sealed_by"] = args.invoked_by
     claim["independence_scope"] = "process-label"
+    # The re-derivation record (rule-proof-08): what was bound (id -> artifact
+    # digest) and the commands that re-resolve it. This is not independence —
+    # it is falsifiability: any auditor can run `--check` and get the same
+    # answer from the artifacts instead of trusting this seal.
+    claim["bindings"] = [
+        {"id": feat.get("id"), "path": (feat.get("implementation") or {}).get("path"),
+         "sha256": (feat.get("implementation") or {}).get("sha256")}
+        for feat in features if feat.get("id") in resolved
+    ]
+    claim["audit_commands"] = audit_commands()
 
     claim_path = root / CLAIM_PATH
     claim_path.write_text(json.dumps(claim, indent=2, sort_keys=True) + "\n",

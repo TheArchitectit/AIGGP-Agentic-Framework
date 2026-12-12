@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# spec: rule-truth-01, rule-behavior-01
+# spec: rule-truth-01, rule-behavior-01, rule-truth-02
 """rules_check.py — rules-hygiene gate (rule-truth-01, design D7).
 
 An enabled rule with no executing checker is the silent-success shape this
@@ -36,6 +36,11 @@ PATTERN_RULES = RULES_DIR / "pattern-rules.json"
 PATTERN_SCHEMA = RULES_DIR / "pattern-rules.schema.json"
 SEMANTIC_RULES = RULES_DIR / "semantic-rules.json"
 SEVERITIES = {"critical", "error", "warning", "info"}
+
+# The checker-listing budget (rule-truth-02). The query is O(1) since the
+# scanner stopped binding the whole tree into a --list-* report; a run that
+# needs more than this has a broken environment, and says so by name.
+LIST_CHECKERS_TIMEOUT = 120
 
 
 def load_json(path: Path, findings: list[str]):
@@ -105,29 +110,66 @@ def validate(instance, schema: dict, root: dict, path: str, findings: list[str])
             validate(item, schema["items"], root, f"{path}[{i}]", findings)
 
 
-def registered_checkers() -> list[str] | None:
-    """Checker ids from the scanner itself; None = cannot verify."""
+def registered_checkers() -> tuple[list[str] | None, str]:
+    """Checker ids from the scanner itself, plus WHY when it could not answer.
+
+    (rule-truth-02) The old contract returned ``None`` for every failure and
+    the caller printed one message — "node or semantic-scan.mjs unavailable" —
+    for three different causes. The measured one was neither: the scanner's
+    ``--list-checkers`` query also emitted its gate-report line, and that line
+    bound the whole project tree, so on a consumer with a 146,786-file / 88 GB
+    ``target/`` the query took 2m37s and blew a hard-coded 30 s budget. The
+    gate then reported CANNOT VERIFY about a scanner that worked perfectly.
+    The query is now O(1) (it binds the checker registry, not the tree) and
+    this function names whichever cause it actually hit.
+
+    The budget stays a real limit — an unbounded wait inside a gate is its own
+    defect — but it is generous enough that only a broken environment reaches
+    it, and reaching it is reported as a timeout, not as a missing scanner.
+    """
+    timeout = LIST_CHECKERS_TIMEOUT
     try:
         result = subprocess.run(
             ["node", str(DEVGATE_ROOT / "scripts" / "semantic-scan.mjs"),
              "--list-checkers"],
-            capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
+            capture_output=True, text=True, timeout=timeout)
+    except FileNotFoundError:
+        return None, "node is not on PATH"
+    except subprocess.TimeoutExpired:
+        return None, (f"the checker listing did not finish within {timeout}s "
+                      f"(node was found; the scanner is O(1) since "
+                      f"rule-truth-02, so this is a broken environment, not a "
+                      f"big tree)")
+    except OSError as exc:
+        return None, f"node could not be executed: {exc}"
     if result.returncode not in (0, 3):
         # rc 3 (NOT_RUN) still carries the payload: the scanner enumerated
         # its checkers and the vacuity rule fired over the TREE's input
         # count (a fixture tree has no git) — the list is the scanner's
         # answer, not the scan's verdict.
-        return None
+        return None, (f"semantic-scan.mjs --list-checkers exited "
+                      f"{result.returncode}: "
+                      f"{(result.stderr or result.stdout or '').strip()[:200]}")
     try:
         # The scanner's uniform report line trails the payload (gate-report-01:
-        # every gate terminates with it) — the JSON is what precedes it.
-        payload = result.stdout.split("\ngate-report: ", 1)[0]
+        # every gate terminates with it) — strip it BEFORE parsing (FAIL-7e860baf
+        # / FAIL-dd7d83f5: a gate that consumes another gate's payload strips
+        # the report line, accepts the vacuity rc when the payload is intact,
+        # and reports its own evaluated-input count as checked). In query mode
+        # the scanner routes the report to stderr (rule-truth-02), so there is
+        # nothing to strip and stdout parses whole.
+        payload = result.stdout
+        marker = "\ngate-report: "
+        if marker in payload:
+            payload = payload.split(marker, 1)[0]
         parsed = json.loads(payload)
     except json.JSONDecodeError:
-        return None
-    return parsed if isinstance(parsed, list) else None
+        return None, ("semantic-scan.mjs --list-checkers printed output that "
+                      "is not a JSON array")
+    if not isinstance(parsed, list):
+        return None, ("semantic-scan.mjs --list-checkers printed "
+                      f"{type(parsed).__name__}, not a JSON array")
+    return parsed, ""
 
 
 # The evaluated-input count for the uniform report: a rules-check that
@@ -163,11 +205,11 @@ def main() -> int:
                 findings.append(f"rules-check: enabled rule {rid} has invalid "
                                 f"severity {rule.get('severity')!r}")
 
-        checkers = registered_checkers()
+        checkers, why = registered_checkers()
         if checkers is None:
-            findings.append("rules-check: CANNOT VERIFY that enabled semantic "
-                            "rules have checkers (node or semantic-scan.mjs "
-                            "unavailable) — failing closed, not passing silently")
+            findings.append(f"rules-check: CANNOT VERIFY that enabled semantic "
+                            f"rules have checkers — {why}. Failing closed, not "
+                            f"passing silently (rule-truth-01)")
         else:
             for rid in enabled:
                 if rid not in checkers:

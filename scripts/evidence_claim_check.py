@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: evc-01, evc-02, evc-03, evc-04, evc-05, evc-06, evc-07, gate-report-01
+# // spec: evc-01, evc-02, evc-03, evc-04, evc-05, evc-06, evc-07, evc-08, gate-report-01
 """evidence_claim_check.py — mock, stub, or deferral without evidence is not a decision.
 
 WHY THIS EXISTS (measured, not theoretical)
@@ -151,18 +151,26 @@ def repository_id(root: Path) -> str | None:
 
 def scan(root: Path, allow_globs: list[str],
          exact_lines: dict[tuple[str, str, int], str] | None = None,
-         current_repository: str | None = None) -> tuple[list[dict], int]:
+         current_repository: str | None = None,
+         skip_dirs: frozenset[str] | set[str] | None = None) -> tuple[list[dict], int]:
+    """Scan the SCOPED first-party tree (evc-08) for unevidenced markers.
+
+    The walk honors ``.guardrails/scope.json``: a Rust consumer's ``target/``
+    held 146,786 generated files, and this gate read 71+ of their embedded
+    "TODO"/"stub" strings as source claims it had to find evidence for — a
+    finding about a build artifact is a finding about nothing. The walk
+    PRUNES skipped directories (gate_common.scoped_files) instead of listing
+    and filtering, so the cost is the first-party tree's, not the whole disk.
+    """
     import fnmatch
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gate_common
     exact_lines = exact_lines or {}
     used_exact = set()
     findings, files = [], 0
-    for p in root.rglob("*"):
-        if not p.is_file() or p.suffix.lower() in SKIP_SUFFIX:
+    for p, rel in gate_common.scoped_files(root, skip_dirs):
+        if p.suffix.lower() in SKIP_SUFFIX:
             continue
-        relative = p.relative_to(root)
-        if ".git" in relative.parts:
-            continue
-        rel = relative.as_posix()
         if any(fnmatch.fnmatch(rel, g) or fnmatch.fnmatch(p.name, g) for g in allow_globs):
             continue
         try:

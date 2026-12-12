@@ -237,12 +237,21 @@ class TestBaseOwn01BundledVsOverlay(unittest.TestCase):
         self.assertTrue(any("warning" in f and "stale" in f for f in findings), findings)
 
     def test_bundled_foreign_short_sha_is_error(self):
+        """base-own-01 + rel-fixcommit-02: the OWNER must repair a foreign row,
+        so the owner's checkout fails; a CONSUMER cannot re-base another
+        repository's record, so it reports the same row NOT_RUN (exit 3) —
+        an unverifiable claim is never a pass and never the consumer's red.
+        """
         dg, proj = self._layout()
         self._git_repo(dg)
         self._write(dg, self._entry(fix_commit="0badc0d"))
-        code, findings = self._check_module().check(devgate_root=dg, project_root=proj)
+        frc = self._check_module()
+        code, findings = frc.check(devgate_root=dg, project_root=dg)  # owner
         self.assertEqual(code, 1, findings)
         self.assertTrue(any("not found in git history" in f for f in findings), findings)
+        code, findings = frc.check(devgate_root=dg, project_root=proj)  # consumer
+        self.assertEqual(code, 3, findings)
+        self.assertTrue(any("bundled row" in f for f in findings), findings)
 
     def test_bundled_local_short_sha_is_clean(self):
         dg, proj = self._layout()
@@ -252,22 +261,35 @@ class TestBaseOwn01BundledVsOverlay(unittest.TestCase):
         self.assertEqual(code, 0, findings)
 
     def test_bundled_foreign_full_sha_is_error(self):
+        """Same split as the short-SHA case: the owner fails, the consumer is
+        told NOT_RUN (rel-fixcommit-02)."""
         dg, proj = self._layout()
         self._git_repo(dg)
         self._write(dg, self._entry(fix_commit="0123456789abcdef" * 2 + "01234567"))
-        code, findings = self._check_module().check(devgate_root=dg, project_root=proj)
+        frc = self._check_module()
+        code, findings = frc.check(devgate_root=dg, project_root=dg)
         self.assertEqual(code, 1, findings)
         self.assertTrue(any("not found in git history" in f for f in findings), findings)
+        code, findings = frc.check(devgate_root=dg, project_root=proj)
+        self.assertEqual(code, 3, findings)
+        self.assertTrue(any("bundled row" in f for f in findings), findings)
 
     def test_bundled_short_sha_without_git_is_unverifiable_not_a_pass(self):
         # rel-fixcommit-01: verification is mandatory, so an owner without git
         # history FAILS closed ("unverified" used to warn and pass — the gate
-        # reported success for a claim it never verified).
+        # reported success for a claim it never verified). rel-fixcommit-02:
+        # a checkout with no history to ask reports NOT_RUN for a bundled row.
         dg, proj = self._layout()  # no git history to ask
         self._write(dg, self._entry(fix_commit="0badc0d"))
-        code, findings = self._check_module().check(devgate_root=dg, project_root=proj)
+        frc = self._check_module()
+        code, findings = frc.check(devgate_root=dg, project_root=dg)
         self.assertEqual(code, 1, findings)
         self.assertTrue(any("CANNOT BE VERIFIED" in f for f in findings), findings)
+        code, findings = frc.check(devgate_root=dg, project_root=proj)
+        # The consumer still says WHY it cannot verify (no history here) and
+        # classifies the row NOT_RUN instead of failing another repo's data.
+        self.assertEqual(code, 3, findings)
+        self.assertTrue(any("bundled row" in f for f in findings), findings)
 
     def test_overlay_short_sha_is_resolved_against_the_owner_repository(self):
         # rel-fixcommit-01: an overlay short SHA is verified against the

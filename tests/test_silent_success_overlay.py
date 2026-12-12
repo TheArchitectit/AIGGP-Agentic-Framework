@@ -58,6 +58,7 @@ def _stage_script(dest_scripts: Path) -> None:
         "gate_overlay.py",
         "gate_common.py",
         "lib/project_root.py",
+        "lib/scope_walk.py",
     ):
         src = REPO_ROOT / "scripts" / rel
         target = dest_scripts / rel

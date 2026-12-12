@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: gate-report-01, gate-report-02, gate-report-03
+# // spec: gate-report-01, gate-report-02, gate-report-03, gate-report-04
 """gate-report.py — the uniform gate report (rule gate-report-01..03).
 
 Every gate reports the same way, and every report is a digest-bound proof:
@@ -10,9 +10,11 @@ Every gate reports the same way, and every report is a digest-bound proof:
   * `<result>` is OK | FAIL | NOT_RUN — never a bare echo;
   * `<N> checked` is the count of evaluated inputs — zero inputs is NOT_RUN
     and exit 3 (an empty scan is a failure, never a green pass);
-  * `subject` binds WHAT was checked (the tree commitment, or the named
-    files' digests) and `standard` binds WHAT enforced (the rule/contract
-    files' digests) — a report without both is a claim about nothing.
+  * `subject` binds WHAT was checked (the SCOPED tree commitment — the
+    `.guardrails/scope.json` contract is honored, so build output and
+    vendored trees never enter the subject — or the named files' digests)
+    and `standard` binds WHAT enforced (the rule/contract files' digests) —
+    a report without both is a claim about nothing.
 
 Usage (CLI):
   python3 scripts/gate-report.py --name "pattern scan" --result OK \\
@@ -46,16 +48,66 @@ def _file_digest(path: Path) -> str:
     return h.hexdigest()
 
 
+def scoped_tree_commitment(root: Path) -> tuple[str, int]:
+    """The subject commitment over the tree a gate EVALUATED (fw-scope-02).
+
+    The old subject hashed everything beneath the root, including build
+    output: on a Rust consumer with a 146,786-file / 88 GB ``target/`` the
+    commitment cost 2-10 minutes per gate run (38 s without it), and the
+    subject was not the tree any gate had evaluated — a build artifact is
+    never first-party source. The walk therefore prunes the scope contract's
+    ``skip_dirs`` (``.guardrails/scope.json``) and commits what is left.
+
+    A tree that declares NO scope contract (a partial copy, a fixture) is
+    committed whole, and the report says so on stderr: there is no declared
+    scope to honor, so the whole tree is the only truthful subject. An
+    UNPARSEABLE contract is a configuration error and propagates — a gate
+    that cannot read the scope must not silently choose one.
+
+    The commitment keeps ``hub.coherence.verification.content_commitment``'s
+    shape (``evidence-manifest/v1`` over ``path``/``sha256`` entries) so a
+    subject digest remains the same kind of object; only the SET differs, and
+    the difference is the recorded scope. The service function is untouched:
+    evidence bundles bind whole trees on purpose.
+    """
+    from hub.coherence import canon
+
+    sys.path.insert(0, str(SCRIPTS))
+    import gate_common  # noqa: PLC0415  (scripts/ is the sibling root)
+
+    try:
+        skip = gate_common.load_skip_dirs_at(root)
+    except FileNotFoundError:
+        skip = frozenset()
+        print(f"gate-report: no .guardrails/scope.json under {root} or beside "
+              f"the reporter — the subject is the WHOLE tree; declare the "
+              f"scope contract to bind only the evaluated tree (fw-scope-01)",
+              file=sys.stderr)
+
+    entries = []
+    for path, rel in gate_common.scoped_files(root, skip):
+        entries.append({"path": rel, "sha256": "sha256:" + _file_digest(path)})
+    entries.sort(key=lambda e: e["path"])
+    return canon.digest_obj("evidence-manifest/v1",
+                            {"commitment": "tree/v1", "entries": entries}), len(entries)
+
+
 def subject_digest(root: Path, tree: bool, files: list[str]) -> tuple[str, int]:
-    """The subject commitment + its evaluated-input count: the tracked tree,
-    or the named files. The count is what the emptiness rule reads — a gate
-    whose subject holds nothing evaluated nothing."""
+    """The subject commitment + its evaluated-input count: the SCOPED tree
+    (``.guardrails/scope.json`` — fw-scope-02), or the named files. The count
+    is what the emptiness rule reads — a gate whose subject holds nothing
+    evaluated nothing."""
     if tree:
         try:
-            from hub.coherence import verification
-            tracked = [p for p in root.rglob("*") if p.is_file()]
-            return verification.content_commitment(root), len(tracked)
-        except Exception:
+            return scoped_tree_commitment(root)
+        except Exception as exc:  # noqa: BLE001 (the report degrades, never the verdict)
+            # The commitment is unavailable (no canonicalization module, an
+            # unreadable scope contract): say why, then evaluate nothing —
+            # the emptiness rule turns that into NOT_RUN. A subject nobody
+            # could compute is never a green pass.
+            print(f"gate-report: the subject commitment is unavailable "
+                  f"({type(exc).__name__}: {exc}) — evaluating nothing",
+                  file=sys.stderr)
             return "sha256:unavailable", 0
     def _rel(p: str) -> str:
         try:
@@ -82,14 +134,22 @@ def report(name: str, result: str, checked: int, surfaces: str = "",
            details: str = "") -> int:
     """The uniform gate report. Returns the exit code for the result.
 
-    Zero evaluated inputs is NEVER green: the result is forced to NOT_RUN
-    (exit 3) whatever the caller claimed — an empty scan is a failure, never
-    a green pass (the vacuous-green rule, measured on every gate in the
-    2026-12-10 census)."""
+    Zero evaluated inputs is NEVER green: an OK whose `checked` is zero is
+    forced to NOT_RUN (exit 3) whatever the caller claimed — an empty scan is
+    a failure, never a green pass (the vacuous-green rule, measured on every
+    gate in the 2026-12-10 census).
+
+    A FAIL is already not green, and its verdict is the gate's: it is never
+    rewritten as NOT_RUN. That distinction matters because `checked` can be
+    the REPORTER's count (the subject commitment) rather than the gate's own
+    input count — when the commitment is unavailable (a partial checkout with
+    no `hub/coherence`) the count reads zero, and downgrading a real failure
+    to "could not run" would erase the finding the gate produced.
+    """
     if result not in RESULTS:
         print(f"gate-report: unknown result {result!r}", file=sys.stderr)
         return 2
-    if checked <= 0:
+    if checked <= 0 and result == "OK":
         result = "NOT_RUN"
     line = (f"gate-report: {name} {result} — {checked} checked"
             + (f"; {surfaces}" if surfaces else "")

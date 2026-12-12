@@ -347,6 +347,8 @@ def _fixture_repo(td: Path) -> Path:
     src_scripts = REPO_ROOT / "scripts"
     for name in _STAGE:
         shutil.copy2(src_scripts / name, repo / "scripts" / name)
+    shutil.copy2(src_scripts / "lib" / "scope_walk.py",
+                 repo / "scripts" / "lib" / "scope_walk.py")
     shutil.copy2(src_scripts / "lib" / "project_root.py",
                  repo / "scripts" / "lib" / "project_root.py")
     shutil.copytree(REPO_ROOT / ".guardrails", repo / ".guardrails")

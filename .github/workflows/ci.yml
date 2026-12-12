@@ -306,6 +306,18 @@ jobs:
           fi
           WIRED=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/impl-audit.json'));print(sum(1 for f in d['findings'] if f['kind'] in ('TEST-MISSING','SCENARIO-UNBOUND')))")
           REQS=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/impl-audit.json'));print(d['stats']['requirements'])")
+          # audit-impl-06: a verification the audit could not evaluate (the
+          # test runner is missing, or it refused the file) is NOT "collects no
+          # tests" — but it also means the ratchet did not measure that claim.
+          # A consumer's missing pytest used to read as TEST-MISSING (a false
+          # red charged to the test file); it is now NOT_RUN, and a NOT_RUN
+          # means this step cannot certify the red count either.
+          NOTRUN=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/impl-audit.json'));print(sum(1 for f in d['findings'] if f['kind']=='TEST-NOT-RUN'))")
+          if [ "$NOTRUN" -gt 0 ]; then
+            echo "::error::$NOTRUN named verification(s) could not be evaluated — the ratchet was not fully measured"
+            echo "the audit's own --report output above names each file and reason"
+            exit 1
+          fi
           if [ "$REQS" -le 0 ]; then
             echo "::error::the completion audit evaluated zero requirement(s) — an empty audit is never a green ratchet"
             exit 1

@@ -156,11 +156,13 @@ def test_test_collection_is_cached_per_file(tmp_path: Path, monkeypatch) -> None
         return real_run(argv, *a, **k)
 
     monkeypatch.setattr(ia.subprocess, "run", counting)
-    assert ia.tests_in(tmp_path, "tests/one.py") == 1
-    assert ia.tests_in(tmp_path, "tests/one.py") == 1
+    # (count, why_not): why_not is non-empty only when the runner could not
+    # evaluate the file (audit-impl-06) — an evaluated file carries "".
+    assert ia.tests_in(tmp_path, "tests/one.py") == (1, "")
+    assert ia.tests_in(tmp_path, "tests/one.py") == (1, "")
     assert len(calls) == 1, calls
     # a different file is a different collection, and its own count
-    assert ia.tests_in(tmp_path, "tests/two.py") == 2
+    assert ia.tests_in(tmp_path, "tests/two.py") == (2, "")
     assert len(calls) == 2, calls
 
 
@@ -169,5 +171,7 @@ def test_the_cache_never_invents_a_count_for_a_missing_file(tmp_path: Path) -> N
     import implementation_audit as ia  # noqa: E402
 
     ia.reset_test_cache()
-    assert ia.tests_in(tmp_path, "tests/nope.py") == -1
-    assert ia.tests_in(tmp_path, "tests/nope.py") == -1
+    # A path the tree lacks is zero (the L2 "not collected here" shape), never
+    # a NOT_RUN: the runner was never asked (audit-impl-06).
+    assert ia.tests_in(tmp_path, "tests/nope.py") == (0, "")
+    assert ia.tests_in(tmp_path, "tests/nope.py") == (0, "")

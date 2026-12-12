@@ -53,6 +53,7 @@ _PY_DEPS = [
     "regression_diff.py",
     "regression_patterns.py",
     "regression_sizes.py",
+    "lib/scope_walk.py",
 ]
 
 # The probe runs INSIDE the synthetic tree via subprocess, so the scanners are
