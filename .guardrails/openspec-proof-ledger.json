@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T02:26:54Z",
+ "generated": "2026-12-12T02:45:24Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -8362,7 +8362,7 @@
      },
      {
       "path": "tests/test_spec_state_gate_controls.py",
-      "sha256": "af2008422577df0429df47fdf737eb5391bcd04b94382032b4e1e50dc6932bdf",
+      "sha256": "09ce150e5b7f145e2c06562fe7ec7bad5ea5470f15b30d16e09021a0975b2d1e",
       "lines": [
        1
       ]
@@ -8381,7 +8381,7 @@
      },
      {
       "path": "tests/test_spec_state_gate_controls.py",
-      "sha256": "af2008422577df0429df47fdf737eb5391bcd04b94382032b4e1e50dc6932bdf",
+      "sha256": "09ce150e5b7f145e2c06562fe7ec7bad5ea5470f15b30d16e09021a0975b2d1e",
       "lines": [
        1
       ]
@@ -8400,7 +8400,7 @@
      },
      {
       "path": "tests/test_spec_state_gate_controls.py",
-      "sha256": "af2008422577df0429df47fdf737eb5391bcd04b94382032b4e1e50dc6932bdf",
+      "sha256": "09ce150e5b7f145e2c06562fe7ec7bad5ea5470f15b30d16e09021a0975b2d1e",
       "lines": [
        1
       ]
@@ -8438,7 +8438,7 @@
      },
      {
       "path": "tests/test_spec_state_gate_controls.py",
-      "sha256": "af2008422577df0429df47fdf737eb5391bcd04b94382032b4e1e50dc6932bdf",
+      "sha256": "09ce150e5b7f145e2c06562fe7ec7bad5ea5470f15b30d16e09021a0975b2d1e",
       "lines": [
        1
       ]
@@ -8457,7 +8457,7 @@
      },
      {
       "path": "tests/test_spec_state_gate_controls.py",
-      "sha256": "af2008422577df0429df47fdf737eb5391bcd04b94382032b4e1e50dc6932bdf",
+      "sha256": "09ce150e5b7f145e2c06562fe7ec7bad5ea5470f15b30d16e09021a0975b2d1e",
       "lines": [
        2
       ]
@@ -8483,7 +8483,7 @@
      },
      {
       "path": "tests/test_spec_state_gate_controls.py",
-      "sha256": "af2008422577df0429df47fdf737eb5391bcd04b94382032b4e1e50dc6932bdf",
+      "sha256": "09ce150e5b7f145e2c06562fe7ec7bad5ea5470f15b30d16e09021a0975b2d1e",
       "lines": [
        2
       ]
