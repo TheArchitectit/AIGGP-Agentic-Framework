@@ -535,3 +535,20 @@ def test_a_non_string_state_is_a_config_error(tmp_path):
     result = run(tmp_path, "--require-dispositions")
     assert result.returncode == 2, result.stdout + result.stderr
     assert "state" in result.stderr
+
+
+def test_a_blocking_failure_does_not_hide_ledger_problems(tmp_path):
+    """D3 (audit 2026-12-12): the blocking return ran first, so a stale id in
+    the ledger was withheld until the blocking failure was fixed. Both verdicts
+    must print in one run (exit stays 1)."""
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / "openspec/gate-config.json",
+          json.dumps({"default_mode": "blocking", "specs": {}}))
+    ledger(tmp_path, {
+        "router-req-01": {"state": "ABSENT", "owner": "forge", "reason": "x"},
+        "stale-req-99": {"state": "ABSENT", "owner": "forge", "reason": "x"},
+    })
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 1, result.stdout
+    assert "BLOCKING failures: router-req-01" in result.stdout
+    assert "stale-req-99" in result.stdout
