@@ -72,6 +72,28 @@ gate.
 - **THEN** the gate exits 1
 - **AND** the failure list names that id once
 
+### Requirement: The checker listing is a query, not a scan
+<!-- id: rule-truth-02 -->
+`--list-checkers` SHALL answer from the scanner's static checker registry:
+it SHALL NOT walk or hash the project tree, SHALL NOT require the compiler
+API, and SHALL print the JSON payload alone on stdout with its report line on
+stderr. Its evaluated-input count SHALL be the checkers it enumerated.
+`rules_check.py` SHALL bound the listing and name the cause it hit — node
+absent, a timeout, or an unusable payload.
+#### Scenario: a consumer with an 88 GB build tree
+- **WHEN** `--list-checkers` runs on a tree holding 150,582 files
+- **THEN** it answers in interactive time from the registry, its report counts
+  the checkers, and `rules_check.py` reports OK instead of CANNOT VERIFY
+
+#### Scenario: the machine interface
+- **WHEN** a caller reads the listing's stdout
+- **THEN** it parses as a JSON array with no report line mixed in
+
+#### Scenario: a broken environment
+- **WHEN** node is not on PATH, or the listing exceeds the budget
+- **THEN** the hygiene gate fails closed with the cause it actually hit named
+  in the finding
+
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
@@ -80,3 +102,4 @@ gate.
 | `rule-behavior-01` (Behavior rules live in skills) | **EXERCISED** | `scripts/rules_check.py` | `tests/test_rule_behavior_mapping_qualification.py`, `tests/test_rule_enforcement_qualification.py`, `tests/test_template_supply_chain.py` |
 | `rule-marker-01` (Language-aware spec markers) | **EXERCISED** | `scripts/findings_to_spec.py`, `scripts/lib/spec_discovery.py`, `scripts/spec_traceability.py` | `tests/test_rule_marker_qualification.py`, `tests/test_spec_traceability.py` |
 | `rule-denominator-01` (The coverage summary counts statements on both sides) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |
+| `rule-truth-02` (The checker listing is a query, not a scan) | **EXERCISED** | `scripts/rules_check.py`, `scripts/semantic-scan.mjs`, `scripts/lib/semantic-checkers.mjs` | `tests/test_scope_honoring_gates.py` |

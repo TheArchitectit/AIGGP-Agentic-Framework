@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T17:07:59Z",
+ "generated": "2026-12-12T20:31:33Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -34,7 +34,7 @@
     "sources": [
      {
       "path": "tests/test_mon_session_rule_qualification.py",
-      "sha256": "1eb6ae451644a803326458489b1a7a5e0b06f8bc6025f8d0fa2968a118f79c34",
+      "sha256": "fefb7e854187833830a0caca4273ed01b15d73ca7258ed8e1422a2be5d6bdf73",
       "lines": [
        1
       ]
@@ -874,7 +874,7 @@
      },
      {
       "path": "scripts/failure_registry_check.py",
-      "sha256": "a4428bdb89a6e1cb3b0d76d9802fd0a0836f8f8ac2918f2241ac6fe2868fc082",
+      "sha256": "ead3c2734e39b860e649f0fdbc2652da109d49a935a0ca0b66b3117492815421",
       "lines": [
        2
       ]
@@ -1254,7 +1254,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "sha256": "5d4c6ae1b94cc838256c1c5d8459dd113f07f03e424c8d756447859968af8377",
       "lines": [
        1
       ]
@@ -1294,7 +1294,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "sha256": "5d4c6ae1b94cc838256c1c5d8459dd113f07f03e424c8d756447859968af8377",
       "lines": [
        1
       ]
@@ -2282,7 +2282,7 @@
      },
      {
       "path": "tests/test_mon_session_rule_qualification.py",
-      "sha256": "1eb6ae451644a803326458489b1a7a5e0b06f8bc6025f8d0fa2968a118f79c34",
+      "sha256": "fefb7e854187833830a0caca4273ed01b15d73ca7258ed8e1422a2be5d6bdf73",
       "lines": [
        1
       ]
@@ -2322,7 +2322,7 @@
      },
      {
       "path": "tests/test_mon_session_rule_qualification.py",
-      "sha256": "1eb6ae451644a803326458489b1a7a5e0b06f8bc6025f8d0fa2968a118f79c34",
+      "sha256": "fefb7e854187833830a0caca4273ed01b15d73ca7258ed8e1422a2be5d6bdf73",
       "lines": [
        1
       ]
@@ -2341,7 +2341,7 @@
      },
      {
       "path": "tests/test_mon_session_rule_qualification.py",
-      "sha256": "1eb6ae451644a803326458489b1a7a5e0b06f8bc6025f8d0fa2968a118f79c34",
+      "sha256": "fefb7e854187833830a0caca4273ed01b15d73ca7258ed8e1422a2be5d6bdf73",
       "lines": [
        1
       ]
@@ -2832,7 +2832,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
@@ -2851,7 +2851,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
@@ -2870,7 +2870,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
@@ -2889,7 +2889,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
@@ -2908,7 +2908,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
@@ -2927,7 +2927,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
@@ -2946,7 +2946,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
@@ -2956,6 +2956,25 @@
       "sha256": "8bab36145c3b7a3cb43a951d4708dce0e24457b09f6876e9b0c2cf4503a8e296",
       "lines": [
        2
+      ]
+     }
+    ]
+   },
+   "evc-08": {
+    "spec": "openspec/specs/evidence-claims/spec.md",
+    "sources": [
+     {
+      "path": "scripts/evidence_claim_check.py",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_scope_honoring_gates.py",
+      "sha256": "f2ada02caba9f3db2002b749e0509cadfbfecc3c558f7157bbe6c9f6e24af1e2",
+      "lines": [
+       1
       ]
      }
     ]
@@ -4872,7 +4891,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "sha256": "5d4c6ae1b94cc838256c1c5d8459dd113f07f03e424c8d756447859968af8377",
       "lines": [
        1
       ]
@@ -4898,7 +4917,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "sha256": "5d4c6ae1b94cc838256c1c5d8459dd113f07f03e424c8d756447859968af8377",
       "lines": [
        1
       ]
@@ -4925,7 +4944,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "sha256": "5d4c6ae1b94cc838256c1c5d8459dd113f07f03e424c8d756447859968af8377",
       "lines": [
        1
       ]
@@ -5494,7 +5513,7 @@
      },
      {
       "path": "tests/test_mon_session_rule_qualification.py",
-      "sha256": "1eb6ae451644a803326458489b1a7a5e0b06f8bc6025f8d0fa2968a118f79c34",
+      "sha256": "fefb7e854187833830a0caca4273ed01b15d73ca7258ed8e1422a2be5d6bdf73",
       "lines": [
        1
       ]
@@ -5520,7 +5539,7 @@
      },
      {
       "path": "tests/test_mon_session_rule_qualification.py",
-      "sha256": "1eb6ae451644a803326458489b1a7a5e0b06f8bc6025f8d0fa2968a118f79c34",
+      "sha256": "fefb7e854187833830a0caca4273ed01b15d73ca7258ed8e1422a2be5d6bdf73",
       "lines": [
        1
       ]
@@ -5534,7 +5553,7 @@
     "sources": [
      {
       "path": "scripts/regenerate_openspec.py",
-      "sha256": "95fcba9aa19a022902fcc265d874cd9d4760fac7f5de090140ceef91317c761a",
+      "sha256": "342adaacfe60d537489f640f7123564c4e8f97c602ec5430846c3dd94326ff1c",
       "lines": [
        2
       ]
@@ -5546,14 +5565,14 @@
     "sources": [
      {
       "path": "scripts/implementation_audit.py",
-      "sha256": "44e508a07ef260ddd61c3a895f2fb03819f11e5e2ea721a901a715e70a33e12a",
+      "sha256": "9bd4ddfd1019d932b80fdedbf607f04f0a1a1869753ed374c46c614f83d851b5",
       "lines": [
        2
       ]
      },
      {
       "path": "tests/test_audit_binding_honesty.py",
-      "sha256": "4f779639d9bcf1cab12040f0d530a9a30b997a1749bdc4c470fff68a94aa61a4",
+      "sha256": "4dd8aa223e667394f1da94b3bab9b24b756c4eb3582692b600a6325e07146626",
       "lines": [
        19
       ]
@@ -5565,16 +5584,35 @@
     "sources": [
      {
       "path": "scripts/implementation_audit.py",
-      "sha256": "44e508a07ef260ddd61c3a895f2fb03819f11e5e2ea721a901a715e70a33e12a",
+      "sha256": "9bd4ddfd1019d932b80fdedbf607f04f0a1a1869753ed374c46c614f83d851b5",
       "lines": [
        2
       ]
      },
      {
       "path": "tests/test_audit_binding_honesty.py",
-      "sha256": "4f779639d9bcf1cab12040f0d530a9a30b997a1749bdc4c470fff68a94aa61a4",
+      "sha256": "4dd8aa223e667394f1da94b3bab9b24b756c4eb3582692b600a6325e07146626",
       "lines": [
        19
+      ]
+     }
+    ]
+   },
+   "audit-impl-06": {
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
+    "sources": [
+     {
+      "path": "scripts/implementation_audit.py",
+      "sha256": "9bd4ddfd1019d932b80fdedbf607f04f0a1a1869753ed374c46c614f83d851b5",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_detector_honesty.py",
+      "sha256": "4b0679ee5874d3eac4ad2c5781f8844fcb543d841c25103ab41a5557cd4e847d",
+      "lines": [
+       1
       ]
      }
     ]
@@ -5598,7 +5636,7 @@
      },
      {
       "path": "tests/test_regression_scope.py",
-      "sha256": "edf138d64c1e7d7b9308909eca203e8783ae16cf87be1ab2822b0608785a5ca3",
+      "sha256": "af5850391d8ee845b65cfa255f26689954b6c3665357e61565bfc2c4e56ef428",
       "lines": [
        2
       ]
@@ -5617,14 +5655,14 @@
      },
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "sha256": "7091583072f2b9afb6d3eba86a0cdfbe6e80bd15c8b5d42b8992fe486191a547",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/gate_report.py",
-      "sha256": "435b18aa005cda248a92ffa381eb0261c682d6620cc2a9ad2baf02a2c3513eb2",
+      "sha256": "90be50891bfa4232cf31bd5b414451969b91e57c75d85dd12557a012299041ec",
       "lines": [
        2
       ]
@@ -5650,7 +5688,7 @@
     "sources": [
      {
       "path": "scripts/gate_report.py",
-      "sha256": "435b18aa005cda248a92ffa381eb0261c682d6620cc2a9ad2baf02a2c3513eb2",
+      "sha256": "90be50891bfa4232cf31bd5b414451969b91e57c75d85dd12557a012299041ec",
       "lines": [
        2
       ]
@@ -5676,7 +5714,7 @@
     "sources": [
      {
       "path": "scripts/gate_report.py",
-      "sha256": "435b18aa005cda248a92ffa381eb0261c682d6620cc2a9ad2baf02a2c3513eb2",
+      "sha256": "90be50891bfa4232cf31bd5b414451969b91e57c75d85dd12557a012299041ec",
       "lines": [
        2
       ]
@@ -5697,12 +5735,31 @@
      }
     ]
    },
+   "gate-report-04": {
+    "spec": "openspec/specs/gate-execution-contract/spec.md",
+    "sources": [
+     {
+      "path": "scripts/gate_report.py",
+      "sha256": "90be50891bfa4232cf31bd5b414451969b91e57c75d85dd12557a012299041ec",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_scope_honoring_gates.py",
+      "sha256": "f2ada02caba9f3db2002b749e0509cadfbfecc3c558f7157bbe6c9f6e24af1e2",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
    "gate-root-01": {
     "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
       "path": "scripts/gate_common.py",
-      "sha256": "d9bfcde924bc8d144b47d6ba0a89731d7bcbff6942dedd2a9832abc159bb685b",
+      "sha256": "7f35b159fd3d85a36738934c2bca92825154d6f9a63b06ed92e5c7ddbaa34ffd",
       "lines": [
        2
       ]
@@ -5728,9 +5785,9 @@
     "sources": [
      {
       "path": "scripts/failure_registry_check.py",
-      "sha256": "a4428bdb89a6e1cb3b0d76d9802fd0a0836f8f8ac2918f2241ac6fe2868fc082",
+      "sha256": "ead3c2734e39b860e649f0fdbc2652da109d49a935a0ca0b66b3117492815421",
       "lines": [
-       199
+       264
       ]
      }
     ]
@@ -6993,7 +7050,7 @@
      },
      {
       "path": "scripts/seal-gap-acceptance.py",
-      "sha256": "6079ac88e13fffb31a68b0ae5ef4d1e1cd57cfb6bba31c1078e72b648011281e",
+      "sha256": "d50d8de35850c0adb36040648b1ea7a41f87d29e6025a6c88c3ae9e0b763cdd6",
       "lines": [
        2
       ]
@@ -7012,7 +7069,7 @@
     "sources": [
      {
       "path": "scripts/seal-gap-acceptance.py",
-      "sha256": "6079ac88e13fffb31a68b0ae5ef4d1e1cd57cfb6bba31c1078e72b648011281e",
+      "sha256": "d50d8de35850c0adb36040648b1ea7a41f87d29e6025a6c88c3ae9e0b763cdd6",
       "lines": [
        2
       ]
@@ -7022,6 +7079,25 @@
       "sha256": "dba97459195d474b6ddafbc5132feb68a999416be54e109f2ba8f526fde1ebb5",
       "lines": [
        29
+      ]
+     }
+    ]
+   },
+   "rule-proof-08": {
+    "spec": "openspec/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/seal-gap-acceptance.py",
+      "sha256": "d50d8de35850c0adb36040648b1ea7a41f87d29e6025a6c88c3ae9e0b763cdd6",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_detector_honesty.py",
+      "sha256": "4b0679ee5874d3eac4ad2c5781f8844fcb543d841c25103ab41a5557cd4e847d",
+      "lines": [
+       1
       ]
      }
     ]
@@ -7179,7 +7255,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "sha256": "5d4c6ae1b94cc838256c1c5d8459dd113f07f03e424c8d756447859968af8377",
       "lines": [
        1
       ]
@@ -7285,14 +7361,33 @@
     "sources": [
      {
       "path": "scripts/failure_registry_check.py",
-      "sha256": "a4428bdb89a6e1cb3b0d76d9802fd0a0836f8f8ac2918f2241ac6fe2868fc082",
+      "sha256": "ead3c2734e39b860e649f0fdbc2652da109d49a935a0ca0b66b3117492815421",
       "lines": [
        2
       ]
      },
      {
       "path": "tests/test_fixcommit_verification_qualification.py",
-      "sha256": "9357d65e904157b1dfdc9820ff619822c85b0bb85407e3a1f39dff481762e416",
+      "sha256": "0ca13d4fa5ff61a109a07cd91a34d5ff58a028c997ae7744b8f0d1cc0316c840",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "rel-fixcommit-02": {
+    "spec": "openspec/specs/publish-safety/spec.md",
+    "sources": [
+     {
+      "path": "scripts/failure_registry_check.py",
+      "sha256": "ead3c2734e39b860e649f0fdbc2652da109d49a935a0ca0b66b3117492815421",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_detector_honesty.py",
+      "sha256": "4b0679ee5874d3eac4ad2c5781f8844fcb543d841c25103ab41a5557cd4e847d",
       "lines": [
        1
       ]
@@ -7405,7 +7500,7 @@
     "sources": [
      {
       "path": "scripts/gen-checksums.py",
-      "sha256": "e4bb7f90603563721cc33c5c42b31158a871d32310e455b60e6ba1edde7fce6f",
+      "sha256": "056a79d56ca71e9321677f0e131992c7df7022f5b712f97b33bf732121878e51",
       "lines": [
        2
       ]
@@ -7424,7 +7519,7 @@
     "sources": [
      {
       "path": "scripts/gen-checksums.py",
-      "sha256": "e4bb7f90603563721cc33c5c42b31158a871d32310e455b60e6ba1edde7fce6f",
+      "sha256": "056a79d56ca71e9321677f0e131992c7df7022f5b712f97b33bf732121878e51",
       "lines": [
        2
       ]
@@ -7443,7 +7538,7 @@
     "sources": [
      {
       "path": "scripts/gen-checksums.py",
-      "sha256": "e4bb7f90603563721cc33c5c42b31158a871d32310e455b60e6ba1edde7fce6f",
+      "sha256": "056a79d56ca71e9321677f0e131992c7df7022f5b712f97b33bf732121878e51",
       "lines": [
        2
       ]
@@ -7451,6 +7546,25 @@
      {
       "path": "tests/test_gen_checksums.py",
       "sha256": "b06be80d7a1a11cbf2e4f300602707e45880297afe0215fdb74ac788bb3ad39b",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "fw-ci-09": {
+    "spec": "openspec/specs/release-checksum-manifest/spec.md",
+    "sources": [
+     {
+      "path": "scripts/gen-checksums.py",
+      "sha256": "056a79d56ca71e9321677f0e131992c7df7022f5b712f97b33bf732121878e51",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_detector_honesty.py",
+      "sha256": "4b0679ee5874d3eac4ad2c5781f8844fcb543d841c25103ab41a5557cd4e847d",
       "lines": [
        1
       ]
@@ -7717,7 +7831,7 @@
     "sources": [
      {
       "path": "scripts/rules_check.py",
-      "sha256": "3bc772783c397ffa41ba9fa0eda4cb80013de79588ae2d3b930a55f491447319",
+      "sha256": "6c44b3726efb9b82e4fcdd29ff998eaab1dfe9cb300a1127cc2d82c4c3b6bc08",
       "lines": [
        2
       ]
@@ -7795,14 +7909,54 @@
     "sources": [
      {
       "path": "scripts/rules_check.py",
-      "sha256": "3bc772783c397ffa41ba9fa0eda4cb80013de79588ae2d3b930a55f491447319",
+      "sha256": "6c44b3726efb9b82e4fcdd29ff998eaab1dfe9cb300a1127cc2d82c4c3b6bc08",
       "lines": [
        2
       ]
      },
      {
+      "path": "scripts/semantic-scan.mjs",
+      "sha256": "4cfde4335cb136b206a6980fefbc0d4a1bcb6144e66d7ef7c6ddbeb6110cb5d5",
+      "lines": [
+       141
+      ]
+     },
+     {
       "path": "tests/test_rule_enforcement_qualification.py",
       "sha256": "7428ede5b0fdab32b6f0ea77531a997b6d9f6a8b8e35d77171f5b1e1e4a2347a",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "rule-truth-02": {
+    "spec": "openspec/specs/rule-coverage-truth/spec.md",
+    "sources": [
+     {
+      "path": "scripts/lib/semantic-checkers.mjs",
+      "sha256": "b5ca1f2d2c9aa41c6103bda81f137414f6521f1346561132df07b6485375a602",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/rules_check.py",
+      "sha256": "6c44b3726efb9b82e4fcdd29ff998eaab1dfe9cb300a1127cc2d82c4c3b6bc08",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/semantic-scan.mjs",
+      "sha256": "4cfde4335cb136b206a6980fefbc0d4a1bcb6144e66d7ef7c6ddbeb6110cb5d5",
+      "lines": [
+       141
+      ]
+     },
+     {
+      "path": "tests/test_scope_honoring_gates.py",
+      "sha256": "f2ada02caba9f3db2002b749e0509cadfbfecc3c558f7157bbe6c9f6e24af1e2",
       "lines": [
        1
       ]
@@ -8436,7 +8590,7 @@
      },
      {
       "path": "scripts/gate_common.py",
-      "sha256": "d9bfcde924bc8d144b47d6ba0a89731d7bcbff6942dedd2a9832abc159bb685b",
+      "sha256": "7f35b159fd3d85a36738934c2bca92825154d6f9a63b06ed92e5c7ddbaa34ffd",
       "lines": [
        2
       ]
@@ -8805,7 +8959,7 @@
     "sources": [
      {
       "path": "scripts/regenerate_openspec.py",
-      "sha256": "95fcba9aa19a022902fcc265d874cd9d4760fac7f5de090140ceef91317c761a",
+      "sha256": "342adaacfe60d537489f640f7123564c4e8f97c602ec5430846c3dd94326ff1c",
       "lines": [
        2
       ]
@@ -9358,8 +9512,8 @@
   }
  },
  "summary": {
-  "total": 350,
-  "proven": 330,
+  "total": 357,
+  "proven": 337,
   "unproven": 20
  }
 }

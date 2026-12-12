@@ -1,6 +1,154 @@
 {
   "actor": "writer-agent",
   "api_version": "devgate.verification.claim/v1",
+  "audit_commands": [
+    "python3 scripts/seal-gap-acceptance.py --root . --check",
+    "python3 scripts/openspec_proof_gate.py --root . --check",
+    "python3 scripts/openspec_proof_gate.py --root . --gaps",
+    "python3 scripts/evidence-validate.py <each bundle named by the ledger>"
+  ],
+  "bindings": [
+    {
+      "id": "release-main-coverage-01",
+      "path": "CHANGELOG.md",
+      "sha256": "cfd9bf2a15f2770cce154d7d8231caaf369e3e96c81362f3a0c035ac0ffefca9"
+    },
+    {
+      "id": "coh-consumer-evidence-01",
+      "path": "hub/coherence/consumer_policy.py",
+      "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326"
+    },
+    {
+      "id": "coh-consumer-evidence-02",
+      "path": "hub/coherence/attest.py",
+      "sha256": "d8f40067bec3e5f5e5795879100082c921865b50044f3e6ad8c17faa22275f5c"
+    },
+    {
+      "id": "coh-consumer-evidence-03",
+      "path": "hub/coherence/consumer_policy.py",
+      "sha256": "c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326"
+    },
+    {
+      "id": "coh-consumer-evidence-04",
+      "path": "hub/coherence/context.py",
+      "sha256": "2e39b4a500244ec364723e6eb3ea55cb077601f79a108b7b1910065b439923f8"
+    },
+    {
+      "id": "coh-consumer-evidence-05",
+      "path": "hub/sweep.py",
+      "sha256": "dda0e5063f24890b16f92b9a29a5b469533239873382fcba368c1a7fa9e68a1a"
+    },
+    {
+      "id": "coh-consumer-evidence-06",
+      "path": "hub/coherence/evidence.py",
+      "sha256": "44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4"
+    },
+    {
+      "id": "coh-consumer-evidence-07",
+      "path": "tests/test_consumer_evidence_boundary.py",
+      "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96"
+    },
+    {
+      "id": "ci-consumer-qual-01",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    },
+    {
+      "id": "ci-consumer-qual-02",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    },
+    {
+      "id": "ci-consumer-qual-03",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    },
+    {
+      "id": "ci-consumer-qual-04",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    },
+    {
+      "id": "doc-readiness-01",
+      "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+      "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
+    },
+    {
+      "id": "doc-readiness-02",
+      "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+      "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
+    },
+    {
+      "id": "gate-readiness-01",
+      "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+      "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
+    },
+    {
+      "id": "fleet-app-10",
+      "path": "openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md",
+      "sha256": "a92085f0465a42b0747b5a340450bc87a8310756c9106cea5e9f818a07d2a16a"
+    },
+    {
+      "id": "fleet-app-11",
+      "path": "openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md",
+      "sha256": "a92085f0465a42b0747b5a340450bc87a8310756c9106cea5e9f818a07d2a16a"
+    },
+    {
+      "id": "glf-oi-001",
+      "path": "docs/gitlab-adoption-reviews.md",
+      "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+    },
+    {
+      "id": "glf-oi-002",
+      "path": "docs/gitlab-adoption-reviews.md",
+      "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+    },
+    {
+      "id": "glf-oi-003",
+      "path": "docs/gitlab-adoption-reviews.md",
+      "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+    },
+    {
+      "id": "spec-state-09",
+      "path": "docs/spec-state-dispositions.md",
+      "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+    },
+    {
+      "id": "spec-state-10",
+      "path": "docs/spec-state-dispositions.md",
+      "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+    },
+    {
+      "id": "spec-state-11",
+      "path": "docs/spec-state-dispositions.md",
+      "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+    },
+    {
+      "id": "spec-state-12",
+      "path": "docs/spec-state-dispositions.md",
+      "sha256": "efc6bce164cef65ab5e328c184071f1f40dda88c4f57760c07f420f52907bdc6"
+    },
+    {
+      "id": "spec-state-13",
+      "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
+      "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+    },
+    {
+      "id": "spec-state-14",
+      "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
+      "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+    },
+    {
+      "id": "drift-setup-note-01",
+      "path": "docs/drift-workflow-setup-instructions.md",
+      "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
+    },
+    {
+      "id": "agent-procedure-01",
+      "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
+      "sha256": "df01250ec807cd9e7c34852fcee6dfd418da454072d2163551b10416dffb1634"
+    }
+  ],
   "bound_digests": {
     "entries": "sha256:a9ffa8f127f228f6e6d620c67ae9ed5a5534f6fe6333e822f255af594d07f210"
   },

@@ -23,6 +23,7 @@ Route acceptance to the **release owner**. Bring a named candidate and disposabl
 | [`rel-upload-01`](../../specs/publish-safety/spec.md#requirement-upload-exactly-once) Upload exactly once | successful PyPI publish / failed build |
 | [`rel-artifact-01`](../../specs/publish-safety/spec.md#requirement-no-vacuous-artifact-verify) No vacuous artifact verify | empty contract |
 | [`rel-fixcommit-01`](../../specs/publish-safety/spec.md#requirement-fix_commit-verification) fix_commit verification | abbreviated SHA |
+| [`rel-fixcommit-02`](../../specs/publish-safety/spec.md#requirement-a-fix_commit-is-verified-by-reachability) A fix_commit is verified by reachability | orphaned row / shallow checkout / verified row |
 
 ## Evidence handoff
 
