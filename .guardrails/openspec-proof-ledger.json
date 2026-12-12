@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T13:02:53Z",
+ "generated": "2026-12-12T17:07:59Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -893,14 +893,14 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        1
       ]
@@ -4588,7 +4588,7 @@
      },
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
+      "sha256": "2698cd08fa86bfebddc01dcc00c068472dc9073626c890a3c580a609bc83b05c",
       "lines": [
        23
       ]
@@ -4687,7 +4687,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        252,
        262
@@ -4763,7 +4763,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        262
       ]
@@ -7556,7 +7556,7 @@
     "sources": [
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
+      "sha256": "2698cd08fa86bfebddc01dcc00c068472dc9073626c890a3c580a609bc83b05c",
       "lines": [
        17
       ]
@@ -7568,7 +7568,7 @@
     "sources": [
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        78
       ]
@@ -7743,9 +7743,9 @@
     "sources": [
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
-       91
+       183
       ]
      }
     ]
@@ -7762,14 +7762,14 @@
      },
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
+      "sha256": "2698cd08fa86bfebddc01dcc00c068472dc9073626c890a3c580a609bc83b05c",
       "lines": [
        17
       ]
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
@@ -7783,7 +7783,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        1
       ]
@@ -8530,7 +8530,7 @@
     "sources": [
      {
       "path": "scripts/lib/spec_discovery.py",
-      "sha256": "8a6ef22b0297a4be5b5c91d3756c8782e8ad54982eacec929fd8a779eddfc12d",
+      "sha256": "2698cd08fa86bfebddc01dcc00c068472dc9073626c890a3c580a609bc83b05c",
       "lines": [
        17
       ]
@@ -8544,7 +8544,7 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
@@ -8565,7 +8565,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        1
       ]
@@ -8577,7 +8577,7 @@
     "sources": [
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
@@ -8591,7 +8591,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        1
       ]
@@ -8603,7 +8603,7 @@
     "sources": [
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
@@ -8617,7 +8617,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "4d5f70de4bba27a4f1d026c7f0f00a13d40a6eefcd147b1c145ef2c81de9f234",
+      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
       "lines": [
        1
       ]
@@ -9161,7 +9161,7 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
@@ -9180,7 +9180,7 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
@@ -9199,7 +9199,7 @@
      },
      {
       "path": "scripts/spec_traceability.py",
-      "sha256": "3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00",
+      "sha256": "6bd34a8b9828766dd0495885344c6c197c8886e07d06c3802caeb5704d7ccf43",
       "lines": [
        2
       ]
