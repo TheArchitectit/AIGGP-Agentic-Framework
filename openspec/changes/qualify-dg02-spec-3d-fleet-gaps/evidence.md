@@ -307,7 +307,7 @@ exact subject digest and nothing else (D1's digest and a third digest are both
 refused as `candidate-digest-mismatch`). Consumer **policy** qualification
 (central advisory policy, changed-candidate invalidation,
 signed-but-unevaluated rejection — coh-int-03/04) is
-[qualify-dg02-hub-integration-gaps](../qualify-dg02-hub-integration-gaps/tasks.md)
+[qualify-dg02-hub-integration-gaps](../archive/2026-12-10-qualify-dg02-hub-integration-gaps/tasks.md)
 task 3.2 and is deliberately not duplicated here.
 
 **coh-3d-03** — one consumer decision path and applicable advisory policy end
