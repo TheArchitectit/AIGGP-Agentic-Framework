@@ -198,8 +198,15 @@ def test_exempt_list_is_pinned_to_the_gate_and_its_test():
     # Invocation sites are a different, narrower kind of hole: files that may
     # NAME the boundary because they start its tests, never import from it.
     # Pinned for the same reason — widening it has to be a reviewed diff.
+    # 2026-12-12 (F5): the contract-tests lane was added deliberately. The
+    # workflow calls the lane, the lane names `fleet-manager/tests` to run the
+    # boundary's own suite — exactly the invocation case the manifest admits.
+    # The reconciliation controls that IMPORT the package moved into
+    # `fleet-manager/tests/` instead, which is the import case this list must
+    # never be widened for.
     assert set(manifest.get("invocation_paths") or []) == {
-        ".github/workflows/ci.yml"}
+        ".github/workflows/ci.yml",
+        "scripts/lane/fleet-contract-tests.sh"}
 
 
 def test_an_invocation_site_may_name_the_boundary_but_others_may_not(tmp_path):

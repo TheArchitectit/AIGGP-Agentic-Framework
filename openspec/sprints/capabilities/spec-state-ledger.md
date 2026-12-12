@@ -30,6 +30,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`spec-state-08`](../../specs/spec-state-ledger/spec.md#requirement-migration-proves-what-is-provable-and-marks-the-rest) Migration proves what is provable and marks the rest | history merged from another repository |
 | [`spec-state-09`](../../specs/spec-state-ledger/spec.md#requirement-enforcement-placement-is-stated-honestly) Enforcement placement is stated honestly | overclaimed enforcement / reviewed remote protection / host configuration is unavailable / local hook is bypassable |
 | [`spec-state-12`](../../specs/spec-state-ledger/spec.md#requirement-unproven-requirements-receive-an-immutable-evidence-disposition) Unproven requirements receive an immutable evidence disposition | required evidence is missing · proof conditions are all met · roster tampering |
+| [`spec-state-15`](../../specs/spec-state-ledger/spec.md#requirement-the-regeneration-discovers-specs-in-both-layouts) The regeneration discovers specs in both layouts | a docs-tree repo runs the ceremony / an empty tree / an active change delta |
 
 ## Evidence handoff
 
