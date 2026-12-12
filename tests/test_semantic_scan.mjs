@@ -130,14 +130,11 @@ function makeProject(dir, files, overlayRules) {
 	mkdirSync(join(dir, ".devgate", "scripts", "lib"), { recursive: true });
 	mkdirSync(join(dir, ".devgate", ".guardrails", "prevention-rules"), { recursive: true });
 	copyFileSync(scanner, join(dir, ".devgate", "scripts", "semantic-scan.mjs"));
-	copyFileSync(join(repoRoot, "scripts", "lib", "project-root.mjs"),
-		join(dir, ".devgate", "scripts", "lib", "project-root.mjs"));
-	copyFileSync(join(repoRoot, "scripts", "lib", "gate_common.mjs"),
-		join(dir, ".devgate", "scripts", "lib", "gate_common.mjs"));
-	// The rule registry moved to its own module (rule-truth-02): the scanner
-	// imports it at load, so the fixture copies it with the rest of the lib.
-	copyFileSync(join(repoRoot, "scripts", "lib", "semantic-checkers.mjs"),
-		join(dir, ".devgate", "scripts", "lib", "semantic-checkers.mjs"));
+	// the scanner's import closure; semantic-checkers.mjs is the rule registry
+	// (rule-truth-02), imported at load like the rest of the lib
+	for (const f of ["project-root.mjs", "gate_common.mjs", "semantic-checkers.mjs"])
+		copyFileSync(join(repoRoot, "scripts", "lib", f),
+			join(dir, ".devgate", "scripts", "lib", f));
 	copyFileSync(join(repoRoot, ".guardrails", "scope.json"),
 		join(dir, ".devgate", ".guardrails", "scope.json"));
 	copyFileSync(rules, join(dir, ".devgate", ".guardrails", "prevention-rules", "semantic-rules.json"));
@@ -227,12 +224,9 @@ const TRIP = "export function main() {\n\tdoWork().then(() => {});\n}\n";
 	mkdirSync(join(dir, "scripts", "lib"), { recursive: true });
 	mkdirSync(join(dir, ".guardrails", "prevention-rules"), { recursive: true });
 	copyFileSync(scanner, join(dir, "scripts", "semantic-scan.mjs"));
-	copyFileSync(join(repoRoot, "scripts", "lib", "project-root.mjs"),
-		join(dir, "scripts", "lib", "project-root.mjs"));
-	copyFileSync(join(repoRoot, "scripts", "lib", "gate_common.mjs"),
-		join(dir, "scripts", "lib", "gate_common.mjs"));
-	copyFileSync(join(repoRoot, "scripts", "lib", "semantic-checkers.mjs"),
-		join(dir, "scripts", "lib", "semantic-checkers.mjs"));
+	for (const f of ["project-root.mjs", "gate_common.mjs", "semantic-checkers.mjs"])
+		copyFileSync(join(repoRoot, "scripts", "lib", f),
+			join(dir, "scripts", "lib", f));
 	copyFileSync(join(repoRoot, ".guardrails", "scope.json"),
 		join(dir, ".guardrails", "scope.json"));
 	copyFileSync(rules, join(dir, ".guardrails", "prevention-rules", "semantic-rules.json"));
