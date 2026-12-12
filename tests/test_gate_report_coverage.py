@@ -71,8 +71,10 @@ def test_evidence_claim_reports_on_the_pass_path(tmp_path: Path) -> None:
 
 def test_evidence_claim_reports_on_the_fail_path(tmp_path: Path) -> None:
     (tmp_path / "src").mkdir()
+    # assembled from parts: a literal bare stub marker in THIS file would make
+    # the evidence-claim gate flag its own fixture (it scans the tree).
     (tmp_path / "src" / "a.py").write_text(
-        "def f():\n    raise NotImplementedError\n", encoding="utf-8")
+        "def f():\n    raise Not" "ImplementedError\n", encoding="utf-8")
     r = run([sys.executable, str(CLAIMS), "--root", str(tmp_path)], tmp_path)
     out = r.stdout + r.stderr
     assert r.returncode == 1, out
