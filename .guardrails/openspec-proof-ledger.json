@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T05:10:51Z",
+ "generated": "2026-12-12T05:12:57Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -7340,7 +7340,7 @@
      },
      {
       "path": "tests/test_specs_negative_control.py",
-      "sha256": "81c78a71391c695ac4f72d4760fb4d332bc3ab550bfddedadd70356a0b6ae6d2",
+      "sha256": "890e17f62d77cd48f68c8b51996f7af408d3ba501bfb8b8a33fdcf208dfae245",
       "lines": [
        2
       ]
@@ -8600,7 +8600,7 @@
      },
      {
       "path": "tests/test_spec_state_backfill_control.py",
-      "sha256": "b02adb21c30922e1f710aaf6fb16aeaf6928214d625d9cf245df1e07ac5578f4",
+      "sha256": "eadddc09f3fe5b9a779fc2f7814bf3d79b9e30cafb1889c4bd6daec788c2f95d",
       "lines": [
        2
       ]
