@@ -177,7 +177,9 @@ def test_spec_state_02_hand_edited_status_is_not_a_transition(tmp_path):
 
     rc, out = _gate(tmp, base)
     assert rc == 1, out
-    assert "demo/demo-req-01" in out, out
+    # Since 2026-12-12 the status line is its own ledger subject, so the
+    # violation names the spec, not a requirement whose cell never moved.
+    assert "demo/spec-status" in out, out
     assert "state changed" in out and "no ledger row" in out, out
     assert "a transition without authority" in out, out
 
@@ -437,3 +439,50 @@ def test_spec_files_at_reads_the_docs_tree_layout(tmp_path):
     found = mod.spec_files_at(tmp, "HEAD")
     assert "docs/openspec/specs/flat-cap.md" in found
     assert "docs/openspec/specs/nested/spec.md" in found
+
+
+def test_status_line_correction_has_a_legal_row(tmp_path):
+    """A spec-scoped status correction reconciles (2026-12-12).
+
+    Before the fix the status line was folded into EVERY requirement's
+    signature: editing it marked all requirements changed, each needing a row
+    whose from == to, which validate_row rejects — so a status correction could
+    never be recorded honestly. The status is now its own ledger subject
+    (`spec-status`), and the ratchet no longer demands rows for requirements
+    that never moved.
+    """
+    tmp = tmp_path / "status-repo"
+    tmp.mkdir()
+    _git(tmp, "init", "-q")
+    _write(tmp, "openspec/specs/demo/spec.md",
+           "> **Status: CLOSED**\n\n" + SPEC +
+           "\n## Requirement Closure\n\n| Requirement | Status | Implementation | Verification |\n"
+           "| --- | --- | --- | --- |\n"
+           "| `demo-req-01` (First requirement) | **EXERCISED** | `scripts/demo.py` | `scripts/demo.py` |\n")
+    _write(tmp, "scripts/demo.py", DEMO_SOURCE)
+    _git(tmp, "add", "-A")
+    _git(tmp, "commit", "-q", "-m", "base")
+    base = _git(tmp, "rev-parse", "HEAD")
+
+    # a landing commit inside the window
+    _write(tmp, "docs/note.md", "landing\n")
+    _git(tmp, "add", "-A")
+    _git(tmp, "commit", "-q", "-m", "landing")
+    landed = _git(tmp, "rev-parse", "HEAD")
+
+    # the status correction + its spec-scoped row, one diff
+    spec = (tmp / "openspec/specs/demo/spec.md").read_text().replace(
+        "**Status: CLOSED**", "**Status: PARTIAL**")
+    (tmp / "openspec/specs/demo/spec.md").write_text(spec, encoding="utf-8")
+    _write(tmp, "openspec/state-ledger.jsonl", json.dumps({
+        "schema": "v1", "spec": "demo", "req": "spec-status",
+        "from": "CLOSED", "to": "PARTIAL",
+        "opened_commit": base, "landed_commit": landed,
+        "tests": [], "at": "2026-12-12T00:00:00Z",
+    }) + "\n")
+    _git(tmp, "add", "-A")
+    _git(tmp, "commit", "-q", "-m", "status correction")
+
+    rc, out = _gate(tmp, base)
+    assert rc == 0, out
+    assert "spec-state: OK" in out
