@@ -10,8 +10,8 @@ why it must be reviewed rather than ignored.
 
 The cause was not missing work. It was the 2026-12-10 binder's weak top-4
 selection: a cell could name four files that merely collected tests while the
-real control lived elsewhere (or the file that held it carried no marker). Three
-shapes appeared:
+real control lived elsewhere (or the file that held it carried no marker). Four
+shapes appeared (the last is a shape of the first three, not a fourth set):
 
 - **rebound** (8 cells) — the correct carrier already named the requirement
   (a marker, or the id in its own report prose); the cell simply named the
@@ -35,9 +35,9 @@ shapes appeared:
   (`tests/test_regression_scope.py`), `gate-size-01`
   (`tests/test_regression_sizes.py`, already marked), `spec-fmt-04`,
   `spec-state-04`, `spec-state-08` (their new controls).
-- **written** (6 cells) — the failing direction of the scenario was never
-  exercised, so the EXERCISED claim stood on the pass direction alone:
-  `evc-03` (STUB with no issue), `sr-03` (a row missing `family`),
+- **written** (6 of the cells above) — the failing direction of the scenario
+  was never exercised, so the EXERCISED claim stood on the pass direction
+  alone: `evc-03` (STUB with no issue), `sr-03` (a row missing `family`),
   `srch-04` (a one-path group), `spec-state-04` (a landing window that
   touches no marked file), `spec-state-08` (a cited commit that does not
   resolve here), `spec-fmt-04` (a validator that ACCEPTS malformed input).
@@ -59,9 +59,9 @@ asserted, by re-running `scripts/implementation_audit.py`.
   ledger), `tests/test_specs_negative_control.py` (the specs negative control
   FAILS an accepting validator, passes a rejecting one, and refuses an
   unknown-item probe).
-- **Eleven carrier files marked** with the requirement ids they actually
-  exercise (never bulk-added: each marker was placed by reading the file's
-  test names).
+- **Twelve carrier files carry the requirement-id marker** now (never
+  bulk-added: each marker was placed by reading the file's test names; two of
+  the twelve are the new controls).
 - **Twenty-one closure cells rebound or trimmed** to the controls that really
   exercise the requirement; four more already named the right file and only
   needed the marker. No state changed (all 25 remain EXERCISED), so there is no
