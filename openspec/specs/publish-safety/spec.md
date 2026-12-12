@@ -56,6 +56,7 @@ unverifiable, never as evidence about the commit. An unverifiable row SHALL
 fail in the repository that owns it, and SHALL be NOT_RUN (exit 3, naming the
 row, sha and owner) in a consumer checkout that cannot re-base it — never a
 verified claim, never a green pass.
+
 #### Scenario: a rebase orphaned a bundled row
 - **WHEN** a bundled row cites a commit that exists as an object but that no ref
   carries
