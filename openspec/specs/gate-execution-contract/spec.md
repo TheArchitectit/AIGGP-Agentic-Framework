@@ -180,9 +180,9 @@ only thing standing between an agent's claim and another agent's belief.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `gate-root-01` (Project-root resolution) | **EXERCISED** | `scripts/gate_common.py`, `scripts/lib/project_root.py` | `tests/test_bundle_size_check.mjs`, `tests/test_check_charset.py`, `tests/test_corruption_authority_modes.py`, `tests/test_detect_host_ci.py` |
+| `gate-root-01` (Project-root resolution) | **EXERCISED** | `scripts/gate_common.py`, `scripts/lib/project_root.py` | `tests/test_gate_common.py` |
 | `gate-vacuous-01` (No vacuous green) | **EXERCISED** | `scripts/lib/test-runner-select.mjs` | `tests/test_run_tests_runner.mjs` |
-| `gate-allwindow-01` (--all diff window) | **EXERCISED** | `scripts/regression_check.py`, `scripts/regression_diff.py` | `tests/test_check_charset.py`, `tests/test_corruption_reviews.py`, `tests/test_diff_pattern_allow.py`, `tests/test_game_regression.py` |
+| `gate-allwindow-01` (--all diff window) | **EXERCISED** | `scripts/regression_check.py`, `scripts/regression_diff.py` | `tests/test_regression_scope.py` |
 | `gate-scope-line-01` (A gate prints its own scope line on every exit path) | **EXERCISED** | `scripts/failure_registry_check.py` | `tests/test_failure_registry_check.py` |
 | `gate-report-01` (Every gate reports through the uniform report) | **EXERCISED** | `scripts/gate_report.py` | `tests/test_gate_report.py` |
 | `gate-report-02` (The report binds what was checked and what enforced) | **EXERCISED** | `scripts/gate_report.py` | `tests/test_gate_report.py` |

@@ -72,5 +72,5 @@ a configuration error.
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `rule-config-01` (Configuration lives in the project overlay) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/schema-health-check.mjs`, `scripts/silent-success-scan.sh` | `tests/test_mon_session_rule_qualification.py` |
-| `rule-fresh-01` (Fresh installs are green) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/silent-success-scan.sh` | `tests/test_check_charset.py`, `tests/test_dg02_batch_attributes.py`, `tests/test_evidence_integrity.py`, `tests/test_game_session_start.py` |
+| `rule-fresh-01` (Fresh installs are green) | **EXERCISED** | `scripts/gate_overlay.py`, `scripts/silent-success-scan.sh` | `tests/test_mon_session_rule_qualification.py` |
 | `gate-anchor-scope-01` (A scanner's swept surface is declared in the scope contract) | **EXERCISED** | `scripts/spec_gap_scan.py` | `tests/test_spec_gap_scan.py` |

@@ -1,3 +1,4 @@
+# spec: mon-enroll-01
 """Tests for hub/registry.py + hub/tokens.py (Sprints 1.2, 2.2).
 
 Locks the mon-registry-01 / mon-enroll-01 contract: atomic load/save,

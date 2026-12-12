@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# // spec: gate-root-01
 """Unit tests for scripts/gate_common.py — the shared gate primitives.
 
 Locks one behaviour per historical divergence:

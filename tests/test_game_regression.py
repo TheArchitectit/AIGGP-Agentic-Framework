@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: game-reg-02, game-reg-03
 """Fixture tests for game_regression.py — locks the corrected gate semantics.
 
 Same lesson as test_guardrails_scan.mjs and test_regression_check.py: a gate

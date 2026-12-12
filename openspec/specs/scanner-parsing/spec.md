@@ -64,4 +64,4 @@ directories and SHALL apply TEST_HARD to files matching test naming
 | --- | --- | --- | --- |
 | `gate-tscn-01` (Godot scene parsing) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_scanner_parsing_qualification.py` |
 | `gate-rstest-01` (Rust test-scope exemption) | **EXERCISED** | `scripts/guardrails-scan.mjs` | `tests/test_scanner_parsing_qualification.py` |
-| `gate-size-01` (Test file sizing) | **EXERCISED** | `scripts/regression_sizes.py` | `tests/test_coh_ev_qualification.py`, `tests/test_hub_toolchain_requests_wire.py`, `tests/test_python_root_anchor.py`, `tests/test_regression_check.py` |
+| `gate-size-01` (Test file sizing) | **EXERCISED** | `scripts/regression_sizes.py` | `tests/test_regression_sizes.py`, `tests/test_scanner_parsing_qualification.py` |

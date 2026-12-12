@@ -135,7 +135,7 @@ Imported from the former `devgate-game-framework` repository (source head
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `zig-engine-01` (engine detection follows the manifest then project files) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_game_regression.py`, `tests/test_game_session_start.py`, `tests/test_gitlab_template_bootstrap.py`, `tests/test_oap_envelope_signature.py` |
+| `zig-engine-01` (engine detection follows the manifest then project files) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_scene_inventory.py` |
 | `zig-ui-inv-01` (Zig UI screens are inventoried under src/ui) | **EXERCISED** | `scripts/scene_inventory.py` | `tests/test_scene_inventory.py` |
 | `zig-scope-01` (scan scope is declared by the project manifest) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_diff_pattern_allow.py`, `tests/test_game_reg_qualification.py`, `tests/test_game_regression.py`, `tests/test_gitlab_template_bootstrap.py` |
 | `zig-regress-01` (Zig + OpenGL regression classes block staged changes) | **EXERCISED** | `scripts/game_regression.py` | `tests/test_diff_pattern_allow.py`, `tests/test_game_reg_qualification.py`, `tests/test_game_regression.py`, `tests/test_gitlab_template_bootstrap.py` |

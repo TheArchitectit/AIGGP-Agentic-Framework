@@ -78,5 +78,5 @@ gate.
 | --- | --- | --- | --- |
 | `rule-truth-01` (Enabled means enforced) | **EXERCISED** | `scripts/rules_check.py` | `tests/test_rule_enforcement_qualification.py` |
 | `rule-behavior-01` (Behavior rules live in skills) | **EXERCISED** | `scripts/rules_check.py` | `tests/test_rule_behavior_mapping_qualification.py`, `tests/test_rule_enforcement_qualification.py`, `tests/test_template_supply_chain.py` |
-| `rule-marker-01` (Language-aware spec markers) | **EXERCISED** | `scripts/findings_to_spec.py`, `scripts/lib/spec_discovery.py`, `scripts/spec_traceability.py` | `tests/test_findings_to_spec.py`, `tests/test_gate_containment.py`, `tests/test_gitlab_template_bootstrap.py`, `tests/test_hub_coherence_traceability.py` |
+| `rule-marker-01` (Language-aware spec markers) | **EXERCISED** | `scripts/findings_to_spec.py`, `scripts/lib/spec_discovery.py`, `scripts/spec_traceability.py` | `tests/test_rule_marker_qualification.py`, `tests/test_spec_traceability.py` |
 | `rule-denominator-01` (The coverage summary counts statements on both sides) | **EXERCISED** | `scripts/spec_traceability.py` | `tests/test_spec_traceability.py` |

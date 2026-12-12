@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: gate-size-01
 """Fixture-based tests for the file-size gate's scope + classification.
 
 Satisfies the prevention_rule recorded in FAIL-f6228dda: "scope lists and
