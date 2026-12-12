@@ -95,4 +95,8 @@ printf '%s' "$out" | grep -q "hash-drift" || fail "hash-drift not named: $out"
 echo "openspec-proof negative control: the canary passed; the gate refused unproven "
 echo "  (naming ctrl-req-02) and hash-drift (naming the drifted file) — the binding "
 echo "  is enforced, not decorative."
+# The uniform report: three probes evaluated (canary, unproven, drift).
+python3 "$(dirname "$0")/gate_report.py" --name "proof negative control" --result OK \
+  --checked 3 --surfaces "canary, unproven refusal, hash-drift refusal" \
+  --subject-tree --root "$devgate_root" --standard "$0" --standard "$GATE" || exit $?
 exit 0

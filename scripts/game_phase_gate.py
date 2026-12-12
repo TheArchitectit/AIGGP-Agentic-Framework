@@ -136,11 +136,15 @@ def evaluate(manifest_path: Path, game_version: str | None = None) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--manifest", required=True,
+    ap.add_argument("--manifest", default=None,
                     help="path to game-manifest.json (or its root)")
     ap.add_argument("--game-version", default=None,
                     help="the game version under evaluation")
     args = ap.parse_args(argv)
+    if not args.manifest:
+        print("game-phase-gate: NOT_RUN — no game manifest (this tree is not a "
+              "game repo); the phase matrix does not apply", file=sys.stderr)
+        return 3
     path = Path(args.manifest)
     if path.is_dir():
         path = path / "game-manifest.json"
@@ -159,4 +163,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import gate_report
+    _rc = main()
+    # NOT_RUN means zero inputs were evaluated — say that, do not borrow the
+    # tree's file count (the vacuity rule requires the honest number).
+    sys.exit(gate_report.finish("game-phase", _rc, standard=[__file__],
+                                checked=0 if _rc == 3 else None))

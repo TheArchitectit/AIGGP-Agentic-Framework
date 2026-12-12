@@ -125,4 +125,15 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import gate_report
+    rc = main()
+    # The evaluated inputs are the allowlist ENTRIES, never the tree's file
+    # count: an empty allowlist is NOT_RUN (exit 3), not a green pass.
+    n = 0
+    try:
+        n = len(json.loads(Path(".guardrails/secret-allowlist.json").read_text())
+                .get("entries", []))
+    except (OSError, ValueError):
+        pass
+    sys.exit(gate_report.finish("secret-allowlist-review", rc,
+                                standard=[__file__], checked=n))
