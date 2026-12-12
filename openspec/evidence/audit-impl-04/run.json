@@ -1,0 +1,1 @@
+{"command":"python3 -m pytest tests/test_audit_binding_honesty.py -q","head":"a091cc0","ran_at":"2026-12-12T07:06:46Z","result":"passed"}

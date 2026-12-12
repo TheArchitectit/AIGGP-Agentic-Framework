@@ -1,4 +1,4 @@
-"""The regeneration's discovery control (spec-state-14, 2026-12-12).
+"""The regeneration's discovery control (spec-state-15, 2026-12-12).
 
 `regenerate_openspec.py --root <repo>` is the one ceremony command every repo
 in the fleet runs after spec work. It decided whether the tree had a spec
@@ -22,7 +22,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import regenerate_openspec as regen  # noqa: E402
 
-# spec: spec-state-14
+# spec: spec-state-15
 SPEC = """# {cap} Specification
 
 ## Purpose
