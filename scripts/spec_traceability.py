@@ -57,14 +57,15 @@ def load_dispositions(root: Path) -> dict:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise ValueError(f"{path}: invalid JSON: {exc}") from exc
-    if data.get("schema") != 1 or not isinstance(data.get("dispositions"), dict):
+    if not isinstance(data, dict) or data.get("schema") != 1 \
+            or not isinstance(data.get("dispositions"), dict):
         raise ValueError(
             f'{path}: expected {{"schema": 1, "dispositions": {{...}}}}')
     for rid, row in data["dispositions"].items():
         if not isinstance(row, dict):
             raise ValueError(f"{path}: disposition {rid!r} is not an object")
         state = row.get("state")
-        if state not in DISPOSITION_STATES:
+        if not isinstance(state, str) or state not in DISPOSITION_STATES:
             raise ValueError(
                 f"{path}: {rid} has unknown state {state!r} "
                 f"(expected one of {sorted(DISPOSITION_STATES)})")

@@ -513,3 +513,25 @@ def test_root_under_a_skip_listed_ancestor_still_scans(tmp_path):
     result = run(root, "--report")
     assert result.returncode == 0, result.stdout
     assert "router-req-01: covered" in result.stdout
+
+
+def test_a_non_object_ledger_is_a_config_error(tmp_path):
+    """D1 (audit 2026-12-12): a top-level list crashed with AttributeError and
+    exit 1; the design says a malformed ledger is exit 2 naming the path."""
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / ".guardrails/spec-dispositions.json", "[]")
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert "dispositions" in result.stderr
+
+
+def test_a_non_string_state_is_a_config_error(tmp_path):
+    """A list state raised TypeError instead of the contract's config error."""
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / ".guardrails/spec-dispositions.json", json.dumps({
+        "schema": 1,
+        "dispositions": {"router-req-01": {"state": ["WIRED"], "owner": "forge"}},
+    }))
+    result = run(tmp_path, "--require-dispositions")
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert "state" in result.stderr
