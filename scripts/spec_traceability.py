@@ -198,22 +198,27 @@ def main() -> int:
                     "one spec — a delta reusing a sealed id)")
     print(summary)
 
-    if blocking_failures:
+    # D3 (audit 2026-12-12): both verdicts print before either returns. The
+    # blocking failure keeps precedence for exit, but a broken ledger must not
+    # be withheld until the next run — the reader fixes both in one pass.
+    blocking_red = bool(blocking_failures)
+    disposition_red = args.require_dispositions and bool(
+        disposition_failures or unhandled_unique)
+    if blocking_red:
         # Statements, evaluated per statement; the LIST is deduped, because
         # naming one id twice tells the reader nothing new about a red gate.
         unique_failures = list(dict.fromkeys(blocking_failures))
         print(f"spec-traceability: BLOCKING failures: {', '.join(unique_failures)}")
-        return 1
     if args.require_dispositions:
         print(f"spec-traceability: {dispositioned} dispositioned, "
               f"{len(unhandled_unique)} unhandled")
-        if disposition_failures or unhandled_unique:
-            for problem in list(dict.fromkeys(disposition_failures)):
-                print(f"spec-traceability: {problem}")
-            if unhandled_unique:
-                print("spec-traceability: UNHANDLED requirement id(s): "
-                      f"{', '.join(unhandled_unique)}")
-            return 1
+        for problem in list(dict.fromkeys(disposition_failures)):
+            print(f"spec-traceability: {problem}")
+        if unhandled_unique:
+            print("spec-traceability: UNHANDLED requirement id(s): "
+                  f"{', '.join(unhandled_unique)}")
+    if blocking_red or disposition_red:
+        return 1
     if uncovered:
         print(f"spec-traceability: advisory — {uncovered} uncovered requirement(s)")
 
