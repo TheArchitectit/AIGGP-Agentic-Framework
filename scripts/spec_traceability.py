@@ -6,6 +6,16 @@ file. Modes: advisory (exit 0, report) / blocking (exit 1).
 Per-spec override via openspec/gate-config.json: {"specs": {"<capability>": "blocking"}}.
 Exit codes: 0 pass, 1 uncovered in blocking mode, 2 usage/config error.
 
+A requirement with no marker may instead carry an explicit disposition in
+.guardrails/spec-dispositions.json:
+  {"schema": 1, "dispositions": {"<id>": {"state": "WIRED|ABSENT|NOT_RUN|DIFFERS",
+                                           "owner": "...", "reason": "...",
+                                           "evidence": "..."}}}
+--require-dispositions fails on any id that is neither marker-covered nor
+dispositioned, on a WIRED/DIFFERS row with no marker, on an ABSENT/NOT_RUN row
+whose id has a marker, on a malformed row, and on a stale id. The marker
+ratchet counts markers only; dispositions never raise the proof floor.
+
 Spec discovery covers BOTH standard OpenSpec layouts:
   openspec/specs/<capability>/spec.md          (published specs)
   openspec/changes/<change>/specs/**/*.md      (change packages, archive/ skipped)
@@ -35,6 +45,52 @@ def load_config(root: Path) -> dict:
     return json.loads(cfg_path.read_text(encoding="utf-8"))
 
 
+DISPOSITION_STATES = {"WIRED", "ABSENT", "NOT_RUN", "DIFFERS"}
+
+
+def load_dispositions(root: Path) -> dict:
+    """Load and validate the disposition ledger; raise on malformed input."""
+    path = root / ".guardrails" / "spec-dispositions.json"
+    if not path.exists():
+        raise FileNotFoundError(path)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path}: invalid JSON: {exc}") from exc
+    if data.get("schema") != 1 or not isinstance(data.get("dispositions"), dict):
+        raise ValueError(
+            f'{path}: expected {{"schema": 1, "dispositions": {{...}}}}')
+    for rid, row in data["dispositions"].items():
+        if not isinstance(row, dict):
+            raise ValueError(f"{path}: disposition {rid!r} is not an object")
+        state = row.get("state")
+        if state not in DISPOSITION_STATES:
+            raise ValueError(
+                f"{path}: {rid} has unknown state {state!r} "
+                f"(expected one of {sorted(DISPOSITION_STATES)})")
+        errors = []
+        if not str(row.get("owner") or "").strip():
+            errors.append(f"{rid} needs a non-empty owner")
+        if state in {"ABSENT", "NOT_RUN"} and not str(row.get("reason") or "").strip():
+            errors.append(f"{rid} ({state}) needs a non-empty reason")
+        if state == "DIFFERS" and not str(row.get("evidence") or "").strip():
+            errors.append(f"{rid} (DIFFERS) needs evidence")
+        if errors:
+            raise ValueError(f"{path}: " + "; ".join(errors))
+    return data["dispositions"]
+
+
+def disposition_problems(rid: str, row: dict, covered: bool) -> list[str]:
+    """The contradictions between a disposition row and the marker truth."""
+    problems = []
+    state = row["state"]
+    if state in {"WIRED", "DIFFERS"} and not covered:
+        problems.append(f"{rid}: {state} but no source marker covers it")
+    if state in {"ABSENT", "NOT_RUN"} and covered:
+        problems.append(f"{rid}: {state} but a source marker claims it is built")
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -50,6 +106,10 @@ def main() -> int:
     parser.add_argument("--update-ratchet", action="store_true",
                         help="with --ratchet: raise the recorded floor to "
                              "the current covered count")
+    parser.add_argument("--require-dispositions", action="store_true",
+                        help="fail when any requirement is neither marker-"
+                             "covered nor recorded in .guardrails/"
+                             "spec-dispositions.json; validates every row")
     args = parser.parse_args()
     root = args.root.resolve()
 
@@ -76,17 +136,48 @@ def main() -> int:
     markers = collect_markers(root)
     default_mode = config.get("default_mode", "advisory")
     per_spec = config.get("specs", {})
+    instances = [rid for reqs in requirements.values() for rid in reqs]
+
+    dispositions = {}
+    if args.require_dispositions:
+        try:
+            dispositions = load_dispositions(root)
+        except (OSError, ValueError) as exc:
+            print(f"spec-traceability: dispositions: {exc}", file=sys.stderr)
+            return 2
 
     blocking_failures = []
+    unhandled = []
+    disposition_failures = []
     for capability, reqs in requirements.items():
         mode = per_spec.get(capability, default_mode)
         for rid in reqs:
             covered = rid in markers
+            row = dispositions.get(rid)
             if args.report:
-                state = "covered" if covered else "UNCOVERED"
+                if covered:
+                    state = "covered"
+                elif row:
+                    state = f"dispositioned ({row['state']})"
+                else:
+                    state = "UNCOVERED"
                 print(f"{rid}: {state} (mode={mode})")
             if not covered and mode == "blocking":
                 blocking_failures.append(rid)
+            if args.require_dispositions:
+                if row is None:
+                    if not covered:
+                        unhandled.append(rid)
+                else:
+                    disposition_failures.extend(
+                        disposition_problems(rid, row, covered))
+    known = set(instances)
+    disposition_failures.extend(
+        f"{rid}: disposition for an id not in the spec tree"
+        for rid in sorted(set(dispositions) - known))
+    dispositioned = sum(1 for rid in instances
+                        if rid not in markers and rid in dispositions)
+    unhandled_unique = list(dict.fromkeys(unhandled))
 
     # spec: rule-denominator-01
     # Both sides of this fraction count the SAME thing: requirement statements.
@@ -95,7 +186,6 @@ def main() -> int:
     # set — so NeonDash reported "49/51 covered" with nothing uncovered: the two
     # reused ids were counted twice below and once above. Reuse is stated in the
     # summary line so the number is never a mystery again.
-    instances = [rid for reqs in requirements.values() for rid in reqs]
     total = total_ids
     covered_count = sum(1 for rid in instances if rid in markers)
     uncovered = total - covered_count
@@ -113,6 +203,16 @@ def main() -> int:
         unique_failures = list(dict.fromkeys(blocking_failures))
         print(f"spec-traceability: BLOCKING failures: {', '.join(unique_failures)}")
         return 1
+    if args.require_dispositions:
+        print(f"spec-traceability: {dispositioned} dispositioned, "
+              f"{len(unhandled_unique)} unhandled")
+        if disposition_failures or unhandled_unique:
+            for problem in list(dict.fromkeys(disposition_failures)):
+                print(f"spec-traceability: {problem}")
+            if unhandled_unique:
+                print("spec-traceability: UNHANDLED requirement id(s): "
+                      f"{', '.join(unhandled_unique)}")
+            return 1
     if uncovered:
         print(f"spec-traceability: advisory — {uncovered} uncovered requirement(s)")
 
