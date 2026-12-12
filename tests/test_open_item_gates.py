@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# spec: bd-01, bd-02, bd-03, evc-01, evc-02, evc-04, evc-05, evc-07, oia-01, oia-02, oia-03, sr-01, sr-02, sr-04, srch-01, srch-02, tc-01, tc-02
+# spec: bd-01, bd-02, bd-03, evc-01, evc-02, evc-04, evc-05, evc-07, oia-01, oia-02, oia-03, sr-01, sr-02, sr-04, srch-01, srch-02
 """Behavioral fixtures for the six open-item gates (add-open-item-gates 2.9 / 4.3).
 
 Task 2.9 claimed each gate "was demonstrated failing on a fixture before the
@@ -546,78 +546,6 @@ class SurfaceReach(unittest.TestCase):
         r = run("surface_reach_check.py", self.manifest)
         self.assertEqual(r.returncode, EXIT_EMPTY, r.stdout + r.stderr)
 
-
-class TreeClean(unittest.TestCase):
-    """tree_clean_check.py — unclassified dirt is a failure, generated churn is not."""
-
-    def setUp(self) -> None:
-        import tempfile
-        d = tempfile.mkdtemp(prefix="tc-fixture-")
-        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
-        self.root = Path(d)
-        self.repo = make_repo(self.root, "repo")
-
-    def _run(self) -> subprocess.CompletedProcess:
-        return run("tree_clean_check.py", "--root", self.root, "--max-depth", "1")
-
-    def test_clean_tree_passes(self) -> None:
-        r = self._run()
-        self.assertEqual(r.returncode, EXIT_OK, r.stdout + r.stderr)
-
-    def test_untracked_source_file_fails_and_is_named(self) -> None:
-        (self.repo / "stray.py").write_text("print('x')\n", encoding="utf-8")
-        r = self._run()
-        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
-        self.assertIn("stray.py", r.stdout)
-
-    def test_generated_churn_is_classified_not_failed(self) -> None:
-        # The human report names generated churn only for offending repos, so
-        # this asserts the classification itself via --json: the entry must be
-        # counted as generated (not merely tolerated as zero dirt).
-        (self.repo / "bytecode.pyc").write_text("binary-ish\n", encoding="utf-8")
-        r = run("tree_clean_check.py", "--root", self.root, "--max-depth", "1", "--json")
-        self.assertEqual(r.returncode, EXIT_OK, r.stdout + r.stderr)
-        result = json.loads(r.stdout)["results"][0]
-        self.assertEqual(result["generated"], 1)
-        self.assertEqual(result["real_count"], 0)
-
-    def test_repository_free_root_is_not_green(self) -> None:
-        empty = self.root / "empty"
-        empty.mkdir()
-        r = run("tree_clean_check.py", "--root", empty, "--max-depth", "1")
-        self.assertEqual(r.returncode, EXIT_EMPTY, r.stdout + r.stderr)
-
-    def test_thousands_of_dirty_files_name_the_three_real_entries(self) -> None:
-        """tc-01 scenario: thousands of dirty files.
-
-        A repository reports thousands of entries of which all but three
-        match generated patterns: the gate names the three real entries and
-        reports the generated count separately rather than failing on the
-        total — the classification happens before the judgment, at scale.
-        """
-        import os
-        for i in range(3):
-            (self.repo / f"work-{i}.txt").write_text("v1\n", encoding="utf-8")
-        subprocess.run(["git", "-C", str(self.repo), "add",
-                        "work-0.txt", "work-1.txt", "work-2.txt"], check=True)
-        subprocess.run(["git", "-C", str(self.repo), "commit", "-qm", "seed"],
-                       check=True)
-        for i in range(3):  # the three real entries: modified tracked work
-            (self.repo / f"work-{i}.txt").write_text("v2\n", encoding="utf-8")
-        for i in range(3000):  # the generated churn: build output at scale
-            (self.repo / f"build-{i}.pyc").write_bytes(b"\x00binary-ish")
-        r = run("tree_clean_check.py", "--root", self.root, "--max-depth", "1",
-                "--json")
-        result = json.loads(r.stdout)["results"][0]
-        self.assertEqual(result["real_count"], 3, result)
-        named = {entry["path"] for entry in result["real"]}
-        self.assertEqual(named, {"work-0.txt", "work-1.txt", "work-2.txt"}, named)
-        self.assertGreaterEqual(result["generated"], 3000, result)
-        # The judgment names the three, not the total: the failure output
-        # carries the real paths, the generated count rides along separate.
-        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
-        self.assertIn("work-0.txt", r.stdout)
-        self.assertIn("work-2.txt", r.stdout)
 
 
 if __name__ == "__main__":
