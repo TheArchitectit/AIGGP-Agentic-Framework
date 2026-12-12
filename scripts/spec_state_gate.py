@@ -62,6 +62,11 @@ ROW_FIELDS = {
 }
 OPTIONAL_FIELDS = {"evidence", "evidence_digest"}  # required only with terminal `to`
 REQ_ID = re.compile(r"^[A-Za-z0-9-]+$")
+# The spec-level status line is its own ledger subject (2026-12-12): folding it
+# into every requirement's signature made a status edit demand a row per
+# requirement whose cell never moved — and a row with from == to is not a
+# transition, so a spec could never record an honest status correction.
+STATUS_REQ = "spec-status"
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 # Document-level status: `Status: CLOSED (...)`, `> **Status: DEFERRED** — ...`.
 # Only the preamble above `## Requirements` is consulted, so a per-requirement
@@ -124,6 +129,11 @@ def read_at(repo: Path, rev: str, path: str) -> str:
     return out if rc == 0 else ""
 
 
+def _norm_status(line: str) -> str:
+    """The status TEXT without its markdown emphasis (`**CLOSED**` -> CLOSED)."""
+    return line.strip().strip("*").strip()
+
+
 def spec_states(text: str) -> tuple[dict[str, str], str | None]:
     """(requirement -> cell value, spec Status line) for one spec file.
 
@@ -152,12 +162,13 @@ def tree_states(repo: Path, rev: str) -> tuple[dict[tuple[str, str], str], dict[
         text = read_at(repo, rev, path)
         cells, status = spec_states(text)
         if status is not None:
+            status = _norm_status(status)
             statuses[cap] = status
+            signatures[(cap, STATUS_REQ)] = f"status:{status}"
         for req, block in spec_discovery._requirement_blocks(text):
             if spec_discovery.DRAFT.search(block):
                 continue  # SGA-02: an unreviewed draft is not a requirement yet
-            parts = ([f"cell:{cells[req]}"] if req in cells else []) + \
-                    ([f"status:{status}"] if status else [])
+            parts = [f"cell:{cells[req]}"] if req in cells else []
             signatures[(cap, req)] = "|".join(parts) or "absent"
     return signatures, statuses
 
@@ -203,6 +214,11 @@ def validate_row(row: dict, index: int) -> list[str]:
         return problems
     if row["schema"] != "v1":
         problems.append(f"{where}: schema must be exactly 'v1', got {row['schema']!r}")
+    if row["req"] == STATUS_REQ:
+        # A spec-scoped status transition: from/to are the status texts.
+        if row["from"] == row["to"]:
+            problems.append(f"{where}: status row repeats the same text — not a transition")
+        return problems
     if row["to"] not in STATES:
         problems.append(f"{where}: 'to' must be one of {STATES}, got {row['to']!r}")
     if row["from"] != "OPEN" and row["from"] not in STATES:
@@ -355,6 +371,18 @@ def reconcile(repo: Path, base: str, head: str, ledger: str) -> list[str]:
             violations.append(
                 f"row {i}: ledger adds {row['spec']}/{row['req']} -> {row['to']} but the spec's "
                 f"state did not change between {base[:12]} and {head[:12]} — a row with no state edit")
+        elif key[1] == STATUS_REQ:
+            before = base_sig.get(key, "")
+            after = head_sig.get(key, "")
+            if before.replace("status:", "", 1) != row["from"]:
+                violations.append(
+                    f"row {i}: 'from' says {row['from']!r} but the status read "
+                    f"{before.split(':', 1)[-1]!r} at {base[:12]}")
+            if after.replace("status:", "", 1) != row["to"]:
+                violations.append(
+                    f"row {i}: 'to' says {row['to']!r} but the status reads "
+                    f"{after.split(':', 1)[-1]!r} at {head[:12]}")
+            continue
         else:
             before = cell_of(base_sig.get(key, ""))
             after = cell_of(head_sig.get(key, ""))
@@ -386,7 +414,10 @@ def reconcile(repo: Path, base: str, head: str, ledger: str) -> list[str]:
         if not is_ancestor(repo, landed, head):
             violations.append(f"row {i}: landed_commit {landed[:12]} is not an ancestor of {head[:12]}")
             continue
-        problem = marked_source(repo, opened, landed, row["req"])
+        # A status row's subject is the spec's Status line, not a requirement
+        # marker: there is no `spec: spec-status` to find.
+        problem = None if row["req"] == STATUS_REQ else \
+            marked_source(repo, opened, landed, row["req"])
         if problem:
             violations.append(f"row {i}: {problem}")
             continue
@@ -426,14 +457,16 @@ def reconcile(repo: Path, base: str, head: str, ledger: str) -> list[str]:
     latest: dict[tuple[str, str], str] = {}
     for row in head_rows:
         if isinstance(row, dict) and isinstance(row.get("spec"), str) \
-                and isinstance(row.get("req"), str):
+                and isinstance(row.get("req"), str) and row["req"] != STATUS_REQ:
             latest[(row["spec"], row["req"])] = str(row.get("to"))
     ratcheted = {cap for (cap, _req) in latest}
     for cap, status in sorted(head_status.items()):
         if cap not in ratcheted or not status or not TERMINAL_WORD.search(status):
             continue
         demoted = sorted(req for (c, req) in head_sig
-                         if c == cap and latest.get((cap, req)) != TERMINAL)
+                         if c == cap and req != STATUS_REQ
+                         and (cap, req) in latest
+                         and latest[(cap, req)] != TERMINAL)
         if demoted:
             violations.append(
                 f"{cap}: Status line says terminal ({status!r}) but the ledger's "
