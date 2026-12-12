@@ -11,7 +11,12 @@ Two dishonest bindings the fleet shipped and the audit could not see:
 Each control builds a fixture tree, runs the REAL CLI (`--json`), and
 asserts the finding kind. The third case is the negative control: a carrier
 that cites the requirement must not be flagged.
+
+2026-12-12 (audit-impl-04/05): the UNCITED message names EVERY carrier, and
+the pytest collection is cached per file - a second requirement naming the
+same file must not spawn a second collection.
 """
+# spec: audit-impl-04, audit-impl-05
 import json
 import subprocess
 import sys
@@ -95,3 +100,74 @@ def test_cited_carrier_is_not_flagged(tmp_path: Path) -> None:
           "# spec: r3\ndef test_z():\n    assert True\n")
     k = kinds(run(tmp_path), "r3")
     assert "UNCITED-BINDING" not in k and "TEST-MISSING" not in k
+
+
+# --- audit-impl-04: the finding names EVERY uncited file -------------------
+
+def test_every_uncited_carrier_is_named(tmp_path: Path) -> None:
+    """A cell naming four uncited carriers must read as four, not two.
+
+    The pre-2026-12-12 message printed `uncited[:2]`, so a reader could not
+    tell the whole binding from the part — the audit under-reported the very
+    work it asked for.
+    """
+    ver = "`tests/a.py`, `tests/b.py`, `tests/c.py`, `tests/d.py`"
+    (tmp_path / "openspec" / "specs" / "cap").mkdir(parents=True)
+    (tmp_path / "openspec" / "specs" / "cap" / "spec.md").write_text(
+        spec("cap", "r5", "src/a.py", ver))
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.py").write_text("# the implementation\n")
+    for name in ("a", "b", "c", "d"):
+        p = tmp_path / "tests" / f"{name}.py"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f"def test_{name}():\n    assert True\n")
+    doc = run(tmp_path)
+    why = [f["why"] for f in doc["findings"]
+           if f["req"] == "r5" and f["kind"] == "UNCITED-BINDING"]
+    assert why, doc["findings"]
+    for name in ("a", "b", "c", "d"):
+        assert f"tests/{name}.py" in why[0], why[0]
+
+
+# --- audit-impl-05: the per-file collection cache --------------------------
+
+def test_test_collection_is_cached_per_file(tmp_path: Path, monkeypatch) -> None:
+    """Two requirements naming one file collect it ONCE.
+
+    The fleet run spawned `pytest --collect-only` per file per requirement;
+    the hub's own audit took ~20 minutes because the same carrier was
+    collected again for every requirement that named it.
+    """
+    sys.path.insert(0, str(REPO / "scripts"))
+    import implementation_audit as ia  # noqa: E402
+
+    ia.reset_test_cache()
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "one.py").write_text("def test_a():\n    assert True\n")
+    (tmp_path / "tests" / "two.py").write_text(
+        "def test_b():\n    assert True\n\ndef test_c():\n    assert True\n")
+
+    calls: list[list] = []
+    real_run = ia.subprocess.run
+
+    def counting(argv, *a, **k):
+        if isinstance(argv, list) and "--collect-only" in argv:
+            calls.append(argv)
+        return real_run(argv, *a, **k)
+
+    monkeypatch.setattr(ia.subprocess, "run", counting)
+    assert ia.tests_in(tmp_path, "tests/one.py") == 1
+    assert ia.tests_in(tmp_path, "tests/one.py") == 1
+    assert len(calls) == 1, calls
+    # a different file is a different collection, and its own count
+    assert ia.tests_in(tmp_path, "tests/two.py") == 2
+    assert len(calls) == 2, calls
+
+
+def test_the_cache_never_invents_a_count_for_a_missing_file(tmp_path: Path) -> None:
+    sys.path.insert(0, str(REPO / "scripts"))
+    import implementation_audit as ia  # noqa: E402
+
+    ia.reset_test_cache()
+    assert ia.tests_in(tmp_path, "tests/nope.py") == -1
+    assert ia.tests_in(tmp_path, "tests/nope.py") == -1

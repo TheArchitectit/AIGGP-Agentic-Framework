@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: audit-impl-01, audit-impl-02, audit-impl-03
+# // spec: audit-impl-01, audit-impl-02, audit-impl-03, audit-impl-04, audit-impl-05
 """implementation_audit.py — the claim-vs-tree audit: the code that never
 got written, found.
 
@@ -116,9 +116,37 @@ def _cites(root: Path, rel: str, rid: str) -> bool:
         return False
 
 
+_TEST_COLLECTION_CACHE: dict[str, int] = {}
+
+
 def tests_in(root: Path, rel: str) -> int:
-    """How many tests a verification file actually collects."""
+    """How many tests a verification file actually collects.
+
+    Cached per file (audit-impl-05). A full fleet run used to spawn
+    `pytest --collect-only` once per verification file PER REQUIREMENT — the
+    same file named by twenty requirements was collected twenty times, and a
+    large repo took ~20 minutes to answer a question whose answer does not
+    change inside one run. The cache is keyed by the resolved path: the audit
+    is a single read-only pass over a tree that is not being edited, so a
+    second collection of the same bytes would only reproduce the first.
+    `_TEST_COLLECTION_CACHE` is module state on purpose — the caller (`audit`)
+    runs the whole tree in one process, and `reset_test_cache()` keeps the
+    tests of this cache honest.
+    """
     p = root / strip_line(rel)
+    key = str(p.resolve())
+    if key in _TEST_COLLECTION_CACHE:
+        return _TEST_COLLECTION_CACHE[key]
+    count = _collect_tests_in(root, p)
+    _TEST_COLLECTION_CACHE[key] = count
+    return count
+
+
+def reset_test_cache() -> None:
+    _TEST_COLLECTION_CACHE.clear()
+
+
+def _collect_tests_in(root: Path, p: Path) -> int:
     if not p.is_file():
         return -1
     if p.suffix == ".py":
@@ -240,13 +268,16 @@ def audit(root: Path) -> tuple[list, dict]:
                 if feat is None or feat.get("class") != "evidence-record":
                     gap_bound = [g]
             if named_ok and len(uncited) == len(named_ok) and not gap_bound:
+                # Name EVERY uncited file (audit-impl-04). `uncited[:2]` made
+                # a cell that named four test files read as two, so the
+                # reader could not tell the whole binding from the part.
                 findings.append((cap, rid, "UNCITED-BINDING",
                                  "the named verification collects tests but does not name the requirement: "
-                                 + ", ".join(uncited[:2])))
+                                 + ", ".join(uncited)))
             if ver_paths and not named_ok and not gap_bound:
                 findings.append((cap, rid, "TEST-MISSING",
                                  "the named verification collects no tests: "
-                                 + ", ".join(ver_paths[:2])))
+                                 + ", ".join(ver_paths)))
             test_files = named_ok + gap_bound
             if scenarios and not test_files and not ver_paths:
                 findings.append((cap, rid, "TEST-MISSING",

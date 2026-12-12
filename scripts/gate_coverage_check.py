@@ -3,9 +3,10 @@
 """gate_coverage_check.py — does every repo's CI runner carry the full suite?
 
 The fleet's openspec claims are only as good as the gates that check them.
-The 2026-12-12 census found the hub ran all 27 of the AIGGP openspec gate
-suite and the other six repos ran 4-8 each: a repo could close requirements
-without a proof gate, a spec-state gate, or a completion audit ever looking.
+The 2026-12-12 census found the hub ran all 29 gates of the AIGGP openspec
+gate suite and the other six repos ran 4-8 each: a repo could close
+requirements without a proof gate, a spec-state gate, or a completion audit
+ever looking.
 
 This gate makes that visible and refuses to pass it:
 
@@ -118,18 +119,35 @@ def check(repo: Path, suite: list[dict]) -> list[str]:
 
 
 def runner_for(suite: list[dict]) -> str:
-    """A repo-local runner that executes the suite in manifest order."""
-    lines = ["#!/usr/bin/env bash",
-             "# // spec: fw-gate-suite-01",
-             "# The AIGGP openspec gate suite, in manifest order. Every gate must",
-             "# terminate with its uniform gate-report line; a gate that fails takes",
-             "# the run down (the runner stops at the first failure and names it).",
-             "set -uo pipefail", "root=\"${1:-.}\"", "rc=0", ""]
+    """A repo-local runner that executes the suite in manifest order.
+
+    The runner honors its ROOT argument (F7): a gate's "." argument (the
+    manifest's `--repo .`, `--root .`) is substituted with `$root`, so a run
+    from another cwd evaluates the tree it was pointed at instead of the
+    caller's. A failing gate marks the run failed and the runner CONTINUES —
+    the earlier version emitted `break` outside any loop (a bash error, not a
+    stop) and the suite is worth more when one red line names every gate that
+    still evaluated.
+    """
+    lines = [
+        "#!/usr/bin/env bash",
+        "# // spec: fw-gate-suite-01",
+        "# The AIGGP openspec gate suite, in manifest order. Every gate must",
+        "# terminate with its uniform gate-report line; a failing gate marks the",
+        "# run failed and the runner keeps going, so one red never hides the rest.",
+        'set -uo pipefail',
+        'root="${1:-.}"',
+        'rc=0',
+        'fail() { echo "gate-suite: $1 FAILED" >&2; rc=1; }',
+        "",
+    ]
     for gate in suite:
-        cmd = [gate["runner"], f"$root/scripts/{gate['script']}"] + gate["args"]
+        args = " ".join('"$root"' if a == "." else a for a in gate["args"])
+        cmd = f'{gate["runner"]} "$root/scripts/{gate["script"]}"'
+        if args:
+            cmd += f" {args}"
         lines += [f"# {gate['id']}",
-                  " ".join(cmd).replace('"$root', '"$root'),
-                  "[ $? -eq 0 ] || { echo \"gate-suite: {0} FAILED\" >&2; rc=1; break; }".replace("{0}", gate["id"]),
+                  f"{cmd} || fail {gate['id']}",
                   ""]
     lines += ["exit $rc", ""]
     return "\n".join(lines)
@@ -202,6 +220,14 @@ def main() -> int:
             except subprocess.TimeoutExpired:
                 gaps.append(f"{name}: could not be checked within 180s")
                 continue
+            # Only a repo that actually evaluated its suite counts as an
+            # evaluated input. A listed repo that is absent or whose check
+            # crashed evaluated nothing, and claiming its 29 gates as
+            # "checked" is the vacuous green this gate exists to refuse.
+            if r.returncode not in (EXIT_OK, EXIT_FAIL):
+                gaps.append(f"{name}: the coverage check did not run "
+                            f"(exit {r.returncode})")
+                continue
             checked += len(suites)
             for line in ((r.stdout or "") + (r.stderr or "")).splitlines():
                 if line.strip().startswith("GAP "):
@@ -215,7 +241,7 @@ def main() -> int:
             print(f"  GAP {g}")
         if gate_report is not None:
             return gate_report.report(
-                "gate-coverage", result, checked or 1,
+                "gate-coverage", result, checked,
                 f"{len(names)} repo(s) x {len(suites)} gates; {len(gaps)} gap(s)",
                 "sha256:" + _fleet_heads([root / n for n in names if (root / n).is_dir()]),
                 gate_report.standard_digest(root, [str(MANIFEST), __file__]),
@@ -225,7 +251,9 @@ def main() -> int:
 
     for repo in repos:
         gaps.extend(check(repo, suite))
-    checked = len(repos) * len(suite)
+    # A repo with no CI workflow evaluates none of the suite; counting its 29
+    # gates as "checked" would report a green-looking count over nothing.
+    checked = sum(len(suite) for repo in repos if workflow_text(repo))
     for g in gaps[:40]:
         print(f"  GAP {g}")
     if len(gaps) > 40:

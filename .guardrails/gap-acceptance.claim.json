@@ -2,10 +2,11 @@
   "actor": "writer-agent",
   "api_version": "devgate.verification.claim/v1",
   "bound_digests": {
-    "entries": "sha256:603670b7ed9af20c4ca409725c5d8c42a8df933bd7beffc3794e1abaca074df7"
+    "entries": "sha256:a9ffa8f127f228f6e6d620c67ae9ed5a5534f6fe6333e822f255af594d07f210"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
+  "independence_scope": "process-label",
   "independent_verification": {
     "observation": {
       "entries": [
@@ -38,14 +39,15 @@
         "drift-setup-note-01",
         "agent-procedure-01"
       ],
-      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular"
+      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=regenerate_openspec.py \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
     },
     "ok": true,
     "verifier": "audit_verifier"
   },
-  "requirement": "the gap manifest's implementation entries are each realized by their cited artifact",
+  "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
+  "sealed_by": "regenerate_openspec.py",
   "state": "VERIFIED",
-  "subject_digest": "sha256:603670b7ed9af20c4ca409725c5d8c42a8df933bd7beffc3794e1abaca074df7",
+  "subject_digest": "sha256:a9ffa8f127f228f6e6d620c67ae9ed5a5534f6fe6333e822f255af594d07f210",
   "transitions": [
     {
       "reason": "created",

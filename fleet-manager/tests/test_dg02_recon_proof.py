@@ -19,8 +19,12 @@ import json
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
-PKG_ROOT = REPO / "fleet-manager"
+# The boundary's own suite (F5, 2026-12-12): the controls import
+# fleet_manager internals, so they belong inside the boundary package and run
+# from the fleet-contract-tests lane - open-core tests/ may never import the
+# package (REPO-002).
+PKG_ROOT = Path(__file__).resolve().parents[1]
+REPO = PKG_ROOT.parent
 for p in (str(REPO), str(PKG_ROOT), str(REPO / "scripts")):
     if p not in sys.path:
         sys.path.insert(0, p)

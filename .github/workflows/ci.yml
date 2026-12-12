@@ -1,4 +1,4 @@
-# spec: gate-test-count-01, tier-01, tier-02
+# spec: gate-test-count-01, tier-01, tier-02, fw-ci-08, fw-gate-suite-01, fw-gate-suite-02
 name: CI
 
 # The framework runs its own medicine (fw-ci-01..03): the full test suite,
@@ -127,6 +127,14 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: DevGate gates on DevGate
     runs-on: devgate
+    # EVERY gate step below carries `if: always()` and an `id`, and the last
+    # step reads their outcomes (fw-ci-08). Without it, one failed step makes
+    # GitHub skip all the rest: the job's first red hid the completion-audit
+    # ratchet, the charset, the regeneration check and the test floors, and a
+    # skipped gate was indistinguishable from a passing one in the run. The
+    # `self-gate-verdict` step fails on any outcome that is not `success`, so
+    # a skipped gate is now a red gate. tests/test_self_gate_ordering.py
+    # reads this file and fails when a run-bearing step drops either.
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -138,10 +146,25 @@ jobs:
         with:
           node-version: "22"
       - name: Install pytest (test floors need collection)
+        id: deps_pytest
+        if: always()
         run: python3 -m pip install --quiet pytest
       - name: Pattern scan (own tree must be warning-clean)
+        id: pattern_scan
+        if: always()
         run: node scripts/guardrails-scan.mjs
+      # fw-gate-suite-01: the suite the fleet is judged by is defined in
+      # .guardrails/openspec-gate-suite.json and checked HERE, in the hub's
+      # own CI — a later workflow edit that drops a gate (or names a script
+      # the repo does not ship) fails this push instead of being discovered
+      # in the next census.
+      - name: Gate suite coverage (every suite gate is named in CI and shipped)
+        id: gate_coverage
+        if: always()
+        run: python3 scripts/gate_coverage_check.py --repo .
       - name: Release checksums (the shipped manifest must match the shipped scripts)
+        id: checksums
+        if: always()
         # R12. The manifest is generated at tag time, but nothing verified it
         # afterwards, so it shipped stale from 2026-11-01 to 2026-11-13 — a
         # consumer following its "verify before use" line got 38 mismatched
@@ -159,10 +182,14 @@ jobs:
             exit "$rc"
           fi
       - name: Semantic scan (installs the pinned parser)
+        id: semantic_scan
+        if: always()
         run: |
           npm install --no-save --no-audit --no-fund typescript@5
           node scripts/semantic-scan.mjs
       - name: Regression check (pushed/PR range; zero-input fails)
+        id: regression
+        if: always()
         run: |
           # PR: merge base against the target branch. Push: the range the
           # push actually added (event.before..HEAD) — using origin/main on a
@@ -187,8 +214,12 @@ jobs:
           fi
           python3 scripts/regression_check.py "${ARGS[@]}"
       - name: Silent-success scan
+        id: silent_success
+        if: always()
         run: bash scripts/silent-success-scan.sh
       - name: Failure-registry hygiene
+        id: failure_registry
+        if: always()
         run: python3 scripts/failure_registry_check.py
       # base-own-01: every entry in a BUNDLED baseline data file may name only
       # this repository's paths and capabilities. failure_registry_check.py
@@ -197,32 +228,44 @@ jobs:
       # and the one that went back to 1,725 gamerepo01 entries the day after it
       # was emptied (2026-09-19 -> 2026-09-20, unnoticed until 2026-10-25).
       - name: Bundled baseline ownership (base-own-01 - silent-success allowlist)
+        id: baseline_ownership
+        if: always()
         run: python3 scripts/baseline_ownership_check.py
       # rule-truth-01 (design D7): an enabled rule with no executing checker
       # is dead coverage presented as live. This gate fails on it, on rules
       # files that no longer validate, and on enabled rules missing a message
       # or severity — the check the 2026-09-13 audit found missing.
       - name: Rules hygiene (enabled ⇒ enforced)
+        id: rules_hygiene
+        if: always()
         run: python3 scripts/rules_check.py
       # fw-prov-01 (R11): core.fileMode=false silently drops exec bits; a
       # shebang'd script committed 100644 breaks hosted checkouts.
       - name: Exec-bit integrity (shebang implies 100755 in the index)
+        id: exec_bits
+        if: always()
         run: python3 scripts/check_exec_bits.py
       # fw-charset-01: tracked text is ASCII. Non-ASCII glyphs (e.g. U+00A7
       # SECTION SIGN, which renders as a dollar-ish glyph in some clients) are
       # a defect. Ratcheted via .guardrails/charset-baseline.json; the reported
       # glyph is denied in .guardrails/charset-allowlist.json.
       - name: Charset standard (ASCII text; no non-ASCII glyphs)
+        id: charset
+        if: always()
         run: python3 scripts/check_charset.py --repo .
       # fw-encoding-01: encoding + line-ending drift (BOM, non-UTF-8, CRLF/LF
       # mismatch, .gitattributes declaration). Ratcheted; byte-exact fixtures
       # are allowlisted with a reason.
       - name: Encoding drift (BOM / non-UTF-8 / line endings)
+        id: encoding
+        if: always()
         run: python3 scripts/check_encoding.py --repo .
       # fw-corruption-01: damaged bytes (U+FFFD, mojibake, control/bidi chars)
       # in content, plus the bad-flip / bulk-mutation (ransomware) shape in the
       # pushed range. Ratcheted for content; the diff scan is fail-closed.
       - name: Data corruption (content + pushed-range flip scan)
+        id: corruption
+        if: always()
         run: |
           python3 scripts/check_corruption.py --repo .
           if [ "${{ github.event_name }}" = "pull_request" ]; then
@@ -246,13 +289,27 @@ jobs:
       # implementation / verification / scenarios checked against the tree.
       # The red is the honest debt — it may SHRINK, never grow (the ratchet).
       - name: Completion audit (the claim-vs-tree red)
+        id: completion_audit
+        if: always()
         run: |
           set -euo pipefail
           python3 scripts/implementation_audit.py --root . --report \
             --json "$RUNNER_TEMP/impl-audit.json" > "$RUNNER_TEMP/impl-audit.txt" || true
           cat "$RUNNER_TEMP/impl-audit.txt"
+          # fw-ci-08: the audit IS the ratchet. An audit that crashed,
+          # produced no report, or evaluated zero requirements is not a zero
+          # red — it is a gate that never evaluated. Name it and fail; never
+          # let a missing measurement read as a passing one.
+          if [ ! -s "$RUNNER_TEMP/impl-audit.json" ]; then
+            echo "::error::the completion audit produced no report — the ratchet was never evaluated"
+            exit 1
+          fi
           WIRED=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/impl-audit.json'));print(sum(1 for f in d['findings'] if f['kind'] in ('TEST-MISSING','SCENARIO-UNBOUND')))")
           REQS=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/impl-audit.json'));print(d['stats']['requirements'])")
+          if [ "$REQS" -le 0 ]; then
+            echo "::error::the completion audit evaluated zero requirement(s) — an empty audit is never a green ratchet"
+            exit 1
+          fi
           echo "completion-red: $WIRED unbacked claim(s) over $REQS evaluated requirement(s)"
           # the ratchet: the red may shrink, never grow
           # Calibrated 2026-12-11: the completion audit's ratchet metric
@@ -270,9 +327,13 @@ jobs:
             --checked "$REQS" --surfaces "unbacked claims: $WIRED (baseline $BASELINE)" \
             --standard scripts/implementation_audit.py
       - name: Test-count floors
+        id: test_floors
+        if: always()
         run: bash scripts/lane/test-floors.sh
 
       - name: Declared-vs-wired name joins (fw-manifest-join-01)
+        id: manifest_join
+        if: always()
         run: python3 scripts/check_manifest_join.py --repo .
       # fw-storage-01: GitHub Actions storage is metered for private repos, and
       # an unbounded `upload-artifact` step is a future quota incident with a
@@ -281,6 +342,8 @@ jobs:
       # while release evidence silently stopped being retained. This audits
       # every upload step's retention bound where it is written.
       - name: Artifact retention bounds (fw-storage-01)
+        id: artifact_retention
+        if: always()
         run: python3 scripts/artifact_hygiene.py --repo . --audit
       # doc-version-01: VERSION, CHANGELOG.md, and git tags describe the same
       # release history — both directions. A hand-bumped VERSION, a changelog
@@ -288,6 +351,8 @@ jobs:
       # FAILS naming which artifact is lying. checkout@v5 with fetch-depth 0
       # fetches tags; the gate itself fails closed if the tag set is invisible.
       - name: Version truth (VERSION ⇄ CHANGELOG ⇄ tags, doc-version-01)
+        id: version_truth
+        if: always()
         run: python3 scripts/check_version_truth.py --repo .
 
       # ------------------------------------------------------------------
@@ -298,23 +363,31 @@ jobs:
       # allowlist-review-01: a suppression nobody re-verified inside the
       # window is a silent hole. Reports rule/path/index, never a value.
       - name: Secret allowlist review (allowlist-review-01)
+        id: allowlist_review
+        if: always()
         run: python3 scripts/secret_allowlist_review.py
 
       # sga-01: the ranked inventory-vs-coverage gap list, with a file:line
       # evidence pointer per row. Refuses a tree with no spec universe.
       - name: Spec gap scan (sga-01)
+        id: spec_gap_scan
+        if: always()
         run: python3 scripts/spec_gap_scan.py
 
       # rule-proof-01..03: the proof gate reading green proves the tree is
       # bound NOW. This control proves the gate REFUSES unproven and drifted
       # proof — a silently downgraded gate keeps every tree green.
       - name: Proof gate negative control (rule-proof-01..03)
+        id: proof_negative_control
+        if: always()
         run: bash scripts/openspec-proof-negative-control.sh
 
       # The ceremony's generated artifacts (index, checksums, proof ledger,
       # acceptance seal) must be current at the pushed head — a hand-run
       # subset of the ceremony is how a stale index shipped before.
       - name: Regeneration is current (regenerate --check)
+        id: regeneration
+        if: always()
         run: python3 scripts/regenerate_openspec.py --root . --check
 
       # game-matrix-01..03: the phase gate applies to game repos only. On a
@@ -322,6 +395,8 @@ jobs:
       # fail this job; the step therefore runs only when the manifest exists
       # and says so when it does not.
       - name: Game phase gate (game-matrix-01..03; game repos only)
+        id: game_phase
+        if: always()
         run: |
           # The gate prints its own digest-bound report. NOT_RUN (3) is the
           # honest verdict for a non-game tree and must not fail the job;
@@ -334,6 +409,65 @@ jobs:
             exit 0
           fi
           exit "$rc"
+
+      # fw-ci-08: the verdict over the run. Every gate above carries
+      # `if: always()` and an id; this step reads the outcomes and FAILS when
+      # any of them is not `success` — a `skipped` gate is a gate that never
+      # evaluated its subject, and the job that hid the completion ratchet
+      # behind one earlier failure is exactly this failure mode. Add a gate to
+      # the job and you add its id to this list: the control
+      # (tests/test_self_gate_ordering.py) fails otherwise.
+      - name: Self-gate verdict (a skipped gate is not a pass)
+        id: self_gate_verdict
+        if: always()
+        env:
+          SELF_GATE_OUTCOMES: >-
+            deps_pytest=${{ steps.deps_pytest.outcome }}
+            pattern_scan=${{ steps.pattern_scan.outcome }}
+            gate_coverage=${{ steps.gate_coverage.outcome }}
+            checksums=${{ steps.checksums.outcome }}
+            semantic_scan=${{ steps.semantic_scan.outcome }}
+            regression=${{ steps.regression.outcome }}
+            silent_success=${{ steps.silent_success.outcome }}
+            failure_registry=${{ steps.failure_registry.outcome }}
+            baseline_ownership=${{ steps.baseline_ownership.outcome }}
+            rules_hygiene=${{ steps.rules_hygiene.outcome }}
+            exec_bits=${{ steps.exec_bits.outcome }}
+            charset=${{ steps.charset.outcome }}
+            encoding=${{ steps.encoding.outcome }}
+            corruption=${{ steps.corruption.outcome }}
+            completion_audit=${{ steps.completion_audit.outcome }}
+            test_floors=${{ steps.test_floors.outcome }}
+            manifest_join=${{ steps.manifest_join.outcome }}
+            artifact_retention=${{ steps.artifact_retention.outcome }}
+            version_truth=${{ steps.version_truth.outcome }}
+            allowlist_review=${{ steps.allowlist_review.outcome }}
+            spec_gap_scan=${{ steps.spec_gap_scan.outcome }}
+            proof_negative_control=${{ steps.proof_negative_control.outcome }}
+            regeneration=${{ steps.regeneration.outcome }}
+            game_phase=${{ steps.game_phase.outcome }}
+        run: bash scripts/lane/self-gate-verdict.sh
+
+  # fw-gate-suite-02: the FLEET's gate-suite coverage, reported from the hub.
+  # Five of the six sibling repos ran 4-8 of the 29 gates on 2026-12-12. That
+  # is their debt, not this repo's, so this job is ADVISORY on purpose: it
+  # prints every gap, writes the full list to the job summary, and never fails
+  # this repository's push. The hub's OWN coverage is blocking, one job up
+  # (fw-gate-suite-01). Point FLEET_ROOT (repository variable
+  # AIGGP_FLEET_ROOT) at a tree that holds the sibling checkouts; with no
+  # fleet tree mounted the lane reports NOT_RUN with the root it looked for,
+  # never a fabricated zero.
+  gate-coverage-fleet:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    name: Gate suite coverage across the fleet (advisory)
+    runs-on: devgate
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Fleet gate-suite coverage (reported, never blocking this repo)
+        id: fleet_coverage
+        env:
+          FLEET_ROOT: ${{ vars.AIGGP_FLEET_ROOT }}
+        run: bash scripts/lane/gate-coverage-fleet.sh
 
   # The repository shipped a secret-scanning template for consumers and did not
   # run one on itself: every push to main passed six jobs and none of them

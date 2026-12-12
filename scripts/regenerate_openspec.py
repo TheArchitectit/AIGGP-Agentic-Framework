@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: agent-procedure-01
+# // spec: agent-procedure-01, spec-state-14
 """regenerate_openspec.py — the one command that regenerates the openspec
 surface after spec work.
 
@@ -44,6 +44,23 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 if str(SCRIPTS.parent) not in sys.path:
     sys.path.insert(0, str(SCRIPTS.parent))
+if str(SCRIPTS / "lib") not in sys.path:
+    sys.path.insert(0, str(SCRIPTS / "lib"))
+import spec_discovery  # noqa: E402  (one discovery, both layouts)
+
+
+def discover_specs(root: Path) -> list[Path]:
+    """Every spec this tool must regenerate against, in BOTH OpenSpec layouts.
+
+    spec-state-14: the pre-2026-12-12 scan was `root/openspec/**/spec.md`
+    only, so a docs-tree repo (specs under `docs/openspec/specs/`) evaluated
+    nothing and the tool reported NOT_RUN — an honest zero-input verdict
+    that hid a tree with a full spec universe. The discovery is the shipped
+    `spec_discovery.find_spec_files` (published specs + active change
+    deltas + the docs-tree layout), never a second glob that can drift from
+    the gates that read the same tree (SGA-05).
+    """
+    return spec_discovery.find_spec_files(root)
 
 
 def run(cmd, cwd, name):
@@ -62,11 +79,15 @@ def main() -> int:
     args = ap.parse_args()
     root = args.root.resolve()
 
-    spec_files = list((root / "openspec").rglob("spec.md")) if (root / "openspec").is_dir() else []
+    spec_files = discover_specs(root)
     if not spec_files:
-        print("regenerate-openspec: nothing scanned (no specs) — an empty "
-              "scan is a failure, never a green pass", file=sys.stderr)
+        print("regenerate-openspec: nothing scanned (no specs in either "
+              "layout: openspec/specs, openspec/changes/*/specs, "
+              "docs/openspec/specs) — an empty scan is a failure, never a "
+              "green pass", file=sys.stderr)
         return 3
+    print(f"regenerate-openspec: discovered {len(spec_files)} spec file(s) "
+          f"(both layouts)")
 
     print("regenerate-openspec: the ceremony")
     codes = []
@@ -88,7 +109,8 @@ def main() -> int:
         # 2. the acceptance re-seal (the audit role's claim)
         if (SCRIPTS / "seal-gap-acceptance.py").is_file():
             codes.append(run([sys.executable, str(SCRIPTS / "seal-gap-acceptance.py"),
-                              "--root", str(root), "--verifier", "audit-agent"],
+                              "--root", str(root), "--verifier", "audit-agent",
+                              "--invoked-by", "regenerate_openspec.py"],
                              root, "acceptance re-seal"))
         # 3. the proof ledger rebuild
         codes.append(run([sys.executable, str(SCRIPTS / "openspec_proof_gate.py"),

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# // spec: fw-noise-01, gate-report-01
 """allowlist_health.py — watch for "green through accumulated suppression"
 (fw-noise-01, R8 of the remediation plan).
 
@@ -30,17 +31,43 @@ EXIT_USAGE = 2
 GO_TEST_FILE = re.compile(r"_test\.go$")
 
 
+class AllowlistError(RuntimeError):
+    """The allowlist cannot be read: a failure, never a silent empty set."""
+
+
+def report(code: int, evaluated: int, surfaces: str, details: str = "") -> None:
+    """The uniform gate report (gate-report-01..03), verdict preserved.
+
+    fw-noise-01 was the one suite gate with no `gate-report:` line: it exited
+    0, 10 or 1 and said so in prose only, so the fleet's uniform reader could
+    not see it at all. The bridge keeps its exit contract (10 stays the
+    advisory the workflow maps to a pass) and reports the verdict it actually
+    reached: an advisory is an OK that carries the advisory in its surfaces,
+    never a FAIL the job does not fail on.
+    """
+    try:
+        import gate_report  # noqa: PLC0415  (scripts/ is the sibling root)
+    except ImportError:
+        print("gate-report: unavailable — the verdict stands without the report",
+              file=sys.stderr)
+        return
+    result = {EXIT_OK: "OK", EXIT_ADVISORY: "OK",
+              EXIT_FAIL: "FAIL"}.get(code, "NOT_RUN")
+    root = Path.cwd()
+    subject = gate_report.standard_digest(root, [".guardrails/silent-success-allowlist.json"])
+    gate_report.report("allowlist-health", result, evaluated, surfaces,
+                       subject,
+                       gate_report.standard_digest(root, ["scripts/allowlist_health.py"]),
+                       details)
+
+
 def load_entries(path: Path) -> list:
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
-        print(f"allowlist-health: FAIL — cannot parse {path}: {e}",
-              file=sys.stderr)
-        sys.exit(EXIT_FAIL)
+        raise AllowlistError(f"cannot parse {path}: {e}") from e
     if not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
-        print("allowlist-health: FAIL — allowlist must be an object with "
-              "an 'entries' array", file=sys.stderr)
-        sys.exit(EXIT_FAIL)
+        raise AllowlistError("allowlist must be an object with an 'entries' array")
     return doc["entries"]
 
 
@@ -53,10 +80,8 @@ def entries_at_ref(repo: Path, ref: str, rel: str) -> list | None:
         return None
     try:
         doc = json.loads(r.stdout)
-    except json.JSONDecodeError:
-        print("allowlist-health: FAIL — baseline allowlist at "
-              f"{ref} is unparseable", file=sys.stderr)
-        sys.exit(EXIT_FAIL)
+    except json.JSONDecodeError as e:
+        raise AllowlistError(f"baseline allowlist at {ref} is unparseable: {e}") from e
     return doc.get("entries", []) if isinstance(doc, dict) else []
 
 
@@ -80,8 +105,14 @@ def main() -> int:
 
     repo = Path.cwd()
     rel = args.allowlist
-    current = load_entries(repo / rel)
-    base_entries = entries_at_ref(repo, args.target, rel)
+    try:
+        current = load_entries(repo / rel)
+        base_entries = entries_at_ref(repo, args.target, rel)
+    except AllowlistError as e:
+        print(f"allowlist-health: FAIL — {e}", file=sys.stderr)
+        report(EXIT_FAIL, 1, f"allowlist {rel} could not be read; nothing compared",
+               details=str(e))
+        return EXIT_FAIL
     if base_entries is None:
         base_entries = []
 
@@ -119,11 +150,19 @@ def main() -> int:
         print("allowlist-health: ADVISORY")
         for a in advisories:
             print(f"  ::warning::{a}")
+        report(EXIT_ADVISORY, len(current) or 1,
+               f"{len(current)} allowlist entries; net {growth:+d}; "
+               f"ADVISORY: {'; '.join(advisories)}")
         return EXIT_ADVISORY
     if added or removed:
         print("allowlist-health: NOTICE — within budget")
     else:
         print("allowlist-health: no allowlist change")
+    # The evaluated input is the allowlist file itself; an EMPTY allowlist is
+    # a real state (the hub ships one on purpose), not an empty scan, so the
+    # floor is the one file compared rather than zero.
+    report(EXIT_OK, len(current) or 1,
+           f"{len(current)} allowlist entries; net {growth:+d} (budget +{args.budget})")
     return EXIT_OK
 
 

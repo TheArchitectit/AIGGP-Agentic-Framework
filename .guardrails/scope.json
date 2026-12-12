@@ -1,68 +1,70 @@
 {
-  "api_version": "devgate.scope/v1",
-  "note": [
-    "Single source of truth for directory-exclusion scope across gates.",
-    "Consumed by every gate via gate_common.load_skip_dirs (fw-scope-01).",
-    "Projects EXTEND via the .guardrails overlay, never by editing the",
-    "submodule baseline (overlay-not-fork).",
-    "Note: 'pkg' is deliberately NOT excluded \u2014 it is commonly first-party Go source; the module cache lives outside the repo (and .sandbox-home covers the reported divergence case).",
-    "'worktrees' added 2026-09-28 (consolidate-shared-gate-logic): agent-created",
-    "git worktree checkouts are not first-party gate scope (was only in",
-    "regression_sizes.FILE_SIZE_SKIP_PARTS, so walks disagreed).",
-    "2026-10-11: size-gate walk roots are now overlay-extensible.",
-    "source_dirs replaces the candidate list entirely; extra_source_dirs",
-    "extends it (e.g. add 'web' or 'infra' without forking).",
-    "size_overrides raises hard/soft for one file and REQUIRES a non-empty",
-    "reason (same contract as guardrails-allow) \u2014 the finding stays visible.",
-    "2026-11-13: extra_source_dirs declares this repository's own four unsized roots (actions, fleet-manager, templates, engines). The size gate walked only the default candidate list and reported each as NOT IN SIZE-GATE SCOPE \u2014 68 files, 11 of them over their hard limit. Measured before the entry: 4 gaps, 0 oversize; after: 0 gaps, 11 pre-existing oversize (warning)."
-  ],
-  "skip_dirs": [
-    ".claude",
-    ".crew",
-    ".devgate",
-    ".git",
-    ".next",
-    ".nuxt",
-    ".sandbox-home",
-    ".venv",
-    "__pycache__",
-    "build",
-    "dist",
-    "egg-info",
-    "node_modules",
-    "out",
-    "target",
-    "vendor",
-    "venv",
-    "worktrees"
-  ],
-  "extra_source_dirs": [
-    "actions",
-    "fleet-manager",
-    "templates",
-    "engines"
-  ],
-  "inventory_dirs": [
-    "scripts",
-    "hub",
-    "actions",
-    "fleet-manager",
-    "templates",
-    "engines"
-  ],
-  "anchor_exts": [
-    ".py",
-    ".mjs",
-    ".ts",
-    ".sh"
-  ],
-  "inventory_note": [
-    "The gap scanner's anchor scope (gate-anchor-scope-01, G8 2026-12-11): the",
-    "built-in anchors are Godot's (.gd under src/autoload..src/scenes + data/)",
-    "and this repo has none — the scanner exited 2 'unknown scope' forever, a",
-    "permanently ignorable refusal. This repo declares its own anchor surface:",
-    "the six first-party source roots (the same four extra_source_dirs names",
-    "plus scripts/ and hub/), anchored on .py/.mjs/.ts/.sh. Test-shaped files",
-    "are not anchors (they demonstrate capabilities, they are not capabilities)."
-  ]
+ "api_version": "devgate.scope/v1",
+ "note": [
+  "Single source of truth for directory-exclusion scope across gates.",
+  "Consumed by every gate via gate_common.load_skip_dirs (fw-scope-01).",
+  "Projects EXTEND via the .guardrails overlay, never by editing the",
+  "submodule baseline (overlay-not-fork).",
+  "Note: 'pkg' is deliberately NOT excluded \u2014 it is commonly first-party Go source; the module cache lives outside the repo (and .sandbox-home covers the reported divergence case).",
+  "'worktrees' added 2026-09-28 (consolidate-shared-gate-logic): agent-created",
+  "git worktree checkouts are not first-party gate scope (was only in",
+  "regression_sizes.FILE_SIZE_SKIP_PARTS, so walks disagreed).",
+  "2026-10-11: size-gate walk roots are now overlay-extensible.",
+  "source_dirs replaces the candidate list entirely; extra_source_dirs",
+  "extends it (e.g. add 'web' or 'infra' without forking).",
+  "size_overrides raises hard/soft for one file and REQUIRES a non-empty",
+  "reason (same contract as guardrails-allow) \u2014 the finding stays visible.",
+  "2026-11-13: extra_source_dirs declares this repository's own four unsized roots (actions, fleet-manager, templates, engines). The size gate walked only the default candidate list and reported each as NOT IN SIZE-GATE SCOPE \u2014 68 files, 11 of them over their hard limit. Measured before the entry: 4 gaps, 0 oversize; after: 0 gaps, 11 pre-existing oversize (warning).",
+  "2026-12-12 (F5): '.pytest_cache' added - a test run under the boundary left five cache files that the boundary coverage check read as undeclared package files (the cache is not first-party scope)."
+ ],
+ "skip_dirs": [
+  ".claude",
+  ".crew",
+  ".devgate",
+  ".git",
+  ".next",
+  ".nuxt",
+  ".sandbox-home",
+  ".venv",
+  "__pycache__",
+  "build",
+  "dist",
+  "egg-info",
+  "node_modules",
+  "out",
+  "target",
+  "vendor",
+  "venv",
+  "worktrees",
+  ".pytest_cache"
+ ],
+ "extra_source_dirs": [
+  "actions",
+  "fleet-manager",
+  "templates",
+  "engines"
+ ],
+ "inventory_dirs": [
+  "scripts",
+  "hub",
+  "actions",
+  "fleet-manager",
+  "templates",
+  "engines"
+ ],
+ "anchor_exts": [
+  ".py",
+  ".mjs",
+  ".ts",
+  ".sh"
+ ],
+ "inventory_note": [
+  "The gap scanner's anchor scope (gate-anchor-scope-01, G8 2026-12-11): the",
+  "built-in anchors are Godot's (.gd under src/autoload..src/scenes + data/)",
+  "and this repo has none \u2014 the scanner exited 2 'unknown scope' forever, a",
+  "permanently ignorable refusal. This repo declares its own anchor surface:",
+  "the six first-party source roots (the same four extra_source_dirs names",
+  "plus scripts/ and hub/), anchored on .py/.mjs/.ts/.sh. Test-shaped files",
+  "are not anchors (they demonstrate capabilities, they are not capabilities)."
+ ]
 }
