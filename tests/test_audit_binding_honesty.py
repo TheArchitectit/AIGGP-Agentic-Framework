@@ -45,13 +45,20 @@ def run(root: Path) -> dict:
     return json.loads(out.read_text())
 
 
+def _disk(rel: str) -> str:
+    """The path a cell's pointer names, without its `:line` suffix."""
+    import re
+    return re.sub(r":\d+(?:-\d+)?$", "", rel)
+
+
 def build(tmp: Path, cap: str, rid: str, impl: str, ver: str, ver_body: str) -> None:
     (tmp / "openspec" / "specs" / cap).mkdir(parents=True, exist_ok=True)
     (tmp / "openspec" / "specs" / cap / "spec.md").write_text(spec(cap, rid, impl, ver))
-    (tmp / impl).parent.mkdir(parents=True, exist_ok=True)
-    (tmp / impl).write_text("# the implementation\n")
-    (tmp / ver).parent.mkdir(parents=True, exist_ok=True)
-    (tmp / ver).write_text(ver_body)
+    impl_path, ver_path = _disk(impl), _disk(ver)
+    (tmp / impl_path).parent.mkdir(parents=True, exist_ok=True)
+    (tmp / impl_path).write_text("# the implementation\n")
+    (tmp / ver_path).parent.mkdir(parents=True, exist_ok=True)
+    (tmp / ver_path).write_text(ver_body)
 
 
 def kinds(doc: dict, rid: str) -> set[str]:
@@ -68,6 +75,19 @@ def test_uncited_carrier_is_reported(tmp_path: Path) -> None:
     build(tmp_path, "cap", "r2", "src/a.py", "tests/collective.py",
           "def test_y():\n    assert True\n")
     assert "UNCITED-BINDING" in kinds(run(tmp_path), "r2")
+
+
+def test_file_line_pointer_resolves(tmp_path: Path) -> None:
+    """A cell may cite `file.rs:664` — the line is evidence, not the path.
+
+    Before 2026-12-12 the suffix was treated as part of the filename, so a
+    correctly cited pointer read as IMPL-MISSING/TEST-MISSING. 340 cells
+    across the fleet cite file:line.
+    """
+    build(tmp_path, "cap", "r4", "src/a.py:12", "tests/own.py:7",
+          "# spec: r4\ndef test_z():\n    assert True\n")
+    k = kinds(run(tmp_path), "r4")
+    assert "IMPL-MISSING" not in k and "TEST-MISSING" not in k
 
 
 def test_cited_carrier_is_not_flagged(tmp_path: Path) -> None:
