@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T01:47:01Z",
+ "generated": "2026-12-12T02:26:54Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1247,7 +1247,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "0246d816d13485296332dda9a5e53d68dc13c109ce53b818dc18fecd68a8bac9",
+      "sha256": "c3794ac091be169b87449e7f40929a5b8d76c3ce2ca4db1dbe2b47b780e0ef94",
       "lines": [
        1
       ]
@@ -1287,7 +1287,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "0246d816d13485296332dda9a5e53d68dc13c109ce53b818dc18fecd68a8bac9",
+      "sha256": "c3794ac091be169b87449e7f40929a5b8d76c3ce2ca4db1dbe2b47b780e0ef94",
       "lines": [
        1
       ]
@@ -5288,7 +5288,7 @@
     "sources": [
      {
       "path": "scripts/game_phase_gate.py",
-      "sha256": "b3706d1e1cac757e3d61c78604ca462258f6a40de4e7db65b57505daab446db6",
+      "sha256": "ca557929a04e2d0ce0c8f7dafd28e02744c0c9d429ea7c7bae4f684ae528a015",
       "lines": [
        2
       ]
@@ -5300,7 +5300,7 @@
     "sources": [
      {
       "path": "scripts/game_phase_gate.py",
-      "sha256": "b3706d1e1cac757e3d61c78604ca462258f6a40de4e7db65b57505daab446db6",
+      "sha256": "ca557929a04e2d0ce0c8f7dafd28e02744c0c9d429ea7c7bae4f684ae528a015",
       "lines": [
        2
       ]
@@ -5312,7 +5312,7 @@
     "sources": [
      {
       "path": "scripts/game_phase_gate.py",
-      "sha256": "b3706d1e1cac757e3d61c78604ca462258f6a40de4e7db65b57505daab446db6",
+      "sha256": "ca557929a04e2d0ce0c8f7dafd28e02744c0c9d429ea7c7bae4f684ae528a015",
       "lines": [
        2
       ]
@@ -6641,7 +6641,7 @@
     "sources": [
      {
       "path": "scripts/openspec-proof-negative-control.sh",
-      "sha256": "d3246e886c62f4ffdd391d9974603137d657258c230ab7de2e637a0b53cc8807",
+      "sha256": "7aa27f053ac3ce36013a0796e082d20de155a179ee8c57a873a4bd0a0dc2743d",
       "lines": [
        2
       ]
@@ -6667,7 +6667,7 @@
     "sources": [
      {
       "path": "scripts/openspec-proof-negative-control.sh",
-      "sha256": "d3246e886c62f4ffdd391d9974603137d657258c230ab7de2e637a0b53cc8807",
+      "sha256": "7aa27f053ac3ce36013a0796e082d20de155a179ee8c57a873a4bd0a0dc2743d",
       "lines": [
        2
       ]
@@ -6693,7 +6693,7 @@
     "sources": [
      {
       "path": "scripts/openspec-proof-negative-control.sh",
-      "sha256": "d3246e886c62f4ffdd391d9974603137d657258c230ab7de2e637a0b53cc8807",
+      "sha256": "7aa27f053ac3ce36013a0796e082d20de155a179ee8c57a873a4bd0a0dc2743d",
       "lines": [
        2
       ]
@@ -6931,7 +6931,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "0246d816d13485296332dda9a5e53d68dc13c109ce53b818dc18fecd68a8bac9",
+      "sha256": "c3794ac091be169b87449e7f40929a5b8d76c3ce2ca4db1dbe2b47b780e0ef94",
       "lines": [
        1
       ]
@@ -7980,7 +7980,7 @@
     "sources": [
      {
       "path": "scripts/secret_allowlist_review.py",
-      "sha256": "695c263b05736119bf067746e602b964800563a14559ab9695086bf747e1eb0e",
+      "sha256": "92000607c47b9061b4c24a18132224c5babe7445f6dc576ec79fcb500e5caa5a",
       "lines": [
        2
       ]

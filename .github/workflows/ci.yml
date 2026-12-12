@@ -290,6 +290,51 @@ jobs:
       - name: Version truth (VERSION ⇄ CHANGELOG ⇄ tags, doc-version-01)
         run: python3 scripts/check_version_truth.py --repo .
 
+      # ------------------------------------------------------------------
+      # The 2026-12-12 gate-review wiring. These gates existed and were not
+      # run by CI; each now emits the uniform digest-bound report and refuses
+      # green with zero inputs.
+      # ------------------------------------------------------------------
+      # allowlist-review-01: a suppression nobody re-verified inside the
+      # window is a silent hole. Reports rule/path/index, never a value.
+      - name: Secret allowlist review (allowlist-review-01)
+        run: python3 scripts/secret_allowlist_review.py
+
+      # sga-01: the ranked inventory-vs-coverage gap list, with a file:line
+      # evidence pointer per row. Refuses a tree with no spec universe.
+      - name: Spec gap scan (sga-01)
+        run: python3 scripts/spec_gap_scan.py
+
+      # rule-proof-01..03: the proof gate reading green proves the tree is
+      # bound NOW. This control proves the gate REFUSES unproven and drifted
+      # proof — a silently downgraded gate keeps every tree green.
+      - name: Proof gate negative control (rule-proof-01..03)
+        run: bash scripts/openspec-proof-negative-control.sh
+
+      # The ceremony's generated artifacts (index, checksums, proof ledger,
+      # acceptance seal) must be current at the pushed head — a hand-run
+      # subset of the ceremony is how a stale index shipped before.
+      - name: Regeneration is current (regenerate --check)
+        run: python3 scripts/regenerate_openspec.py --root . --check
+
+      # game-matrix-01..03: the phase gate applies to game repos only. On a
+      # non-game tree the honest verdict is NOT_RUN (exit 3), which must not
+      # fail this job; the step therefore runs only when the manifest exists
+      # and says so when it does not.
+      - name: Game phase gate (game-matrix-01..03; game repos only)
+        run: |
+          # The gate prints its own digest-bound report. NOT_RUN (3) is the
+          # honest verdict for a non-game tree and must not fail the job;
+          # FAIL (1) and usage (2) still do.
+          set +e
+          python3 scripts/game_phase_gate.py
+          rc=$?
+          if [ "$rc" -eq 3 ]; then
+            echo "game-phase: NOT_RUN accepted — this tree declares no game manifest"
+            exit 0
+          fi
+          exit "$rc"
+
   # The repository shipped a secret-scanning template for consumers and did not
   # run one on itself: every push to main passed six jobs and none of them
   # looked for a credential. This is that job (secret-scan-01..06).
