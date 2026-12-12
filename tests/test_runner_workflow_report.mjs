@@ -6,19 +6,51 @@ import { join } from "node:path";
 import test from "node:test";
 
 const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+const REPO = new URL("..", import.meta.url).pathname;
 
-function shellStep(id) {
+// The step's shell, as written. A gate step is either an inline `run: |` block
+// or a `run: <command>` scalar naming a shipped lane script (the 2026-12-10
+// "every gate is a script" extraction). The old reader searched forward for
+// the next `run: |` block, so once runner-non-vacuity became a lane scalar the
+// reader silently returned the FOLLOWING step's body (the checksums block) —
+// and this control only survived because the per-file runner step was skipped
+// behind an earlier red.
+function stepCommand(id) {
 	const lines = workflow.split(/\r?\n/);
 	const step = lines.indexOf(`        id: ${id}`);
 	assert.ok(step >= 0, `missing workflow step ${id}`);
-	const run = lines.indexOf("        run: |", step);
-	assert.ok(run > step, `missing shell commands for ${id}`);
-	const block = [];
-	for (let i = run + 1; i < lines.length && lines[i].startsWith("          "); i++) {
-		block.push(lines[i].slice(10));
+	for (let i = step + 1; i < lines.length; i++) {
+		const line = lines[i];
+		if (/^      - /.test(line) || /^    [a-z]/.test(line) || /^  [a-z]/.test(line)) {
+			break;  // the next step (or job key) — this step has no run:
+		}
+		if (line === "        run: |") {
+			const block = [];
+			for (let j = i + 1; j < lines.length && lines[j].startsWith("          "); j++) {
+				block.push(lines[j].slice(10));
+			}
+			assert.ok(block.length > 0, `empty shell block for ${id}`);
+			return { kind: "block", command: block.join("\n") };
+		}
+		if (line.startsWith("        run: ")) {
+			return { kind: "scalar", command: line.slice("        run: ".length).trim() };
+		}
 	}
-	assert.ok(block.length > 0);
-	return block.join("\n");
+	assert.fail(`missing shell commands for ${id}`);
+}
+
+function shellStep(id) {
+	const found = stepCommand(id);
+	assert.equal(found.kind, "block", `step ${id} is not an inline shell block`);
+	return found.command;
+}
+
+function laneStep(id) {
+	const found = stepCommand(id);
+	assert.equal(found.kind, "scalar", `step ${id} must run a shipped lane script`);
+	const match = found.command.match(/^bash (scripts\/lane\/[\w-]+\.sh)$/);
+	assert.ok(match, `step ${id} must run bash scripts/lane/<name>.sh, got: ${found.command}`);
+	return join(REPO, match[1]);
 }
 
 const noBash = spawnSync("bash", ["--version"], { encoding: "utf8" }).status !== 0;
@@ -54,7 +86,13 @@ function checkedRunner(t, reportLine, exitCode) {
 		first,
 		report,
 		assertOnce,
-		check: (path = report) => runShell(shellStep("runner_non_vacuity"), root, { RUNNER_REPORT: path }),
+		// the non-vacuity gate is a shipped lane script (gate-script-01): run
+		// the real lane against this root, with the report it must judge.
+		check: (path = report) => spawnSync("bash", [laneStep("runner_non_vacuity")], {
+			cwd: root,
+			env: { ...process.env, RUNNER_REPORT: path },
+			encoding: "utf8",
+		}),
 	};
 }
 
