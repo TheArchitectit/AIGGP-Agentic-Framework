@@ -47,6 +47,17 @@ CELL = re.compile(
 SCENARIO = re.compile(r"^#### Scenario:\s*(.+?)\s*$", re.M)
 
 
+# A closure cell may cite a source POINTER — `crates/x/src/y.rs:664` or
+# `y.rs:664-690`. The line suffix is the evidence location, not part of the
+# path; resolving it as a filename produced false IMPL-MISSING/TEST-MISSING
+# across the fleet (340 cells cite file:line as of 2026-12-12).
+LINE_SUFFIX = re.compile(r":\d+(?:-\d+)?$")
+
+
+def strip_line(rel: str) -> str:
+    return LINE_SUFFIX.sub("", rel.strip().strip("`"))
+
+
 def rel_exists(root: Path, rel: str) -> bool:
     """A named path backs a claim when the file exists OR the directory does
     (a closure cell may name a directory of templates — the implementation
@@ -54,7 +65,7 @@ def rel_exists(root: Path, rel: str) -> bool:
     workspace-relative claim (a cell naming `src/api/a2a.rs` inside the
     `router/` crate) is backed when any tracked path ENDS with it — the
     closure cells name paths relative to their crate, not the repo root."""
-    r = rel.strip().strip("`")
+    r = strip_line(rel)
     if any(ch in r for ch in "*?["):
         return any(root.glob(r)) or any(root.glob("**/" + r))
     p = root / r
@@ -107,7 +118,7 @@ def _cites(root: Path, rel: str, rid: str) -> bool:
 
 def tests_in(root: Path, rel: str) -> int:
     """How many tests a verification file actually collects."""
-    p = root / rel
+    p = root / strip_line(rel)
     if not p.is_file():
         return -1
     if p.suffix == ".py":
