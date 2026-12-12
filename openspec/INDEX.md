@@ -233,7 +233,7 @@ Every published capability and requirement is linked to its canonical specificat
 
 ## Archived changes
 
-79 archived changes are cataloged from their change directories.
+80 archived changes are cataloged from their change directories.
 
 | Change | Links |
 |---|---|
@@ -316,6 +316,7 @@ Every published capability and requirement is linked to its canonical specificat
 | Qualify hub and integration evidence gaps (`2026-12-10-qualify-dg02-hub-integration-gaps`) | [sprint plan](changes/archive/2026-12-10-qualify-dg02-hub-integration-gaps/sprint-plan.md) · [proposal](changes/archive/2026-12-10-qualify-dg02-hub-integration-gaps/proposal.md) · [tasks](changes/archive/2026-12-10-qualify-dg02-hub-integration-gaps/tasks.md) · [evidence](changes/archive/2026-12-10-qualify-dg02-hub-integration-gaps/evidence.md) · [delta: hub-architecture/spec](changes/archive/2026-12-10-qualify-dg02-hub-integration-gaps/specs/hub-architecture/spec.md) · [sprint routing](sprints/archive.md#2026-12-10-qualify-dg02-hub-integration-gaps) |
 | Qualify monitor recovery under single-writer ownership (`2026-12-10-qualify-monitor-recovery`) | [sprint plan](changes/archive/2026-12-10-qualify-monitor-recovery/sprint-plan.md) · [proposal](changes/archive/2026-12-10-qualify-monitor-recovery/proposal.md) · [tasks](changes/archive/2026-12-10-qualify-monitor-recovery/tasks.md) · [design](changes/archive/2026-12-10-qualify-monitor-recovery/design.md) · [state-inventory](changes/archive/2026-12-10-qualify-monitor-recovery/state-inventory.md) · [delta: hub-architecture/spec](changes/archive/2026-12-10-qualify-monitor-recovery/specs/hub-architecture/spec.md) · [OpenSpec metadata](changes/archive/2026-12-10-qualify-monitor-recovery/.openspec.yaml) · [sprint routing](sprints/archive.md#2026-12-10-qualify-monitor-recovery) |
 | Realize the hub gap items (45) (`2026-12-10-realize-hub-gap-items`) | [proposal](changes/archive/2026-12-10-realize-hub-gap-items/proposal.md) · [tasks](changes/archive/2026-12-10-realize-hub-gap-items/tasks.md) · [sprint routing](sprints/archive.md#2026-12-10-realize-hub-gap-items) |
+| The hub's 25 uncited bindings, reviewed (`2026-12-11-backfill-hub-uncited-bindings`) | [proposal](changes/archive/2026-12-11-backfill-hub-uncited-bindings/proposal.md) · [tasks](changes/archive/2026-12-11-backfill-hub-uncited-bindings/tasks.md) · [OpenSpec metadata](changes/archive/2026-12-11-backfill-hub-uncited-bindings/.openspec.yaml) · [sprint routing](sprints/archive.md#2026-12-11-backfill-hub-uncited-bindings) |
 
 ## Supporting materials
 
