@@ -23,6 +23,7 @@ Route acceptance to the **release owner**. Bring a named candidate and disposabl
 | [`fw-ci-06`](../../specs/release-checksum-manifest/spec.md#requirement-checksum-manifest-records-are-unambiguous-and-well-formed) Checksum manifest records are unambiguous and well-formed | malformed digest is present / duplicate normalized path is present |
 | [`fw-ci-05`](../../specs/release-checksum-manifest/spec.md#requirement-the-shipped-script-checksum-manifest-matches-tracked-scripts) The shipped script checksum manifest matches tracked scripts | a tracked script is added or changed / the manifest is stale or incomplete / CI verifier reports the underlying manifest mismatch |
 | [`fw-ci-07`](../../specs/release-checksum-manifest/spec.md#requirement-the-checksum-inventory-preserves-supported-git-paths) The checksum inventory preserves supported Git paths | a quoted Unicode path is included / a pathname cannot be represented by the manifest / an unresolved index repeats a path / the supported inventory remains scoped |
+| [`fw-ci-09`](../../specs/release-checksum-manifest/spec.md#requirement-a-deleted-manifest-entry-is-a-named-failure-never-a-crash) A deleted manifest entry is a named failure, never a crash | deleted file / generate hole / clean tree |
 
 ## Evidence handoff
 

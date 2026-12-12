@@ -134,6 +134,10 @@ function makeProject(dir, files, overlayRules) {
 		join(dir, ".devgate", "scripts", "lib", "project-root.mjs"));
 	copyFileSync(join(repoRoot, "scripts", "lib", "gate_common.mjs"),
 		join(dir, ".devgate", "scripts", "lib", "gate_common.mjs"));
+	// The rule registry moved to its own module (rule-truth-02): the scanner
+	// imports it at load, so the fixture copies it with the rest of the lib.
+	copyFileSync(join(repoRoot, "scripts", "lib", "semantic-checkers.mjs"),
+		join(dir, ".devgate", "scripts", "lib", "semantic-checkers.mjs"));
 	copyFileSync(join(repoRoot, ".guardrails", "scope.json"),
 		join(dir, ".devgate", ".guardrails", "scope.json"));
 	copyFileSync(rules, join(dir, ".devgate", ".guardrails", "prevention-rules", "semantic-rules.json"));
@@ -227,6 +231,8 @@ const TRIP = "export function main() {\n\tdoWork().then(() => {});\n}\n";
 		join(dir, "scripts", "lib", "project-root.mjs"));
 	copyFileSync(join(repoRoot, "scripts", "lib", "gate_common.mjs"),
 		join(dir, "scripts", "lib", "gate_common.mjs"));
+	copyFileSync(join(repoRoot, "scripts", "lib", "semantic-checkers.mjs"),
+		join(dir, "scripts", "lib", "semantic-checkers.mjs"));
 	copyFileSync(join(repoRoot, ".guardrails", "scope.json"),
 		join(dir, ".guardrails", "scope.json"));
 	copyFileSync(rules, join(dir, ".guardrails", "prevention-rules", "semantic-rules.json"));

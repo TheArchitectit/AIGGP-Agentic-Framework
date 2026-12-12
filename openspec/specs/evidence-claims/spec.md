@@ -103,6 +103,25 @@ the existing marker checks and nothing-scanned failure.
   Markdown code outside an allowlisted file
 - **THEN** the gate fails and names the path and line
 
+### Requirement: The marker scan reads first-party source only
+<!-- id: evc-08 -->
+The mock/stub/deferral scan SHALL walk the tree through the shared scope
+contract: directories `.guardrails/scope.json` declares out of scope SHALL be
+pruned, never read, so a build artifact's embedded marker text is never a
+finding about this repository's source. The walk SHALL remain non-vacuous —
+zero scanned files is the nothing-scanned exit — and a marker in first-party
+source is still a finding.
+
+#### Scenario: generated code carries marker text
+- **WHEN** `target/debug/build/generated.rs` contains `// TODO: regenerate me`
+  and `target` is declared out of scope
+- **THEN** the gate reports zero findings and the file count covers the
+  first-party tree only
+
+#### Scenario: a real marker in scope
+- **WHEN** the same marker text appears in a file the scope keeps
+- **THEN** the gate fails naming that file and line
+
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
@@ -114,3 +133,4 @@ the existing marker checks and nothing-scanned failure.
 | `evc-05` (Exemptions are declared, not inferred) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
 | `evc-06` (No files scanned is never a pass) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
 | `evc-07` (Evidence-claim scan exclusions are explicit and portable) | **EXERCISED** | `scripts/evidence_claim_check.py` | `tests/test_open_item_gates.py` |
+| `evc-08` (The marker scan reads first-party source only) | **EXERCISED** | `scripts/evidence_claim_check.py`, `scripts/lib/scope_walk.py` | `tests/test_scope_honoring_gates.py` |

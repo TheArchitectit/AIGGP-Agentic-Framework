@@ -35,6 +35,7 @@ a recorded absence, a circular entry and a sha-less entry are each refused.
 | [`rule-proof-05`](../../specs/openspec-proof-gate/spec.md#requirement-the-artifact-names-the-requirement) the artifact names the requirement | the artifact names the requirement · an artifact that never names the requirement fails |
 | [`rule-proof-06`](../../specs/openspec-proof-gate/spec.md#requirement-the-manifests-entries-carry-an-independent-acceptance) the entries carry an independent acceptance | the acceptance holds · the acceptance is missing or self-certified · the acceptance is stale |
 | [`rule-proof-07`](../../specs/openspec-proof-gate/spec.md#requirement-the-acceptance-claim-states-the-bindings-it-verified) The acceptance claim states the bindings it verified | the regeneration seals the claim / a writer labels itself the verifier / the procedure records the residual / the claim is read as proof of behavior |
+| [`rule-proof-08`](../../specs/openspec-proof-gate/spec.md#requirement-the-acceptance-claim-is-re-derivable) The acceptance claim is re-derivable | re-derived / drifted artifact / no seal |
 
 ## Evidence handoff
 

@@ -147,6 +147,27 @@ mechanic.
 - **WHEN** a reader takes a VERIFIED acceptance claim as evidence that the requirement's behavior exists
 - **THEN** the procedure's residual paragraph and the claim's own observation say otherwise: the behavior proof is the completion audit and the named tests, not the seal
 
+### Requirement: The acceptance claim is re-derivable
+<!-- id: rule-proof-08 -->
+The sealed acceptance claim SHALL record the entries it bound (id, path,
+sha256) and the commands a later auditor re-runs. A check mode SHALL re-resolve
+them without writing: exit 0 only when every binding still matches and the
+manifest still digests to the anchored entries, exit 1 on drift, exit 3 when no
+seal exists. The claim SHALL keep its honest scope label and SHALL NOT read as
+verifying the behavior.
+#### Scenario: the seal is re-derived
+- **WHEN** an auditor runs the claim's own recorded check command
+- **THEN** it reports the bindings as still resolving, and says that this is
+  re-derivability, not the behavior claim
+
+#### Scenario: an artifact drifted after the seal
+- **WHEN** a bound artifact's bytes change
+- **THEN** the check fails naming the file and the sha256 drift
+
+#### Scenario: no seal exists
+- **WHEN** there is no acceptance claim in the tree
+- **THEN** the check reports NOT_RUN and exits 3, never 0
+
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
@@ -158,3 +179,4 @@ mechanic.
 | `rule-proof-05` (The artifact names the requirement) | **EXERCISED** | `scripts/openspec_proof_gate.py` | `tests/test_openspec_proof_gate.py` |
 | `rule-proof-06` (The manifest's entries carry an independent acceptance) | **EXERCISED** | `scripts/openspec_proof_gate.py`, `scripts/seal-gap-acceptance.py` | `tests/test_openspec_proof_gate.py` |
 | `rule-proof-07` (The acceptance claim states the bindings it verified) | **EXERCISED** | `scripts/seal-gap-acceptance.py`, `docs/OPEN-SPEC-WORK-PROCEDURE.md` | `tests/test_acceptance_seal_claim.py` |
+| `rule-proof-08` (The acceptance claim is re-derivable) | **EXERCISED** | `scripts/seal-gap-acceptance.py`, `scripts/regenerate_openspec.py` | `tests/test_detector_honesty.py` |

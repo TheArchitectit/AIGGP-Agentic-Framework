@@ -1,0 +1,1 @@
+{"command":"python3 -m pytest tests/test_scope_honoring_gates.py tests/test_detector_honesty.py -q","head":"305b060","ran_at":"2026-12-12T20:31:28Z","result":"passed"}

@@ -27,6 +27,7 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`evc-05`](../../specs/evidence-claims/spec.md#requirement-exemptions-are-declared-not-inferred) Exemptions are declared, not inferred | allowlisted fixtures |
 | [`evc-06`](../../specs/evidence-claims/spec.md#requirement-no-files-scanned-is-never-a-pass) No files scanned is never a pass | empty root |
 | [`evc-07`](../../specs/evidence-claims/spec.md#requirement-evidence-claim-scan-exclusions-are-explicit-and-portable) Evidence-claim scan exclusions are explicit and portable | generated Git metadata contains marker text / reviewed normative examples are exempted / a real marker occurs outside an exact exemption |
+| [`evc-08`](../../specs/evidence-claims/spec.md#requirement-the-marker-scan-reads-first-party-source-only) The marker scan reads first-party source only | marker under target/ / marker in source |
 
 ## Evidence handoff
 

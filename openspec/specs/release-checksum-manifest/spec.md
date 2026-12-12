@@ -60,6 +60,27 @@ The checksum generator and verifier SHALL enumerate supported tracked scripts fr
 - **WHEN** the repository contains tracked files outside the supported `scripts/` and `hub/` roots or with unsupported final extensions
 - **THEN** those files remain outside the checksum inventory
 
+### Requirement: A deleted manifest entry is a named failure, never a crash
+<!-- id: fw-ci-09 -->
+The checksum tool SHALL report a tracked, manifest-listed file that is absent
+from the working tree as a named FAIL naming the path, in `verify` and in
+`generate`, and SHALL never terminate with a traceback. `generate` SHALL refuse
+to write a manifest that omits a file it could not digest. A path that is in
+the manifest but no longer tracked remains its own named finding.
+
+#### Scenario: a manifest-listed file was deleted
+- **WHEN** `verify` runs on a tree where `scripts/b.py` is still in the Git
+  index and gone from the working tree
+- **THEN** it exits non-zero naming `scripts/b.py` as absent, with no traceback
+
+#### Scenario: generate with a missing file
+- **WHEN** `generate` would otherwise write a manifest with a hole
+- **THEN** it fails naming every file it could not digest and writes nothing
+
+#### Scenario: a clean tree
+- **WHEN** every tracked script is present
+- **THEN** `verify` reports VERIFY OK and the digest count it compared
+
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
@@ -67,3 +88,4 @@ The checksum generator and verifier SHALL enumerate supported tracked scripts fr
 | `fw-ci-06` (Checksum manifest records are unambiguous and well-formed) | **EXERCISED** | `scripts/gen-checksums.py` | `tests/test_gen_checksums.py` |
 | `fw-ci-05` (The shipped script checksum manifest matches tracked scripts) | **EXERCISED** | `scripts/gen-checksums.py` | `tests/test_checksum_manifest_control.py` |
 | `fw-ci-07` (The checksum inventory preserves supported Git paths) | **EXERCISED** | `scripts/gen-checksums.py` | `tests/test_gen_checksums.py` |
+| `fw-ci-09` (A deleted manifest entry is a named failure, never a crash) | **EXERCISED** | `scripts/gen-checksums.py` | `tests/test_detector_honesty.py` |

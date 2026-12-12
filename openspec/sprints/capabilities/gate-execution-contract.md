@@ -31,6 +31,8 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`agent-procedure-01`](../../specs/gate-execution-contract/spec.md#requirement-the-agent-procedure-is-recorded-in-the-agent-instructions) the agent procedure is recorded | the agent reads the procedure before the work · the procedure names the honesty rules |
 | [`audit-impl-04`](../../specs/gate-execution-contract/spec.md#requirement-an-audit-finding-names-every-offending-path) An audit finding names every offending path | a cell names four uncited carriers / a cell names several empty carriers |
 | [`audit-impl-05`](../../specs/gate-execution-contract/spec.md#requirement-test-collection-is-cached-per-file) Test collection is cached per file | two requirements name the same carrier / the cached file does not exist |
+| [`gate-report-04`](../../specs/gate-execution-contract/spec.md#requirement-the-tree-subject-is-the-scoped-tree) The tree subject is the scoped tree | declared build tree / no contract / unusable contract |
+| [`audit-impl-06`](../../specs/gate-execution-contract/spec.md#requirement-a-verification-the-runner-cannot-evaluate-is-not_run) A verification the runner cannot evaluate is NOT_RUN | runner missing / runner present |
 
 ## Evidence handoff
 
