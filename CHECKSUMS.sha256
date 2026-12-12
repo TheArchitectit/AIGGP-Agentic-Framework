@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-12T02:26:56Z
+# DevGate release checksums — generated 2026-12-12T02:45:27Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -208,7 +208,7 @@ e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc  scripts/spec-s
 5241b81b1ef80bd43640e31fc1d4b1fc5baba71932512e950b64a0a0447a24b9  scripts/spec_id_inventory.py
 6388f1f87a0142eb821aefed140478823d00374fb6ab464b809f02cabceed622  scripts/spec_index.py
 d40b75e2dee140b71882042109c2aac0bd418a26ddfd3813933c26fcf34cd187  scripts/spec_state_backfill.py
-8e88a30f539edf91edbbf50fc0d494c134e85cf63c6d2648bdfc5c8fe0b9c81a  scripts/spec_state_gate.py
+c8bfa7480f19bb50405b508662b00caff915b82a6588e32c8a8817d7be8dd7f1  scripts/spec_state_gate.py
 3e49e496110fa9469ee108b5bbd63db9cf6b8fd013fd538006119298a33aba00  scripts/spec_traceability.py
 747c574822afb4d7d1c64b89c035f54901bc0213c4d4bbce2d6db3899990251c  scripts/specs-validate-negative-control.sh
 9e8386a58a68b8f7ff17a33edf5d9130cb43e21ae8e8f521581dc5e965e00c9e  scripts/stitcher-drift.mjs

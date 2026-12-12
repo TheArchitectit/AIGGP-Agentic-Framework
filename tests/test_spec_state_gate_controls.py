@@ -408,3 +408,32 @@ def test_spec_state_07_hand_edited_index_fails_the_check(tmp_path):
     assert r.returncode == 1, (r.returncode, r.stdout, r.stderr)
     combined = (r.stdout or "") + (r.stderr or "")
     assert "INDEX" in combined or "index" in combined, combined
+
+
+def test_spec_files_at_reads_the_docs_tree_layout(tmp_path):
+    """A docs-tree repo must not evaluate zero specs (2026-12-12).
+
+    radicalopenmcp keeps its packages flat in `docs/openspec/specs/*.md`; the
+    gate's own discovery globbed `openspec/specs/<cap>/spec.md` only, so it
+    read zero specs there and reported NOT_RUN — honest zero-input, but the
+    ledger went unvalidated. The discovery now matches spec_discovery.
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("spec_state_gate_under_test", GATE)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    tmp = tmp_path / "docs-tree"
+    tmp.mkdir()
+    _git(tmp, "init", "-q")
+    _write(tmp, "docs/openspec/specs/flat-cap.md",
+           "# flat-cap\n\n### Requirement: flat\n<!-- id: flat-01 -->\n")
+    _write(tmp, "docs/openspec/specs/nested/spec.md",
+           "# nested\n\n### Requirement: nest\n<!-- id: nest-01 -->\n")
+    _git(tmp, "add", "-A")
+    _git(tmp, "commit", "-q", "-m", "base")
+
+    found = mod.spec_files_at(tmp, "HEAD")
+    assert "docs/openspec/specs/flat-cap.md" in found
+    assert "docs/openspec/specs/nested/spec.md" in found

@@ -94,16 +94,29 @@ def is_ancestor(repo: Path, older: str, newer: str) -> bool:
 
 
 def spec_files_at(repo: Path, rev: str) -> list[str]:
-    """Published specs only: openspec/specs/<cap>/spec.md.
+    """Published specs only, BOTH layouts the fleet ships.
+
+    - `openspec/specs/<cap>/spec.md` and `docs/openspec/specs/<cap>/spec.md`
+      (nested packages);
+    - `docs/openspec/specs/<file>.md` (flat packages — the radicalopenmcp
+      docs-tree; capability = the file stem).
+
+    Before 2026-12-12 this globbed the first form only, so a docs-tree repo
+    evaluated ZERO specs and the gate reported NOT_RUN — an honest zero-input
+    verdict, but the ledger went unvalidated. The discovery now matches
+    `spec_discovery.find_spec_files`.
 
     Change packages are excluded on purpose: their specs are deltas whose
     requirement text changes while a change is in flight, and a transition is a
     property of a published spec.
     """
-    rc, out = git(repo, "ls-tree", "-r", "--name-only", rev, "--", "openspec/specs")
+    rc, out = git(repo, "ls-tree", "-r", "--name-only", rev, "--",
+                  "openspec/specs", "docs/openspec/specs")
     if rc != 0:
         return []
-    return [p for p in out.splitlines() if re.fullmatch(r"openspec/specs/[^/]+/spec\.md", p)]
+    return [p for p in out.splitlines()
+            if re.fullmatch(r"(?:docs/)?openspec/specs/[^/]+/spec\.md", p)
+            or re.fullmatch(r"docs/openspec/specs/[^/]+\.md", p)]
 
 
 def read_at(repo: Path, rev: str, path: str) -> str:
@@ -134,7 +147,8 @@ def tree_states(repo: Path, rev: str) -> tuple[dict[tuple[str, str], str], dict[
     signatures: dict[tuple[str, str], str] = {}
     statuses: dict[str, str] = {}
     for path in spec_files_at(repo, rev):
-        cap = Path(path).parent.name
+        _p = Path(path)
+        cap = _p.parent.name if _p.name == "spec.md" else _p.stem
         text = read_at(repo, rev, path)
         cells, status = spec_states(text)
         if status is not None:
