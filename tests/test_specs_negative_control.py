@@ -68,3 +68,8 @@ def test_a_rejection_for_an_unrelated_reason_is_not_a_pass(tmp_path):
     r = _run(_stage(tmp_path, UNKNOWN_ITEM))
     assert r.returncode != 0, r.stdout + r.stderr
     assert "MISCONFIGURED" in r.stderr, r.stdout + r.stderr
+
+
+if __name__ == "__main__":
+    import pytest
+    raise SystemExit(pytest.main([__file__, "-q"]))
