@@ -1,0 +1,5 @@
+schema: spec-driven
+# A binding correction, not a requirement change: no requirement text moves,
+# so the closure table (the Verification column) is the only spec edit and
+# there are no spec deltas.
+skip_specs: true

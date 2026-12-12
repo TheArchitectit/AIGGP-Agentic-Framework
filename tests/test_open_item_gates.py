@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# spec: bd-01, bd-02, bd-03, evc-01, evc-02, evc-04, evc-05, evc-07, oia-01, oia-02, oia-03, sr-01, sr-02, sr-04, srch-01, srch-02
+# spec: bd-01, bd-02, bd-03, bd-04, evc-01, evc-02, evc-03, evc-04, evc-05, evc-06, evc-07, oia-01, oia-02, oia-03, oia-04, sr-01, sr-02, sr-03, sr-04, srch-01, srch-02, srch-03, srch-04
 """Behavioral fixtures for the six open-item gates (add-open-item-gates 2.9 / 4.3).
 
 Task 2.9 claimed each gate "was demonstrated failing on a fixture before the
@@ -223,6 +223,14 @@ class EvidenceClaim(unittest.TestCase):
         self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
         self.assertIn("missing", r.stdout)
         self.assertIn("review", r.stdout)
+
+    def test_stub_with_no_issue_names_the_missing_field(self) -> None:
+        """evc-03 scenario: stub with no issue."""
+        self._write('# STUB(why="interface frozen")\n')
+        r = self._run()
+        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
+        self.assertIn("missing", r.stdout)
+        self.assertIn("issue", r.stdout)
 
     def test_expired_deferral_fails(self) -> None:
         self._write('# DEFERRED(owner="roger", reason="window", review="2020-01-01")\n')
@@ -467,6 +475,16 @@ class SecretRotation(unittest.TestCase):
         r = self._run()
         self.assertEqual(r.returncode, EXIT_EMPTY, r.stdout + r.stderr)
 
+    def test_row_missing_a_required_field_fails_naming_the_line(self) -> None:
+        """sr-03 scenario: missing required field."""
+        row = self._base()
+        del row["family"]
+        self._entries(row)
+        r = self._run()
+        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
+        self.assertIn("line 1 missing required field(s)", r.stderr)
+        self.assertIn("family", r.stderr)
+
 
 class SurfaceReach(unittest.TestCase):
     """surface_reach_check.py — a change must reach every declared surface."""
@@ -545,6 +563,14 @@ class SurfaceReach(unittest.TestCase):
         self._manifest([])
         r = run("surface_reach_check.py", self.manifest)
         self.assertEqual(r.returncode, EXIT_EMPTY, r.stdout + r.stderr)
+
+    def test_a_single_path_group_fails(self) -> None:
+        """srch-04 scenario: single-path group."""
+        a = self._surface("only.tsx", "one\n")
+        self._manifest([{"name": "solo", "paths": [str(a)]}])
+        r = run("surface_reach_check.py", self.manifest)
+        self.assertEqual(r.returncode, EXIT_VIOLATION, r.stdout + r.stderr)
+        self.assertIn("needs at least 2", r.stderr)
 
 
 
