@@ -10,7 +10,7 @@ change package was touched.
 ## Row map and classification
 
 Sealed rows from
-[aggregate/dg02-row-disposition.jsonl](../dg-02-evidence-ledger-reconciliation/aggregate/dg02-row-disposition.jsonl).
+[aggregate/dg02-row-disposition.jsonl](../archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/dg02-row-disposition.jsonl).
 Class labels: **PROVABLE-and-proven** = every behavioral conjunct the row
 names is now bound to passing, cited controls; what remains is the acceptance
 conjunct ("No accepted requirement-specific historical bundle and expected
