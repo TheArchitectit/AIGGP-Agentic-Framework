@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-12T07:41:11Z
+# DevGate release checksums — generated 2026-12-12T08:41:33Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -124,7 +124,7 @@ e4bb7f90603563721cc33c5c42b31158a871d32310e455b60e6ba1edde7fce6f  scripts/gen-ch
 70b76cd53d82e4bc01816c64986c76fa4ce88183360a0a8d9e8e9f1cc04b6d38  scripts/guardrails-scan.mjs
 c062b8b7ae120f132ebdca682c6b277bdb3d35a54c9b4c11b76c15b2cf5f85b1  scripts/hub-watchdog.sh
 ecda164f733ff1d70f9bb33b59e253e5f07cfe0f6629a0845f44ccf23abf05c7  scripts/hub_alert.py
-3455c4584440b73809b46da61c3a2aad6dc66f2b4301442b80168ce86b0ee906  scripts/implementation_audit.py
+44e508a07ef260ddd61c3a895f2fb03819f11e5e2ea721a901a715e70a33e12a  scripts/implementation_audit.py
 7d1d7111b8d8fe5c032e3fc7b0458d94adf51bf0c19588291bfc0a2586f57ad8  scripts/init.mjs
 dfe4d8b37e4c6d3d00b920de98d206a3d60ccbc1f24734832ab95820c803b604  scripts/installation_reach.py
 6b4a7fad68f54129f53ba0ac0235ba257f98876717f4ab78eff339f4307abaa3  scripts/lane/app-credential-pair-fleet-app-enroll.sh

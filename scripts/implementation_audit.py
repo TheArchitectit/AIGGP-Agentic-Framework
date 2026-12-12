@@ -268,9 +268,10 @@ def audit(root: Path) -> tuple[list, dict]:
                 if feat is None or feat.get("class") != "evidence-record":
                     gap_bound = [g]
             if named_ok and len(uncited) == len(named_ok) and not gap_bound:
-                # Name EVERY uncited file (audit-impl-04). `uncited[:2]` made
-                # a cell that named four test files read as two, so the
-                # reader could not tell the whole binding from the part.
+                # Name EVERY uncited file (audit-impl-04). The old message
+                # kept only the first two names, so a cell naming four test
+                # files read as two and the reader could not tell the whole
+                # binding from the part.
                 findings.append((cap, rid, "UNCITED-BINDING",
                                  "the named verification collects tests but does not name the requirement: "
                                  + ", ".join(uncited)))
