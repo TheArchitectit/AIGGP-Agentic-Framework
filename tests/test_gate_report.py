@@ -7,6 +7,7 @@ zero-input run is NEVER green (NOT_RUN, exit 3 — the vacuous-green rule the
 2026-12-10 census measured on every gate).
 """
 # // spec: gate-report-01, gate-report-02, gate-report-03
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -72,7 +73,8 @@ def test_tree_subject_binds_the_tree_and_counts_it():
     assert r.returncode == 0, r.stdout + r.stderr
     assert "subject sha256:" in r.stdout
     # the count comes from the tree itself — a tree with files is not empty
-    assert "0 checked" not in r.stdout
+    # (the match is boundary-aware: "13020 checked" CONTAINS "0 checked")
+    assert not re.search(r"(?<!\d)0 checked", r.stdout), r.stdout
 
 
 def test_a_single_artifact_subject_is_its_own_digest():
