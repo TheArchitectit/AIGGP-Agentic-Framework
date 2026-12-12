@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T07:41:06Z",
+ "generated": "2026-12-12T08:41:29Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -5546,7 +5546,7 @@
     "sources": [
      {
       "path": "scripts/implementation_audit.py",
-      "sha256": "3455c4584440b73809b46da61c3a2aad6dc66f2b4301442b80168ce86b0ee906",
+      "sha256": "44e508a07ef260ddd61c3a895f2fb03819f11e5e2ea721a901a715e70a33e12a",
       "lines": [
        2
       ]
@@ -5565,7 +5565,7 @@
     "sources": [
      {
       "path": "scripts/implementation_audit.py",
-      "sha256": "3455c4584440b73809b46da61c3a2aad6dc66f2b4301442b80168ce86b0ee906",
+      "sha256": "44e508a07ef260ddd61c3a895f2fb03819f11e5e2ea721a901a715e70a33e12a",
       "lines": [
        2
       ]
@@ -5638,7 +5638,7 @@
      },
      {
       "path": "tests/test_gate_report_coverage.py",
-      "sha256": "3416b03ec64dd28eaa8d5de78bf4228763c059a12e636f0b2ce4679374288c17",
+      "sha256": "1b68334e28488a5b0f7f1c5407fed8ed7884f2be858fef9f3b396484d4104a65",
       "lines": [
        13
       ]
@@ -5664,7 +5664,7 @@
      },
      {
       "path": "tests/test_gate_report_coverage.py",
-      "sha256": "3416b03ec64dd28eaa8d5de78bf4228763c059a12e636f0b2ce4679374288c17",
+      "sha256": "1b68334e28488a5b0f7f1c5407fed8ed7884f2be858fef9f3b396484d4104a65",
       "lines": [
        13
       ]
@@ -5690,7 +5690,7 @@
      },
      {
       "path": "tests/test_gate_report_coverage.py",
-      "sha256": "3416b03ec64dd28eaa8d5de78bf4228763c059a12e636f0b2ce4679374288c17",
+      "sha256": "1b68334e28488a5b0f7f1c5407fed8ed7884f2be858fef9f3b396484d4104a65",
       "lines": [
        13
       ]

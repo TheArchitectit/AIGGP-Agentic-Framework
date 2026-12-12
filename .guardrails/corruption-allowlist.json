@@ -1,8 +1,12 @@
 {
-  "entries": [
-    {
-      "path": ".guardrails/openspec-proof-ledger.json",
-      "reason": "The proof-gate ledger rebuild rotates the sha256 proof lines when a proven source file is edited or a requirement realizes \u2014 a fixed-length hex digest swap is exactly the substitution-flip shape, and the rotation is the proof itself (re-hashed at --build). The row names the ledger; every other file stays under the flip rule."
-    }
-  ]
+ "entries": [
+  {
+   "path": ".guardrails/openspec-proof-ledger.json",
+   "reason": "The proof-gate ledger rebuild rotates the sha256 proof lines when a proven source file is edited or a requirement realizes \u2014 a fixed-length hex digest swap is exactly the substitution-flip shape, and the rotation is the proof itself (re-hashed at --build). The row names the ledger; every other file stays under the flip rule."
+  },
+  {
+   "path": ".guardrails/gap-features.json",
+   "reason": "The regeneration's gap-manifest re-pin rotates each entry's sha256 when its artifact changes \u2014 a fixed-length hex digest swap with ~65% characters changed is exactly the substitution-flip signature, and the rotation is the proof itself (seal-gap-acceptance re-resolves every entry against the bytes, and openspec_proof_gate --check re-hashes them). The row names the manifest only; every other file, and every non-digest edit, stays under the flip rule."
+  }
+ ]
 }
