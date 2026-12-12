@@ -88,6 +88,23 @@ def paths_in(cell: str) -> list[str]:
     return uniq
 
 
+THIRD_PARTY = ("node_modules/", ".pnpm/", "vendor/", "site-packages/",
+               "/dist/", "/target/", "bower_components/")
+
+
+def _third_party(rel: str) -> bool:
+    """A vendored/third-party path is never a binding for this repo."""
+    return any(seg in rel for seg in THIRD_PARTY)
+
+
+def _cites(root: Path, rel: str, rid: str) -> bool:
+    """Does the named verification carry the requirement id?"""
+    try:
+        return rid in (root / rel).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+
+
 def tests_in(root: Path, rel: str) -> int:
     """How many tests a verification file actually collects."""
     p = root / rel
@@ -186,21 +203,35 @@ def audit(root: Path) -> tuple[list, dict]:
             # evidence that the behavior exists, not the deliverable, and
             # earns no binding.
             named_ok = []
+            uncited = []
             for p in ver_paths:
                 if not rel_exists(root, p):
                     findings.append((cap, rid, "TEST-MISSING",
                                      f"the named verification does not exist: {p}"))
                     continue
+                if _third_party(p):
+                    # Third-party/vendored code can never verify THIS repo's
+                    # requirement: the 2026-12-11 OAP cells named zod/goober
+                    # under web/node_modules/.pnpm and collected 2,044 tests.
+                    findings.append((cap, rid, "TEST-MISSING",
+                                     f"the named verification is third-party code: {p}"))
+                    continue
                 n = tests_in(root, p)
                 if n > 0:
                     stats["tests"] += n
                     named_ok.append(p)
+                    if not _cites(root, p, rid):
+                        uncited.append(p)
             gap_bound = []
             g = gaps.get(rid)
             if g and Path(g).suffix in (".md", ".txt", ".rst") and g in ver_paths:
                 feat = next((x for x in _gaps_full if x["id"] == rid), None)
                 if feat is None or feat.get("class") != "evidence-record":
                     gap_bound = [g]
+            if named_ok and len(uncited) == len(named_ok) and not gap_bound:
+                findings.append((cap, rid, "UNCITED-BINDING",
+                                 "the named verification collects tests but does not name the requirement: "
+                                 + ", ".join(uncited[:2])))
             if ver_paths and not named_ok and not gap_bound:
                 findings.append((cap, rid, "TEST-MISSING",
                                  "the named verification collects no tests: "
@@ -238,7 +269,7 @@ def main() -> int:
     print(f"implementation-audit: {stats['requirements']} requirement(s), "
           f"{stats['scenarios']} scenario(s) — {stats['tests']} named test(s), "
           f"{stats['evidence_only']} evidence-only implementation(s)")
-    for kind in ("IMPL-MISSING", "TEST-MISSING", "SCENARIO-UNBOUND", "EVIDENCE-ONLY"):
+    for kind in ("IMPL-MISSING", "TEST-MISSING", "UNCITED-BINDING", "SCENARIO-UNBOUND", "EVIDENCE-ONLY"):
         items = by_kind.get(kind, [])
         if items:
             print(f"  {kind}: {len(items)}")
