@@ -83,6 +83,20 @@ refuses a verifier equal to the actor, but a writer running
 platform that is the truth check: the audit re-runs the gates independently
 and reads the artifacts, not the writer's reasoning.
 
+**The residual, recorded (rule-proof-07).** `regenerate_openspec.py` runs
+the seal automatically, so in the common case the claim is sealed inside the
+WRITER's session under the audit label. The claim therefore records its
+proximate invoker (`sealed_by`) and its scope (`independence_scope:
+process-label`), and its observation says what the seal really did — it
+re-resolved the entries' bindings (artifact exists, sha256 matches, the
+artifact names the id, no circular citation). It never says "the proof gate
+ran green" and never says the behavior is verified. The residual is exactly
+this: a green acceptance claim is a verified BINDING, and the INDEPENDENT
+audit role — a different session that re-runs `--check`/`--gaps` and reads
+the artifacts — is what makes it an acceptance rather than a signature.
+Treating a writer-sealed claim as the audit is the failure this paragraph
+exists to prevent.
+
 ## 6. An archive move re-bases every path-pinned record
 
 Archiving a change package moves its files under

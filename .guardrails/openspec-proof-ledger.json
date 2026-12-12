@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T06:23:04Z",
+ "generated": "2026-12-12T07:01:38Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -456,7 +456,22 @@
    },
    "spec-state-14": {
     "spec": "openspec/specs/archive-task-disposition/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/regenerate_openspec.py",
+      "sha256": "193150500b624cd8a5c6a023afe98a2dc2712f056102ca404c24198e72658732",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_regenerate_discovery.py",
+      "sha256": "15c9c08152b0e5aaefec4d2ffec5ea1cbc289d32291dbcc0d42db13d7b0dcdf3",
+      "lines": [
+       25
+      ]
+     }
+    ]
    }
   },
   "art-creation-contract": {
@@ -1254,7 +1269,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "c3794ac091be169b87449e7f40929a5b8d76c3ce2ca4db1dbe2b47b780e0ef94",
+      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
       "lines": [
        1
       ]
@@ -1294,7 +1309,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "c3794ac091be169b87449e7f40929a5b8d76c3ce2ca4db1dbe2b47b780e0ef94",
+      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
       "lines": [
        1
       ]
@@ -2832,7 +2847,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
       "lines": [
        2
       ]
@@ -2851,7 +2866,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
       "lines": [
        2
       ]
@@ -2870,7 +2885,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
       "lines": [
        2
       ]
@@ -2889,7 +2904,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
       "lines": [
        2
       ]
@@ -2908,7 +2923,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
       "lines": [
        2
       ]
@@ -2927,7 +2942,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
       "lines": [
        2
       ]
@@ -2946,7 +2961,7 @@
     "sources": [
      {
       "path": "scripts/evidence_claim_check.py",
-      "sha256": "d8787fb3e8c8d8bb2c070990dcde63caf07914a986285596d23d351402a528c4",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
       "lines": [
        2
       ]
@@ -4866,6 +4881,92 @@
       ]
      }
     ]
+   },
+   "fw-ci-08": {
+    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/framework-ci/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/lane/self-gate-verdict.sh",
+      "sha256": "a4cb1db9ec21aecb59ea6f254791f5631d73cdf5db08a8ac24f66860dddb9895",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_self_gate_ordering.py",
+      "sha256": "79dfd710a562c6ef03d4d9daa60d6f809b2286eef9bb726e9a5f326c1b0b4144",
+      "lines": [
+       21
+      ]
+     }
+    ]
+   },
+   "fw-gate-suite-01": {
+    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/framework-ci/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/gate_coverage_check.py",
+      "sha256": "e6ef68832a9ef9b85ba5b8bc35390c6f90520d49efd6b378cdc9c9cfda0fdfe3",
+      "lines": [
+       2,
+       134
+      ]
+     },
+     {
+      "path": "tests/test_gate_coverage_controls.py",
+      "sha256": "6125df1550fa4776d0084e73d41501cc3b5462c80b1c02bcbf9f4e1a054a60a0",
+      "lines": [
+       11
+      ]
+     }
+    ]
+   },
+   "fw-gate-suite-02": {
+    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/framework-ci/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/gate_coverage_check.py",
+      "sha256": "e6ef68832a9ef9b85ba5b8bc35390c6f90520d49efd6b378cdc9c9cfda0fdfe3",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/lane/gate-coverage-fleet.sh",
+      "sha256": "89190a7fbce69a920db9bf1a43a09b6403c1ec4d75c4ce62bf99e77ae8bb0cce",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_gate_coverage_controls.py",
+      "sha256": "6125df1550fa4776d0084e73d41501cc3b5462c80b1c02bcbf9f4e1a054a60a0",
+      "lines": [
+       11
+      ]
+     }
+    ]
    }
   },
   "game-regression": {
@@ -5448,9 +5549,47 @@
     "sources": [
      {
       "path": "scripts/regenerate_openspec.py",
-      "sha256": "68715c75ded0f5793bfc9022a5f80d151bba0e8f8e6b6e74b24e9265272c4eff",
+      "sha256": "193150500b624cd8a5c6a023afe98a2dc2712f056102ca404c24198e72658732",
       "lines": [
        2
+      ]
+     }
+    ]
+   },
+   "audit-impl-04": {
+    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/gate-execution-contract/spec.md",
+    "sources": [
+     {
+      "path": "scripts/implementation_audit.py",
+      "sha256": "3455c4584440b73809b46da61c3a2aad6dc66f2b4301442b80168ce86b0ee906",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_audit_binding_honesty.py",
+      "sha256": "4f779639d9bcf1cab12040f0d530a9a30b997a1749bdc4c470fff68a94aa61a4",
+      "lines": [
+       19
+      ]
+     }
+    ]
+   },
+   "audit-impl-05": {
+    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/gate-execution-contract/spec.md",
+    "sources": [
+     {
+      "path": "scripts/implementation_audit.py",
+      "sha256": "3455c4584440b73809b46da61c3a2aad6dc66f2b4301442b80168ce86b0ee906",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_audit_binding_honesty.py",
+      "sha256": "4f779639d9bcf1cab12040f0d530a9a30b997a1749bdc4c470fff68a94aa61a4",
+      "lines": [
+       19
       ]
      }
     ]
@@ -5485,6 +5624,20 @@
     "spec": "openspec/specs/gate-execution-contract/spec.md",
     "sources": [
      {
+      "path": "scripts/allowlist_health.py",
+      "sha256": "1814f74fced7082cf4063d23c90ea28d15d7b89cedcea9e31e8cbfb91d406534",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/evidence_claim_check.py",
+      "sha256": "85bfa56f49348302f1ac89ae3f0129dcd7dcafb868bebcfbcf332fa64667c6ea",
+      "lines": [
+       2
+      ]
+     },
+     {
       "path": "scripts/gate_report.py",
       "sha256": "435b18aa005cda248a92ffa381eb0261c682d6620cc2a9ad2baf02a2c3513eb2",
       "lines": [
@@ -5496,6 +5649,13 @@
       "sha256": "2687487bdfe9cb28ad5738f979e03aea533d6063e9d74561757531aa444713b8",
       "lines": [
        9
+      ]
+     },
+     {
+      "path": "tests/test_gate_report_coverage.py",
+      "sha256": "3416b03ec64dd28eaa8d5de78bf4228763c059a12e636f0b2ce4679374288c17",
+      "lines": [
+       13
       ]
      }
     ]
@@ -5516,6 +5676,13 @@
       "lines": [
        9
       ]
+     },
+     {
+      "path": "tests/test_gate_report_coverage.py",
+      "sha256": "3416b03ec64dd28eaa8d5de78bf4228763c059a12e636f0b2ce4679374288c17",
+      "lines": [
+       13
+      ]
      }
     ]
    },
@@ -5534,6 +5701,13 @@
       "sha256": "2687487bdfe9cb28ad5738f979e03aea533d6063e9d74561757531aa444713b8",
       "lines": [
        9
+      ]
+     },
+     {
+      "path": "tests/test_gate_report_coverage.py",
+      "sha256": "3416b03ec64dd28eaa8d5de78bf4228763c059a12e636f0b2ce4679374288c17",
+      "lines": [
+       13
       ]
      }
     ]
@@ -6834,7 +7008,7 @@
      },
      {
       "path": "scripts/seal-gap-acceptance.py",
-      "sha256": "61d05d895aa398b0bb80f2ea30c35860497d0ba57173b2d703237f4aa00ad5fa",
+      "sha256": "6079ac88e13fffb31a68b0ae5ef4d1e1cd57cfb6bba31c1078e72b648011281e",
       "lines": [
        2
       ]
@@ -6844,6 +7018,25 @@
       "sha256": "9f05a0f6642cf6782760926ab9a2e8fa43ad20a90f406137d1bf85a3b140007b",
       "lines": [
        2
+      ]
+     }
+    ]
+   },
+   "rule-proof-07": {
+    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/openspec-proof-gate/spec.md",
+    "sources": [
+     {
+      "path": "scripts/seal-gap-acceptance.py",
+      "sha256": "6079ac88e13fffb31a68b0ae5ef4d1e1cd57cfb6bba31c1078e72b648011281e",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_acceptance_seal_claim.py",
+      "sha256": "dba97459195d474b6ddafbc5132feb68a999416be54e109f2ba8f526fde1ebb5",
+      "lines": [
+       29
       ]
      }
     ]
@@ -7001,7 +7194,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "c3794ac091be169b87449e7f40929a5b8d76c3ce2ca4db1dbe2b47b780e0ef94",
+      "sha256": "3b9e8c608074141704e9cbdb7fa2d1751ce79a957f97435d9e1e5c32c7f9941a",
       "lines": [
        1
       ]
@@ -7160,17 +7353,17 @@
     "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
     "sources": [
      {
+      "path": "fleet-manager/tests/test_dg02_recon_proof.py",
+      "sha256": "25d3d13f4ea38fa0e8361b46a3fdb7d0eadd1cc7efc3b713cdaa5c66ac3cf5d8",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "scripts/lib/spec_catalog.py",
       "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
       "lines": [
        2
-      ]
-     },
-     {
-      "path": "tests/test_dg02_recon_proof.py",
-      "sha256": "a9a7cb34250907b96178cde9c16f5ba4cd151773f82726f6312fe689134806a3",
-      "lines": [
-       1
       ]
      }
     ]
@@ -7179,17 +7372,17 @@
     "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
     "sources": [
      {
+      "path": "fleet-manager/tests/test_dg02_recon_proof.py",
+      "sha256": "25d3d13f4ea38fa0e8361b46a3fdb7d0eadd1cc7efc3b713cdaa5c66ac3cf5d8",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "scripts/lib/spec_catalog.py",
       "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
       "lines": [
        2
-      ]
-     },
-     {
-      "path": "tests/test_dg02_recon_proof.py",
-      "sha256": "a9a7cb34250907b96178cde9c16f5ba4cd151773f82726f6312fe689134806a3",
-      "lines": [
-       1
       ]
      }
     ]
@@ -7198,17 +7391,17 @@
     "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
     "sources": [
      {
+      "path": "fleet-manager/tests/test_dg02_recon_proof.py",
+      "sha256": "25d3d13f4ea38fa0e8361b46a3fdb7d0eadd1cc7efc3b713cdaa5c66ac3cf5d8",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "scripts/lib/spec_catalog.py",
       "sha256": "5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5",
       "lines": [
        2
-      ]
-     },
-     {
-      "path": "tests/test_dg02_recon_proof.py",
-      "sha256": "a9a7cb34250907b96178cde9c16f5ba4cd151773f82726f6312fe689134806a3",
-      "lines": [
-       1
       ]
      }
     ]
@@ -8614,6 +8807,25 @@
    "spec-state-12": {
     "spec": "openspec/specs/spec-state-ledger/spec.md",
     "sources": []
+   },
+   "spec-state-14": {
+    "spec": "openspec/changes/2026-12-12-gate-honesty/specs/spec-state-ledger/spec.md",
+    "sources": [
+     {
+      "path": "scripts/regenerate_openspec.py",
+      "sha256": "193150500b624cd8a5c6a023afe98a2dc2712f056102ca404c24198e72658732",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_regenerate_discovery.py",
+      "sha256": "15c9c08152b0e5aaefec4d2ffec5ea1cbc289d32291dbcc0d42db13d7b0dcdf3",
+      "lines": [
+       25
+      ]
+     }
+    ]
    }
   },
   "spec-status-disposition": {
@@ -9154,8 +9366,8 @@
   }
  },
  "summary": {
-  "total": 343,
-  "proven": 323,
-  "unproven": 20
+  "total": 350,
+  "proven": 331,
+  "unproven": 19
  }
 }

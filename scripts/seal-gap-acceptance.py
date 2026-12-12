@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: rule-proof-06
+# // spec: rule-proof-06, rule-proof-07
 """seal-gap-acceptance.py — the audit role's acceptance claim for a gap manifest.
 
 The 2026-12-10 agent-run closure (rule-proof-06): on a platform with no human
@@ -33,7 +33,17 @@ procedure Sec. 5 names the residual).
 
 Usage:
   python3 scripts/seal-gap-acceptance.py --root <repo> \\
-      [--verifier <role>] [--observation <what was verified>]
+      [--verifier <role>] [--observation <what was verified>] \\
+      [--invoked-by <who ran this seal>]
+
+The claim's requirement is the BINDING contract (rule-proof-07): each entry's
+cited artifact exists, its sha256 matches the entry, the artifact names the
+requirement id, and no citation is circular. It is never "the manifest is
+realized" (a behavior claim this instrument cannot check) and never "the
+proof gate ran green" (a run this seal does not perform). The seal records
+its invoker (`sealed_by`) because on this platform the regeneration seals
+the claim inside the writer's own run: the record must say so, and the
+independent audit is the re-run, not the label.
 
 Writes .guardrails/gap-acceptance.claim.json and sets the manifest's
 `acceptance` field (path + the canonical claim digest).
@@ -110,6 +120,9 @@ def main() -> int:
     ap.add_argument("--root", type=Path, default=Path.cwd())
     ap.add_argument("--verifier", default="audit-agent")
     ap.add_argument("--observation", default=None)
+    ap.add_argument("--invoked-by", default="seal-gap-acceptance.py",
+                    help="who ran this seal (recorded as the claim's "
+                         "sealed_by; the regeneration names itself)")
     args = ap.parse_args()
     root = args.root.resolve()
 
@@ -140,17 +153,26 @@ def main() -> int:
     digest = canon.digest_obj("subject-manifest/v1", features)
     claim = verification.new_claim(
         "gap-manifest-acceptance",
-        "the gap manifest's implementation entries are each realized by "
-        "their cited artifact",
+        "each of the gap manifest's implementation entries cites an artifact "
+        "that exists, whose sha256 matches the entry, which names the "
+        "requirement id, with no circular citation",
         subject_digest=digest, actor="writer-agent")
     verification.bind(claim, "entries", digest)
 
     # The observation says what the audit actually verified — the bindings
-    # this script re-resolved — never a gate run it did not perform (G2).
+    # this script re-resolved — never a gate run it did not perform (G2),
+    # and the invoker is recorded because the regeneration seals this claim
+    # inside the writer's own run (rule-proof-07): independence is the
+    # process role's label, and the claim must not read as if the seal had
+    # looked at anything beyond the entries it re-resolved.
     observation = args.observation or (
         f"the audit role re-resolved all {len(resolved)} entry/entries: each "
         f"artifact exists, its sha256 matches the entry, the artifact names "
         f"the requirement id, and no citation is circular")
+    observation = (f"{observation}; sealed_by={args.invoked_by} — the claim "
+                   f"verifies the bindings only, and independence is "
+                   f"process-enforced (the independent audit re-runs the "
+                   f"gates), not mechanic")
 
     def audit_verifier(_c):
         return True, {"observation": observation, "entries": resolved}
@@ -159,6 +181,8 @@ def main() -> int:
                                       observed_digests={"entries": digest})
     claim["actor"] = "writer-agent"
     claim["verifier_role"] = verifier
+    claim["sealed_by"] = args.invoked_by
+    claim["independence_scope"] = "process-label"
 
     claim_path = root / CLAIM_PATH
     claim_path.write_text(json.dumps(claim, indent=2, sort_keys=True) + "\n",
