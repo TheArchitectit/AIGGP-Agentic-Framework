@@ -27,6 +27,7 @@
     {"id": "manifest-join",         "script": "check_manifest_join.py",      "runner": "python3","args": ["--repo", "."], "openspec": false},
     {"id": "version-truth",         "script": "check_version_truth.py",      "runner": "python3","args": ["--repo", "."], "openspec": false},
     {"id": "failure-registry",      "script": "failure_registry_check.py",   "runner": "python3","args": [], "openspec": false},
+    {"id": "not-run-monitor",        "script": "not_run_monitor.py",          "runner": "python3","args": ["--report", "gate-fleet.tsv"], "openspec": false},
     {"id": "negative-controls",     "script": "negative_controls.py",        "runner": "python3","args": [], "openspec": false},
     {"id": "rules-check",           "script": "rules_check.py",              "runner": "python3","args": [], "openspec": false},
     {"id": "allowlist-health",      "script": "allowlist_health.py",         "runner": "python3","args": [], "openspec": false},
