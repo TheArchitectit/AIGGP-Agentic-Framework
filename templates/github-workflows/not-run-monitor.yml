@@ -1,0 +1,41 @@
+name: NOT_RUN Monitor
+
+# Every repo may report NOT_RUN. This workflow makes the skip auditable: the
+# report row must name its blocker, and (optionally) its owner and expiry.
+on:
+  workflow_call:
+    inputs:
+      report:
+        description: TSV or gate-report text file produced by the gate fleet
+        required: false
+        type: string
+        default: gate-fleet.tsv
+      require_owner:
+        required: false
+        type: boolean
+        default: false
+      require_expiry:
+        required: false
+        type: boolean
+        default: false
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  not-run:
+    runs-on: ${{ vars.DEVGATE_RUNNER_LABEL || 'self-hosted' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: gate-fleet
+          path: .
+      - name: Monitor NOT_RUN rows
+        run: |
+          set -euo pipefail
+          args=(--report "${{ inputs.report }}")
+          [ "${{ inputs.require_owner }}" = "true" ] && args+=(--require-owner)
+          [ "${{ inputs.require_expiry }}" = "true" ] && args+=(--require-expiry)
+          python3 .devgate/scripts/not_run_monitor.py "${args[@]}"

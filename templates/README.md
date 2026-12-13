@@ -58,6 +58,11 @@ schedule. The trim is a dry run unless the scheduled job (or an explicit
 `apply` input) runs it, so the first thing anyone does with it is read what it
 would delete.
 
+`not-run-monitor.yml` is the honesty gate for skips. It consumes the fleet's
+report artifact and fails any `NOT_RUN`/`SKIP` row that does not name its
+blocker. Enable `require_owner`/`require_expiry` where a skip is an owner
+decision rather than an environment fact.
+
 ### Self-Hosted Runner Standard
 
 `runner/` defines how DevGate projects produce CI evidence on their own
