@@ -26,6 +26,7 @@ Exit codes (frozen): 0 OK, 1 FAIL, 3 NOT_RUN (including zero inputs).
 from __future__ import annotations
 
 import argparse
+import os
 import hashlib
 import json
 import sys
@@ -155,6 +156,22 @@ def report(name: str, result: str, checked: int, surfaces: str = "",
             + (f"; {surfaces}" if surfaces else "")
             + f" (subject {subject[:19]}…, standard {standard[:19]}…)")
     print(line)
+    # A run-scoped verdict log for the NOT_RUN monitor (docs/NOT-RUN.md): the
+    # monitor reads gate-report lines and fails an anonymous skip, so the log
+    # line carries the BLOCKER in its reason position — never a bare count,
+    # which would read as a named reason and hide a silent drop.
+    log = os.environ.get("GATE_REPORT_LOG")
+    if log:
+        try:
+            with open(log, "a", encoding="utf-8") as fh:
+                if result == "NOT_RUN":
+                    blocker = (details.strip()
+                               or "zero inputs evaluated — the gate could not run")
+                    fh.write(f"gate-report: {name} NOT_RUN — {blocker}\n")
+                else:
+                    fh.write(f"gate-report: {name} {result} — {checked} checked\n")
+        except OSError:
+            pass
     if result == "NOT_RUN":
         print(f"gate-report: {name} evaluated zero inputs — an empty scan is "
               f"a failure, never a green pass", file=sys.stderr)
