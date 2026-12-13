@@ -30,6 +30,7 @@ import os
 import time
 from datetime import datetime, timezone
 
+from . import capacity
 from . import registry
 from .alerts import AlertSink
 from .auth import default_token_file
@@ -173,6 +174,7 @@ class MonitorLoop:
             self._check_image_readiness(repo, runners)
             self._check_image_pin_divergence(repo, runners)
             self._check_scan_state(repo, runners)
+            self._check_host_capacity(repo, runners)
         except Exception as exc:  # noqa: BLE001 - isolate one registry record
             log.error("registry checks failed for %s: %s", repo, type(exc).__name__)
             self._raise_alert(repo, "registry_check_failed", "monitor",
@@ -232,6 +234,24 @@ class MonitorLoop:
             else:
                 out.append(branch)
         return out
+
+    def _check_host_capacity(self, repo: str, runners: list[dict]) -> None:
+        """Record a host that reports itself saturated (mon-capacity-01).
+
+        The hub could not manage what it could not see: heartbeats carried
+        disk, podman, image and toolchain state but no CPU, load or memory.
+        The budget returned on the heartbeat is the management half; this
+        check is what makes the condition visible in the hub's own record
+        even when no alert channel is configured.
+        """
+        for runner in runners:
+            sample = runner.get("host_capacity")
+            if capacity.is_saturated(sample):
+                self._raise_alert(
+                    repo, "host_saturated", runner["name"],
+                    f"host load1={sample['load1']:.1f} on {sample['cores']} cores, "
+                    f"psi10={sample['psi10']:.0f}%, mem={sample['mem_pct']:.0f}% "
+                    f"({sample['runners_busy']}/{sample['runners_running']} runners busy)")
 
     def _check_runner_status(self, repo: str, runners: list[dict]) -> None:
         """Check GitHub API runner status + heartbeat freshness (mon-online-01)."""

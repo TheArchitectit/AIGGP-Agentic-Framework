@@ -32,8 +32,7 @@ import threading
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import bind_policy
-from . import tokens
+from . import bind_policy, capacity, tokens
 from . import toolchain_api
 from .auth import AuthHealth
 from .config import Config
@@ -45,6 +44,7 @@ from .request_limits import (
     FIELD_CAPS, MAX_LABELS, MAX_LABEL_LEN, MAX_SCAN_FIELD_LEN,
     MAX_SCAN_REPOS, MAX_SCAN_REPO_NAME, InvalidContentLength, PayloadTooLarge,
 )
+from .scan_view import scan_state_ok
 from .services import Services
 
 # A strict owner/name: the repo string flows into API paths
@@ -72,34 +72,6 @@ def _labels_ok(labels) -> bool:
     return (isinstance(labels, list) and len(labels) <= MAX_LABELS
             and all(isinstance(l, str) and len(l) <= MAX_LABEL_LEN
                     for l in labels))
-
-
-def _scan_state_ok(state) -> bool:
-    """Structural bound on the fleet-sweep report, not a vocabulary check.
-
-    scan_view renders any state word it does not whitelist as unknown, so the
-    boundary only has to guarantee shape and size — a hostile spoke must not
-    park a 60 KB string inside one repo record, but it is the renderer's job,
-    not the transport's, to judge the words.
-    """
-    if not isinstance(state, dict):
-        return False
-    repos = state.get("repos")
-    if repos is None:
-        return True
-    if not isinstance(repos, list) or len(repos) > MAX_SCAN_REPOS:
-        return False
-    for record in repos:
-        if not isinstance(record, dict):
-            return False
-        for key, value in record.items():
-            if isinstance(value, str):
-                cap = MAX_SCAN_REPO_NAME if key == "name" else MAX_SCAN_FIELD_LEN
-                if len(value) > cap:
-                    return False
-            elif not isinstance(value, (int, bool, type(None))):
-                return False
-    return True
 
 
 class HubState:
@@ -375,9 +347,15 @@ class HubHandler(BaseHTTPRequestHandler):
                 self._send(400, {"ok": False, "error": "bad_request",
                                  "detail": f"{key} must be a boolean or null"})
                 return
-        if data.get("scan_state") is not None and not _scan_state_ok(data["scan_state"]):
+        if data.get("scan_state") is not None and not scan_state_ok(data["scan_state"]):
             self._send(400, {"ok": False, "error": "bad_request",
                              "detail": "scan_state must be a bounded fleet-sweep report"})
+            return
+        # mon-capacity-01: absent = no opinion, null = no sample, malformed
+        # = refused without discarding the last good one.
+        host_capacity, cap_error = capacity.heartbeat_capacity(data, UNREPORTED)
+        if cap_error:
+            self._send(400, {"ok": False, "error": "bad_request", "detail": cap_error})
             return
 
         def do_heartbeat(reg):
@@ -423,7 +401,8 @@ class HubHandler(BaseHTTPRequestHandler):
                           # digest; an explicit null says "no digest" and does.
                           lane_image_digest=data.get("lane_image_digest",
                                                      UNREPORTED),
-                          gap_outcome=gap_outcome)
+                          gap_outcome=gap_outcome,
+                          host_capacity=host_capacity)
             # The row count tells the spoke whether its report landed, which is
             # what mon-tc-02's "a gap report that is silently discarded is worse
             # than a rejected one" asks the hub to make observable. The count, the
@@ -439,7 +418,9 @@ class HubHandler(BaseHTTPRequestHandler):
         if result is False:
             self._send(401, {"ok": False, "error": "unknown_or_revoked_token"})
         else:
-            self._send(200, result)
+            # mon-capacity-01: the budget rides the heartbeat the host already
+            # makes; the hub never connects to a host (fleet-004-01).
+            self._send(200, capacity.budget_response(result, host_capacity))
 
 
     # --- /toolchain/decide (mon-tc-03, mon-tc-04) -----------------------------

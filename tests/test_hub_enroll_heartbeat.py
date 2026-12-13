@@ -582,3 +582,4 @@ def test_windows_heartbeat_keeps_podman_null(tmp_path):
         assert runner["last_heartbeat"] is not None
     finally:
         hub.close()
+
