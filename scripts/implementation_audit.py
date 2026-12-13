@@ -114,11 +114,18 @@ def _third_party(rel: str) -> bool:
 
 
 def _cites(root: Path, rel: str, rid: str) -> bool:
-    """Does the named verification carry the requirement id?"""
+    """Does the named verification carry the requirement id — as a WORD?
+
+    The 2026-12-13 audit: this was `rid in text`, a plain substring, so
+    `coh-ev-0123456789abcdef` satisfied `coh-ev-01` and `mon-tc-03` satisfied
+    `tc-03`. A prefix collision is not a citation. The id must appear as a
+    whole token: bounded by a non-id character on both sides.
+    """
     try:
-        return rid in (root / rel).read_text(encoding="utf-8", errors="replace")
+        text = (root / rel).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return False
+    return re.search(rf"(?<![A-Za-z0-9_-]){re.escape(rid)}(?![A-Za-z0-9_-])", text) is not None
 
 
 _TEST_COLLECTION_CACHE: dict[str, int] = {}
