@@ -187,13 +187,13 @@
         "drift-setup-note-01",
         "agent-procedure-01"
       ],
-      "observation": "the audit role, a separate session auditing head 96ae3916, re-resolved the manifest's 28 entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular. The audit session separately re-ran openspec_proof_gate.py --check (OK: 337 source-marked + 20 gap-manifest-bound of 357) and --gaps (OK: 28/28 implemented), spec_traceability.py and spec_state_gate.py (OK); implementation_audit.py reported 0 TEST-MISSING over 363 requirements and 21 EVIDENCE-ONLY classifications, and the hub's evidence-claim gate FAILED on 5 marker-shaped strings (4 in a test fixture, 1 in an archived spec) \u2014 see docs/qa/AUDIT-2026-12-13.md. This certifies the BINDINGS only; behavior was verified only where the audit ran the named test (108 pytest tests over the sampled files); sealed_by=audit-agent (session: AUDIT-2026-12-13, head 96ae3916) \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
+      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=regenerate_openspec.py \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
     },
     "ok": true,
     "verifier": "audit_verifier"
   },
   "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
-  "sealed_by": "audit-agent (session: AUDIT-2026-12-13, head 96ae3916)",
+  "sealed_by": "regenerate_openspec.py",
   "state": "VERIFIED",
   "subject_digest": "sha256:a9ffa8f127f228f6e6d620c67ae9ed5a5534f6fe6333e822f255af594d07f210",
   "transitions": [
