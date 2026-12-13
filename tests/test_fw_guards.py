@@ -139,6 +139,28 @@ class TestExecBitCheck(unittest.TestCase):
                                 timeout=60)
             self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
 
+    def test_rust_inner_attribute_is_not_a_shebang(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "scratch"
+            repo.mkdir()
+
+            def g(*a):
+                return subprocess.run(["git", *a], cwd=str(repo),
+                                      capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+            g("init", "-q")
+            g("config", "user.email", "t@t")
+            g("config", "user.name", "t")
+            (repo / "main.rs").write_text("#![allow(dead_code)]\nfn main() {}\n", encoding="utf-8")
+            (repo / "tool.sh").write_text("#!/bin/bash\necho hi\n", encoding="utf-8")
+            g("add", "main.rs", "tool.sh")
+            g("update-index", "--chmod=+x", "tool.sh")
+            r = subprocess.run([sys.executable, str(EXECS), "--repo",
+                                str(repo)], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               timeout=60)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertNotIn("main.rs", r.stdout)
+
     def test_real_tree_passes(self):
         r = subprocess.run([sys.executable, str(EXECS), "--repo", str(REPO)],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
