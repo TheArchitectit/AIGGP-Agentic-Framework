@@ -376,6 +376,19 @@ function main() {
 	// still tracks, and can't tell a local-only file from one that got committed.
 	// Skipped outside a git checkout (fixture dirs) so tests stay deterministic.
 	const tracked = trackedFiles(projectRoot);
+	// A scan that evaluated ZERO inputs — no content files AND no tracked
+	// files — is NOT_RUN, never a green pass (the 2026-12-13 audit:
+	// agent-guardrails-template's pattern-scan reported "pattern scan clean"
+	// while its `extensions/` and `src/` did not exist and 5,001 .ts files
+	// sat elsewhere in the tree). A tree whose only inputs are tracked
+	// artifacts (a fixture carrying a bare `.env`) is still a real scan: the
+	// committed-artifact checks below evaluate those.
+	if (files.length === 0 && !(tracked && tracked.length)) {
+		console.error(
+			"GUARDRAILS: NOT_RUN — zero inputs scanned under " + projectRoot +
+			" (an empty scan is a failure, never a green pass)");
+		reportedExit(3);
+	}
 	if (tracked) {
 		const reportedGenDirs = new Set();
 		for (const t of tracked) {

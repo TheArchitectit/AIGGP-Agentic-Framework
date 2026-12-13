@@ -95,6 +95,24 @@ def test_file_line_pointer_resolves(tmp_path: Path) -> None:
     assert "IMPL-MISSING" not in k and "TEST-MISSING" not in k
 
 
+def test_a_prefix_collision_is_not_a_citation(tmp_path: Path) -> None:
+    """`coh-ev-012345` must not satisfy `coh-ev-01` (2026-12-13 audit).
+
+    The matcher was `rid in text`, so a longer id — or an unrelated id sharing
+    a prefix (`mon-tc-03` vs `tc-03`) — counted as a binding. Three hub
+    requirements were "bound" this way.
+    """
+    build(tmp_path, "cap", "coh-ev-01", "src/a.py", "tests/own.py",
+          "# spec: coh-ev-012345\ndef test_z():\n    assert True\n")
+    assert "UNCITED-BINDING" in kinds(run(tmp_path), "coh-ev-01")
+
+
+def test_an_unrelated_id_sharing_a_tail_is_not_a_citation(tmp_path: Path) -> None:
+    build(tmp_path, "cap", "tc-03", "src/a.py", "tests/own.py",
+          "# spec: mon-tc-03\ndef test_z():\n    assert True\n")
+    assert "UNCITED-BINDING" in kinds(run(tmp_path), "tc-03")
+
+
 def test_cited_carrier_is_not_flagged(tmp_path: Path) -> None:
     build(tmp_path, "cap", "r3", "src/a.py", "tests/own.py",
           "# spec: r3\ndef test_z():\n    assert True\n")
