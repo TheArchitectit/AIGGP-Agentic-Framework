@@ -136,6 +136,50 @@ if command -v podman >/dev/null 2>&1 \
     podman_ok=true
 fi
 
+# --- host capacity (mon-capacity-01) ---------------------------------------
+# The hub cannot manage what it cannot see. Report this host's load, PSI and
+# runner counts; the hub answers with a runner budget on this same request.
+# Best-effort by construction: a host that cannot describe itself sends NO
+# sample (the field is absent), which the hub reads as "no opinion" -- never
+# as an idle host. A heartbeat that dies blinds the fleet, so nothing here
+# may fail the tick.
+host_capacity_json=""
+collect_host_capacity() {
+  local cores load1 load15 psi10 mem_pct defined running busy
+  cores="$(nproc 2>/dev/null)" || return 0
+  [ -n "$cores" ] || return 0
+  read -r load1 load15 <<<"$(awk '{print $1, $3}' /proc/loadavg 2>/dev/null)" || return 0
+  psi10="$(awk '/^some/ {for (i=1;i<=NF;i++) if ($i ~ /^avg10=/) {split($i,a,"="); printf "%.1f", a[2]}}' /proc/pressure/cpu 2>/dev/null)" || psi10=""
+  mem_pct="$(free 2>/dev/null | awk '/Mem:/ {printf "%.1f", ($2-$7)/$2*100}')" || mem_pct=""
+  # The watcher, enforcer and reaper are devgate-runner-*.service units too;
+  # counting them as runners would make the host report capacity it does not
+  # have (and the enforcer would try to stop itself).
+  defined="$(systemctl --user list-unit-files 'devgate-runner-*.service' --no-legend --no-pager 2>/dev/null | grep -v autoscale | grep -vcE 'devgate-runner-(budget|reap)')" || true
+  running="$(systemctl --user list-units --type=service --state=running 'devgate-runner-*.service' --no-legend --no-pager 2>/dev/null | grep -v autoscale | grep -vcE 'devgate-runner-(budget|reap)')" || true
+  busy="$(pgrep -fc 'Runner.Worker' 2>/dev/null)" || busy=0
+  python3 -c 'import json, sys
+def f(v):
+    try: return float(v)
+    except Exception: return None
+def i(v):
+    try: return int(v)
+    except Exception: return None
+cores, load1 = i(sys.argv[1]), f(sys.argv[2])
+load15, psi10, mem = f(sys.argv[3]), f(sys.argv[4]), f(sys.argv[5])
+defined, running, busy = i(sys.argv[6]), i(sys.argv[7]), i(sys.argv[8])
+if None in (cores, load1, load15, psi10, mem, defined, running, busy):
+    sys.exit(0)
+if running > defined or busy > running:
+    sys.exit(0)
+print(json.dumps({"cores": cores, "load1": load1, "load15": load15,
+                  "psi10": psi10, "mem_pct": mem,
+                  "runners_defined": defined, "runners_running": running,
+                  "runners_busy": busy}))' \
+    "$cores" "$load1" "$load15" "${psi10:-0}" "${mem_pct:-0}" \
+    "${defined:-0}" "${running:-0}" "${busy:-0}"
+}
+host_capacity_json="$(collect_host_capacity 2>/dev/null)" || host_capacity_json=""
+
 # The evaluator image this host would gate with (img-cycle-03, design D5).
 #
 # REPORTED, never enforced. Every failure below becomes an absence WITH A
@@ -333,9 +377,11 @@ print(json.dumps({
     "image_pin_divergence": sys.argv[5] or None,
     "scan_state": scan_state(os.environ.get("SECRET_SCAN_REPORT", "")),
     "address": os.environ.get("ADDRESS") or None,
+    **({"host_capacity": json.loads(sys.argv[8])}
+       if len(sys.argv) > 8 and sys.argv[8] else {}),
     **gap_fields(),
 }))' "$disk_ok" "$podman_ok" "$image_digest" "$image_reason" "$image_pin_divergence" \
-    "$missing_tools_json" "$probe_complete_json")"
+    "$missing_tools_json" "$probe_complete_json" "$host_capacity_json")"
 
 
 code="$(curl -sS -o "$resp" -w '%{http_code}' -X POST \
@@ -347,6 +393,28 @@ echo "[hb:$RUNNER_NAME] HTTP $code"
 if [ "$code" != "200" ]; then
     echo "[hb:$RUNNER_NAME] hub response: $(cat "$resp" 2>/dev/null || true)" >&2
     exit 22
+fi
+
+# mon-capacity-01: the hub's budget for this host rides the response. Write it
+# atomically for the host enforcer. A response without one (the hub had no
+# fresh sample) leaves the prior budget alone; the enforcer ignores a stale
+# file rather than enforcing it forever.
+budget="$(python3 -c 'import json, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        doc = json.load(fh)
+except Exception:
+    sys.exit(0)
+cap = doc.get("capacity")
+slots = cap.get("runner_slots") if isinstance(cap, dict) else None
+if isinstance(slots, int) and not isinstance(slots, bool) and slots >= 0:
+    print(slots)' "$resp" 2>/dev/null)" || budget=""
+if [ -n "$budget" ]; then
+  budget_dir="${DEVGATE_AUTOSCALE_STATE_DIR:-$HOME/.config/containers/runner-autoscale-state}"
+  if mkdir -p "$budget_dir" 2>/dev/null; then
+    printf '%s %s\n' "$(date -u +%s)" "$budget" > "$budget_dir/hub-budget.tmp" 2>/dev/null \
+      && mv "$budget_dir/hub-budget.tmp" "$budget_dir/hub-budget" 2>/dev/null || true
+  fi
 fi
 
 # --- seed the next tick's probe (mon-tc-01, spoke side) -----------------------

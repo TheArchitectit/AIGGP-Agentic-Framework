@@ -38,6 +38,8 @@ wearing a new spelling.
 from __future__ import annotations
 
 from . import registry
+from .request_limits import (
+    MAX_SCAN_FIELD_LEN, MAX_SCAN_REPO_NAME, MAX_SCAN_REPOS)
 
 # // spec: secret-scan-07 — the rendering half: a repository with no recorded
 # scan state renders as unknown, never as healthy.
@@ -158,3 +160,33 @@ def scan_alerts(runner: dict) -> list[tuple[str, str]]:
     if unknown:
         alerts.append(("runner_scan_unknown", _unknown_detail(unknown)))
     return alerts
+
+
+def scan_state_ok(state) -> bool:
+    """Structural bound on the fleet-sweep report, not a vocabulary check.
+
+    scan_view renders any state word it does not whitelist as unknown, so the
+    boundary only has to guarantee shape and size — a hostile spoke must not
+    park a 60 KB string inside one repo record, but it is the renderer's job,
+    not the transport's, to judge the words.
+    """
+    if not isinstance(state, dict):
+        return False
+    repos = state.get("repos")
+    if repos is None:
+        return True
+    if not isinstance(repos, list) or len(repos) > MAX_SCAN_REPOS:
+        return False
+    for record in repos:
+        if not isinstance(record, dict):
+            return False
+        for key, value in record.items():
+            if isinstance(value, str):
+                cap = MAX_SCAN_REPO_NAME if key == "name" else MAX_SCAN_FIELD_LEN
+                if len(value) > cap:
+                    return False
+            elif not isinstance(value, (int, bool, type(None))):
+                return False
+    return True
+
+

@@ -312,6 +312,9 @@ class Registry(ObservationsMixin, ToolchainRegistryMixin):
             "image_reason": None,
             "image_pin_divergence": None,
             "scan_state": None,
+            # mon-capacity-01: the host's bounded load sample. None until the
+            # spoke reports one; the hub cannot budget a host it cannot see.
+            "host_capacity": None,
             # mon-tc-01: the lane's *reviewed* toolchain identity. All three are
             # hub-owned and None at enroll — nobody has reviewed this lane's
             # profile yet, and "unassigned" is not the same claim as "requires
@@ -339,7 +342,8 @@ class Registry(ObservationsMixin, ToolchainRegistryMixin):
                   probe_complete: bool | None = None,
                   address: str | None = None,
                   lane_image_digest=UNREPORTED,
-                  gap_outcome: dict | None = None) -> bool:
+                  gap_outcome: dict | None = None,
+                  host_capacity=UNREPORTED) -> bool:
         """Update freshness + health fields for a verified runner.
 
         The image fields and `scan_state` take UNREPORTED as their default, not
@@ -382,6 +386,10 @@ class Registry(ObservationsMixin, ToolchainRegistryMixin):
             runner["image_pin_divergence"] = image_pin_divergence
         if scan_state is not UNREPORTED:
             runner["scan_state"] = scan_state
+        if host_capacity is not UNREPORTED:
+            # Validated and normalized by the caller. None is the positive
+            # report "this host has no sample", not an invented idle host.
+            runner["host_capacity"] = host_capacity
         accepted_gap = None
         if missing_tools is not UNREPORTED:
             # Presence is the signal, so this branch is entered on an accepted
