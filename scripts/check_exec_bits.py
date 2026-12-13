@@ -73,6 +73,10 @@ def main() -> int:
         first = committed_first_line(args.repo, path)
         if first is None or not first.startswith("#!"):
             continue
+        # Rust inner attributes (`#![allow(...)]`) start with `#!` but are not
+        # shebangs; treating them as such demanded an exec bit on source files.
+        if first.startswith("#!["):
+            continue
         checked += 1
         if mode != "100755":
             violations.append((path, mode))
