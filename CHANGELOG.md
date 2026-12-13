@@ -5,6 +5,57 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2026-12-13
+
+### Added
+
+- **The AIGGP openspec gate suite (30 gates)** — `.guardrails/openspec-gate-suite.json`
+  defines the required set, and `scripts/gate_coverage_check.py` enforces it: a gate
+  counts only when it is **named in the repo's CI workflow AND shipped by the repo**.
+  Before this, the hub ran the full suite and the other six repos ran 4–8 gates each.
+  The fleet now reads `OK — 203 checked` (7 repos x 29) and every repo carries the suite
+  in its own CI runner.
+- **NOT_RUN has an owner** (`scripts/not_run_monitor.py`, `docs/NOT-RUN.md`). A skip
+  without a named blocker is an anonymous skip and fails; zero rows is NOT_RUN (exit 3),
+  never green. `gate_report.py` feeds the monitor the run's own verdicts, with the
+  BLOCKER in the reason position rather than a bare count.
+- **The proof ledger's status subject** (`spec-state-15`): a spec's `Status:` line is its
+  own ledger subject. Folding it into every requirement's signature made a status
+  correction demand a row per requirement whose cell never moved — and a row with
+  `from == to` is not a transition, so an honest correction was unrecordable.
+
+### Fixed
+
+- **A prefix collision is not a citation.** `_cites` was `rid in text`; `coh-ev-012345`
+  satisfied `coh-ev-01` and `mon-tc-03` satisfied `tc-03`. The id must now appear as a
+  whole token.
+- **A zero-input scan is not a pass.** `guardrails-scan.mjs` reported "pattern scan
+  clean" over a tree it evaluated nothing in. Zero inputs is now NOT_RUN (exit 3).
+- **The tree subject honors the scope contract.** `gate_report` hashed the whole root
+  including `target/` — 2m25s and 15 gate timeouts on an 88 GB Rust tree; it is now
+  0.17s over the scoped tree. `evidence_claim_check` and `rules_check` had the same
+  blind spot.
+- **`file:line` pointers resolve.** 340 closure cells cite `src/y.rs:664`; the audit read
+  the suffix as part of the filename and reported IMPL-MISSING.
+- **Third-party paths are never a binding.** A cell naming `web/node_modules/.pnpm`
+  collected 2,044 "tests" for 39 requirements — a Go requirement verified by a
+  JavaScript dependency.
+- **Uncited bindings are reported.** A carrier that collects tests but never names the
+  requirement is a review signal (UNCITED-BINDING), not a silent green.
+- **The ratchet cannot hide behind an early red.** A failing self-gate step silently
+  skipped the completion audit, the floors and the manifest join; the job's aggregate
+  verdict now fails naming each red, and a drill proves it.
+- `regenerate_openspec` reads both published-spec layouts (docs-tree repos read NOT_RUN).
+- `gen-checksums` reports a named FAIL on a deleted manifest file instead of a traceback.
+- Bundled failure-registry rows cite reachable fix commits; a consumer's bundled row
+  reports NOT_RUN rather than failing their job on tooling rows.
+
+### Changed
+
+- The completion audit's binding test requires the requirement id as a whole token, and
+  the acceptance claim records what was verified (id -> path -> sha256) plus the commands
+  a later auditor re-runs — the claim is a binding certificate, not a behaviour one.
+
 ## [1.8.1] - 2026-12-10
 
 ### Added
