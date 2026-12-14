@@ -316,7 +316,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 _STAGE = (
     "regression_check.py", "regression_diff.py", "regression_patterns.py",
     "regression_sizes.py", "regression_audit.py", "gate_overlay.py",
-    "gate_common.py",
+    "gate_common.py", "regression_legacy.py", "legacy_status.py",
+    "legacy_seal_io.py", "legacy_provenance.py",
 )
 
 _FIXTURE_REGISTRY = json.dumps({

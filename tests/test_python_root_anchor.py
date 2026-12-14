@@ -53,6 +53,10 @@ _PY_DEPS = [
     "regression_diff.py",
     "regression_patterns.py",
     "regression_sizes.py",
+    "regression_legacy.py",
+    "legacy_status.py",
+    "legacy_seal_io.py",
+    "legacy_provenance.py",
     "lib/scope_walk.py",
 ]
 

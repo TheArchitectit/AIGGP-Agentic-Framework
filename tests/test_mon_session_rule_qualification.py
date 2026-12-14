@@ -369,7 +369,9 @@ def test_two_disagreeing_schema_contract_files_fail_closed(tmp_path):
 def _stage_silent_scan(dest: Path) -> None:
     (dest / "scripts" / "lib").mkdir(parents=True, exist_ok=True)
     for rel in ("silent-success-scan.sh", "gate_overlay.py", "gate_common.py",
-                "lib/project_root.py", "lib/scope_walk.py"):
+                "legacy_status.py", "legacy_seal_io.py",
+                "legacy_provenance.py", "lib/project_root.py",
+                "lib/scope_walk.py"):
         target = dest / "scripts" / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text((REPO / "scripts" / rel).read_text(encoding="utf-8"),

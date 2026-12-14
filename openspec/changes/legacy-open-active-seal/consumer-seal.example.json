@@ -1,0 +1,13 @@
+{
+  "schema": "devgate.legacy-status-seal/v1",
+  "registry": ".guardrails/failure-registry.jsonl",
+  "rows": [
+    {
+      "failure_id": "FAIL-EXAMPLE-0001",
+      "line_sha256": "sha256:<sha256 of the raw registry line, newline excluded>",
+      "reason": "Original pending incident: retain active regression enforcement without changing append-only history.",
+      "base_commit": "<full 40-hex commit, a strict prior ancestor of HEAD>",
+      "blob_sha256": "sha256:<sha256 of <base_commit>:.guardrails/failure-registry.jsonl>"
+    }
+  ]
+}

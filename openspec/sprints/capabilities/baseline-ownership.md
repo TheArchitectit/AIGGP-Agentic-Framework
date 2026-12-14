@@ -24,6 +24,14 @@ Route acceptance to the **framework gate maintainer**. Bring a disposable projec
 | [`base-write-01`](../../specs/baseline-ownership/spec.md#requirement-project-bugs-land-in-the-project-overlay) Project bugs land in the project overlay | default append in consumer / explicit upstream append |
 | [`base-specs-01`](../../specs/baseline-ownership/spec.md#requirement-game-dev-gates-and-specs-live-in-this-framework) Game-dev gates and specs live in this framework | traceable bundled specs / no external game-framework pointer |
 
+The three [`base-open-*`](changes/legacy-open-active-seal/proposal.md) rows
+(historical `open` rows read as active through a consumer seal) belong to this
+capability but are an ACTIVE change: their authoritative text is the package's
+delta, and the routing line is the
+[sprint plan](../changes/legacy-open-active-seal/sprint-plan.md). Acceptance
+needs the consumer seal at a full prior commit, both real checkers replayed
+from a separate session, and the lead's pin bump in the same push.
+
 ## Evidence handoff
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.

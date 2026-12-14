@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: rule-config-01, rule-fresh-01
+# // spec: rule-config-01, rule-fresh-01, base-open-01
 """gate_overlay.py — merge a project's .guardrails/ overlay over DevGate's
 bundled rules/registry, so a game can ADD its own rules without forking the
 baseline.
@@ -31,7 +31,11 @@ history contains upstream SHAs.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import legacy_status  # noqa: E402  # guardrails-allow PREVENT-024: sibling module in this scripts/ dir, not a package
 
 SOURCE_DEVGATE = "devgate"
 SOURCE_PROJECT = "project"
@@ -133,22 +137,44 @@ def resolve_rules(project_root: Path, explicit: Path | None = None) -> list[dict
     )
 
 
+def is_project_overlay(project_root: Path, registry: Path) -> bool:
+    """Only a distinct consumer registry can carry historical status bindings."""
+    relative = Path(".guardrails/failure-registry.jsonl")
+    path = registry.resolve()
+    return (registry.is_file() and path == (project_root / relative).resolve()
+            and path != (devgate_root() / relative).resolve())
+
+
 def resolve_registry(
     project_root: Path,
     explicit: Path | None = None,
     statuses: tuple[str, ...] | None = None,
+    legacy_out: dict | None = None,
 ) -> tuple[list[dict], dict[str, Path]]:
-    """(entries, owner_by_id). entries is the merged JSONL registry; owner_by_id
-    maps failure_id -> the repo root whose git history owns its fix_commit.
+    """(entries, owner_by_id). entries is the merged JSONL registry;
+    owner_by_id maps failure_id -> the repo root whose git history owns its
+    fix_commit.
 
     explicit=None -> merge bundled + project overlay.
-    explicit=<path> -> read only that file (owner = project_root).
+    explicit=<path> -> read only that file (owner = project_root). An explicit
+                     registry collapses the source labels, so no overlay ids
+                     are known and the seal is inert on it (base-open-03): the
+                     exemption is keyed off the PROJECT OVERLAY, and a caller
+                     that names one file is stating its own source.
     statuses=None -> return every entry; otherwise keep only entries whose
-                     "status" is in the tuple (SCANNED_STATUSES for the pattern
-                     gate; None for the registry hygiene gate, which must see
-                     deprecated/wrong-status entries to flag them).
+                     status is in the tuple, after a sealed legacy `open` row
+                     has been READ AS `active` (base-open-01) — otherwise the
+                     compatibility would fix the hygiene verdict and leave the
+                     sealed row's regression pattern dead.
+    legacy_out=<dict> -> receives the seal resolution of base-open-01
+    (``problems`` / ``sealed`` / ``matched`` / ``stale``), read once here so
+    every consumer of the merged registry shares one answer. It is an
+    out-parameter rather than a third return value so every existing caller's
+    two-tuple unpacking keeps working.
     """
     dg = devgate_root()
+    seal_resolution: dict = {}
+    overlay_ids: set[str] = set()
     if explicit is not None:
         entries = _read_jsonl(explicit)
         _tag(entries, SOURCE_DEVGATE)
@@ -156,7 +182,8 @@ def resolve_registry(
     else:
         base = dg / ".guardrails" / "failure-registry.jsonl"
         over = project_root / ".guardrails" / "failure-registry.jsonl"
-        if not over.exists():
+        distinct_overlay = is_project_overlay(project_root, over)
+        if not distinct_overlay:
             entries = _read_jsonl(base)
             _tag(entries, SOURCE_DEVGATE)
             owner = {e["failure_id"]: dg for e in entries if e.get("failure_id")}
@@ -166,8 +193,20 @@ def resolve_registry(
             for e in entries:
                 if e.get("failure_id"):
                     owner[e["failure_id"]] = dg if e.get("_source") == SOURCE_DEVGATE else project_root
+        if distinct_overlay:
+            overlay_ids = legacy_status.overlay_row_ids(project_root)
+        seal_resolution = legacy_status.evaluate(project_root, overlay_ids=overlay_ids)
+        if distinct_overlay:
+            legacy_status.apply_seal(entries, overlay_ids, seal_resolution)
+    if legacy_out is not None:
+        legacy_out.clear()
+        legacy_out.update(seal_resolution)
     if statuses is not None:
-        entries = [e for e in entries if e.get("status") in statuses]
+        # base-open-01: filter on the EFFECTIVE status. Filtering the raw
+        # `status` here is what silently dropped every sealed `open` row's
+        # pattern and left its affected files unenforced.
+        entries = [e for e in entries
+                   if (e.get("_effective_status") or e.get("status")) in statuses]
         owner = {k: v for k, v in owner.items() if k in {e.get("failure_id") for e in entries}}
     return entries, owner
 
@@ -181,7 +220,9 @@ def _read_jsonl(path: Path) -> list[dict]:
             line = line.strip()
             if line and not line.startswith("#"):
                 try:
-                    entries.append(json.loads(line))
+                    entry = json.loads(line)
+                    entry.pop("_effective_status", None)  # computed only after provenance checks
+                    entries.append(entry)
                 except json.JSONDecodeError:
                     continue
     return entries

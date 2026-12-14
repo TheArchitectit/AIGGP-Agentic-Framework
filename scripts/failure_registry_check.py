@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: base-own-01, rel-fixcommit-01, rel-fixcommit-02
+# // spec: base-own-01, base-open-01, base-open-03, rel-fixcommit-01, rel-fixcommit-02
 """
 failure_registry_check.py — hygiene gate for .guardrails/failure-registry.jsonl.
 
@@ -58,6 +58,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate_common import read_jsonl_registry  # noqa: E402
 
 PROJECT_ROOT = project_root_for(Path(__file__).resolve().parent.parent)
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import legacy_status  # noqa: E402  # guardrails-allow PREVENT-024: sibling module in this scripts/ dir, not an external package
 
 # Sentinel SHA values that are allowed without git verification.
 DUMMY_COMMITS = frozenset({"pending", "a1b2c3d", "0000000"})
@@ -313,14 +316,24 @@ def check(registry_path: Path | None = None, *,
                 f"{label}:line {lineno} [{eid or '?'}]: missing field(s): {', '.join(sorted(missing))}"
             )
 
-    # 3. status enum
+    # 3. Explicit files and bundled entries never receive overlay compatibility.
+    overlay_ids = {e["failure_id"] for e, _, source, _ in merged
+                   if source == "project" and e.get("failure_id")} if registry_path is None else set()
+    seal = legacy_status.evaluate(project_root, overlay_ids=overlay_ids) if registry_path is None else {}
+    errors.extend(f"legacy-status-seal: {why}" for why in
+                  [*seal.get("problems", []), *seal.get("stale", {}).values()])
+    legacy_sealed = 0
+    not_run_seal = list(seal.get("unsealed", []))
     for entry, _owner, label, lineno in merged:
         status = entry.get("status", "")
-        if status not in VALID_STATUSES:
-            errors.append(
-                f"{label}:line {lineno} [{entry.get('failure_id','?')}]: "
-                f"invalid status '{status}' — expected one of {sorted(VALID_STATUSES)}"
-            )
+        if status in VALID_STATUSES:
+            continue
+        if label == "project" and legacy_status.is_sealed(seal, entry, overlay_ids):
+            legacy_sealed += 1
+            continue
+        reason = " (base-open-01: no verified historical binding)" if status == "open" else ""
+        errors.append(f"{label}:line {lineno} [{entry.get('failure_id', '?')}]: "
+                      f"invalid status '{status}' — expected one of {sorted(VALID_STATUSES)}{reason}")
 
     # 4. fix_commit via git — in the repo that OWNS the entry (rel-fixcommit-01).
     # EVERY hex fix_commit of 7-40 characters, bundled or overlay, is resolved
@@ -407,7 +420,17 @@ def check(registry_path: Path | None = None, *,
     findings = errors + warnings
     if scope is not None:
         scope.update(entries=len(merged), errors=len(errors), warnings=len(warnings),
-                     not_run=not_run)
+                     not_run=not_run, legacy_sealed=legacy_sealed,
+                     legacy_declared=len(seal.get("rows") or {}),
+                     legacy_problems=list(seal.get("problems") or [])
+                     + list(seal.get("stale", {}).values()),
+                     legacy_not_run=not_run_seal)
+    # base-open-02: the exemption channel reports its own coverage. A legacy
+    # `open` row the overlay carries and the seal does not name is NOT_RUN —
+    # the gate read a row that no exemption covers, and saying so is not the
+    # same as the vocabulary finding (which the caller still receives). It
+    # cannot outrank an error: a FAIL stays a FAIL.
+    not_run += not_run_seal
     if errors:
         return 1, findings + not_run
     if not_run:
@@ -418,7 +441,12 @@ def check(registry_path: Path | None = None, *,
     return 0, findings
 
 
-def main() -> int:
+def _run() -> tuple[int, dict]:
+    """Run the gate and return (exit_code, scope).
+
+    The scope is returned so ``__main__`` can report the gate's OWN
+    evaluated-input count to gate-report (zero inputs must never read green).
+    """
     env_path = os.getenv("FAILURE_REGISTRY_PATH", "")
     registry_path = Path(env_path) if env_path else None
     scope: dict = {}
@@ -430,7 +458,11 @@ def main() -> int:
     print(f"failure-registry: scope: {scope.get('entries', 0)} merged entries"
           f" [{breakdown}]; {scope.get('errors', 0)} error(s), "
           f"{scope.get('warnings', 0)} warning(s), "
-          f"{len(scope.get('not_run', []))} not-run claim(s){note}")
+          f"{len(scope.get('not_run', []))} not-run claim(s), "
+          f"{scope.get('legacy_sealed', 0)}/{scope.get('legacy_declared', 0)} "
+          f"legacy row(s) sealed{note}")
+    for why in scope.get("legacy_problems", []) or []:
+        print(f"legacy-status-seal: {why}", file=sys.stderr)
     if scope.get("not_run"):
         print("failure-registry: NOT_RUN (rel-fixcommit-02) — these fix_commit "
               "claims cannot be verified from this checkout; the verdict on "
@@ -443,9 +475,16 @@ def main() -> int:
             break
         print(f, file=sys.stderr if "not found" in f or "not found in git" in f else sys.stdout)
         shown += 1
-    return exit_code
+    return exit_code, scope
+
+
+def main() -> int:
+    return _run()[0]
 
 
 if __name__ == "__main__":
     import gate_report
-    sys.exit(gate_report.finish("failure-registry", main(), standard=[__file__]))
+    code, scope = _run()
+    sys.exit(gate_report.finish("failure-registry", code,
+                                standard=[__file__],
+                                checked=scope.get("entries", 0)))
