@@ -36,9 +36,27 @@ EXPIRY = re.compile(r"(\bexpires?:\s*\S+|\b20\d\d-\d\d-\d\d\b)", re.I)
 GATE_LINE = re.compile(r"^gate-report:\s*(\S+)\s+(NOT_RUN|SKIP)\b\s*[—-]?\s*(.*)$", re.I)
 
 
-def rows(path: Path) -> list[dict]:
+CI_LINE = re.compile(
+    r"gate-report: (\S(?:.*?\S)?) (OK|FAIL|NOT_RUN|SKIP) — (.*)"
+)
+
+
+def rows(path: Path, *, strict: bool = False) -> list[dict]:
     out: list[dict] = []
-    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+    text = path.read_text(encoding="utf-8", errors="strict" if strict else "replace")
+    if strict and not text.strip():
+        raise ValueError("empty CI verdict log")
+    for number, line in enumerate(text.splitlines(), 1):
+        if strict:
+            match = CI_LINE.fullmatch(line)
+            if not match:
+                raise ValueError(f"malformed CI verdict at line {number}")
+            name, result, detail = match.groups()
+            if result in RESULTS:
+                out.append({"name": name, "result": result, "exit": "", "reason": detail.strip()})
+            elif not re.fullmatch(r"[0-9]+ checked", detail):
+                raise ValueError(f"invalid CI count at line {number}")
+            continue
         line = line.rstrip()
         if not line or line.startswith("#"):
             continue
@@ -58,6 +76,7 @@ def rows(path: Path) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--report", type=Path, required=True)
+    ap.add_argument("--strict-report", action="store_true", help="require gate_report.py log records only")
     ap.add_argument("--require-owner", action="store_true")
     ap.add_argument("--require-expiry", action="store_true")
     ap.add_argument("--json", type=Path, default=None)
@@ -66,7 +85,11 @@ def main() -> int:
     if not args.report.is_file():
         print(f"not-run: no report at {args.report}", file=sys.stderr)
         return 2
-    skips = rows(args.report)
+    try:
+        skips = rows(args.report, strict=args.strict_report)
+    except (ValueError, OSError) as exc:
+        print(f"not-run: {exc}", file=sys.stderr)
+        return 1
     if not skips:
         print("not-run: zero NOT_RUN/SKIP rows — nothing evaluated", file=sys.stderr)
         return 3
