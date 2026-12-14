@@ -503,7 +503,14 @@ def main() -> int:
     if rc != 0:
         return die(f"cannot compute the range {args.base}..{args.head}", EXIT_USAGE)
 
-    ledger = Path(args.ledger) if args.ledger else (repo / "openspec" / "state-ledger.jsonl")
+    # ledger_rows() reads the ledger through `git show <rev>:<path>`, so the
+    # value must stay REPO-RELATIVE. Default it against the resolved project
+    # root and translate back to a repo-relative path; an absolute path here
+    # makes every `git show` miss silently, which turns the gate into a pass.
+    if args.ledger:
+        ledger = args.ledger
+    else:
+        ledger = str((repo / "openspec" / "state-ledger.jsonl").relative_to(repo))
     violations = reconcile(repo, args.base, args.head, ledger)
     if not violations:
         print(f"spec-state: OK — {args.base}..{args.head} reconciled "

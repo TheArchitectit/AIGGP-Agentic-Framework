@@ -158,7 +158,13 @@ def build_inventory(root: Path, dirs: tuple[str, ...] = INVENTORY_DIRS,
         for path in sorted(base.rglob("*")):
             if not path.is_file():
                 continue
-            if skip_dirs.intersection(path.parts):
+            # Match the path RELATIVE to the scanned root. `path` comes from
+            # root.rglob(), so it is absolute and its parts include every
+            # ancestor directory; intersecting those against skip_dirs means a
+            # checkout living under a directory named like a skip entry (build,
+            # dist, vendor, ...) matches EVERY file and discovers zero anchors.
+            # Observed 2026-12-12 on a repo under /mnt/data/git (#76).
+            if skip_dirs.intersection(path.relative_to(root).parts):
                 continue  # the scope contract's walk exclusions (fw-scope-01)
             if "__pycache__" in path.parts:
                 continue
