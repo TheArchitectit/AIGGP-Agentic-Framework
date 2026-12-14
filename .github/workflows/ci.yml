@@ -1,3 +1,4 @@
+# spec: fw-ci-report-01
 # spec: gate-test-count-01, tier-01, tier-02, fw-ci-08, fw-gate-suite-01, fw-gate-suite-02
 name: CI
 
@@ -127,10 +128,6 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: DevGate gates on DevGate
     runs-on: devgate
-    env:
-      # Every gate in this job reports through gate_report.py, which appends
-      # its verdict here; the NOT_RUN monitor reads it (docs/NOT-RUN.md).
-      GATE_REPORT_LOG: ${{ runner.temp }}/gate-verdicts.log
     # EVERY gate step below carries `if: always()` and an `id`, and the last
     # step reads their outcomes (fw-ci-08). Without it, one failed step makes
     # GitHub skip all the rest: the job's first red hid the completion-audit
@@ -140,6 +137,12 @@ jobs:
     # a skipped gate is now a red gate. tests/test_self_gate_ordering.py
     # reads this file and fails when a run-bearing step drops either.
     steps:
+      - name: Initialize run-scoped verdict log
+        id: verdict_log
+        if: always()
+        run: |
+          log=$(mktemp "$RUNNER_TEMP/gate-verdicts.XXXXXXXX")
+          printf 'GATE_REPORT_LOG=%s\n' "$log" >> "$GITHUB_ENV"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0   # --base origin/main needs the merge base
@@ -162,22 +165,6 @@ jobs:
       # own CI — a later workflow edit that drops a gate (or names a script
       # the repo does not ship) fails this push instead of being discovered
       # in the next census.
-      # NOT_RUN has an owner (docs/NOT-RUN.md): a skip without a named
-      # blocker is an anonymous skip and fails. Zero rows is NOT_RUN (exit 3)
-      # — the monitor evaluated nothing — never a green pass.
-      - name: NOT_RUN has an owner
-        env:
-          GATE_REPORT_LOG: ${{ runner.temp }}/gate-verdicts.log
-        run: |
-          # Every gate step in this job writes its verdict to
-          # GATE_REPORT_LOG (gate_report.py); the monitor reads those lines
-          # and fails any NOT_RUN/SKIP that names no blocker.
-          set +e
-          python3 scripts/not_run_monitor.py \
-            --report "$GATE_REPORT_LOG" --require-owner
-          rc=$?
-          [ "$rc" -eq 3 ] && { echo "not-run-monitor: NOT_RUN — no skip rows recorded this run"; exit 0; }
-          exit "$rc"
       - name: Gate suite coverage (every suite gate is named in CI and shipped)
         id: gate_coverage
         if: always()
@@ -442,6 +429,19 @@ jobs:
           fi
           exit "$rc"
 
+      - name: NOT_RUN has an owner (not_run_monitor.py)
+        id: not_run_monitor
+        if: always()
+        run: |
+          test -s "$GATE_REPORT_LOG" || { echo 'Missing or empty verdict log' >&2; exit 1; }
+          rc=0
+          python3 scripts/not_run_monitor.py --report "$GATE_REPORT_LOG" --strict-report --require-owner || rc=$?
+          if [ "$rc" -eq 3 ]; then
+            echo '::notice::not-run-monitor: NOT_RUN — no skip rows recorded this run'
+            exit 0
+          fi
+          exit "$rc"
+
       # fw-ci-08: the verdict over the run. Every gate above carries
       # `if: always()` and an id; this step reads the outcomes and FAILS when
       # any of them is not `success` — a `skipped` gate is a gate that never
@@ -454,6 +454,8 @@ jobs:
         if: always()
         env:
           SELF_GATE_OUTCOMES: >-
+            verdict_log=${{ steps.verdict_log.outcome }}
+            not_run_monitor=${{ steps.not_run_monitor.outcome }}
             deps_pytest=${{ steps.deps_pytest.outcome }}
             pattern_scan=${{ steps.pattern_scan.outcome }}
             gate_coverage=${{ steps.gate_coverage.outcome }}
