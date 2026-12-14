@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-14T22:02:23Z",
+ "generated": "2026-12-14T22:17:50Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1353,9 +1353,9 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
       "lines": [
-       1
+       2
       ]
      },
      {
@@ -1393,9 +1393,9 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
       "lines": [
-       1
+       2
       ]
      },
      {
@@ -1424,6 +1424,20 @@
       "sha256": "bf71f7ba4d134f8d7cc1f33c6e874b187e43cb74eda74735cc2e7127a90b970d",
       "lines": [
        3
+      ]
+     }
+    ]
+   }
+  },
+  "ci-verdict-log": {
+   "fw-ci-report-01": {
+    "spec": "openspec/changes/repair-verdict-log/specs/ci-verdict-log/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
+      "lines": [
+       1
       ]
      }
     ]
@@ -2108,6 +2122,25 @@
       "sha256": "87ac33e9fe6c289b82c493570e9431b7acdb3839c15510d45b6c03fe7cbaa920",
       "lines": [
        2
+      ]
+     }
+    ]
+   },
+   "fw-corruption-03": {
+    "spec": "openspec/changes/repair-proof-refresh/specs/data-corruption/spec.md",
+    "sources": [
+     {
+      "path": "scripts/check_corruption.py",
+      "sha256": "e91a8b7c87ca8e42c1335194f7e884b444ee2871b338129b3b9976d9ffb353a8",
+      "lines": [
+       146
+      ]
+     },
+     {
+      "path": "tests/test_check_corruption.py",
+      "sha256": "75ef61c9bd791086f052c02c6c1d10035a6159a849aca6dad101ba3153a08849",
+      "lines": [
+       127
       ]
      }
     ]
@@ -4990,9 +5023,9 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
       "lines": [
-       1
+       2
       ]
      },
      {
@@ -5016,9 +5049,9 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
       "lines": [
-       1
+       2
       ]
      },
      {
@@ -5043,9 +5076,9 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
       "lines": [
-       1
+       2
       ]
      },
      {
@@ -7354,9 +7387,9 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
       "lines": [
-       1
+       2
       ]
      },
      {
@@ -7428,6 +7461,7 @@
     ]
    }
   },
+  "proof-refresh": {},
   "publish-safety": {
    "rel-artifact-01": {
     "spec": "openspec/specs/publish-safety/spec.md",
@@ -7871,9 +7905,9 @@
     "sources": [
      {
       "path": "scripts/check_corruption.py",
-      "sha256": "fb362c2f7ad0e2436b93db21d33d23028fecebebc9ddc2758990497f457209a4",
+      "sha256": "e91a8b7c87ca8e42c1335194f7e884b444ee2871b338129b3b9976d9ffb353a8",
       "lines": [
-       362
+       359
       ]
      },
      {
@@ -9651,8 +9685,8 @@
   }
  },
  "summary": {
-  "total": 361,
-  "proven": 341,
+  "total": 363,
+  "proven": 343,
   "unproven": 20
  }
 }
