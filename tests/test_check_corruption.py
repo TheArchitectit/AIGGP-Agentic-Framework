@@ -124,6 +124,23 @@ class CorruptionContent(unittest.TestCase):
             self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
             self.assertIn("zero text files", r.stderr)
 
+    # spec: fw-corruption-03
+    def test_skip_components_apply_only_inside_checkout(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / 'node_modules' / 'checkout'
+            root.mkdir(parents=True)
+            bad = chr(0xFFFD).encode()
+            make_repo(root, {'ordinary.md': b'clean\n', 'node_modules/fixture.md': bad},
+                      track=['ordinary.md', 'node_modules/fixture.md'])
+            clean = run(root)
+            self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+            (root / 'ordinary.md').write_bytes(bad)
+            result = run(root)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn('ordinary.md', result.stdout)
+            self.assertIn('U+FFFD', result.stdout)
+            self.assertNotIn('fixture.md', result.stdout)
+
     def test_clean_passes(self):
         with tempfile.TemporaryDirectory() as d:
             t = Path(d)
