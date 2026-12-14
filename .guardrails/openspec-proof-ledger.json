@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-14T22:17:50Z",
+ "generated": "2026-12-14T22:55:57Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -4773,6 +4773,13 @@
       ]
      },
      {
+      "path": "templates/gitlab-ci/not-run-monitor.gitlab-ci.yml",
+      "sha256": "b356be1b61067dac738c74952a6e1640037c542544cacca7c2d6ae59801e8011",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "templates/gitlab-ci/secret-validation.gitlab-ci.yml",
       "sha256": "142440a7b0eb1beedadd0018e44e3a07ec9b1df0c3677fce84581704e736ce63",
       "lines": [
@@ -4823,7 +4830,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -4900,7 +4907,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -4954,7 +4961,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -4973,7 +4980,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -5040,6 +5047,25 @@
       "sha256": "79dfd710a562c6ef03d4d9daa60d6f809b2286eef9bb726e9a5f326c1b0b4144",
       "lines": [
        21
+      ]
+     }
+    ]
+   },
+   "fw-ci-pi-deps-01": {
+    "spec": "openspec/changes/restore-framework-controls/specs/framework-ci/spec.md",
+    "sources": [
+     {
+      "path": "tests/fixtures/pi_session_carrier.ts",
+      "sha256": "c95e70b0d2d755bc3c32d1b0447d452a0fa8e4c6afbc1c7c77503deb2a26a2ac",
+      "lines": [
+       13
+      ]
+     },
+     {
+      "path": "tests/test_pi_extension_adapter.py",
+      "sha256": "9025ff3b638baddef5acdcfa82716fd3749e7f7bcf54f2c6e5def814d7635fc5",
+      "lines": [
+       12
       ]
      }
     ]
@@ -6211,7 +6237,7 @@
      },
      {
       "path": "tests/test_gitlab_template_bootstrap.py",
-      "sha256": "8c333a719bdeca714cf5a318bdb0b0e2e0e2b8f85ba56f2a0af92052cdafb37a",
+      "sha256": "d25e63c1f4049ec59e8c065af6b6be144fc20f1841c93c654be8a672670466d1",
       "lines": [
        1
       ]
@@ -6565,7 +6591,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -6612,7 +6638,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -6645,7 +6671,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -6713,7 +6739,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "b27a1e1a6b4a61bbd2608b24ae856043cc2344d33286077db85dacadf626abc2",
       "lines": [
        1
       ]
@@ -6970,6 +6996,34 @@
       "sha256": "01830159dc0db32923baa81ce7d2d8fb1eeb2639d92005e392fc20d029cdc1f7",
       "lines": [
        1
+      ]
+     }
+    ]
+   }
+  },
+  "monitor-template-parity": {
+   "gate-monitor-parity-01": {
+    "spec": "openspec/changes/monitor-template-parity/specs/monitor-template-parity/spec.md",
+    "sources": [
+     {
+      "path": "templates/github-workflows/not-run-monitor.yml",
+      "sha256": "7c6cc3330092a864afea3299bf54f4c0340379400dac099dd693079c14046bbf",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "templates/gitlab-ci/not-run-monitor.gitlab-ci.yml",
+      "sha256": "b356be1b61067dac738c74952a6e1640037c542544cacca7c2d6ae59801e8011",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_gitlab_template_bootstrap.py",
+      "sha256": "d25e63c1f4049ec59e8c065af6b6be144fc20f1841c93c654be8a672670466d1",
+      "lines": [
+       270
       ]
      }
     ]
@@ -9685,8 +9739,8 @@
   }
  },
  "summary": {
-  "total": 363,
-  "proven": 343,
+  "total": 365,
+  "proven": 345,
   "unproven": 20
  }
 }

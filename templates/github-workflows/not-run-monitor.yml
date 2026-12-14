@@ -1,12 +1,13 @@
+# spec: gate-monitor-parity-01
 name: NOT_RUN Monitor
 
-# Every repo may report NOT_RUN. This workflow makes the skip auditable: the
-# report row must name its blocker, and (optionally) its owner and expiry.
+# Call after the gate-fleet artifact is uploaded. Manual dispatch instead
+# checks gate-fleet.tsv committed at the selected ref.
 on:
   workflow_call:
     inputs:
       report:
-        description: TSV or gate-report text file produced by the gate fleet
+        description: TSV or gate-report text file relative to the gate-fleet artifact
         required: false
         type: string
         default: gate-fleet.tsv
@@ -27,15 +28,35 @@ jobs:
   not-run:
     runs-on: ${{ vars.DEVGATE_RUNNER_LABEL || 'self-hosted' }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
+      # Rotate action SHAs with the recorded release tags. Keep the reviewed
+      # monitor checkout separate from the caller's report files.
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8  # v5.0.0
+        with:
+          repository: TheArchitectit/AIGGP-Agentic-Framework
+          ref: e87d1d66a2dabc1b84b0a5d3cfa9b8c53bfdf6d6
+          path: .devgate
+          persist-credentials: false
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8  # v5.0.0
+        if: github.event_name == 'workflow_dispatch' && inputs.report == ''
+        with:
+          path: fleet
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        if: github.event_name != 'workflow_dispatch' || inputs.report != ''
         with:
           name: gate-fleet
-          path: .
+          path: fleet
       - name: Monitor NOT_RUN rows
+        shell: bash
+        env:
+          NOT_RUN_REPORT: ${{ inputs.report || 'gate-fleet.tsv' }}
+          NOT_RUN_REQUIRE_OWNER: ${{ inputs.require_owner }}
+          NOT_RUN_REQUIRE_EXPIRY: ${{ inputs.require_expiry }}
         run: |
           set -euo pipefail
-          args=(--report "${{ inputs.report }}")
-          [ "${{ inputs.require_owner }}" = "true" ] && args+=(--require-owner)
-          [ "${{ inputs.require_expiry }}" = "true" ] && args+=(--require-expiry)
+          report=$(realpath -e -- "fleet/$NOT_RUN_REPORT") || exit 2
+          [[ "$report" == "$PWD/fleet/"* ]] || exit 2
+          args=(--report "$report")
+          [ "$NOT_RUN_REQUIRE_OWNER" = true ] && args+=(--require-owner)
+          [ "$NOT_RUN_REQUIRE_EXPIRY" = true ] && args+=(--require-expiry)
           python3 .devgate/scripts/not_run_monitor.py "${args[@]}"

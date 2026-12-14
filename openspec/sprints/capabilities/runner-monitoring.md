@@ -23,6 +23,7 @@ Route acceptance to the **monitor service owner and lab operator**. Bring an iso
 | [`mon-online-01`](../../specs/runner-monitoring/spec.md#requirement-runner-online-detection) Runner online detection | dead quadlet |
 | [`mon-queue-01`](../../specs/runner-monitoring/spec.md#requirement-queue-drain-detection) Queue-drain detection | stalled queue |
 | [`mon-gates-01`](../../specs/runner-monitoring/spec.md#requirement-gate-result-tracking) Gate-result tracking | red gate on main |
+| [`mon-capacity-01`](../../specs/runner-monitoring/spec.md#requirement-host-capacity-is-seen-and-budgeted) Host capacity | Verify bounded samples, stale telemetry and safe runner budgets. |
 | [`mon-drift-01`](../../specs/runner-monitoring/spec.md#requirement-drift-scan-recency) Drift-scan recency | overdue drift scan |
 
 ## Evidence handoff

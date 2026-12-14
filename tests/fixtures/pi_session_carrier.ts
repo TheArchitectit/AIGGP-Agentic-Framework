@@ -10,7 +10,11 @@ if (!repo) throw new Error("AIGGP_REPO_ROOT is required");
 const root = mkdtempSync(join(tmpdir(), "pi-session-carrier-"));
 mkdirSync(join(root, ".devgate", "scripts", "lib"), { recursive: true });
 mkdirSync(join(root, ".devgate", ".guardrails", "prevention-rules"), { recursive: true });
-for (const file of ["game_session_start.py", "gate_common.py", "gate_overlay.py"]) {
+// spec: fw-ci-pi-deps-01
+for (const file of [
+  "game_session_start.py", "gate_common.py", "gate_overlay.py",
+  "legacy_status.py", "legacy_provenance.py", "legacy_seal_io.py",
+]) {
   cpSync(join(repo, "scripts", file), join(root, ".devgate", "scripts", file));
 }
 cpSync(join(repo, "scripts", "lib"), join(root, ".devgate", "scripts", "lib"), { recursive: true });

@@ -8,7 +8,7 @@ class TestServerSmoke(unittest.TestCase):
         self.assertTrue(hasattr(s, "PayloadTooLarge"))
         self.assertTrue(hasattr(s, "FIELD_CAPS"))
         self.assertTrue(hasattr(s, "_labels_ok"))
-        self.assertTrue(hasattr(s, "_scan_state_ok"))
+        self.assertTrue(callable(s.scan_state_ok))
 
 if __name__ == "__main__":
     unittest.main()

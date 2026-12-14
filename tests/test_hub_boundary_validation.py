@@ -10,13 +10,13 @@ class TestBoundaryValidation(unittest.TestCase):
         self.assertFalse(_labels_ok(["x"] * 65))     # too many
 
     def test_scan_state_ok(self):
-        from hub.server import _scan_state_ok
-        self.assertTrue(_scan_state_ok({"repos": [{"name":"r","state":"clean"}]}))
-        self.assertFalse(_scan_state_ok(None))  # not a dict; boundary rejects
+        from hub.server import scan_state_ok
+        self.assertTrue(scan_state_ok({"repos": [{"name":"r","state":"clean"}]}))
+        self.assertFalse(scan_state_ok(None))  # not a dict; boundary rejects
         # Hostile payload: 300 repos or 100-char name
         bad = {"repos": [{"name":"x"*300, "state":"x"}]}
-        self.assertFalse(_scan_state_ok(bad))
-        self.assertFalse(_scan_state_ok("string"))
+        self.assertFalse(scan_state_ok(bad))
+        self.assertFalse(scan_state_ok("string"))
 
     def test_field_caps_defined(self):
         from hub.server import FIELD_CAPS

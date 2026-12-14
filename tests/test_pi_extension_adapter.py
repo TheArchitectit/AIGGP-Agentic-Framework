@@ -9,6 +9,7 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 
 
+# spec: fw-ci-pi-deps-01
 def test_pi_extension_carrier_accepts_and_refuses():
     # The other four carriers already have accept+refuse tests in
     # tests/test_game_session_start.py. Pi is TypeScript, so its real adapter
