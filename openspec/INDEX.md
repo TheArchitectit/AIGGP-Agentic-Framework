@@ -199,7 +199,7 @@ Every published capability and requirement is linked to its canonical specificat
 
 ## Active changes
 
-29 active changes are cataloged from their change directories.
+30 active changes are cataloged from their change directories.
 
 | Change | Links |
 |---|---|
@@ -232,6 +232,7 @@ Every published capability and requirement is linked to its canonical specificat
 | Qualify bounded sweep hardening (`qualify-sweep-hardening`) | [sprint plan](changes/qualify-sweep-hardening/sprint-plan.md) · [proposal](changes/qualify-sweep-hardening/proposal.md) · [tasks](changes/qualify-sweep-hardening/tasks.md) · [synthetic-evidence](changes/qualify-sweep-hardening/synthetic-evidence.md) · [delta: sweep-hardening/spec](changes/qualify-sweep-hardening/specs/sweep-hardening/spec.md) · [OpenSpec metadata](changes/qualify-sweep-hardening/.openspec.yaml) |
 | Qualify v1.4.3 Go marker discovery and handoff (`qualify-v1.4.3-go-marker-release`) | [sprint plan](changes/qualify-v1.4.3-go-marker-release/sprint-plan.md) · [proposal](changes/qualify-v1.4.3-go-marker-release/proposal.md) · [tasks](changes/qualify-v1.4.3-go-marker-release/tasks.md) · [OpenSpec metadata](changes/qualify-v1.4.3-go-marker-release/.openspec.yaml) |
 | Change: Refresh source bindings after capacity and scanner fixes (`repair-proof-refresh`) | [sprint plan](changes/repair-proof-refresh/sprint-plan.md) · [proposal](changes/repair-proof-refresh/proposal.md) · [tasks](changes/repair-proof-refresh/tasks.md) · [design](changes/repair-proof-refresh/design.md) · [delta: data-corruption/spec](changes/repair-proof-refresh/specs/data-corruption/spec.md) · [delta: proof-refresh/spec](changes/repair-proof-refresh/specs/proof-refresh/spec.md) |
+| Change: Initialize gate reporting at step runtime (`repair-verdict-log`) | [sprint plan](changes/repair-verdict-log/sprint-plan.md) · [proposal](changes/repair-verdict-log/proposal.md) · [tasks](changes/repair-verdict-log/tasks.md) · [design](changes/repair-verdict-log/design.md) · [delta: ci-verdict-log/spec](changes/repair-verdict-log/specs/ci-verdict-log/spec.md) |
 
 ## Archived changes
 

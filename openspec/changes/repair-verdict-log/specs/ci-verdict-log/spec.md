@@ -1,0 +1,18 @@
+## ADDED Requirements
+
+### Requirement: Scope verdict reporting to the assigned runner
+<!-- id: fw-ci-report-01 -->
+CI SHALL create a unique verdict log at step runtime and evaluate the accumulated reports after all producers, including on failure.
+
+#### Scenario: Persistent worker
+- **WHEN** two jobs reuse a runner directory
+- **THEN** each job receives a different private log before the first gate
+
+#### Scenario: Late failure
+- **WHEN** a late gate emits an unowned skip or the report is missing or empty
+- **THEN** the verdict step fails rather than silently accepting the job
+
+#### Scenario: Malformed or multiword report
+- **WHEN** a job emits a malformed record, even after an otherwise valid one, or a multiword gate name reports an unowned skip
+- **THEN** the job fails rather than misclassifying the log as containing no skips
+- **AND** the existing standalone fleet TSV interface remains available

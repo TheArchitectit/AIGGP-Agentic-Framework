@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-14T14:58:30Z
+# DevGate release checksums — generated 2026-12-14T15:25:14Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -174,7 +174,7 @@ d0db7d8b8bfc1c77e171acc9e9f0d7cd8d1afe4737f5745c8cb3de31ceb012f5  scripts/lib/to
 f36b19f0437fc2be8cd7e533ac14f6b9310a66f8ee1c252142a07f98ef6c7730  scripts/migrate_spec_format.py
 f1c2477b90b713deb9323bc02b6803ecdc325375aeb37304504740818f663e52  scripts/mutation_check.py
 9b95b7c145fe70f260f897c49e22d47c9fcbf4587bb796ed5463eff5d5935c79  scripts/negative_controls.py
-eb7cc83a3c66ee6693627f7cd2e54bd326b3a9221380a77fc580e9185e233999  scripts/not_run_monitor.py
+cfa2d2a3562d14ac0bbbe072fa5bf822097376ea9406de5ad762a52e75ae48b6  scripts/not_run_monitor.py
 a3ceb98d56257dcdfef2274949426b2ec7968f32a2fcda9d1f31018d506e80ad  scripts/open_item_aging_check.py
 7aa27f053ac3ce36013a0796e082d20de155a179ee8c57a873a4bd0a0dc2743d  scripts/openspec-proof-negative-control.sh
 e6cb17bb3abce1eefd14ec26ee2a713e07402e5915270858b3f9cc83086f99df  scripts/openspec_proof_gate.py
