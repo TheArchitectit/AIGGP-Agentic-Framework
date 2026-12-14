@@ -1,0 +1,32 @@
+# spec: GLF-01, gate-monitor-parity-01
+# Include after defining a gate-fleet job that publishes gate-fleet.tsv.
+# Set DEVGATE_SHA to a reviewed commit containing scripts/not_run_monitor.py.
+include:
+  - local: '/templates/gitlab-ci/includes/devgate-bootstrap.yml'
+
+default:
+  # DevGate runner, pinned 2026-11-02 (ci-sec-01). Rotate date and digest together.
+  image: ghcr.io/aiggp/devgate-runner@sha256:4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b
+  tags:
+    - aiggp-self-hosted
+
+not-run-monitor:
+  extends: .devgate-bootstrap
+  stage: test
+  needs:
+    - job: gate-fleet
+      artifacts: true
+  variables:
+    DEVGATE_REQUIRED_PATHS: "scripts/not_run_monitor.py"
+    NOT_RUN_REPORT: "gate-fleet.tsv"
+    NOT_RUN_REQUIRE_OWNER: "false"
+    NOT_RUN_REQUIRE_EXPIRY: "false"
+  script:
+    - |
+      set -eu
+      report=$(realpath -e -- "$NOT_RUN_REPORT") || exit 2
+      case "$report" in "$PWD"/*) ;; *) exit 2 ;; esac
+      set -- --report "$report"
+      case "$NOT_RUN_REQUIRE_OWNER" in true) set -- "$@" --require-owner ;; false) ;; *) exit 2 ;; esac
+      case "$NOT_RUN_REQUIRE_EXPIRY" in true) set -- "$@" --require-expiry ;; false) ;; *) exit 2 ;; esac
+      python3 "${DEVGATE_DIR:-.devgate}/scripts/not_run_monitor.py" "$@"

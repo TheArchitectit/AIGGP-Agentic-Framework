@@ -42,6 +42,7 @@ REQUIRED_BY_MIRROR = {
         "scripts/check_encoding.py scripts/regression_check.py "
         "scripts/secret-scan.sh scripts/spec_traceability.py"
     ),
+    "not-run-monitor.gitlab-ci.yml": "scripts/not_run_monitor.py",
     "secret-validation.gitlab-ci.yml": "scripts/secret-scan.sh",
     "smoke-gate.gitlab-ci.yml": "scripts/game_regression.py scripts/scene_inventory.py",
     "spec-coherence.gitlab-ci.yml": "hub/coherence/__init__.py hub/coherence/__main__.py",
@@ -91,10 +92,10 @@ def _bootstrap_block() -> str:
     return command
 
 
-def test_all_ten_mirrors_include_bootstrap_and_declare_their_actual_inputs() -> None:
+def test_all_eleven_mirrors_include_bootstrap_and_declare_their_actual_inputs() -> None:
     files = sorted(MIRRORS.glob("*.gitlab-ci.yml"))
     assert {path.name for path in files} == set(REQUIRED_BY_MIRROR)
-    assert len(verify_gitlab_ci_template_mirrors(REPO)) == 10
+    assert len(verify_gitlab_ci_template_mirrors(REPO)) == 11
     for path in files:
         text = path.read_text(encoding="utf-8")
         assert "  - local: '/templates/gitlab-ci/includes/devgate-bootstrap.yml'" in text
@@ -111,6 +112,7 @@ def test_all_ten_mirrors_include_bootstrap_and_declare_their_actual_inputs() -> 
         script = section[script_start:]
         commands = re.findall(r"^    - (.+)$", script, re.M)
         assert commands
+        commands.extend(re.findall(r"^      (.+)$", script, re.M))  # multiline shell blocks
         required_paths = set(REQUIRED_BY_MIRROR[path.name].split())
         for command in commands:
             for reference in re.findall(r"\$\{DEVGATE_DIR:-\.devgate\}/([^\" ]+)", command):
@@ -162,6 +164,7 @@ def _make_bare_source(tmp_path: Path, omit: str | None = None) -> tuple[str, str
         ".guardrails/prevention-rules/pattern-rules.json": "{}\n",
         ".guardrails/prevention-rules/semantic-rules.json": "{}\n",
         "scripts/guardrails-scan.mjs": "process.exit(0);\n",
+        "scripts/not_run_monitor.py": (REPO / "scripts/not_run_monitor.py").read_text(encoding="utf-8"),
         "scripts/regression_check.py": "raise SystemExit(0)\n",
         "scripts/semantic-scan.mjs": "process.exit(0);\n",
         "scripts/silent-success-scan.sh": "#!/bin/sh\nexit 0\n",
@@ -260,6 +263,61 @@ def test_valid_pin_bootstraps_exact_ignored_checkout_before_the_gate(tmp_path: P
     assert _git(project, "check-ignore", "--quiet", "--no-index", ".devgate/") == ""
     for relative in files:
         assert (project / ".devgate" / relative).is_file()
+
+
+@pytest.mark.parametrize("forge", ["github", "gitlab"])
+def test_monitor_templates_run_pinned_gate_and_preserve_verdicts(tmp_path: Path, forge: str) -> None:
+    # spec: gate-monitor-parity-01
+    from textwrap import dedent
+
+    source_url, pin, _ = _make_bare_source(tmp_path)
+    project = tmp_path / "consumer"
+    _consumer_root(project)
+    mirror = "not-run-monitor.gitlab-ci.yml"
+    result = _run_bootstrap(project, source_url, pin, REQUIRED_BY_MIRROR[mirror])
+    assert result.returncode == 0, result.stderr
+    if forge == "gitlab":
+        text = (MIRRORS / mirror).read_text(encoding="utf-8")
+        assert "- job: gate-fleet\n      artifacts: true" in text
+        assert 'NOT_RUN_REPORT: "gate-fleet.tsv"' in text
+        script = dedent(text.split("  script:\n    - |\n")[1])
+        root = project
+    else:
+        text = (REPO / "templates/github-workflows/not-run-monitor.yml").read_text(encoding="utf-8")
+        assert "name: gate-fleet\n          path: fleet" in text
+        assert "NOT_RUN_REPORT: ${{ inputs.report || 'gate-fleet.tsv' }}" in text
+        assert "NOT_RUN_REQUIRE_OWNER: ${{ inputs.require_owner }}" in text
+        assert "NOT_RUN_REQUIRE_EXPIRY: ${{ inputs.require_expiry }}" in text
+        script = dedent(text.split("        run: |\n")[1])
+        assert "${{" not in script
+        root = project / "fleet"
+        root.mkdir()
+
+    def run(name="gate-fleet.tsv", owner="false", expiry="false"):
+        env = dict(os.environ, NOT_RUN_REPORT=name, NOT_RUN_REQUIRE_OWNER=owner,
+                   NOT_RUN_REQUIRE_EXPIRY=expiry, DEVGATE_DIR=".devgate")
+        return subprocess.run(["bash", "-c", script], cwd=project, env=env,
+                              text=True, capture_output=True, check=False)
+
+    assert run().returncode == 2
+    default = root / "gate-fleet.tsv"
+    default.write_text("lint\tOK\t0\n", encoding="utf-8")
+    assert run().returncode == 3
+    default.write_text("lint\tSKIP\t3\t\n", encoding="utf-8")
+    assert run().returncode == 1
+    name = 'report $(touch executed) "file".tsv'
+    report = root / name
+    report.write_text("lint\tNOT_RUN\t3\toffline\n", encoding="utf-8")
+    assert run(name).returncode == 0
+    assert "no owner" in run(name, owner="true").stdout
+    assert "no expiry" in run(name, expiry="true").stdout
+    report.write_text("lint\tSKIP\t3\toffline owner:ops expires:2030-01-01\n", encoding="utf-8")
+    assert run(name, "true", "true").returncode == 0
+    assert not (project / "executed").exists()
+    (root.parent / "outside.tsv").write_bytes(report.read_bytes())
+    assert run("../outside.tsv").returncode == 2
+    if forge == "gitlab":
+        assert run(name, owner="yes").returncode == 2
 
 
 def test_malformed_pin_fails_before_creating_checkout_or_running_gate(tmp_path: Path) -> None:
