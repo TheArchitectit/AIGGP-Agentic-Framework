@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# spec: session-01, session-02, session-03, session-04, session-05, session-06
+# spec: session-01, session-02, session-03, session-04, session-05, session-06, base-open-01
 """game_session_start.py - gameSessionStart brain: one manifest, two sides.
 
 A work-session (an agent opening a game repo to edit) and a play-session (the
@@ -201,8 +201,9 @@ def registry_hits(root: Path, scope: list[str] | None
     ignore = gate_common.load_ignore_patterns(root)
     hits: list[dict] = []
     for entry in entries:
-        if not isinstance(entry, dict) or entry.get("status") in ("resolved",
-                                                                  "deprecated"):
+        status = entry.get("_effective_status") or entry.get("status") \
+            if isinstance(entry, dict) else None
+        if not isinstance(entry, dict) or status in ("resolved", "deprecated"):
             continue
         paths = [p for p in (entry.get("affected_files") or []) if isinstance(p, str)]
         globs = [g for g in (entry.get("file_glob") or []) if isinstance(g, str)]

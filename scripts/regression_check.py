@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: gate-allwindow-01, rel-target-01
+# // spec: gate-allwindow-01, rel-target-01, base-open-01
 """
 DevGate Regression Check Tool — language-agnostic.
 Auto-detects the project root and scans whatever source directories exist.
@@ -68,6 +68,7 @@ from regression_audit import (  # noqa: E402
     check_npm_audit,
     print_npm_audit_report,
 )
+import regression_legacy  # noqa: E402
 from regression_sizes import (  # noqa: E402
     SRC_HARD,
     SRC_SOFT,
@@ -244,9 +245,17 @@ def run_regression_check(registry_path: Path | None = None, rules_path: Path | N
                          unstaged: bool = False,
                          verbose: bool = False,
                          git_range: str | None = None, base: str | None = None,
-                         all_scope: bool = False) -> tuple[int, list[dict], int]:
+                         all_scope: bool = False,
+                         legacy_problems: list[str] | None = None) -> tuple[int, list[dict], int]:
     issues = []
-    entries, _owner = gate_overlay.resolve_registry(PROJECT_ROOT, registry_path, statuses=SCANNED_STATUSES)
+    legacy_out: dict = {}
+    entries, _owner = gate_overlay.resolve_registry(
+        PROJECT_ROOT, registry_path, statuses=SCANNED_STATUSES,
+        legacy_out=legacy_out)
+    if legacy_problems is not None:
+        legacy_problems.extend(list(legacy_out.get("problems") or [])
+                               + list(legacy_out.get("stale", {}).values())
+                               + list(legacy_out.get("unsealed", [])))
     failures = load_active_failures(entries)
     rules = load_prevention_rules(rules_path)
     changed_files = get_changed_files(run_git_command, staged=staged, unstaged=unstaged,
@@ -379,7 +388,8 @@ def main():
     touched = {path for path, _, _ in added}
 
     all_entries, _owner = gate_overlay.resolve_registry(
-        PROJECT_ROOT, args.registry, statuses=SCANNED_STATUSES)
+        PROJECT_ROOT, args.registry, statuses=SCANNED_STATUSES,
+        legacy_out=regression_legacy.LEGACY)
     compiled, pattern_warnings = compile_registry_patterns(all_entries)
     prose_skipped: dict[str, int] = {}
     registry_violations = check_added_against_registry(added, compiled, prose_skipped)
@@ -470,15 +480,15 @@ def main():
             print("=" * 70)
 
     blocking = sum(1 for issue in issues if issue.get("blocking"))
-    import gate_report
-    sys.exit(gate_report.finish("regression", exit_code_for(
-        vacuous=vacuous, fail_if_empty=args.fail_if_empty,
-        pre_commit=args.pre_commit, blocking=blocking,
-        size_hard=size_hard_count, soft_as_hard=soft_as_hard_count,
-        audit_blocking=audit_blocking,
-        registry_regressions=len(registry_violations),
-        size_gaps=size_gap_count), standard=[__file__],
-        checked=files_scanned))
+    sys.exit(regression_legacy.finish(
+        "regression", exit_code_for(
+            vacuous=vacuous, fail_if_empty=args.fail_if_empty,
+            pre_commit=args.pre_commit, blocking=blocking,
+            size_hard=size_hard_count, soft_as_hard=soft_as_hard_count,
+            audit_blocking=audit_blocking,
+            registry_regressions=len(registry_violations),
+            size_gaps=size_gap_count),
+        standard=[__file__], checked=files_scanned))
 
 
 if __name__ == "__main__":

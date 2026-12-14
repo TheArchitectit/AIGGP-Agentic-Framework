@@ -57,6 +57,9 @@ def _stage_script(dest_scripts: Path) -> None:
         "silent-success-scan.sh",
         "gate_overlay.py",
         "gate_common.py",
+        "legacy_status.py",
+        "legacy_seal_io.py",
+        "legacy_provenance.py",
         "lib/project_root.py",
         "lib/scope_walk.py",
     ):

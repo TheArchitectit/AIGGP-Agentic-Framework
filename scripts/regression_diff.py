@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: gate-allwindow-01
+# // spec: gate-allwindow-01, base-open-01
 """regression_diff.py — hunk-accurate diff parsing + failure-registry matching.
 
 Helper module for scripts/regression_check.py, split out to keep both files
@@ -45,6 +45,7 @@ from pathlib import Path
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate_common import glob_matches, line_has_allow, read_jsonl_registry  # noqa: E402
+import legacy_status  # noqa: E402
 
 # Files that DEFINE the regression patterns. Scanning their own added lines
 # would self-match every pattern they declare, so they are skipped.
@@ -429,15 +430,36 @@ def check_added_against_registry(added: list[tuple[str, int, str]],
 from regression_patterns import check_diff_against_patterns  # noqa: E402,F401
 
 
-def load_failure_registry(registry_path: Path) -> list[dict]:
+def effective_status(entry: dict) -> str:
+    """The status this scan acts on: a sealed historical `open` row is READ AS
+    `active` (base-open-01), so the compatibility cannot leave its pattern
+    dead. Every filter below goes through this one function."""
+    return entry.get("_effective_status") or entry.get("status", "")
+
+
+def load_failure_registry(registry_path: Path,
+                          project_root: Path | None = None) -> list[dict]:
     """Load registry entries whose status is scanned (active or resolved).
 
     A RESOLVED entry is exactly the one whose pattern must not come back, so
     both statuses are loaded. Parse goes through gate_common so a corrupted
     line behaves the same here as in the hygiene gate.
+
+    With ``project_root``, the project overlay's legacy-status seal is applied
+    first, so a sealed historical `open` row is loaded as `active`. Without it
+    the registry is read strictly (no exemption), which is the explicit
+    single-file mode.
     """
     entries, _errors = read_jsonl_registry(registry_path)
-    return [e for e in entries if e.get("status") in SCANNED_STATUSES]
+    for entry in entries:
+        entry.pop("_effective_status", None)
+    from gate_overlay import is_project_overlay
+    if project_root is not None and is_project_overlay(project_root, registry_path):
+        overlay_ids = legacy_status.overlay_row_ids(project_root)
+        legacy_status.apply_seal(
+            entries, overlay_ids,
+            legacy_status.evaluate(project_root, overlay_ids=overlay_ids))
+    return [e for e in entries if effective_status(e) in SCANNED_STATUSES]
 
 
 def load_active_failures(entries: list[dict]) -> list[dict]:
@@ -445,6 +467,8 @@ def load_active_failures(entries: list[dict]) -> list[dict]:
 
     Preserves DevGate's original behaviour: only ACTIVE failures produce the
     "this file has known bug history" advisory, so resolved bugs don't spam the
-    report for every file they ever touched.
+    report for every file they ever touched. A sealed legacy `open` row is
+    active here too (base-open-01): a known, unfixed bug in a file must still
+    be named when that file changes.
     """
-    return [e for e in entries if e.get("status") == "active"]
+    return [e for e in entries if effective_status(e) == "active"]

@@ -1,0 +1,19 @@
+{
+  "_note": "DRAFT \u2014 the lead appends this to .guardrails/failure-registry.jsonl in the push the fix lands in, replacing draft_fix_commit with the true 40-hex commit. Do not append it before that commit exists: rel-fixcommit-01 verifies the row against this repo's reachable history.",
+  "failure_id": "FAIL-20261214R3OPEN",
+  "timestamp": "2026-12-14T00:00:00Z",
+  "category": "regression",
+  "severity": "high",
+  "error_message": "Legacy project overlay rows with status=open and fix_commit=pending were rejected by the hygiene vocabulary on one side and silently dropped from regression_pattern enforcement and affected_files on the other.",
+  "root_cause": "The writer vocabulary and the reader vocabulary disagreed: the hub enum has no open, the consumer's older tool wrote it, SCANNED_STATUSES filtered it out, and the append-only rule forbade repairing the row.",
+  "affected_files": [
+    "scripts/failure_registry_check.py",
+    "scripts/gate_overlay.py",
+    "scripts/regression_diff.py"
+  ],
+  "fix_commit": "draft_fix_commit",
+  "regression_pattern": "e\\.get\\(\"status\"\\) in statuses",
+  "prevention_rule": "A registry status outside the writer vocabulary must be read through one shared effective-status view (legacy_status) that the hygiene gate, the merged read and the pattern scan all use; a compatibility exemption binds reviewed bytes and provenance and never adds a writer status.",
+  "status": "resolved",
+  "updated_at": "2026-12-14T00:00:00Z"
+}

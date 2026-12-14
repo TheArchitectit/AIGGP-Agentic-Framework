@@ -182,7 +182,7 @@ def report(name: str, result: str, checked: int, surfaces: str = "",
 
 def finish(name: str, code: int, root: Path | None = None,
            standard: list[str] | None = None, surfaces: str = "",
-           checked: int | None = None) -> int:
+           checked: int | None = None, details: str = "") -> int:
     """The adoption shim: a gate's `__main__` becomes
 
         sys.exit(gate_report.finish("check_charset", main()))
@@ -197,7 +197,8 @@ def finish(name: str, code: int, root: Path | None = None,
     subject, counted = subject_digest(root, True, [])
     result = {0: "OK", 1: "FAIL", 3: "NOT_RUN"}.get(code, "FAIL")
     return report(name, result, checked if checked is not None else counted,
-                  surfaces, subject, standard_digest(root, standard or []))
+                  surfaces, subject, standard_digest(root, standard or []),
+                  details)
 
 
 def main() -> int:

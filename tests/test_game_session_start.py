@@ -488,7 +488,11 @@ def test_shell_and_opencode_carrier_adapters_accept_and_refuse(tmp_path):
     dg_rules = tmp_path / ".devgate" / ".guardrails" / "prevention-rules"
     dg_scripts.mkdir(parents=True)
     dg_rules.mkdir(parents=True)
-    for name in ("game_session_start.py", "gate_common.py", "gate_overlay.py"):
+    # The carrier fixture copies the modules the brain imports, so the list
+    # must track gate_overlay's own imports (legacy_status / legacy_provenance
+    # — the historical `open` seal contract, base-open-01).
+    for name in ("game_session_start.py", "gate_common.py", "gate_overlay.py",
+                 "legacy_status.py", "legacy_seal_io.py", "legacy_provenance.py"):
         shutil.copy2(REPO / "scripts" / name, dg_scripts / name)
     shutil.copytree(REPO / "scripts" / "lib", dg_scripts / "lib")
     shutil.copy2(brain.SCHEMA_PATH, dg_rules / "session-manifest.schema.json")
