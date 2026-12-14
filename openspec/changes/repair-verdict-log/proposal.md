@@ -8,3 +8,5 @@ Initialize a private, run-specific log in the first executable setup step. Pass 
 
 ## Impact
 Only the existing local CI lane. No extra scheduled runs, permissions, third-party actions or publication steps.
+
+The subsequent open-item run 49322284310 reported five literal detector examples. Preserve the exact negative fixtures and archived requirement while distinguishing those five reviewed lines from implementation claims.
