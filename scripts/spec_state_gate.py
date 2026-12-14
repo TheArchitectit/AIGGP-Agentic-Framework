@@ -481,10 +481,19 @@ def main() -> int:
     ap.add_argument("--repo", default=None, help="repo root (default: this script's repo, by layout)")
     ap.add_argument("--base", default="HEAD^", help="base revision (default HEAD^)")
     ap.add_argument("--head", default="HEAD", help="head revision (default HEAD)")
-    ap.add_argument("--ledger", default="openspec/state-ledger.jsonl", help="ledger path")
+    # Resolved against the project root, never the process cwd: a consumer
+    # layout otherwise reads the DevGate tooling's own ledger and reports
+    # VIOLATION on rows whose base commits exist only in DevGate (#78).
+    ap.add_argument("--ledger", default=None, help="ledger path (default: <project root>/openspec/state-ledger.jsonl)")
     args = ap.parse_args()
 
-    repo = Path(args.repo).resolve() if args.repo else SCRIPTS.parent
+    # Layout contract (root-anchor-01/-03): resolve the project root from this
+    # script's location, so a consumer checkout is evaluated against its OWN
+    # openspec/ and state ledger rather than the DevGate tooling tree (#77, #78).
+    import sys as _sys
+    _sys.path.insert(0, str(SCRIPTS / "lib"))
+    from project_root import project_root_for  # noqa: E402
+    repo = Path(args.repo).resolve() if args.repo else project_root_for(SCRIPTS.parent)
     if not (repo / ".git").exists():
         return die(f"{repo} is not a git checkout", EXIT_USAGE)
     for rev in (args.base, args.head):
@@ -494,7 +503,8 @@ def main() -> int:
     if rc != 0:
         return die(f"cannot compute the range {args.base}..{args.head}", EXIT_USAGE)
 
-    violations = reconcile(repo, args.base, args.head, args.ledger)
+    ledger = Path(args.ledger) if args.ledger else (repo / "openspec" / "state-ledger.jsonl")
+    violations = reconcile(repo, args.base, args.head, ledger)
     if not violations:
         print(f"spec-state: OK — {args.base}..{args.head} reconciled "
               f"({out.strip()} commit(s))")

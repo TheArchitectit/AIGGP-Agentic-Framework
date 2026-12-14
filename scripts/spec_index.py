@@ -254,7 +254,13 @@ def main() -> int:
     group.add_argument("--check", action="store_true", help="exit 1 when the file is not generated")
     args = ap.parse_args()
 
-    root = Path(args.repo).resolve() if args.repo else SCRIPTS.parent
+    # Layout contract (root-anchor-01/-03): the project root is a function of this
+    # script's own location, so a consumer checkout writes into ITS openspec/, not
+    # the DevGate tooling tree. Observed 2026-12-12 writing the tooling INDEX.md (#77).
+    import sys as _sys
+    _sys.path.insert(0, str(SCRIPTS / "lib"))
+    from project_root import project_root_for  # noqa: E402
+    root = Path(args.repo).resolve() if args.repo else project_root_for(SCRIPTS.parent)
     index = root / "openspec" / "INDEX.md"
     if not index.is_file():
         print(f"spec-index: {index} does not exist", file=sys.stderr)
