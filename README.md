@@ -18,6 +18,72 @@ non-authorizing by construction and is not an OAP integration.
 DevGate does not rearrange your code. It imposes no directory layout, language,
 package manager, or test framework. It looks at what you have and gates it.
 
+## MSP and ISP ecosystem — proposed connectivity
+
+**This repository:** Local CI quality evidence and runner monitoring. [Design](openspec/changes/design-provider-tenancy/design.md) · [Sprints](openspec/changes/design-provider-tenancy/sprint-plan.md) · [Tasks](openspec/changes/design-provider-tenancy/tasks.md)
+
+**Design, not deployed topology.** Solid arrows identify existing interface families, not verified live connections. Dashed arrows are proposed integrations or controls. The customer boundary repeats for every tenant. No product needs access to a shared customer database.
+
+```mermaid
+flowchart TB
+  Ops[Provider NOC and delegated operators] --> Portal[Mission Control dashboards]
+  User[Customer administrators and viewers] --> Portal
+  Portal -. scoped session .-> IAM[Identity, membership and policy]
+  Portal -. authorized summaries .-> Rollup[(Provider summary store)]
+  subgraph Customer[One isolated customer data plane]
+    MC[Mission Control tenant API]
+    Agent[OpenAgent Platform: workflows and RMM]
+    Router[R.A.D.1.C.A.1: native A2A and retrieval]
+    MCP[OpenMCP: tools and plugins]
+    GW[RAD Gateway: model policy and usage]
+    Broker[Tenant connector broker and vault]
+    Fleet[AIGGP DevGate hub and local CI workers]
+    Export[Redacted snapshot and audit exporter]
+    MC -->|Native A2A and MCP| Router
+    MC -->|Model API| GW
+    MC -. Delegated work .-> Agent
+    Agent -. Scoped task .-> Router
+    Router -. Approved tool .-> MCP
+    Router -. Optional inference .-> GW
+    Agent -. Approved inference .-> GW
+    MC -. CI policy .-> Broker
+    Fleet -. Local evidence .-> MC
+    Fleet -. Optional feed lease .-> Broker
+    Agent -. Service connectors .-> Broker
+    MCP -. Tool capability .-> Broker
+    MC -.-> MDb[(Portal DB)]
+    Agent -.-> ADb[(Agent DB)]
+    Router -.-> RDb[(Task and retrieval DB)]
+    MCP -.-> TDb[(Tool state DB)]
+    GW -.-> GDb[(Usage and routing DB)]
+    MC -. Scoped receipts .-> Export
+    Agent -.-> Export
+    Router -.-> Export
+    MCP -.-> Export
+    GW -.-> Export
+    Fleet -.-> Export
+  end
+  Portal -. Authorized drill down .-> MC
+  IAM -. Short lived grants .-> MC
+  Export -. Signed minimal snapshots .-> Rollup
+  Broker -. One dedicated App per connected tenant .-> GH[GitHub.com]
+  Broker -. Restricted adapters .-> Systems[MSP ticketing and backups / ISP NMS, IPAM and OSS-BSS]
+  GW -->|Approved destinations| Models[Local or permitted external models]
+  Infra[infra-info: deployment and recovery records] -. Documents only .-> Portal
+```
+
+| Initiator → destination | Contract and authority |
+| --- | --- |
+| Portal → customer API | Individual identity, explicit delegation, customer-wide or narrower dashboard scope. Provider rollups never query tenant databases. |
+| MC → OpenAgent → router | One workflow owner; recheck delegated authority at every hop. Direct MC → router remains available. No mandatory relay. |
+| MC → router / Gateway | Native task send uses `/v1/a2a/tasks/send`; status paths differ: router `/a2a/tasks/{id}`, Gateway `/v1/a2a/tasks/{id}`. A model `/v1` base is not an A2A origin. |
+| Router → OpenMCP | Versioned discovery and approved, idempotent tool calls. Bind session, exact intent and workspace. Do not reuse model or browser credentials. |
+| MC, agents or router → RAD Gateway | Per-customer model grants, destination policy, cost limits and redacted usage. No cross-customer fallback. |
+| Local CI → MC; broker → GitHub | Local reporting by default. One reader per feed; scoped App installations, budgets and deduplication. Enterprise support is future work. |
+| Services → exporter → provider | Signed, time-bounded summaries only. Missing telemetry is unknown, not zero. Operator evidence stays within its authorized scope. |
+
+Responses return to the initiating service with a correlation ID. Each service enforces its own authorization and owns its database, keys and recovery plan. **No compliance or interoperability certification is implied.**
+
 ## What ships today
 
 DevGate catches fast problems—SQL injection, unhandled promises, committed

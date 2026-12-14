@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-13T05:30:36Z",
+ "generated": "2026-12-14T14:59:26Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -2012,6 +2012,25 @@
       ]
      }
     ]
+   },
+   "fw-corruption-03": {
+    "spec": "openspec/changes/repair-proof-refresh/specs/data-corruption/spec.md",
+    "sources": [
+     {
+      "path": "scripts/check_corruption.py",
+      "sha256": "e91a8b7c87ca8e42c1335194f7e884b444ee2871b338129b3b9976d9ffb353a8",
+      "lines": [
+       146
+      ]
+     },
+     {
+      "path": "tests/test_check_corruption.py",
+      "sha256": "75ef61c9bd791086f052c02c6c1d10035a6159a849aca6dad101ba3153a08849",
+      "lines": [
+       127
+      ]
+     }
+    ]
    }
   },
   "decision-contract": {
@@ -2294,7 +2313,7 @@
     "sources": [
      {
       "path": "hub/registry.py",
-      "sha256": "65e5de504b431e7ce9fb342f6ad87aa0c6af48d6951b47a8a2c0a3c5779583d0",
+      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
       "lines": [
        156
       ]
@@ -2308,7 +2327,7 @@
      },
      {
       "path": "tests/test_hub_enroll_heartbeat.py",
-      "sha256": "117d6e5cbc9a9311692bc3910f06082f06b36760586c78193b18b4988c270aa3",
+      "sha256": "7a6da125710799b6b22501ec36ebf6257e3d00cb4ce21580e253011b8b57c51c",
       "lines": [
        1
       ]
@@ -5480,7 +5499,7 @@
     "sources": [
      {
       "path": "scripts/spec_gap_scan.py",
-      "sha256": "9337f4dae4f65b9445bfb9a0dd56ed2d0670bfd8d7af4631a362b46a5c9d288e",
+      "sha256": "9d76ec9fa7e915b7aec50c5c10ea1ed7261f297734ad166a0056beb9b709a62f",
       "lines": [
        79
       ]
@@ -6159,7 +6178,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -6178,9 +6197,9 @@
     "sources": [
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "f3de3f81b55ccd9966c27362661b1f731cf3dd75dfd2baf4e745c7e65d0069d1",
       "lines": [
-       155
+       127
       ]
      },
      {
@@ -6232,7 +6251,7 @@
      },
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "f3de3f81b55ccd9966c27362661b1f731cf3dd75dfd2baf4e745c7e65d0069d1",
       "lines": [
        23
       ]
@@ -6265,7 +6284,7 @@
      },
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "f3de3f81b55ccd9966c27362661b1f731cf3dd75dfd2baf4e745c7e65d0069d1",
       "lines": [
        23
       ]
@@ -6356,7 +6375,7 @@
     "sources": [
      {
       "path": "hub/registry.py",
-      "sha256": "65e5de504b431e7ce9fb342f6ad87aa0c6af48d6951b47a8a2c0a3c5779583d0",
+      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
       "lines": [
        8
       ]
@@ -6459,14 +6478,14 @@
      },
      {
       "path": "hub/registry.py",
-      "sha256": "65e5de504b431e7ce9fb342f6ad87aa0c6af48d6951b47a8a2c0a3c5779583d0",
+      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
       "lines": [
        8
       ]
      },
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "f3de3f81b55ccd9966c27362661b1f731cf3dd75dfd2baf4e745c7e65d0069d1",
       "lines": [
        23
       ]
@@ -6649,7 +6668,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        21
       ]
@@ -6748,7 +6767,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        19
       ]
@@ -6821,7 +6840,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        21
       ]
@@ -7329,6 +7348,8 @@
     ]
    }
   },
+  "proof-refresh": {},
+  "provider-ci-evidence": {},
   "publish-safety": {
    "rel-artifact-01": {
     "spec": "openspec/specs/publish-safety/spec.md",
@@ -7772,9 +7793,9 @@
     "sources": [
      {
       "path": "scripts/check_corruption.py",
-      "sha256": "a03aed782791b04c86d4cb6b26a96e9d259ab1a9fa9212cf64fa0d33d8ec524f",
+      "sha256": "e91a8b7c87ca8e42c1335194f7e884b444ee2871b338129b3b9976d9ffb353a8",
       "lines": [
-       357
+       359
       ]
      },
      {
@@ -7965,12 +7986,45 @@
    }
   },
   "runner-monitoring": {
+   "mon-capacity-01": {
+    "spec": "openspec/specs/runner-monitoring/spec.md",
+    "sources": [
+     {
+      "path": "hub/capacity.py",
+      "sha256": "f2e6d59177f482497f011b0b3ea9e1d8aff8b83568ebf3a484ef0905ef6f0765",
+      "lines": [
+       24
+      ]
+     },
+     {
+      "path": "tests/test_hub_capacity.py",
+      "sha256": "420dbb76c867db2819c74ab5858c25ee2c6b23a0ff24d03d6f8bf77922b8e4bf",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_hub_capacity_heartbeat.py",
+      "sha256": "9c9cc7d15c90f23c353bfc605a68f27eb6d5be8bfe51618e60e2d147f3529d89",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_hub_monitor_capacity.py",
+      "sha256": "bcaa64509bd24fa2188ef8f22c8a93e6a94e21a15ccc64fe7ce20c84d0f97b31",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
    "mon-drift-01": {
     "spec": "openspec/specs/runner-monitoring/spec.md",
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -7996,7 +8050,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -8015,7 +8069,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -8041,7 +8095,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -8920,7 +8974,7 @@
      },
      {
       "path": "scripts/spec_index.py",
-      "sha256": "6388f1f87a0142eb821aefed140478823d00374fb6ab464b809f02cabceed622",
+      "sha256": "870befbe2a07ee8fd0c5175c1680c5e2763602b13f3036f9ee036ac026dc7112",
       "lines": [
        2
       ]
@@ -9519,8 +9573,8 @@
   }
  },
  "summary": {
-  "total": 357,
-  "proven": 337,
+  "total": 359,
+  "proven": 339,
   "unproven": 20
  }
 }
