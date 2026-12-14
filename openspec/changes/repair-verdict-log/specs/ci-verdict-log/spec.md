@@ -16,3 +16,7 @@ CI SHALL create a unique verdict log at step runtime and evaluate the accumulate
 - **WHEN** a job emits a malformed record, even after an otherwise valid one, or a multiword gate name reports an unowned skip
 - **THEN** the job fails rather than misclassifying the log as containing no skips
 - **AND** the existing standalone fleet TSV interface remains available
+
+#### Scenario: Reviewed negative examples
+- **WHEN** the evidence gate checks the archived detector example and scope test payloads
+- **THEN** only the five reviewed source lines qualify for their repository-bound exemptions; changed bytes and new markers remain findings
