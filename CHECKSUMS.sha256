@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-14T23:27:03Z
+# DevGate release checksums — generated 2026-12-15T03:16:38Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -194,6 +194,7 @@ efcfd53e55216bd155b09fb805b5422348919d83e13090476fb5c65f8421ad90  scripts/regres
 f789a6012bcff844974df43b799d34dce3c7f6781fac456852c8da705cb9199f  scripts/regression_sizes.py
 3157c4f8628cd43f3f261637613293ba4eaeab7ea00b35350b34706f13b9d18f  scripts/release_preflight.sh
 70e60c6a30a25ed00a01f64759e818e2482d80b9950e1895b2c1854cad40cd43  scripts/resource_audit.py
+b6a585fd2a74a9c5034e22f4eb0ba9577c5d71284222b593f60076ff2d0d17fa  scripts/review_controller.py
 6c44b3726efb9b82e4fcdd29ff998eaab1dfe9cb300a1127cc2d82c4c3b6bc08  scripts/rules_check.py
 a8801827950f46770022f8070d45c487ed768b3081c37a50155c45587fd85b18  scripts/run-tests.mjs
 2a21a01acf16308e11b93794f0fc939cdca5d55b199b2ed6eba79934f4ef9848  scripts/runner-enroll.sh

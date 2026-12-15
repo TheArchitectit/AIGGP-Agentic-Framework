@@ -189,6 +189,7 @@
     "test_repin_operation": 18,
     "test_repo_isolation_qualification": 3,
     "test_resource_governance": 16,
+    "test_review_controller": 11,
     "test_reviewer_sarif": 8,
     "test_rule_behavior_mapping_qualification": 4,
     "test_rule_enforcement_qualification": 9,
@@ -243,5 +244,5 @@
     "test_watchdog_deadman_qualification": 6,
     "test_workflow_read": 15
   },
-  "total_floor": 2638
+  "total_floor": 2650
 }
