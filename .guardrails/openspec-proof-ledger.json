@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-14T23:27:03Z",
+ "generated": "2026-12-15T03:16:38Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -7915,6 +7915,48 @@
     ]
    }
   },
+  "review-controller-rehearsal": {
+   "scan-review-plan-01": {
+    "spec": "openspec/changes/rehearse-review-controller/specs/review-controller-rehearsal/spec.md",
+    "sources": [
+     {
+      "path": "scripts/review_controller.py",
+      "sha256": "b6a585fd2a74a9c5034e22f4eb0ba9577c5d71284222b593f60076ff2d0d17fa",
+      "lines": [
+       106
+      ]
+     },
+     {
+      "path": "tests/test_review_controller.py",
+      "sha256": "6b0e5e73cc4b90aac3dc44fc8b7e84480736e328c0a517f512d516d601ba2f52",
+      "lines": [
+       55,
+       93
+      ]
+     }
+    ]
+   },
+   "scan-review-plan-02": {
+    "spec": "openspec/changes/rehearse-review-controller/specs/review-controller-rehearsal/spec.md",
+    "sources": [
+     {
+      "path": "scripts/review_controller.py",
+      "sha256": "b6a585fd2a74a9c5034e22f4eb0ba9577c5d71284222b593f60076ff2d0d17fa",
+      "lines": [
+       106
+      ]
+     },
+     {
+      "path": "tests/test_review_controller.py",
+      "sha256": "6b0e5e73cc4b90aac3dc44fc8b7e84480736e328c0a517f512d516d601ba2f52",
+      "lines": [
+       55,
+       181
+      ]
+     }
+    ]
+   }
+  },
   "reviewed-corruption-transitions": {
    "scan-corruption-reviewed-authority-01": {
     "spec": "openspec/changes/provision-exact-corruption-reviews/specs/reviewed-corruption-transitions/spec.md",
@@ -9798,8 +9840,8 @@
   }
  },
  "summary": {
-  "total": 368,
-  "proven": 348,
+  "total": 370,
+  "proven": 350,
   "unproven": 20
  }
 }
