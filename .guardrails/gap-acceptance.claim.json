@@ -146,11 +146,11 @@
     {
       "id": "agent-procedure-01",
       "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
-      "sha256": "df01250ec807cd9e7c34852fcee6dfd418da454072d2163551b10416dffb1634"
+      "sha256": "171964146e4baad997376111fd8bcf484d480b576c7cfb046fceb2eb7a9fac97"
     }
   ],
   "bound_digests": {
-    "entries": "sha256:0ee6a32154a04838fab30cffe76088719e60f85fe54389b813cbdf1d77010137"
+    "entries": "sha256:02ce2acb6193897e50f973af7c9b629862ecf6125e6796ac7ee94ba7a3ffe299"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
@@ -187,15 +187,15 @@
         "drift-setup-note-01",
         "agent-procedure-01"
       ],
-      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=regenerate_openspec.py \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
+      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=Claude Code independent audit subagent session (hub-r4-qualify, base 10e2f78ad295) \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
     },
     "ok": true,
     "verifier": "audit_verifier"
   },
   "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
-  "sealed_by": "regenerate_openspec.py",
+  "sealed_by": "Claude Code independent audit subagent session (hub-r4-qualify, base 10e2f78ad295)",
   "state": "VERIFIED",
-  "subject_digest": "sha256:0ee6a32154a04838fab30cffe76088719e60f85fe54389b813cbdf1d77010137",
+  "subject_digest": "sha256:02ce2acb6193897e50f973af7c9b629862ecf6125e6796ac7ee94ba7a3ffe299",
   "transitions": [
     {
       "reason": "created",
@@ -206,5 +206,5 @@
       "to": "VERIFIED"
     }
   ],
-  "verifier_role": "audit-agent"
+  "verifier_role": "independent-audit-agent"
 }
