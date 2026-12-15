@@ -98,7 +98,7 @@ separate owner decision.
 The [v1.4.5 release source evidence](docs/release-evidence/AIGGP-v1.4.5-source-candidate.md)
 records the qualified hub credential-lifetime source
 (`d31d48d430208a117293fe610cf54de5882a09f5`, landed patch-identically on the
-v1.4.4 line), the 7-of-7 CI-HOST-A native/App pairs, the preserved
+v1.4.4 line), the 7-of-7 CI-HOST native/App pairs, the preserved
 first-candidate fixture failures and correction, and the scope limits —
 Gateway adoption of the `daemon-03`/`daemon-04` evidence remains a separate
 downstream act.
@@ -107,14 +107,14 @@ The [v1.4.4 release source evidence](docs/release-evidence/AIGGP-v1.4.4-source-c
 records the qualified sweep-hardening and CI token-readback source
 (`89fcd0112e2193b15ebfc9fadb34727bd484e372`, containing the qualified sweep
 commit `137ee77066deea972425707e2e6a93054463c959`), each topic's seven
-CI-HOST-A native/App pairs, the preserved earlier-candidate failures, and the
+CI-HOST native/App pairs, the preserved earlier-candidate failures, and the
 scope limits (no publication, no live fleet sweep, no Gateway adoption —
 the separate daemon-token candidate stays with Gateway and the operator).
 
 The active [v1.4.3 Go-marker release qualification](openspec/changes/qualify-v1.4.3-go-marker-release/proposal.md)
 tracks exact-source checks, publication, digest promotion and downstream
 handoff as separate evidence. The [v1.4.3 source candidate evidence](docs/release-evidence/AIGGP-v1.4.3-source-candidate.md)
-records source qualification, seven successful CI-HOST-A native/App pairs, and the AIGGP-only full-history result; release-tag evidence and image promotion are tracked separately.
+records source qualification, seven successful CI-HOST native/App pairs, and the AIGGP-only full-history result; release-tag evidence and image promotion are tracked separately.
 Public receipts for [v1.4.1](docs/release-evidence/AIGGP-release-v1.4.1-18-paired-receipts.md)
 and [v1.4.2](docs/release-evidence/AIGGP-v1.4.2-verification.md) are restored
 under `docs/release-evidence/` and linked from DG-22.
