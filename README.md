@@ -98,7 +98,7 @@ separate owner decision.
 The [v1.4.5 release source evidence](docs/release-evidence/AIGGP-v1.4.5-source-candidate.md)
 records the qualified hub credential-lifetime source
 (`d31d48d430208a117293fe610cf54de5882a09f5`, landed patch-identically on the
-v1.4.4 line), the 7-of-7 UCS03 native/App pairs, the preserved
+v1.4.4 line), the 7-of-7 CI-HOST native/App pairs, the preserved
 first-candidate fixture failures and correction, and the scope limits —
 Gateway adoption of the `daemon-03`/`daemon-04` evidence remains a separate
 downstream act.
@@ -107,14 +107,14 @@ The [v1.4.4 release source evidence](docs/release-evidence/AIGGP-v1.4.4-source-c
 records the qualified sweep-hardening and CI token-readback source
 (`89fcd0112e2193b15ebfc9fadb34727bd484e372`, containing the qualified sweep
 commit `137ee77066deea972425707e2e6a93054463c959`), each topic's seven
-UCS03 native/App pairs, the preserved earlier-candidate failures, and the
+CI-HOST native/App pairs, the preserved earlier-candidate failures, and the
 scope limits (no publication, no live fleet sweep, no Gateway adoption —
 the separate daemon-token candidate stays with Gateway and the operator).
 
 The active [v1.4.3 Go-marker release qualification](openspec/changes/qualify-v1.4.3-go-marker-release/proposal.md)
 tracks exact-source checks, publication, digest promotion and downstream
 handoff as separate evidence. The [v1.4.3 source candidate evidence](docs/release-evidence/AIGGP-v1.4.3-source-candidate.md)
-records source qualification, seven successful UCS03 native/App pairs, and the AIGGP-only full-history result; release-tag evidence and image promotion are tracked separately.
+records source qualification, seven successful CI-HOST native/App pairs, and the AIGGP-only full-history result; release-tag evidence and image promotion are tracked separately.
 Public receipts for [v1.4.1](docs/release-evidence/AIGGP-release-v1.4.1-18-paired-receipts.md)
 and [v1.4.2](docs/release-evidence/AIGGP-v1.4.2-verification.md) are restored
 under `docs/release-evidence/` and linked from DG-22.
@@ -388,7 +388,7 @@ context produce a canonical result with the frozen exit-code matrix (0 PASS,
 10 ADVISORY, 20 FAIL, 30–40 ERROR classes) plus sealed, secret-redacted
 evidence. `python -m hub.coherence --request` runs the evaluator; `--launch-config`
 runs it inside a digest-pinned, read-only, non-root, network-none Podman
-container whose isolation is derived host-side.
+container whose isolation is derived LOCAL-HOST-1.
 
 The service and its decision/evidence stack are shipped DevGate components.
 Adoption-ladder and fleet-integration work remains in progress; do not read the
@@ -537,7 +537,7 @@ directory is added here, add it to that list in the same commit.
 Seven workflow templates ship in `templates/github-workflows/`: guardrails
 compliance, secret validation, file size, smoke gate, scheduled drift scan,
 spec coherence, and specs validation. Each has a `SETUP` header and
-`CUSTOMIZE` placeholders. `detect-host-ci.py` reads the host repository's
+`CUSTOMIZE` placeholders. `detect-LOCAL-HOST-2.py` reads the host repository's
 `runs-on:` labels instead of assuming `ubuntu-latest`.
 
 DevGate runs its secret-scanning template on itself and reports findings by rule,
@@ -550,7 +550,7 @@ A job that needs a container engine (`podman build`, a digest-pinned
 rootless podman cannot create a sub-userns inside a containerized runner's own
 userns, so `newuidmap` fails regardless of subuid ranges, added capabilities or
 userns mode. Route those jobs to a dedicated label — this repository uses
-`runs-on: devgate-podman`, a host-level unprivileged runner on the same
+`runs-on: devgate-podman`, a LOCAL-HOST-3 unprivileged runner on the same
 self-hosted machine, with its own rootless podman storage, no sudo and no
 podman socket. Keep every other job on the ordinary fleet label: a single
 engine-capable runner is deliberate, not a pool.
