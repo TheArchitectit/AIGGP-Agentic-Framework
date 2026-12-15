@@ -33,6 +33,8 @@ import json
 import sys
 from pathlib import Path
 
+# spec: game-phase-report-01
+NO_MANIFEST = "no game manifest supplied (--manifest) owner:framework-maintainer"
 PHASE_ORDER = ("prototype", "pre-alpha", "alpha", "beta", "release")
 
 # The reference matrix: game type -> phase -> the row (gates; the screens and
@@ -142,8 +144,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="the game version under evaluation")
     args = ap.parse_args(argv)
     if not args.manifest:
-        print("game-phase-gate: NOT_RUN — no game manifest (this tree is not a "
-              "game repo); the phase matrix does not apply", file=sys.stderr)
+        print(f"game-phase-gate: NOT_RUN — {NO_MANIFEST}", file=sys.stderr)
         return 3
     path = Path(args.manifest)
     if path.is_dir():
@@ -168,4 +169,5 @@ if __name__ == "__main__":
     # NOT_RUN means zero inputs were evaluated — say that, do not borrow the
     # tree's file count (the vacuity rule requires the honest number).
     sys.exit(gate_report.finish("game-phase", _rc, standard=[__file__],
-                                checked=0 if _rc == 3 else None))
+                                checked=0 if _rc == 3 else None,
+                                details=NO_MANIFEST if _rc == 3 else ""))

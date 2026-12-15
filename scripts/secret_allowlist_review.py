@@ -60,19 +60,19 @@ def review(entries: list[dict], window_days: int,
         if date_str is None:
             undatable.append({"index": index,
                               "rule": entry.get("rule", "?"),
-                              "path": entry.get("path", "?")})
+                              "path": entry.get("source_path", entry.get("path", "?"))})
             continue
         try:
             verified = datetime.date.fromisoformat(date_str)
         except ValueError:
             undatable.append({"index": index,
                               "rule": entry.get("rule", "?"),
-                              "path": entry.get("path", "?")})
+                              "path": entry.get("source_path", entry.get("path", "?"))})
             continue
         age = (today - verified).days
         if age > window_days:
             overdue.append({"index": index, "rule": entry.get("rule", "?"),
-                            "path": entry.get("path", "?"), "age_days": age,
+                            "path": entry.get("source_path", entry.get("path", "?")), "age_days": age,
                             "verified": date_str})
         else:
             current.append(index)

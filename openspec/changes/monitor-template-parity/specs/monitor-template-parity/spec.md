@@ -18,3 +18,7 @@ GitHub and GitLab templates SHALL run the same NOT_RUN monitor CLI against a fle
 - **WHEN** a report is missing, contains an anonymous skip, omits a required owner or expiry, or contains no skip rows
 - **THEN** the corresponding job exits nonzero, including exit 3 for zero evaluated skips
 - **AND** a report satisfying the enabled checks returns success
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `gate-monitor-parity-01` | **WIRED** | `templates/github-workflows/not-run-monitor.yml`, `templates/gitlab-ci/not-run-monitor.gitlab-ci.yml` | `tests/test_gitlab_template_bootstrap.py`, `tests/test_template_supply_chain.py` |

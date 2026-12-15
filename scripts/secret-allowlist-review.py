@@ -44,7 +44,7 @@ def review(entries, today, window_days):
     overdue, undatable = [], []
     for i, e in enumerate(entries):
         d = entry_date(e)
-        label = f"entry {i}: rule={e.get('rule')} path={e.get('path')}"
+        label = f"entry {i}: rule={e.get('rule')} path={e.get('source_path', e.get('path'))}"
         if d is None:
             undatable.append(label)
         elif (today - d).days > window_days:

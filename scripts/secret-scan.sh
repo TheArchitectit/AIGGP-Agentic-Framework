@@ -39,7 +39,7 @@
 # one entry for one false positive must not immunise a ruleset — and docs are
 # not excluded from the scan, because docs are where people paste real
 # credentials. A history-only entry may additionally set scope=history and
-# must bind the rule, exact path, full 40-character commit_sha, and one or more
+# must bind the rule, exact source_path (or historical path), full commit_sha, and one or more
 # exact lines. History entries never cover the working tree or another commit,
 # path, rule, or line.
 #
@@ -127,6 +127,12 @@ for i, e in enumerate(entries):
     if not isinstance(e, dict):
         print(f"[secret-scan] allowlist entry {i} is not an object", file=sys.stderr)
         sys.exit(3)
+    # spec: scan-history-01 — source coordinates are never working-tree grants.
+    if "source_path" in e:
+        if e.get("scope") != "history" or "path" in e:
+            print(f"[secret-scan] entry {i} needs history scope and exactly one path", file=sys.stderr)
+            sys.exit(3)
+        e["path"] = e.pop("source_path")
     for field in ("rule", "path", "reason"):
         v = e.get(field)
         if not isinstance(v, str) or not v.strip():
@@ -280,6 +286,10 @@ if os.path.exists(allow_path):
     entries = json.load(open(allow_path)).get("entries", [])
 for e in entries:
     if isinstance(e, dict):
+        if "source_path" in e:
+            if e.get("scope") != "history" or "path" in e:
+                sys.exit(3)
+            e["path"] = e.pop("source_path")
         e["path"] = repo_rel(e.get("path", ""))
 
 findings = []
