@@ -107,7 +107,9 @@ pre-archive path must be re-based in the SAME push:
   rows keep their bound commit's path — they describe the old tree),
 - `.gitattributes` byte-identity rules,
 - the test path constants and the tree-scan exclusions,
-- the secret-allowlist entries,
+- the working-tree secret dispositions (history-only records must retain
+  their original commit, path and line numbers; verify old and archived
+  paths independently, never broaden the match to both trees),
 - the sprint-plan links and the archive routing record,
 - the closure-table path cells.
 

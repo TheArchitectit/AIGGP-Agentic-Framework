@@ -20,3 +20,7 @@ CI SHALL create a unique verdict log at step runtime and evaluate the accumulate
 #### Scenario: Reviewed negative examples
 - **WHEN** the evidence gate checks the archived detector example and scope test payloads
 - **THEN** only the five reviewed source lines qualify for their repository-bound exemptions; changed bytes and new markers remain findings
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fw-ci-report-01` | **WIRED** | `.github/workflows/ci.yml`, `scripts/not_run_monitor.py` | `tests/test_ci_verdict_log.py`, `tests/test_self_gate_ordering.py`, `tests/test_open_item_gates.py` |

@@ -24,6 +24,7 @@ known by construction.
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -317,6 +318,34 @@ def test_a_root_that_is_not_the_tree_under_test_refuses(tmp_path):
     file, not report a verdict against nothing."""
     with pytest.raises(FileNotFoundError, match="widget.py"):
         h.run_entry("case", [KILLS], ["test_widget.py"], {}, True, root=tmp_path)
+
+
+# spec: fw-ci-size-mutations-01
+@pytest.mark.parametrize("label, candidate", [("S3", "scripts"), ("S4", "web")])
+def test_size_mutation_removes_only_its_walk_candidate(tmp_path, label, candidate):
+    """Exercise the real battery edits and gate_common re-export off-tree."""
+    from mutation_battery_size_scope import MUTATIONS
+
+    (edits,) = [edits for name, edits, _, _ in MUTATIONS if name.startswith(label + ":")]
+    ((target, old, new),) = edits
+    for rel in ("scripts/gate_common.py", "scripts/lib/scope_walk.py", "scripts/lib/project_root.py"):
+        dest = tmp_path / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(h.REPO / rel, dest)
+
+    def candidates():
+        return json.loads(subprocess.check_output([
+            sys.executable, "-B", "-c",
+            "import json, gate_common; print(json.dumps(gate_common.DEFAULT_SOURCE_DIR_CANDIDATES))",
+        ], cwd=tmp_path / "scripts", text=True))
+
+    before = candidates()
+    assert before.count(candidate) == 1
+    path = tmp_path / target
+    source = path.read_text(encoding="utf-8")
+    assert source.count(old) == 1 and new not in source
+    path.write_text(source.replace(old, new), encoding="utf-8")
+    assert candidates() == [item for item in before if item != candidate]
 
 
 def test_the_batteries_carry_no_harness_of_their_own():

@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-14T22:55:57Z",
+ "generated": "2026-12-14T23:27:03Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1438,6 +1438,13 @@
       "sha256": "728a39a4134a688f6b6f3a354366cb8bc835d772963c768e60c7bd9890722139",
       "lines": [
        1
+      ]
+     },
+     {
+      "path": "tests/test_ci_verdict_log.py",
+      "sha256": "ca22f8e3171ba90058f10e1f00bb5a2ee58149f35525bc24fce9e438573fe593",
+      "lines": [
+       11
       ]
      }
     ]
@@ -5070,6 +5077,25 @@
      }
     ]
    },
+   "fw-ci-size-mutations-01": {
+    "spec": "openspec/changes/repair-size-mutations/specs/framework-ci/spec.md",
+    "sources": [
+     {
+      "path": "tests/mutation_battery_size_scope.py",
+      "sha256": "69a637351830861a0df01eba0154d8b406c6cd4c44558b4eac1dd223e0016088",
+      "lines": [
+       52
+      ]
+     },
+     {
+      "path": "tests/test_mutation_harness.py",
+      "sha256": "dc291cb4252ce94f6df363f09c94dcd3252ab2cea20529ab5df85fb5692d9980",
+      "lines": [
+       323
+      ]
+     }
+    ]
+   },
    "fw-gate-suite-01": {
     "spec": "openspec/specs/framework-ci/spec.md",
     "sources": [
@@ -5600,7 +5626,7 @@
     "sources": [
      {
       "path": "scripts/game_phase_gate.py",
-      "sha256": "ca557929a04e2d0ce0c8f7dafd28e02744c0c9d429ea7c7bae4f684ae528a015",
+      "sha256": "7f4ac286ac6855f176581dac1818371b27308cc4cfd596663e7de53db41e83a7",
       "lines": [
        2
       ]
@@ -5612,7 +5638,7 @@
     "sources": [
      {
       "path": "scripts/game_phase_gate.py",
-      "sha256": "ca557929a04e2d0ce0c8f7dafd28e02744c0c9d429ea7c7bae4f684ae528a015",
+      "sha256": "7f4ac286ac6855f176581dac1818371b27308cc4cfd596663e7de53db41e83a7",
       "lines": [
        2
       ]
@@ -5624,9 +5650,21 @@
     "sources": [
      {
       "path": "scripts/game_phase_gate.py",
-      "sha256": "ca557929a04e2d0ce0c8f7dafd28e02744c0c9d429ea7c7bae4f684ae528a015",
+      "sha256": "7f4ac286ac6855f176581dac1818371b27308cc4cfd596663e7de53db41e83a7",
       "lines": [
        2
+      ]
+     }
+    ]
+   },
+   "game-phase-report-01": {
+    "spec": "openspec/changes/own-game-phase-not-run/specs/game-type-phase-matrix/spec.md",
+    "sources": [
+     {
+      "path": "scripts/game_phase_gate.py",
+      "sha256": "7f4ac286ac6855f176581dac1818371b27308cc4cfd596663e7de53db41e83a7",
+      "lines": [
+       36
       ]
      }
     ]
@@ -7954,6 +7992,25 @@
      }
     ]
    },
+   "scan-corruption-reviewed-smoke-01": {
+    "spec": "openspec/changes/repair-protected-inputs/specs/reviewed-corruption-transitions/spec.md",
+    "sources": [
+     {
+      "path": "tests/protected_store_smoke.py",
+      "sha256": "0906c5b507e543d04d27b31cc8150dfe7f9bcc24ca5dc1cffced60305124a20e",
+      "lines": [
+       38
+      ]
+     },
+     {
+      "path": "tests/test_protected_store_smoke.py",
+      "sha256": "7ec2ce5d463cd0388fe52719a450b22bb425ff5fca89156333316d2f467c7426",
+      "lines": [
+       18
+      ]
+     }
+    ]
+   },
    "scan-corruption-reviewed-visible-01": {
     "spec": "openspec/changes/provision-exact-corruption-reviews/specs/reviewed-corruption-transitions/spec.md",
     "sources": [
@@ -8630,7 +8687,7 @@
     "sources": [
      {
       "path": "scripts/secret_allowlist_review.py",
-      "sha256": "92000607c47b9061b4c24a18132224c5babe7445f6dc576ec79fcb500e5caa5a",
+      "sha256": "208fbe9d7f7baf2362ea80f70928406886170b966f6aed859adde06762bb4d5e",
       "lines": [
        2
       ]
@@ -8640,20 +8697,22 @@
   },
   "secret-history-dispositions": {
    "scan-history-01": {
-    "spec": "openspec/specs/secret-history-dispositions/spec.md",
+    "spec": "openspec/changes/preserve-historical-disposition-paths/specs/secret-history-dispositions/spec.md",
     "sources": [
      {
       "path": "scripts/secret-scan.sh",
-      "sha256": "5a56fbb914a270b71b2bcd953b29ab8078219692c12f6a6859b5dcc31fd21763",
+      "sha256": "481b02f5d15d4c823c56163ddf7dfec4046a2773a4cc5d3a2d8730a3106b3876",
       "lines": [
-       362
+       130,
+       372
       ]
      },
      {
       "path": "tests/test_secret_scan_history.py",
-      "sha256": "25e4ccbbadddff591d08c6eb762a6457392475e234befe2608489061aa0187e7",
+      "sha256": "96404e16503f34ee3d8cf726c7b20fc2d38cf6abe6266253d8b66dcd1f78bb49",
       "lines": [
-       9
+       9,
+       125
       ]
      }
     ]
@@ -8663,15 +8722,15 @@
     "sources": [
      {
       "path": "scripts/secret-scan.sh",
-      "sha256": "5a56fbb914a270b71b2bcd953b29ab8078219692c12f6a6859b5dcc31fd21763",
+      "sha256": "481b02f5d15d4c823c56163ddf7dfec4046a2773a4cc5d3a2d8730a3106b3876",
       "lines": [
        105,
-       362
+       372
       ]
      },
      {
       "path": "tests/test_secret_scan_history.py",
-      "sha256": "25e4ccbbadddff591d08c6eb762a6457392475e234befe2608489061aa0187e7",
+      "sha256": "96404e16503f34ee3d8cf726c7b20fc2d38cf6abe6266253d8b66dcd1f78bb49",
       "lines": [
        9
       ]
@@ -9739,8 +9798,8 @@
   }
  },
  "summary": {
-  "total": 365,
-  "proven": 345,
+  "total": 368,
+  "proven": 348,
   "unproven": 20
  }
 }

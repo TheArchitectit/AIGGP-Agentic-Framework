@@ -49,7 +49,8 @@ import mutation_harness  # noqa: E402  (sibling module, tests/ is sys.path[0])
 
 SIZES = "scripts/regression_sizes.py"
 CHECK = "scripts/regression_check.py"
-COMMON = "scripts/gate_common.py"
+# spec: fw-ci-size-mutations-01
+SCOPE_WALK = "scripts/lib/scope_walk.py"
 T_SIZES = "tests/test_regression_sizes.py"
 
 # Re-pointed 2026-11-13: the tail of the tuple grew `.mjs`, `.cjs`, `.css`
@@ -62,8 +63,7 @@ EXTENSIONS_WITHOUT_SH = '''                     ".zig", ".html", ".mjs", ".cjs",
 TEST_PREFIX_WITH_SH = 'TEST_PREFIX_EXTENSIONS = (".py", ".sh", ".zig", ".mjs")'
 TEST_PREFIX_WITHOUT_SH = 'TEST_PREFIX_EXTENSIONS = (".py", ".zig", ".mjs")'
 
-# The candidate list moved to gate_common.load_source_dirs (2026-10-11) so the
-# overlay can extend it without forking. Anchors track that literal.
+# gate_common only re-exports the candidates. Mutate the declaration in scope_walk.
 DIRS_WITH_SCRIPTS = '"src", "lib", "app", "extensions", "scripts", "internal", "pkg", "cmd",'
 DIRS_WITHOUT_SCRIPTS = '"src", "lib", "app", "extensions", "internal", "pkg", "cmd",'
 DIRS_WITH_WEB = '    "web", "www", "public", "static"'
@@ -88,13 +88,13 @@ MUTATIONS = [
     # walk enters scripts/, which is where every shell script here lives. This
     # mutation is what found the missing assertion.
     ("S3: `scripts` dropped from the SOURCE_DIRS candidates — the walk never enters it",
-     [(COMMON, DIRS_WITH_SCRIPTS, DIRS_WITHOUT_SCRIPTS)],
+     [(SCOPE_WALK, DIRS_WITH_SCRIPTS, DIRS_WITHOUT_SCRIPTS)],
      [T_SIZES], {}),
 
     # S4 — the 2026-10-11 gap, on purpose this time. `web` dropped again must
     # be killed by the candidate pin + the coverage test, not by luck.
     ("S4: `web` dropped from the SOURCE_DIRS candidates — game host invisible again",
-     [(COMMON, DIRS_WITH_WEB, DIRS_WITHOUT_WEB)],
+     [(SCOPE_WALK, DIRS_WITH_WEB, DIRS_WITHOUT_WEB)],
      [T_SIZES], {}),
 ]
 

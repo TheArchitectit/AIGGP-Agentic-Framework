@@ -2,6 +2,8 @@
 """tests/test_game_phase_gate.py — the manifest-driven phase gate
 (game-matrix-01/02/03). Behavioral: real manifests, real matrix rows."""
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -66,6 +68,47 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(PhaseGateError):
                 load_manifest(Path(tmp) / "game-manifest.json")
+
+
+class ReportingTests(unittest.TestCase):
+    """game-phase-report-01: exercise the actual gate-to-monitor boundary."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.log = self.root / "verdicts.log"
+
+    def cli(self, script, *args):
+        path = Path(__file__).resolve().parents[1] / "scripts" / script
+        return subprocess.run([sys.executable, str(path), *args], cwd=self.root,
+                              env={**os.environ, "GATE_REPORT_LOG": str(self.log)},
+                              text=True, capture_output=True, check=False)
+
+    def test_no_manifest_is_owned_but_not_green(self):
+        gate = self.cli("game_phase_gate.py")
+        self.assertEqual(gate.returncode, 3, gate.stderr)
+        self.assertIn("game-phase NOT_RUN — 0 checked", gate.stdout)
+        row = self.log.read_text(encoding="utf-8")
+        self.assertEqual(row, "gate-report: game-phase NOT_RUN — no game manifest "
+                              "supplied (--manifest) owner:framework-maintainer\n")
+        monitor = ("not_run_monitor.py", "--report", self.log,
+                   "--strict-report", "--require-owner")
+        result = self.cli(*monitor)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("1/1 NOT_RUN", result.stdout)
+
+        self.log.write_text(row.replace(" owner:framework-maintainer", ""), encoding="utf-8")
+        rejected = self.cli(*monitor)
+        self.assertEqual(rejected.returncode, 1, rejected.stdout + rejected.stderr)
+        self.assertIn("no owner", rejected.stdout)
+
+    def test_explicit_missing_manifest_is_a_failure_not_a_skip(self):
+        gate = self.cli("game_phase_gate.py", "--manifest", "missing.json")
+        self.assertEqual(gate.returncode, 1, gate.stderr)
+        self.assertIn("no game-manifest.json at missing.json", gate.stderr)
+        self.assertIn("gate-report: game-phase FAIL", self.log.read_text(encoding="utf-8"))
+        self.assertNotIn("owner:", gate.stdout)
 
 
 class EvaluationTests(unittest.TestCase):

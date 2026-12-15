@@ -4,13 +4,7 @@
 
 ### Requirement: Historical open rows are read as active through a consumer seal
 <!-- id: base-open-01 -->
-A project overlay row whose `status` is `open` and whose `fix_commit` is
-`pending` SHALL be read as `active` — its `regression_pattern` compiled and its
-`affected_files` enforced — when the project's shrink-only
-`legacy-status-seal.json` binds that row. Every registry consumer (the hygiene
-gate, the merged read, the pattern scan, the affected-files advisory, the
-session advice) SHALL use the same effective status, so a compatibility read
-never fixes one gate and leaves another scanner blind.
+A project overlay `open`/`pending` row SHALL be read as `active` only when bound by the project’s historical seal. Hygiene, merged and direct readers, regression matching, affected-file checks and session advice SHALL agree on this effective status without changing the raw incident.
 
 #### Scenario: sealed historical row is enforced
 - **WHEN** a sealed `open`/`pending` overlay row's pattern reappears in added code
@@ -22,17 +16,13 @@ never fixes one gate and leaves another scanner blind.
 - **THEN** the sealed row is accepted and the unsealed row is the invalid-status
   finding it always was
 
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `base-open-01` (Historical open rows are read as active through a consumer seal) | **WIRED** | `scripts/legacy_status.py`, `scripts/gate_overlay.py`, `scripts/regression_diff.py`, `scripts/regression_legacy.py` | `tests/test_legacy_status_seal.py`, `tests/test_legacy_status_enforcement.py` |
+
 ### Requirement: The seal cannot expand without reviewed history
 <!-- id: base-open-02 -->
-A seal entry SHALL bind the sha256 of the row's raw registry line and a
-full 40-hex `base_commit` that is a strict prior ancestor of HEAD, whose
-registry blob digests to the recorded `blob_sha256` and whose line for the
-failure_id digests to the recorded `line_sha256`. A duplicate id, a missing
-reason, an unknown schema, a registry path outside the project root, an entry
-whose row is no longer legacy-shaped, and any provenance that git cannot
-re-read SHALL fail. The seal SHALL only shrink: a declared entry that binds no
-live legacy row is a finding, and a run whose exemption channel covered nothing
-it declared SHALL NOT report green.
+Each seal entry SHALL bind the raw line SHA-256, reviewed registry blob SHA-256 and full 40-hex strict prior ancestor. Duplicate IDs, missing reasons, unknown schemas, wrong registry paths, nonlegacy rows and unreadable history SHALL fail. A declared entry without a live match SHALL fail; zero covered declared rows SHALL NOT pass.
 
 #### Scenario: a new row with a matching digest
 - **WHEN** a hand-written `open` row is sealed with its current bytes but the
@@ -48,6 +38,10 @@ it declared SHALL NOT report green.
 - **WHEN** `base_commit` is HEAD or is not a strict prior ancestor
 - **THEN** the seal is refused: the row and the seal cannot land in the commit
   they are meant to review
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `base-open-02` (The seal cannot expand without reviewed history) | **WIRED** | `scripts/legacy_seal_io.py`, `scripts/legacy_provenance.py`, `scripts/legacy_status.py` | `tests/test_legacy_status_seal.py`, `tests/test_legacy_status_enforcement.py` |
 
 ### Requirement: The writer vocabulary and sources stay strict
 <!-- id: base-open-03 -->
@@ -65,14 +59,6 @@ upstream data, or hide behind a hand-picked source.
 - **WHEN** an `open` row's `fix_commit` is a commit rather than `pending`
 - **THEN** it is not the legacy shape and the seal cannot exempt it
 
-## Requirement Closure
-
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `base-open-01` (Historical open rows are read as active through a consumer seal) | **WIRED** | `scripts/legacy_status.py`, `scripts/gate_overlay.py`, `scripts/regression_diff.py`, `scripts/regression_legacy.py` | `tests/test_legacy_status_seal.py` |
-| `base-open-02` (The seal cannot expand without reviewed history) | **WIRED** | `scripts/legacy_seal_io.py`, `scripts/legacy_provenance.py`, `scripts/legacy_status.py` | `tests/test_legacy_status_seal.py` |
-| `base-open-03` (The writer vocabulary and sources stay strict) | **WIRED** | `scripts/failure_registry_check.py`, `scripts/log_failure.py` | `tests/test_legacy_status_seal.py` |
-
-WIRED, not EXERCISED: the tests ran green in the writer's session, but this
-change has no landed commit and no sealed evidence bundle yet. Promotion is the
-lead's, with the ledger row and bundle in the same push (procedure Sec. 2-3).
+| `base-open-03` (The writer vocabulary and sources stay strict) | **WIRED** | `scripts/failure_registry_check.py`, `scripts/log_failure.py` | `tests/test_legacy_status_seal.py`, `tests/test_legacy_status_enforcement.py` |

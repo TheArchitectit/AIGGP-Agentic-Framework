@@ -120,6 +120,36 @@ def test_history_disposition_requires_exact_full_sha_path_rule_and_line(tmp_path
     assert HIST_SHA not in result.stdout
 
 
+@pytest.mark.parametrize("case", ["original", "archive", "revision", "tree", "line"])
+def test_archive_retains_only_the_introduction_location(tmp_path, case):
+    # spec: scan-history-01
+    suffix = "add-oap-evidence-consumer/fixtures/valid-pass-envelope.json"
+    original = "openspec/changes/" + suffix
+    archived = "openspec/changes/archive/2026-10-13-" + suffix
+    config = Path(__file__).resolve().parents[1] / ".guardrails/secret-allowlist.json"
+    entries = json.loads(config.read_text(encoding="utf-8"))["entries"]
+    (entry,) = [e for e in entries if e.get("scope") == "history" and e.get("path") == original]
+    changes = {
+        "original": {},
+        "archive": {"File": archived},
+        "revision": {"Commit": "a" * 40},
+        "tree": {"Commit": ""},
+        "line": {"StartLine": max(entry["lines"]) + 1},
+    }
+    finding = historical_finding(File=original, RuleID="generic-api-key",
+                                 Commit=entry["commit_sha"], StartLine=entry["lines"][0])
+    finding.update(changes[case])
+    # Isolate this entry from separate dispositions for the archived tree.
+    _, result = run_history(tmp_path, [entry], finding,
+                            scope="--tree" if case == "tree" else "--all")
+    if case == "original":
+        assert result.returncode == 0
+        assert "[secret-scan] allowlisted:" in result.stdout
+    else:
+        assert result.returncode == 1
+        assert "[secret-scan] FINDING:" in result.stdout
+
+
 def test_history_disposition_does_not_cover_a_different_line(tmp_path):
     _, result = run_history(tmp_path, [history_entry()], historical_finding(StartLine=43))
     assert result.returncode == 1
@@ -251,3 +281,17 @@ def test_report_keeps_twelve_char_commit_contract_and_not_secret_value(tmp_path)
     assert body["findings"][0]["commit"] == HIST_SHA[:12]
     assert "commit_sha" not in body["findings"][0]
     assert "Secret" not in report.read_text(encoding="utf-8")
+
+
+def test_source_path_must_be_unambiguously_historical(tmp_path):
+    source = history_entry()
+    source["source_path"] = source.pop("path")
+    for records in ([dict(source, scope="tree")], [dict(source, path="src/other")],
+                    [dict(source, source_path="../bad")], [history_entry(), source],
+                    [{k: v for k, v in source.items() if k != "scope"}]):
+        gate = Gate(tmp_path, findings=[historical_finding()])
+        configure_windows(gate, tmp_path)
+        gate.allowlist(records)
+        result = gate.runs("--all")
+        assert result.returncode == 3
+        assert not gate.calls()

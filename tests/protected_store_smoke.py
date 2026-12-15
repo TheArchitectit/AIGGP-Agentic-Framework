@@ -35,6 +35,50 @@ def run(argv: list[str], *, timeout: int = 600) -> subprocess.CompletedProcess[s
     )
 
 
+# spec: scan-corruption-reviewed-smoke-01
+def stage_evaluator(context: Path) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    for relative in (
+        "scripts/check_corruption.py",
+        "scripts/corruption_diff.py",
+        "scripts/corruption_git.py",
+        "scripts/corruption_reviews.py",
+        "scripts/gate_common.py",
+        "scripts/gate_report.py",
+        "scripts/lib/project_root.py",
+        "scripts/lib/scope_walk.py",
+        "hub/__init__.py",
+        "hub/coherence/__init__.py",
+        "hub/coherence/canon.py",
+        ".guardrails/scope.json",
+        "tests/test_corruption_reviews.py",
+        "tests/protected_store_smoke.py",
+    ):
+        destination = context / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(repo / relative, destination)
+    (context / "Containerfile").write_text(
+        f"""FROM {BASE_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends git \\
+    && rm -rf /var/lib/apt/lists/*
+COPY scripts/ /opt/aiggp/scripts/
+COPY hub/ /opt/aiggp/hub/
+COPY .guardrails/ /opt/aiggp/.guardrails/
+COPY tests/ /opt/aiggp/tests/
+WORKDIR /
+ENTRYPOINT ["python3", "-I", "/opt/aiggp/tests/protected_store_smoke.py", "--inside-container"]
+""",
+        encoding="utf-8",
+    )
+
+
+def prepare_subject(root: Path) -> None:
+    guardrails = root / ".guardrails"
+    guardrails.mkdir(mode=0o755)
+    guardrails.chmod(0o755)
+    (guardrails / "corruption-allowlist.json").write_text('{"entries": []}\n', encoding="ascii")
+
+
 def host_smoke() -> int:
     podman = shutil.which("podman")
     if podman is None:
@@ -45,36 +89,10 @@ def host_smoke() -> int:
         print("protected-store smoke: FAIL - podman must be rootless", file=sys.stderr)
         return 2
 
-    repo = Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory(prefix="aiggp-protected-store-smoke-") as temp:
         context = Path(temp)
-        for source, target in (
-            ("scripts/check_corruption.py", "scripts/check_corruption.py"),
-            ("scripts/corruption_diff.py", "scripts/corruption_diff.py"),
-            ("scripts/corruption_git.py", "scripts/corruption_git.py"),
-            ("scripts/corruption_reviews.py", "scripts/corruption_reviews.py"),
-            ("scripts/gate_common.py", "scripts/gate_common.py"),
-            ("scripts/lib/project_root.py", "scripts/lib/project_root.py"),
-            (".guardrails/scope.json", ".guardrails/scope.json"),
-            ("tests/test_corruption_reviews.py", "tests/test_corruption_reviews.py"),
-            ("tests/protected_store_smoke.py", "tests/protected_store_smoke.py"),
-        ):
-            destination = context / target
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(repo / source, destination)
+        stage_evaluator(context)
 
-        (context / "Containerfile").write_text(
-            f"""FROM {BASE_IMAGE}
-RUN apt-get update && apt-get install -y --no-install-recommends git \\
-    && rm -rf /var/lib/apt/lists/*
-COPY scripts/ /opt/aiggp/scripts/
-COPY .guardrails/ /opt/aiggp/.guardrails/
-COPY tests/ /opt/aiggp/tests/
-WORKDIR /
-ENTRYPOINT ["python3", "-I", "/opt/aiggp/tests/protected_store_smoke.py", "--inside-container"]
-""",
-            encoding="utf-8",
-        )
         image = "localhost/aiggp-protected-store-smoke:" + uuid.uuid4().hex
         build = run([podman, "build", "--pull=missing", "-f", str(context / "Containerfile"),
                      "-t", image, str(context)])
@@ -179,7 +197,9 @@ def real_store_checks() -> int:
             proc = subprocess.run(
                 [sys.executable, "-I", "/opt/aiggp/scripts/check_corruption.py",
                  "--repo", str(case.root), "--range", case.oid_range, *flags],
-                text=True, capture_output=True, user=65534, group=65534, extra_groups=[],
+                # gate_report.finish commits the working tree, not the --repo argument.
+                cwd=case.root, text=True, capture_output=True,
+                user=65534, group=65534, extra_groups=[],
             )
             output = proc.stdout + proc.stderr
             if proc.returncode != expected or (contains and contains not in output):
@@ -219,13 +239,10 @@ def real_store_checks() -> int:
 
         case.provision([case.grant])
         install()
-        guardrails = case.root / ".guardrails"
-        guardrails.mkdir(mode=0o755)
-        guardrails.chmod(0o755)
+        prepare_subject(case.root)
         case.root.parent.chmod(0o711)
         for path in [case.root, *case.root.rglob("*")]:
             os.chown(path, 65534, 65534, follow_symlinks=False)
-        os.chown(guardrails, 65534, 65534, follow_symlinks=False)
         verify("ordinary strict finding", 1, contains="substitution flip")
         verify("exact advisory through protected OS reads", 0, reviewed,
                contains="VIOLATED EXCEPTION-ADVISORY")
