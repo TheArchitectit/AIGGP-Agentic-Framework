@@ -52,7 +52,7 @@
       "locations": [],
       "name": "thearchitectit/agent-guardrails-game-design",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -64,7 +64,7 @@
       "locations": [],
       "name": "thearchitectit/agent-guardrails-template",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -83,7 +83,7 @@
       ],
       "name": "thearchitectit/agent-guardrails-template-private",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 1,
@@ -101,42 +101,6 @@
         },
         {
           "commit": "working tree",
-          "line": 23,
-          "path": "openspec/changes/archive/2026-10-13-add-oap-evidence-consumer/fixtures/valid-pass-envelope.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-status-exit-mismatch.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-wrong-direction.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-wrong-version.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-duplicate-key-nested.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 11,
-          "path": "openspec/changes/archive/2026-10-13-add-oap-evidence-consumer/fixtures/invalid-status-laundering.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 1,
           "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-missing-required-field.json",
           "rule": "generic-api-key"
@@ -144,7 +108,7 @@
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-expired-envelope.json",
+          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-duplicate-key-nested.json",
           "rule": "generic-api-key"
         },
         {
@@ -167,6 +131,24 @@
         },
         {
           "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-wrong-version.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-wrong-direction.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-status-exit-mismatch.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 11,
           "path": "openspec/changes/archive/2026-10-13-add-oap-evidence-consumer/fixtures/invalid-unknown-critical-field.json",
           "rule": "generic-api-key"
@@ -174,7 +156,25 @@
         {
           "commit": "working tree",
           "line": 1,
+          "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/invalid-expired-envelope.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 23,
+          "path": "openspec/changes/archive/2026-10-13-add-oap-evidence-consumer/fixtures/valid-pass-envelope.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
           "path": "openspec/changes/archive/2026-10-13-harden-oap-evidence-verification/fixtures/valid-v2-envelope.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 11,
+          "path": "openspec/changes/archive/2026-10-13-add-oap-evidence-consumer/fixtures/invalid-status-laundering.json",
           "rule": "generic-api-key"
         },
         {
@@ -192,49 +192,7 @@
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-003--88893526ef255735.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-013--aca3a32c2385d98e.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
           "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-010--965ecbc4c6fb80b7.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-016--1e94daeba5476668.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-008--4556b1bdf3f0e090.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-018--56529e09d6dfda41.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-004--ec5a2f42f4e23fe7.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-017--17c423e09a285522.json",
           "rule": "generic-api-key"
         },
         {
@@ -246,37 +204,25 @@
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-007--f4ca9e2636836b99.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-012--f3d3f46436120f2b.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-005--a220cd54082fbc2a.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-013--aca3a32c2385d98e.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-009--15a68a1dd74b8f91.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-018--56529e09d6dfda41.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-015--b89e493bdfa1b0f7.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-011--89bf7ea043fcf873.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-022--b3d8184670586f68.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-016--1e94daeba5476668.json",
           "rule": "generic-api-key"
         },
         {
@@ -288,67 +234,19 @@
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-012--f3d3f46436120f2b.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-011--89bf7ea043fcf873.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-023--d047dc8383c9948c.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-015--b89e493bdfa1b0f7.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-026--8e0dde8b955c944f.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-024--592e28a47cf5eb4c.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-031--347c7c4a4881767b.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-027--3defad039fe979b4.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-002--f7180ade260a1c78.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-030--f3535e3dc0eb065c.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-021--ad07f4d326a49353.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-034--a9f7914be87e3dbf.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-019--6e5bfa6422fb3fb0.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-001--c79bb96a7ff1dcb3.json",
           "rule": "generic-api-key"
         },
         {
@@ -360,25 +258,31 @@
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-036--db822849489e0718.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-027--3defad039fe979b4.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-040--cd998d5443852d57.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-024--592e28a47cf5eb4c.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-038--c3f48ee85cfc719f.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-026--8e0dde8b955c944f.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
-          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-043--89e6444649b5fd7e.json",
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-017--17c423e09a285522.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-030--f3535e3dc0eb065c.json",
           "rule": "generic-api-key"
         },
         {
@@ -392,12 +296,108 @@
           "line": 1,
           "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-032--96f308bdef5ec28c.json",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-019--6e5bfa6422fb3fb0.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-022--b3d8184670586f68.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-034--a9f7914be87e3dbf.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-039--911dda2327e3d675.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-028--950fb09ec77751b3.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-037--1287a5b91eca60f9.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-002--f7180ade260a1c78.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-036--db822849489e0718.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-021--ad07f4d326a49353.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-044--54436ae97455e399.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-040--cd998d5443852d57.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-042--6051c1d7fcd28968.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-046--d04f5bdc9a75f4a7.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-045--50e2affacbbc32cb.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-043--89e6444649b5fd7e.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "openspec/changes/archive/2026-12-10-dg-02-evidence-ledger-reconciliation/aggregate/evidence/evidence/findings/dg02-u-049--05ba61c27ccdcbdd.json",
+          "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 414,
       "name": "thearchitectit/aiggp-agentic-framework",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 212,
@@ -452,7 +452,7 @@
         {
           "commit": "working tree",
           "line": 5317,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/csky/netlink.rs",
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/arm/netlink.rs",
           "rule": "generic-api-key"
         },
         {
@@ -463,20 +463,14 @@
         },
         {
           "commit": "working tree",
-          "line": 5317,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/arm/netlink.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 5319,
           "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/loongarch64/netlink.rs",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 5327,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/mips32r6/netlink.rs",
+          "line": 5317,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/csky/netlink.rs",
           "rule": "generic-api-key"
         },
         {
@@ -493,8 +487,8 @@
         },
         {
           "commit": "working tree",
-          "line": 5329,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/mips64r6/netlink.rs",
+          "line": 5327,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/mips32r6/netlink.rs",
           "rule": "generic-api-key"
         },
         {
@@ -505,9 +499,9 @@
         },
         {
           "commit": "working tree",
-          "line": 28,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pem-rfc7468-0.7.0/README.md",
-          "rule": "private-key"
+          "line": 5329,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/mips64r6/netlink.rs",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
@@ -517,8 +511,26 @@
         },
         {
           "commit": "working tree",
+          "line": 28,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pem-rfc7468-0.7.0/README.md",
+          "rule": "private-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 23,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pkcs1-0.7.5/README.md",
+          "rule": "private-key"
+        },
+        {
+          "commit": "working tree",
           "line": 24,
           "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pkcs8-0.10.2/README.md",
+          "rule": "private-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 42,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pkcs8-0.10.2/src/traits.rs",
           "rule": "private-key"
         },
         {
@@ -535,20 +547,8 @@
         },
         {
           "commit": "working tree",
-          "line": 23,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pkcs1-0.7.5/README.md",
-          "rule": "private-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 42,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pkcs8-0.10.2/src/traits.rs",
-          "rule": "private-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 5339,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/s390x/netlink.rs",
+          "line": 5319,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/riscv64/netlink.rs",
           "rule": "generic-api-key"
         },
         {
@@ -559,14 +559,8 @@
         },
         {
           "commit": "working tree",
-          "line": 5319,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/riscv64/netlink.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 5317,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/sparc/netlink.rs",
+          "line": 5339,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/s390x/netlink.rs",
           "rule": "generic-api-key"
         },
         {
@@ -577,14 +571,26 @@
         },
         {
           "commit": "working tree",
-          "line": 5319,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/x32/netlink.rs",
+          "line": 5317,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/sparc/netlink.rs",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 5319,
           "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/x86_64/netlink.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 5319,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/x32/netlink.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 5317,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/x86/netlink.rs",
           "rule": "generic-api-key"
         },
         {
@@ -601,9 +607,15 @@
         },
         {
           "commit": "working tree",
-          "line": 5317,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/x86/netlink.rs",
-          "rule": "generic-api-key"
+          "line": 306,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rsa-0.9.9/src/oaep.rs",
+          "rule": "private-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 268,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rsa-0.9.9/src/pss.rs",
+          "rule": "private-key"
         },
         {
           "commit": "working tree",
@@ -616,18 +628,6 @@
           "line": 81,
           "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ring-0.17.14/src/rsa/keypair.rs",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 268,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rsa-0.9.9/src/pss.rs",
-          "rule": "private-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 306,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rsa-0.9.9/src/oaep.rs",
-          "rule": "private-key"
         },
         {
           "commit": "working tree",
@@ -703,15 +703,15 @@
         },
         {
           "commit": "working tree",
-          "line": 377,
-          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sqlx-postgres-0.7.4/src/options/mod.rs",
+          "line": 299,
+          "path": "05-workloads/ingestion/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sqlx-postgres-0.8.6/src/options/mod.rs",
           "rule": "private-key"
         }
       ],
       "locations_omitted": 68,
       "name": "thearchitectit/airepo01",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 118,
@@ -723,7 +723,7 @@
       "locations": [],
       "name": "thearchitectit/app-ingestor",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -735,7 +735,7 @@
       "locations": [],
       "name": "thearchitectit/art-studio",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -747,7 +747,7 @@
       "locations": [],
       "name": "thearchitectit/backyard-bastion",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -759,7 +759,7 @@
       "locations": [],
       "name": "thearchitectit/beat-booth",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -771,7 +771,7 @@
       "locations": [],
       "name": "thearchitectit/bevy-vision-review",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -783,7 +783,7 @@
       "locations": [],
       "name": "thearchitectit/biteclub",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -795,7 +795,7 @@
       "locations": [],
       "name": "thearchitectit/bubblegum-zap",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -807,7 +807,7 @@
       "locations": [],
       "name": "thearchitectit/candy-beat",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -819,7 +819,7 @@
       "locations": [],
       "name": "thearchitectit/carslidederby",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -844,7 +844,7 @@
       ],
       "name": "thearchitectit/castforge",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 2,
@@ -869,7 +869,7 @@
       ],
       "name": "thearchitectit/centrallogging",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 2,
@@ -881,7 +881,7 @@
       "locations": [],
       "name": "thearchitectit/chalk-rush",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -893,7 +893,7 @@
       "locations": [],
       "name": "thearchitectit/ci-runner-selector-proof-20261127",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -905,7 +905,7 @@
       "locations": [],
       "name": "thearchitectit/clarra",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -941,8 +941,8 @@
         },
         {
           "commit": "590f5a2e0933",
-          "line": 1,
-          "path": ".gjc/_session-24aa7e35-e6af-4d2d-ab41-a38b9115a031/runtime/runtime-state.json.lock.transition.owner",
+          "line": 8,
+          "path": ".gjc/state/sdk/24aa7e35-e6af-4d2d-ab41-a38b9115a031.json",
           "rule": "generic-api-key"
         },
         {
@@ -953,20 +953,20 @@
         },
         {
           "commit": "590f5a2e0933",
-          "line": 8,
-          "path": ".gjc/state/sdk/24aa7e35-e6af-4d2d-ab41-a38b9115a031.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "171a07b68c78",
-          "line": 8,
-          "path": ".gjc/state/sdk/5e2dd1e8-ea4b-4af1-b56b-89ab7cca4299.json",
+          "line": 1,
+          "path": ".gjc/_session-24aa7e35-e6af-4d2d-ab41-a38b9115a031/runtime/runtime-state.json.lock.transition.owner",
           "rule": "generic-api-key"
         },
         {
           "commit": "171a07b68c78",
           "line": 1,
           "path": ".gjc/_session-5e2dd1e8-ea4b-4af1-b56b-89ab7cca4299/runtime/runtime-state.json.lock.transition.owner",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "171a07b68c78",
+          "line": 8,
+          "path": ".gjc/state/sdk/5e2dd1e8-ea4b-4af1-b56b-89ab7cca4299.json",
           "rule": "generic-api-key"
         },
         {
@@ -1003,18 +1003,6 @@
           "commit": "993b49406842",
           "line": 121,
           "path": ".guardrails/examples/regression-prevention/prevention-rules-examples.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "993b49406842",
-          "line": 34,
-          "path": ".guardrails/reports/guardrail_mcp_retest_report.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "993b49406842",
-          "line": 265,
-          "path": ".guardrails/reports/guardrail_mcp_retest_report.md",
           "rule": "generic-api-key"
         },
         {
@@ -1115,6 +1103,18 @@
         },
         {
           "commit": "993b49406842",
+          "line": 34,
+          "path": ".guardrails/reports/guardrail_mcp_retest_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "993b49406842",
+          "line": 265,
+          "path": ".guardrails/reports/guardrail_mcp_retest_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "993b49406842",
           "line": 53,
           "path": ".guardrails/mcp-server/internal/security/secrets_scanner_test.go",
           "rule": "generic-api-key"
@@ -1133,15 +1133,15 @@
         },
         {
           "commit": "5517e2f0cab1",
-          "line": 121,
-          "path": ".guardrails/examples/regression-prevention/prevention-rules-examples.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "5517e2f0cab1",
           "line": 300,
           "path": ".guardrails/docs/TROUBLESHOOTING.md",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "5517e2f0cab1",
+          "line": 121,
+          "path": ".guardrails/examples/regression-prevention/prevention-rules-examples.json",
+          "rule": "generic-api-key"
         },
         {
           "commit": "5517e2f0cab1",
@@ -1160,6 +1160,12 @@
           "line": 1009,
           "path": ".guardrails/docs/TEAM_TOOLS.md",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "5517e2f0cab1",
+          "line": 31,
+          "path": ".guardrails/reports/guardrail_mcp_test_report.md",
+          "rule": "generic-api-key"
         },
         {
           "commit": "5517e2f0cab1",
@@ -1208,18 +1214,12 @@
           "line": 201,
           "path": ".guardrails/mcp-server/DEPLOYMENT_GUIDE.md",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "5517e2f0cab1",
-          "line": 301,
-          "path": ".guardrails/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 19,
       "name": "thearchitectit/claw-code",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 69,
@@ -1268,7 +1268,7 @@
       ],
       "name": "thearchitectit/claw-code-archive",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 6,
@@ -1280,7 +1280,7 @@
       "locations": [],
       "name": "thearchitectit/clubhouse",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1292,7 +1292,7 @@
       "locations": [],
       "name": "thearchitectit/cmit",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1304,7 +1304,7 @@
       "locations": [],
       "name": "thearchitectit/cop-chase",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1316,7 +1316,7 @@
       "locations": [],
       "name": "thearchitectit/cr2-recovery",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1328,7 +1328,7 @@
       "locations": [],
       "name": "thearchitectit/crush-setup",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1340,7 +1340,7 @@
       "locations": [],
       "name": "thearchitectit/ctrl-alt-defeat",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1364,15 +1364,15 @@
         },
         {
           "commit": "16223bcfed8c",
-          "line": 300,
-          "path": "docs/TROUBLESHOOTING.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "16223bcfed8c",
           "line": 216,
           "path": "docs/MCP_TOOLS_REFERENCE.md",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "16223bcfed8c",
+          "line": 300,
+          "path": "docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "16223bcfed8c",
@@ -1383,7 +1383,7 @@
       ],
       "name": "thearchitectit/datacenterbreakout",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 5,
@@ -1402,7 +1402,7 @@
       ],
       "name": "thearchitectit/ddfgrpg",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 1,
@@ -1414,7 +1414,7 @@
       "locations": [],
       "name": "thearchitectit/dead-air",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1426,7 +1426,7 @@
       "locations": [],
       "name": "thearchitectit/dflash2-glm5.3-flash",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1438,7 +1438,7 @@
       "locations": [],
       "name": "thearchitectit/dflash2-qwen3.8flashnext",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1450,7 +1450,7 @@
       "locations": [],
       "name": "thearchitectit/dress-studio",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1462,7 +1462,7 @@
       "locations": [],
       "name": "thearchitectit/epic-mn",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1474,7 +1474,7 @@
       "locations": [],
       "name": "thearchitectit/fishingmapflow",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1486,7 +1486,7 @@
       "locations": [],
       "name": "thearchitectit/game-dev-testing",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1498,7 +1498,7 @@
       "locations": [],
       "name": "thearchitectit/game-idea-bible",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1510,7 +1510,7 @@
       "locations": [],
       "name": "thearchitectit/game04",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1522,7 +1522,7 @@
       "locations": [],
       "name": "thearchitectit/gamerepo01",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1534,7 +1534,7 @@
       "locations": [],
       "name": "thearchitectit/ghost-train",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1549,12 +1549,6 @@
           "line": 216,
           "path": "guardrails-template/docs/MCP_TOOLS_REFERENCE.md",
           "rule": "stripe-access-token"
-        },
-        {
-          "commit": "working tree",
-          "line": 300,
-          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
-          "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
@@ -1579,6 +1573,12 @@
           "line": 204,
           "path": "guardrails-template/cpofopencode",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 300,
+          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
@@ -1612,12 +1612,6 @@
         },
         {
           "commit": "working tree",
-          "line": 31,
-          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 34,
           "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
           "rule": "generic-api-key"
@@ -1632,6 +1626,12 @@
           "commit": "working tree",
           "line": 296,
           "path": "guardrails-template/docs/plans/MCP_SERVER_PLAN.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 31,
+          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
           "rule": "generic-api-key"
         },
         {
@@ -1720,15 +1720,15 @@
         },
         {
           "commit": "working tree",
-          "line": 60,
-          "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
-          "rule": "jwt"
-        },
-        {
-          "commit": "working tree",
           "line": 53,
           "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 60,
+          "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
+          "rule": "jwt"
         },
         {
           "commit": "ed64c5535fa5",
@@ -1798,6 +1798,24 @@
         },
         {
           "commit": "ed64c5535fa5",
+          "line": 34,
+          "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "ed64c5535fa5",
+          "line": 265,
+          "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "ed64c5535fa5",
+          "line": 31,
+          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "ed64c5535fa5",
           "line": 296,
           "path": "guardrails-template/docs/plans/MCP_SERVER_PLAN.md",
           "rule": "generic-api-key"
@@ -1825,30 +1843,12 @@
           "line": 92,
           "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "ed64c5535fa5",
-          "line": 147,
-          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "ed64c5535fa5",
-          "line": 148,
-          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "ed64c5535fa5",
-          "line": 248,
-          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 12,
       "name": "thearchitectit/glitchdungeon",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 62,
@@ -1860,7 +1860,7 @@
       "locations": [],
       "name": "thearchitectit/goseegg",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1872,7 +1872,7 @@
       "locations": [],
       "name": "thearchitectit/gridiron-rush",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1884,12 +1884,6 @@
       "locations": [
         {
           "commit": "working tree",
-          "line": 641,
-          "path": "deployment-guide.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
           "line": 60,
           "path": "internal/security/secrets_scanner_test.go",
           "rule": "jwt"
@@ -1899,6 +1893,12 @@
           "line": 53,
           "path": "internal/security/secrets_scanner_test.go",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 641,
+          "path": "deployment-guide.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "f603cea99058",
@@ -1921,7 +1921,7 @@
       ],
       "name": "thearchitectit/guardrail-mcp",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 6,
@@ -1933,7 +1933,7 @@
       "locations": [],
       "name": "thearchitectit/guardrail-policy-packs",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1945,7 +1945,7 @@
       "locations": [],
       "name": "thearchitectit/guardrails-ci-qualification",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1957,7 +1957,7 @@
       "locations": [],
       "name": "thearchitectit/guardrails-control-plane",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1969,7 +1969,7 @@
       "locations": [],
       "name": "thearchitectit/homelabrepo01",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1981,7 +1981,7 @@
       "locations": [],
       "name": "thearchitectit/hubmode-cowork",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -1993,7 +1993,7 @@
       "locations": [],
       "name": "thearchitectit/idledefense",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2005,7 +2005,7 @@
       "locations": [],
       "name": "thearchitectit/idolaigame01",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2017,7 +2017,7 @@
       "locations": [],
       "name": "thearchitectit/income",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2029,7 +2029,7 @@
       "locations": [],
       "name": "thearchitectit/infra-info",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2041,7 +2041,7 @@
       "locations": [],
       "name": "thearchitectit/invoice-generator",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2090,7 +2090,7 @@
       ],
       "name": "thearchitectit/keebridge",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2102,7 +2102,7 @@
       "locations": [],
       "name": "thearchitectit/litellmextension",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2114,7 +2114,7 @@
       "locations": [],
       "name": "thearchitectit/llm-rate-limiter",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2126,7 +2126,7 @@
       "locations": [],
       "name": "thearchitectit/lobsterwars",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2151,7 +2151,7 @@
       ],
       "name": "thearchitectit/lrautomaticworkflow",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 2,
@@ -2163,7 +2163,7 @@
       "locations": [],
       "name": "thearchitectit/maze-maker",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2181,6 +2181,12 @@
         },
         {
           "commit": "working tree",
+          "line": 16,
+          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 34,
           "path": "docs/archive/session_summaries/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
           "rule": "curl-auth-header"
@@ -2193,27 +2199,9 @@
         },
         {
           "commit": "working tree",
-          "line": 16,
-          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 20,
           "path": "json.bk2",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 495,
-          "path": "docs/FIELD_MANUAL.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 64,
-          "path": "docs/A2A_PROTOCOL.md",
-          "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
@@ -2223,14 +2211,26 @@
         },
         {
           "commit": "working tree",
-          "line": 39,
-          "path": "scripts/test_swarm_integration.sh",
+          "line": 64,
+          "path": "docs/A2A_PROTOCOL.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 495,
+          "path": "docs/FIELD_MANUAL.md",
           "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
           "line": 590,
           "path": "docs/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 39,
+          "path": "scripts/test_swarm_integration.sh",
           "rule": "curl-auth-header"
         },
         {
@@ -2271,21 +2271,15 @@
         },
         {
           "commit": "working tree",
-          "line": 4136,
-          "path": "docs/sprints/WEEK_08.md",
-          "rule": "jwt"
-        },
-        {
-          "commit": "working tree",
           "line": 4129,
           "path": "docs/sprints/WEEK_08.md",
           "rule": "stripe-access-token"
         },
         {
-          "commit": "d7a0a822fa49",
-          "line": 54,
-          "path": "docs/A2A_PROTOCOL.md",
-          "rule": "generic-api-key"
+          "commit": "working tree",
+          "line": 4136,
+          "path": "docs/sprints/WEEK_08.md",
+          "rule": "jwt"
         },
         {
           "commit": "d7a0a822fa49",
@@ -2294,15 +2288,21 @@
           "rule": "curl-auth-header"
         },
         {
+          "commit": "d7a0a822fa49",
+          "line": 54,
+          "path": "docs/A2A_PROTOCOL.md",
+          "rule": "generic-api-key"
+        },
+        {
           "commit": "6cb99bc9d96a",
           "line": 39,
           "path": "scripts/test_swarm_integration.sh",
           "rule": "curl-auth-header"
         },
         {
-          "commit": "5cfe29cf03ab",
-          "line": 1332,
-          "path": "docs/sprints/WEEK_06.md",
+          "commit": "c418abaffa45",
+          "line": 277,
+          "path": "docs/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
           "rule": "curl-auth-header"
         },
         {
@@ -2336,27 +2336,21 @@
           "rule": "curl-auth-header"
         },
         {
+          "commit": "ba5a87cf90df",
+          "line": 16,
+          "path": "docs/OPENCODE_AUTO_COMPACT.md",
+          "rule": "generic-api-key"
+        },
+        {
           "commit": "6cb99bc9d96a",
           "line": 375,
           "path": "docs/OPENCODE_SWARM_SETUP.md",
           "rule": "curl-auth-header"
         },
         {
-          "commit": "c418abaffa45",
-          "line": 277,
-          "path": "docs/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
-          "rule": "curl-auth-header"
-        },
-        {
           "commit": "21a99f2d62d7",
           "line": 20,
           "path": "json.bk2",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "ba5a87cf90df",
-          "line": 16,
-          "path": "docs/OPENCODE_AUTO_COMPACT.md",
           "rule": "generic-api-key"
         },
         {
@@ -2372,16 +2366,28 @@
           "rule": "generic-api-key"
         },
         {
+          "commit": "5f25c11334f3",
+          "line": 467,
+          "path": "HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "5cfe29cf03ab",
+          "line": 1332,
+          "path": "docs/sprints/WEEK_06.md",
+          "rule": "curl-auth-header"
+        },
+        {
           "commit": "ab7873367017",
           "line": 495,
           "path": "docs/FIELD_MANUAL.md",
           "rule": "curl-auth-header"
         },
         {
-          "commit": "5f25c11334f3",
-          "line": 467,
-          "path": "HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
-          "rule": "curl-auth-header"
+          "commit": "5cfe29cf03ab",
+          "line": 4136,
+          "path": "docs/sprints/WEEK_08.md",
+          "rule": "jwt"
         },
         {
           "commit": "5cfe29cf03ab",
@@ -2394,17 +2400,11 @@
           "line": 4129,
           "path": "docs/sprints/WEEK_08.md",
           "rule": "stripe-access-token"
-        },
-        {
-          "commit": "5cfe29cf03ab",
-          "line": 4136,
-          "path": "docs/sprints/WEEK_08.md",
-          "rule": "jwt"
         }
       ],
       "name": "thearchitectit/memory-mcp",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 38,
@@ -2416,7 +2416,7 @@
       "locations": [],
       "name": "thearchitectit/memory-mesh",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2730,7 +2730,7 @@
       "locations_omitted": 7,
       "name": "thearchitectit/mergekingdom",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 1,
@@ -2742,7 +2742,7 @@
       "locations": [],
       "name": "thearchitectit/midwestern-sofa-surfer",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2754,7 +2754,7 @@
       "locations": [],
       "name": "thearchitectit/midwesticehousefishing",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2766,7 +2766,7 @@
       "locations": [],
       "name": "thearchitectit/midwestidolcoffeeroaster",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -2815,7 +2815,7 @@
       ],
       "name": "thearchitectit/mimo-config-backup",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 6,
@@ -2832,14 +2832,14 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "b7d6ee483f79",
-          "line": 50,
+          "commit": "435660ade8ac",
+          "line": 57,
           "path": "openspec/changes/2026-09-27-radical-direct-interop/tasks.md",
           "rule": "generic-api-key"
         },
         {
-          "commit": "435660ade8ac",
-          "line": 57,
+          "commit": "b7d6ee483f79",
+          "line": 50,
           "path": "openspec/changes/2026-09-27-radical-direct-interop/tasks.md",
           "rule": "generic-api-key"
         },
@@ -2851,15 +2851,15 @@
         },
         {
           "commit": "990296020385",
-          "line": 26,
-          "path": "src/worker/utils/scrubber.test.ts",
-          "rule": "github-pat"
-        },
-        {
-          "commit": "990296020385",
           "line": 12,
           "path": "src/worker/utils/scrubber.test.ts",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "990296020385",
+          "line": 26,
+          "path": "src/worker/utils/scrubber.test.ts",
+          "rule": "github-pat"
         },
         {
           "commit": "a9aae6fccb89",
@@ -2874,15 +2874,15 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "511760c9f1ab",
-          "line": 73,
-          "path": "mission-control-rs/openspec/changes/2026-09-10-mc2-prod-auth-cutover/tasks.md",
-          "rule": "generic-api-key"
-        },
-        {
           "commit": "e75d7ca8d0ec",
           "line": 209,
           "path": "mission-control-rs/src/config.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "511760c9f1ab",
+          "line": 73,
+          "path": "mission-control-rs/openspec/changes/2026-09-10-mc2-prod-auth-cutover/tasks.md",
           "rule": "generic-api-key"
         },
         {
@@ -2953,6 +2953,30 @@
         },
         {
           "commit": "655ccb52c1eb",
+          "line": 67,
+          "path": "openspec/project.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "655ccb52c1eb",
+          "line": 396,
+          "path": "openspec/AGENTS.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "655ccb52c1eb",
+          "line": 59,
+          "path": "docs/RUNBOOK.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "655ccb52c1eb",
+          "line": 61,
+          "path": "docs/RUNBOOK.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "655ccb52c1eb",
           "line": 208,
           "path": "AGENTS.md",
           "rule": "curl-auth-header"
@@ -2967,30 +2991,6 @@
           "commit": "655ccb52c1eb",
           "line": 210,
           "path": "AGENTS.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "655ccb52c1eb",
-          "line": 396,
-          "path": "openspec/AGENTS.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "655ccb52c1eb",
-          "line": 67,
-          "path": "openspec/project.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "655ccb52c1eb",
-          "line": 59,
-          "path": "docs/RUNBOOK.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "655ccb52c1eb",
-          "line": 61,
-          "path": "docs/RUNBOOK.md",
           "rule": "curl-auth-header"
         },
         {
@@ -3020,7 +3020,7 @@
       ],
       "name": "thearchitectit/missioncontrol",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 32,
@@ -3032,7 +3032,7 @@
       "locations": [],
       "name": "thearchitectit/modeltesting",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -3050,12 +3050,6 @@
         },
         {
           "commit": "working tree",
-          "line": 301,
-          "path": "test/e2e/test-inference-routing.sh",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 338,
           "path": ".github/workflows/nightly-e2e.yaml",
           "rule": "discord-client-secret"
@@ -3065,6 +3059,12 @@
           "line": 339,
           "path": ".github/workflows/nightly-e2e.yaml",
           "rule": "discord-client-secret"
+        },
+        {
+          "commit": "working tree",
+          "line": 301,
+          "path": "test/e2e/test-inference-routing.sh",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
@@ -3111,7 +3111,7 @@
       ],
       "name": "thearchitectit/nemoclaw",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 11,
@@ -3123,7 +3123,7 @@
       "locations": [],
       "name": "thearchitectit/neon-delivery",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -3138,6 +3138,12 @@
           "line": 216,
           "path": "guardrails-template/docs/MCP_TOOLS_REFERENCE.md",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "c94f1e792010",
+          "line": 300,
+          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "c94f1e792010",
@@ -3165,18 +3171,6 @@
         },
         {
           "commit": "c94f1e792010",
-          "line": 300,
-          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "c94f1e792010",
-          "line": 230,
-          "path": "guardrails-template/docs/standards/PROJECT_CONTEXT_TEMPLATE.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "c94f1e792010",
           "line": 999,
           "path": "guardrails-template/docs/TEAM_TOOLS.md",
           "rule": "curl-auth-header"
@@ -3195,8 +3189,20 @@
         },
         {
           "commit": "c94f1e792010",
+          "line": 230,
+          "path": "guardrails-template/docs/standards/PROJECT_CONTEXT_TEMPLATE.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "c94f1e792010",
           "line": 121,
           "path": "guardrails-template/examples/regression-prevention/prevention-rules-examples.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "c94f1e792010",
+          "line": 31,
+          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
           "rule": "generic-api-key"
         },
         {
@@ -3285,18 +3291,6 @@
         },
         {
           "commit": "c94f1e792010",
-          "line": 296,
-          "path": "guardrails-template/docs/plans/MCP_SERVER_PLAN.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "c94f1e792010",
-          "line": 31,
-          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "c94f1e792010",
           "line": 34,
           "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
           "rule": "generic-api-key"
@@ -3305,6 +3299,12 @@
           "commit": "c94f1e792010",
           "line": 265,
           "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "c94f1e792010",
+          "line": 296,
+          "path": "guardrails-template/docs/plans/MCP_SERVER_PLAN.md",
           "rule": "generic-api-key"
         },
         {
@@ -3322,7 +3322,7 @@
       ],
       "name": "thearchitectit/neondash",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -3334,7 +3334,7 @@
       "locations": [],
       "name": "thearchitectit/nixos",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -3346,7 +3346,7 @@
       "locations": [],
       "name": "thearchitectit/nixos-3770k",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -3358,7 +3358,7 @@
       "locations": [],
       "name": "thearchitectit/open-agentic-bench",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -3370,7 +3370,7 @@
       "locations": [],
       "name": "thearchitectit/open-remembrance",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -3472,18 +3472,6 @@
         },
         {
           "commit": "working tree",
-          "line": 30,
-          "path": "mcp-server/internal/config/policypack_knobs_test.go",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 32,
-          "path": "mcp-server/internal/config/policypack_knobs_test.go",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 17,
           "path": "mcp-server/internal/config/stateless_knob_test.go",
           "rule": "generic-api-key"
@@ -3504,6 +3492,18 @@
           "commit": "working tree",
           "line": 38,
           "path": "mcp-server/internal/config/stateless_knob_test.go",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 30,
+          "path": "mcp-server/internal/config/policypack_knobs_test.go",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 32,
+          "path": "mcp-server/internal/config/policypack_knobs_test.go",
           "rule": "generic-api-key"
         },
         {
@@ -3610,6 +3610,12 @@
         },
         {
           "commit": "working tree",
+          "line": 33,
+          "path": "reports/guardrail_mcp_test_report-part1.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 36,
           "path": "reports/guardrail_mcp_retest_report-part1.md",
           "rule": "generic-api-key"
@@ -3621,16 +3627,16 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "working tree",
-          "line": 33,
-          "path": "reports/guardrail_mcp_test_report-part1.md",
-          "rule": "generic-api-key"
-        },
-        {
           "commit": "c7a9c715b12f",
           "line": 5,
           "path": ".guardrails/registry-provenance-corrections.jsonl",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "b35db7cef1ba",
+          "line": 307,
+          "path": "docs/TROUBLESHOOTING-part1.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "b35db7cef1ba",
@@ -3648,12 +3654,6 @@
           "commit": "b35db7cef1ba",
           "line": 49,
           "path": "docs/TEAM_TOOLS-part4.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "b35db7cef1ba",
-          "line": 307,
-          "path": "docs/TROUBLESHOOTING-part1.md",
           "rule": "curl-auth-header"
         },
         {
@@ -3684,7 +3684,7 @@
       "locations_omitted": 50,
       "name": "thearchitectit/openagentplatform",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 17,
@@ -3840,18 +3840,6 @@
         },
         {
           "commit": "working tree",
-          "line": 686,
-          "path": "extensions/acpx/src/codex-auth-bridge.test.ts",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 684,
-          "path": "extensions/acpx/src/codex-auth-bridge.test.ts",
-          "rule": "private-key"
-        },
-        {
-          "commit": "working tree",
           "line": 111,
           "path": "extensions/amazon-bedrock-mantle/discovery.test.ts",
           "rule": "generic-api-key"
@@ -3882,6 +3870,18 @@
         },
         {
           "commit": "working tree",
+          "line": 684,
+          "path": "extensions/acpx/src/codex-auth-bridge.test.ts",
+          "rule": "private-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 686,
+          "path": "extensions/acpx/src/codex-auth-bridge.test.ts",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 67,
           "path": "extensions/browser/src/browser/extension-relay/relay-http.test-support.ts",
           "rule": "generic-api-key"
@@ -3890,12 +3890,6 @@
           "commit": "working tree",
           "line": 19,
           "path": "extensions/browser/src/browser/extension-relay/preauth-websocket-guard.test.ts",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 597,
-          "path": "extensions/browser/src/browser/routes/agent.act.existing-session-navigation-guard.test.ts",
           "rule": "generic-api-key"
         },
         {
@@ -3912,8 +3906,8 @@
         },
         {
           "commit": "working tree",
-          "line": 103,
-          "path": "extensions/codex/src/app-server/event-projector.verbose-hooks.test.ts",
+          "line": 597,
+          "path": "extensions/browser/src/browser/routes/agent.act.existing-session-navigation-guard.test.ts",
           "rule": "generic-api-key"
         },
         {
@@ -3926,6 +3920,12 @@
           "commit": "working tree",
           "line": 197,
           "path": "extensions/codex/src/app-server/context-engine-projection.test.ts",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 103,
+          "path": "extensions/codex/src/app-server/event-projector.verbose-hooks.test.ts",
           "rule": "generic-api-key"
         },
         {
@@ -3972,33 +3972,33 @@
         },
         {
           "commit": "working tree",
-          "line": 3027,
-          "path": "extensions/diagnostics-otel/src/service.test.ts",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 52,
           "path": "extensions/elevenlabs/shared.test.ts",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 706,
-          "path": "extensions/discord/src/monitor/native-command.plugin-dispatch.test.ts",
-          "rule": "discord-client-id"
+          "line": 3027,
+          "path": "extensions/diagnostics-otel/src/service.test.ts",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 820,
-          "path": "extensions/discord/src/monitor/native-command.plugin-dispatch.test.ts",
-          "rule": "discord-client-id"
+          "line": 17,
+          "path": "extensions/feishu/src/comment-shared.test.ts",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 284,
+          "path": "extensions/feishu/src/bot.card-action.test.ts",
+          "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 502463,
       "name": "thearchitectit/openclaw",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 502513,
@@ -4010,7 +4010,7 @@
       "locations": [],
       "name": "thearchitectit/openfaceredirection",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -4035,7 +4035,7 @@
       ],
       "name": "thearchitectit/openlightgate",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 2,
@@ -4053,6 +4053,12 @@
         },
         {
           "commit": "1528fdde664a",
+          "line": 300,
+          "path": "docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "1528fdde664a",
           "line": 999,
           "path": "docs/TEAM_TOOLS.md",
           "rule": "curl-auth-header"
@@ -4067,12 +4073,6 @@
           "commit": "1528fdde664a",
           "line": 1009,
           "path": "docs/TEAM_TOOLS.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "1528fdde664a",
-          "line": 300,
-          "path": "docs/TROUBLESHOOTING.md",
           "rule": "curl-auth-header"
         },
         {
@@ -4173,20 +4173,20 @@
         },
         {
           "commit": "1528fdde664a",
-          "line": 60,
-          "path": "mcp-server/internal/security/secrets_scanner_test.go",
-          "rule": "jwt"
-        },
-        {
-          "commit": "1528fdde664a",
           "line": 53,
           "path": "mcp-server/internal/security/secrets_scanner_test.go",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "1528fdde664a",
+          "line": 60,
+          "path": "mcp-server/internal/security/secrets_scanner_test.go",
+          "rule": "jwt"
         }
       ],
       "name": "thearchitectit/openrawflow",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 23,
@@ -4198,7 +4198,7 @@
       "locations": [],
       "name": "thearchitectit/openredvablue",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -4210,7 +4210,7 @@
       "locations": [],
       "name": "thearchitectit/orginition",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -4222,7 +4222,7 @@
       "locations": [],
       "name": "thearchitectit/pet-hatchery",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -4281,6 +4281,12 @@
           "rule": "curl-auth-header"
         },
         {
+          "commit": "b7309b181f8c",
+          "line": 2,
+          "path": ".env",
+          "rule": "jwt"
+        },
+        {
           "commit": "22ed8b1fce60",
           "line": 6,
           "path": "src/lib/firebase.ts",
@@ -4291,17 +4297,11 @@
           "line": 5,
           "path": "src/lib/firebase.ts",
           "rule": "gcp-api-key"
-        },
-        {
-          "commit": "b7309b181f8c",
-          "line": 2,
-          "path": ".env",
-          "rule": "jwt"
         }
       ],
       "name": "thearchitectit/photography-website",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 11,
@@ -4313,14 +4313,14 @@
       "locations": [
         {
           "commit": "working tree",
-          "line": 320,
-          "path": "docs/plans/PLAN_SPRINT_5_15_PERMISSION_MODES.md",
+          "line": 96,
+          "path": "docs/MASTER_PLAN.md",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 96,
-          "path": "docs/MASTER_PLAN.md",
+          "line": 320,
+          "path": "docs/plans/PLAN_SPRINT_5_15_PERMISSION_MODES.md",
           "rule": "generic-api-key"
         },
         {
@@ -4362,7 +4362,7 @@
       ],
       "name": "thearchitectit/pi-ithacus-agent-framework",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 8,
@@ -4375,13 +4375,7 @@
         {
           "commit": "working tree",
           "line": 1,
-          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-003.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 1,
-          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-004.json",
+          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-005.json",
           "rule": "generic-api-key"
         },
         {
@@ -4393,13 +4387,19 @@
         {
           "commit": "working tree",
           "line": 1,
-          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-005.json",
+          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-004.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 1,
           "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-001.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 1,
+          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-003.json",
           "rule": "generic-api-key"
         },
         {
@@ -4422,6 +4422,12 @@
         },
         {
           "commit": "working tree",
+          "line": 32,
+          "path": "scripts/vc2-model-prep/fetch-model.sh",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 241,
           "path": "scripts/vc2-model-prep/bench-onnx.mjs",
           "rule": "generic-api-key"
@@ -4430,12 +4436,6 @@
           "commit": "working tree",
           "line": 281,
           "path": "scripts/vc2-model-prep/bench-onnx.mjs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 32,
-          "path": "scripts/vc2-model-prep/fetch-model.sh",
           "rule": "generic-api-key"
         },
         {
@@ -4495,19 +4495,7 @@
         {
           "commit": "400f079085bb",
           "line": 1,
-          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-001.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "400f079085bb",
-          "line": 1,
-          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-004.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "400f079085bb",
-          "line": 1,
-          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-003.json",
+          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-002.json",
           "rule": "generic-api-key"
         },
         {
@@ -4519,19 +4507,31 @@
         {
           "commit": "400f079085bb",
           "line": 1,
-          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-002.json",
+          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-001.json",
           "rule": "generic-api-key"
         },
         {
-          "commit": "28f1fd8001ce",
-          "line": 25,
-          "path": "scripts/encoder/verify-staged-asset.mjs",
+          "commit": "400f079085bb",
+          "line": 1,
+          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-003.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "400f079085bb",
+          "line": 1,
+          "path": "conformance/vector-cortex/v2/encoder-decision/ENC-DEC-004.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "28f1fd8001ce",
           "line": 226,
           "path": "scripts/ml5-enc/gen-fixtures.mjs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "28f1fd8001ce",
+          "line": 25,
+          "path": "scripts/encoder/verify-staged-asset.mjs",
           "rule": "generic-api-key"
         },
         {
@@ -4554,14 +4554,14 @@
         },
         {
           "commit": "400f079085bb",
-          "line": 47,
-          "path": "scripts/ml5-enc/gen-fixtures.mjs",
+          "line": 61,
+          "path": "scripts/encoder/resolve-backend-decision.mjs",
           "rule": "generic-api-key"
         },
         {
           "commit": "400f079085bb",
-          "line": 61,
-          "path": "scripts/encoder/resolve-backend-decision.mjs",
+          "line": 47,
+          "path": "scripts/ml5-enc/gen-fixtures.mjs",
           "rule": "generic-api-key"
         },
         {
@@ -4579,7 +4579,7 @@
       ],
       "name": "thearchitectit/pi-mega-compact",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 34,
@@ -4591,7 +4591,7 @@
       "locations": [],
       "name": "thearchitectit/pi-mystic-compact",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -4603,7 +4603,7 @@
       "locations": [],
       "name": "thearchitectit/pi-neuralwatt-provider-snapshot",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -4693,15 +4693,15 @@
         },
         {
           "commit": "working tree",
-          "line": 60,
-          "path": "mcp-server/internal/security/secrets_scanner_test.go",
-          "rule": "jwt"
-        },
-        {
-          "commit": "working tree",
           "line": 53,
           "path": "mcp-server/internal/security/secrets_scanner_test.go",
           "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 60,
+          "path": "mcp-server/internal/security/secrets_scanner_test.go",
+          "rule": "jwt"
         },
         {
           "commit": "6474f86af2f5",
@@ -4765,15 +4765,15 @@
         },
         {
           "commit": "6474f86af2f5",
-          "line": 53,
-          "path": "mcp-server/internal/security/secrets_scanner_test.go",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "6474f86af2f5",
           "line": 60,
           "path": "mcp-server/internal/security/secrets_scanner_test.go",
           "rule": "jwt"
+        },
+        {
+          "commit": "6474f86af2f5",
+          "line": 53,
+          "path": "mcp-server/internal/security/secrets_scanner_test.go",
+          "rule": "generic-api-key"
         },
         {
           "commit": "6474f86af2f5",
@@ -4796,7 +4796,7 @@
       ],
       "name": "thearchitectit/pi-provider-resume-public",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 30,
@@ -4808,7 +4808,7 @@
       "locations": [],
       "name": "thearchitectit/pi-setup",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -4820,7 +4820,7 @@
       "locations": [],
       "name": "thearchitectit/playgodot-pong",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -5126,15 +5126,15 @@
         },
         {
           "commit": "7333889bc487",
-          "line": 130,
-          "path": "plans/README.md",
-          "rule": "curl-auth-header"
+          "line": 7,
+          "path": "packages/backend/tests/auth.test.ts",
+          "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 13,
       "name": "thearchitectit/plexus",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 63,
@@ -5146,7 +5146,7 @@
       "locations": [],
       "name": "thearchitectit/plexus-debug-ui",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -5158,7 +5158,7 @@
       "locations": [],
       "name": "thearchitectit/powder-tricks",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -5213,7 +5213,7 @@
       ],
       "name": "thearchitectit/project-maya",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 7,
@@ -5225,7 +5225,7 @@
       "locations": [],
       "name": "thearchitectit/push",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -5279,12 +5279,6 @@
         },
         {
           "commit": "working tree",
-          "line": 42,
-          "path": "docs/llm/FINAL_SETUP_SUMMARY.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
           "line": 34,
           "path": "docs/legacy-documentation/memory-mcp/archive/session_summaries/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
           "rule": "curl-auth-header"
@@ -5299,18 +5293,6 @@
           "commit": "working tree",
           "line": 495,
           "path": "docs/legacy-documentation/memory-mcp/FIELD_MANUAL.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 13,
-          "path": "docs/llm/final_verification_test.sh",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 18,
-          "path": "docs/llm/final_verification_test.sh",
           "rule": "curl-auth-header"
         },
         {
@@ -5357,6 +5339,60 @@
         },
         {
           "commit": "working tree",
+          "line": 93,
+          "path": "docs/llm/SUMMARY.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 66,
+          "path": "docs/llm/SUMMARY.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 111,
+          "path": "docs/llm/SUMMARY.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 13,
+          "path": "docs/llm/final_verification_test.sh",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 18,
+          "path": "docs/llm/final_verification_test.sh",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 42,
+          "path": "docs/llm/FINAL_SETUP_SUMMARY.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 117,
+          "path": "docs/llm/infrastructure.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 128,
+          "path": "docs/llm/infrastructure.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 214,
+          "path": "docs/llm/infrastructure.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
           "line": 12,
           "path": "docs/llm/WORKING_ACCESS_PATTERNS.md",
           "rule": "curl-auth-header"
@@ -5399,68 +5435,14 @@
         },
         {
           "commit": "working tree",
-          "line": 37,
-          "path": "docs/llm/f16_agent_integration.py",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 117,
-          "path": "docs/llm/infrastructure.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 128,
-          "path": "docs/llm/infrastructure.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 214,
-          "path": "docs/llm/infrastructure.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
           "line": 590,
           "path": "docs/legacy-documentation/memory-mcp/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
           "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
-          "line": 93,
-          "path": "docs/llm/SUMMARY.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 66,
-          "path": "docs/llm/SUMMARY.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 111,
-          "path": "docs/llm/SUMMARY.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 88,
-          "path": "docs/quality/FINAL_AUDIT_REPORT_2026-02-28.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 191,
-          "path": "docs/plugins/PLUGIN_TEST_PRODUCTION_SEPARATION.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 59,
-          "path": "docs/sprints/archive/phase-0-agent-platform/SPRINT_00_CURRENT_STATUS.md",
+          "line": 37,
+          "path": "docs/llm/f16_agent_integration.py",
           "rule": "generic-api-key"
         },
         {
@@ -5471,14 +5453,32 @@
         },
         {
           "commit": "working tree",
-          "line": 61,
-          "path": "docs/sprints/archive/phase-0-agent-platform/SPRINT_00_LATEST_STATUS.md",
+          "line": 191,
+          "path": "docs/plugins/PLUGIN_TEST_PRODUCTION_SEPARATION.md",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 163,
           "path": "docs/plugins/PLUGIN_SECURITY_GUIDELINES.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 88,
+          "path": "docs/quality/FINAL_AUDIT_REPORT_2026-02-28.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 59,
+          "path": "docs/sprints/archive/phase-0-agent-platform/SPRINT_00_CURRENT_STATUS.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 61,
+          "path": "docs/sprints/archive/phase-0-agent-platform/SPRINT_00_LATEST_STATUS.md",
           "rule": "generic-api-key"
         },
         {
@@ -5507,6 +5507,12 @@
         },
         {
           "commit": "working tree",
+          "line": 35,
+          "path": "openspec/changes/archive/2026-12-09-dec02-integrity-redaction-review/evidence/redaction-review.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
           "line": 39,
           "path": "openspec/changes/archive/2026-12-09-dec02-integrity-redaction-review/evidence/redaction-review.md",
           "rule": "generic-api-key"
@@ -5519,8 +5525,8 @@
         },
         {
           "commit": "working tree",
-          "line": 35,
-          "path": "openspec/changes/archive/2026-12-09-dec02-integrity-redaction-review/evidence/redaction-review.md",
+          "line": 1332,
+          "path": "docs/legacy-documentation/memory-mcp/sprints/WEEK_06.md",
           "rule": "curl-auth-header"
         },
         {
@@ -5528,18 +5534,12 @@
           "line": 3777,
           "path": "docs/legacy-documentation/memory-mcp/sprints/WEEK_08.md",
           "rule": "stripe-access-token"
-        },
-        {
-          "commit": "working tree",
-          "line": 1332,
-          "path": "docs/legacy-documentation/memory-mcp/sprints/WEEK_06.md",
-          "rule": "curl-auth-header"
         }
       ],
       "locations_omitted": 128,
       "name": "thearchitectit/r.a.d.1.c.a.1",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 47,
@@ -5551,9 +5551,9 @@
       "locations": [
         {
           "commit": "working tree",
-          "line": 590,
-          "path": "docs/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
-          "rule": "curl-auth-header"
+          "line": 16,
+          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
@@ -5563,9 +5563,9 @@
         },
         {
           "commit": "working tree",
-          "line": 16,
-          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
-          "rule": "generic-api-key"
+          "line": 590,
+          "path": "docs/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
@@ -5599,15 +5599,15 @@
         },
         {
           "commit": "working tree",
-          "line": 4129,
-          "path": "docs/sprints/WEEK_08.md",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "working tree",
           "line": 4136,
           "path": "docs/sprints/WEEK_08.md",
           "rule": "jwt"
+        },
+        {
+          "commit": "working tree",
+          "line": 4129,
+          "path": "docs/sprints/WEEK_08.md",
+          "rule": "stripe-access-token"
         },
         {
           "commit": "6bb5d8b7f7fd",
@@ -5617,20 +5617,14 @@
         },
         {
           "commit": "6bb5d8b7f7fd",
-          "line": 495,
-          "path": "docs/FIELD_MANUAL.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "6bb5d8b7f7fd",
           "line": 590,
           "path": "docs/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
           "rule": "curl-auth-header"
         },
         {
           "commit": "6bb5d8b7f7fd",
-          "line": 64,
-          "path": "docs/A2A_PROTOCOL.md",
+          "line": 495,
+          "path": "docs/FIELD_MANUAL.md",
           "rule": "curl-auth-header"
         },
         {
@@ -5641,8 +5635,8 @@
         },
         {
           "commit": "6bb5d8b7f7fd",
-          "line": 1332,
-          "path": "docs/sprints/WEEK_06.md",
+          "line": 64,
+          "path": "docs/A2A_PROTOCOL.md",
           "rule": "curl-auth-header"
         },
         {
@@ -5650,6 +5644,18 @@
           "line": 39,
           "path": "scripts/test_swarm_integration.sh",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "6bb5d8b7f7fd",
+          "line": 1332,
+          "path": "docs/sprints/WEEK_06.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "6bb5d8b7f7fd",
+          "line": 4136,
+          "path": "docs/sprints/WEEK_08.md",
+          "rule": "jwt"
         },
         {
           "commit": "6bb5d8b7f7fd",
@@ -5662,17 +5668,11 @@
           "line": 4129,
           "path": "docs/sprints/WEEK_08.md",
           "rule": "stripe-access-token"
-        },
-        {
-          "commit": "6bb5d8b7f7fd",
-          "line": 4136,
-          "path": "docs/sprints/WEEK_08.md",
-          "rule": "jwt"
         }
       ],
       "name": "thearchitectit/r.a.d.1.c.a.l",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 20,
@@ -5702,26 +5702,26 @@
         },
         {
           "commit": "working tree",
-          "line": 16,
-          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 495,
-          "path": "docs/FIELD_MANUAL.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
           "line": 20,
           "path": "json.bk2",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
+          "line": 16,
+          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 590,
           "path": "docs/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 495,
+          "path": "docs/FIELD_MANUAL.md",
           "rule": "curl-auth-header"
         },
         {
@@ -5768,27 +5768,27 @@
         },
         {
           "commit": "working tree",
-          "line": 3777,
-          "path": "docs/sprints/WEEK_08.md",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "working tree",
           "line": 1332,
           "path": "docs/sprints/WEEK_06.md",
           "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
-          "line": 4136,
+          "line": 3777,
           "path": "docs/sprints/WEEK_08.md",
-          "rule": "jwt"
+          "rule": "stripe-access-token"
         },
         {
           "commit": "working tree",
           "line": 4129,
           "path": "docs/sprints/WEEK_08.md",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "working tree",
+          "line": 4136,
+          "path": "docs/sprints/WEEK_08.md",
+          "rule": "jwt"
         },
         {
           "commit": "d7a0a822fa49",
@@ -5803,22 +5803,10 @@
           "rule": "curl-auth-header"
         },
         {
-          "commit": "5cfe29cf03ab",
-          "line": 1332,
-          "path": "docs/sprints/WEEK_06.md",
-          "rule": "curl-auth-header"
-        },
-        {
           "commit": "6cb99bc9d96a",
           "line": 39,
           "path": "scripts/test_swarm_integration.sh",
           "rule": "curl-auth-header"
-        },
-        {
-          "commit": "ba5a87cf90df",
-          "line": 16,
-          "path": "docs/OPENCODE_AUTO_COMPACT.md",
-          "rule": "generic-api-key"
         },
         {
           "commit": "c418abaffa45",
@@ -5831,6 +5819,12 @@
           "line": 27,
           "path": "docs/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "ba5a87cf90df",
+          "line": 16,
+          "path": "docs/OPENCODE_AUTO_COMPACT.md",
+          "rule": "generic-api-key"
         },
         {
           "commit": "6cb99bc9d96a",
@@ -5869,15 +5863,15 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "2db84477b54e",
-          "line": 46,
-          "path": "docs/HTTPS_STREAMING_COMPLETE.md",
-          "rule": "generic-api-key"
-        },
-        {
           "commit": "a9ceec31ce6e",
           "line": 6,
           "path": "docs/MCP_TEST_CHECKLIST.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "2db84477b54e",
+          "line": 46,
+          "path": "docs/HTTPS_STREAMING_COMPLETE.md",
           "rule": "generic-api-key"
         },
         {
@@ -5894,9 +5888,9 @@
         },
         {
           "commit": "5cfe29cf03ab",
-          "line": 4136,
-          "path": "docs/sprints/WEEK_08.md",
-          "rule": "jwt"
+          "line": 1332,
+          "path": "docs/sprints/WEEK_06.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "5cfe29cf03ab",
@@ -5909,11 +5903,17 @@
           "line": 4129,
           "path": "docs/sprints/WEEK_08.md",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "5cfe29cf03ab",
+          "line": 4136,
+          "path": "docs/sprints/WEEK_08.md",
+          "rule": "jwt"
         }
       ],
       "name": "thearchitectit/r.a.d.1.c.a.l-private",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 38,
@@ -5950,7 +5950,7 @@
       ],
       "name": "thearchitectit/r.a.d.codicological-",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 4,
@@ -6147,6 +6147,24 @@
           "rule": "generic-api-key"
         },
         {
+          "commit": "c077972c202b",
+          "line": 611,
+          "path": "src/RadFileUtility.Wpf/MainWindow.xaml",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "c077972c202b",
+          "line": 615,
+          "path": "src/RadFileUtility.Wpf/MainWindow.xaml",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "c077972c202b",
+          "line": 640,
+          "path": "src/RadFileUtility.Wpf/MainWindow.xaml",
+          "rule": "generic-api-key"
+        },
+        {
           "commit": "1d26e50e0117",
           "line": 394,
           "path": "docs/ADR-001-QA-ARCHITECTURE-GUIDANCE.md",
@@ -6241,30 +6259,12 @@
           "line": 368,
           "path": "src/RadFileUtility.Wpf/Themes/HighContrast.xaml",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "4b388275045b",
-          "line": 369,
-          "path": "src/RadFileUtility.Wpf/Themes/HighContrast.xaml",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "4b388275045b",
-          "line": 370,
-          "path": "src/RadFileUtility.Wpf/Themes/HighContrast.xaml",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "4b388275045b",
-          "line": 371,
-          "path": "src/RadFileUtility.Wpf/Themes/HighContrast.xaml",
-          "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 4,
       "name": "thearchitectit/rad-file-utility",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 5,
@@ -6276,7 +6276,7 @@
       "locations": [],
       "name": "thearchitectit/rad-gateway",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -6349,7 +6349,7 @@
       ],
       "name": "thearchitectit/rad-mcp",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 10,
@@ -6374,7 +6374,7 @@
       ],
       "name": "thearchitectit/rad-search",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 2,
@@ -6386,7 +6386,7 @@
       "locations": [],
       "name": "thearchitectit/rad1ca1-liquid-tui",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -6398,7 +6398,7 @@
       "locations": [],
       "name": "thearchitectit/radaigen",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -6408,12 +6408,6 @@
       "findings": 40,
       "identifier": "TheArchitectit/radcode",
       "locations": [
-        {
-          "commit": "working tree",
-          "line": 55,
-          "path": "crates/cli/src/support/bundle/tests.rs",
-          "rule": "generic-api-key"
-        },
         {
           "commit": "working tree",
           "line": 29,
@@ -6428,8 +6422,8 @@
         },
         {
           "commit": "working tree",
-          "line": 117,
-          "path": "crates/cli/src/support/redaction/tokens.rs",
+          "line": 55,
+          "path": "crates/cli/src/support/bundle/tests.rs",
           "rule": "generic-api-key"
         },
         {
@@ -6458,6 +6452,12 @@
         },
         {
           "commit": "working tree",
+          "line": 117,
+          "path": "crates/cli/src/support/redaction/tokens.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 61,
           "path": "crates/permissions/src/tests/summarize_tests.rs",
           "rule": "generic-api-key"
@@ -6484,12 +6484,6 @@
           "commit": "working tree",
           "line": 195,
           "path": "crates/rad_core/src/logging/redact/tests.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "2da69ca75493",
-          "line": 55,
-          "path": "crates/cli/src/support/bundle/tests.rs",
           "rule": "generic-api-key"
         },
         {
@@ -6505,27 +6499,9 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "a69494ac3f51",
-          "line": 10,
-          "path": "crates/rad_core/src/logging/redact/tests.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "a69494ac3f51",
-          "line": 41,
-          "path": "crates/rad_core/src/logging/redact/tests.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "a69494ac3f51",
-          "line": 194,
-          "path": "crates/rad_core/src/logging/redact/tests.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "a69494ac3f51",
-          "line": 195,
-          "path": "crates/rad_core/src/logging/redact/tests.rs",
+          "commit": "2da69ca75493",
+          "line": 55,
+          "path": "crates/cli/src/support/bundle/tests.rs",
           "rule": "generic-api-key"
         },
         {
@@ -6568,6 +6544,30 @@
           "commit": "ecf775f37c2f",
           "line": 145,
           "path": "crates/cli/src/support/redaction/tests.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "a69494ac3f51",
+          "line": 10,
+          "path": "crates/rad_core/src/logging/redact/tests.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "a69494ac3f51",
+          "line": 41,
+          "path": "crates/rad_core/src/logging/redact/tests.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "a69494ac3f51",
+          "line": 194,
+          "path": "crates/rad_core/src/logging/redact/tests.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "a69494ac3f51",
+          "line": 195,
+          "path": "crates/rad_core/src/logging/redact/tests.rs",
           "rule": "generic-api-key"
         },
         {
@@ -6651,7 +6651,7 @@
       ],
       "name": "thearchitectit/radcode",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 40,
@@ -6694,7 +6694,7 @@
       ],
       "name": "thearchitectit/radgamerandom01",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 5,
@@ -6718,12 +6718,6 @@
         },
         {
           "commit": "working tree",
-          "line": 63,
-          "path": "crates/cli/src/support/bundle/tests.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 20,
           "path": "crates/cli/src/support/redaction/tests.rs",
           "rule": "generic-api-key"
@@ -6744,6 +6738,12 @@
           "commit": "working tree",
           "line": 153,
           "path": "crates/cli/src/support/redaction/tests.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 63,
+          "path": "crates/cli/src/support/bundle/tests.rs",
           "rule": "generic-api-key"
         },
         {
@@ -6819,6 +6819,12 @@
           "rule": "generic-api-key"
         },
         {
+          "commit": "2f11f4e7f51e",
+          "line": 114,
+          "path": "crates/cli/src/support/redaction/tests.rs",
+          "rule": "generic-api-key"
+        },
+        {
           "commit": "a69494ac3f51",
           "line": 10,
           "path": "crates/rad_core/src/logging/redact/tests.rs",
@@ -6843,15 +6849,33 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "2f11f4e7f51e",
-          "line": 114,
-          "path": "crates/cli/src/support/redaction/tests.rs",
-          "rule": "generic-api-key"
-        },
-        {
           "commit": "ecf775f37c2f",
           "line": 332,
           "path": "crates/cli/src/support/bundle/mod.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "7afdcc83d312",
+          "line": 287,
+          "path": "crates/rad_core/src/logging/redact.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "7afdcc83d312",
+          "line": 315,
+          "path": "crates/rad_core/src/logging/redact.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "7afdcc83d312",
+          "line": 413,
+          "path": "crates/rad_core/src/logging/redact.rs",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "7afdcc83d312",
+          "line": 414,
+          "path": "crates/rad_core/src/logging/redact.rs",
           "rule": "generic-api-key"
         },
         {
@@ -6895,35 +6919,11 @@
           "line": 117,
           "path": "crates/cli/src/support/redaction/tokens.rs",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "7afdcc83d312",
-          "line": 287,
-          "path": "crates/rad_core/src/logging/redact.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "7afdcc83d312",
-          "line": 315,
-          "path": "crates/rad_core/src/logging/redact.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "7afdcc83d312",
-          "line": 413,
-          "path": "crates/rad_core/src/logging/redact.rs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "7afdcc83d312",
-          "line": 414,
-          "path": "crates/rad_core/src/logging/redact.rs",
-          "rule": "generic-api-key"
         }
       ],
       "name": "thearchitectit/radical-code",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 36,
@@ -6941,6 +6941,12 @@
         },
         {
           "commit": "working tree",
+          "line": 16,
+          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 34,
           "path": "docs/archive/session_summaries/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
           "rule": "curl-auth-header"
@@ -6953,20 +6959,26 @@
         },
         {
           "commit": "working tree",
-          "line": 16,
-          "path": "docs/archive/completed_sprints/OPENCODE_AUTO_COMPACT.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 20,
           "path": "json.bk2",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
+          "line": 39,
+          "path": "scripts/test_swarm_integration.sh",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
           "line": 495,
           "path": "docs/FIELD_MANUAL.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 590,
+          "path": "docs/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
           "rule": "curl-auth-header"
         },
         {
@@ -6980,18 +6992,6 @@
           "line": 54,
           "path": "docs/A2A_PROTOCOL.md",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 590,
-          "path": "docs/archive/HTTPSTREAM_PHASE_IMPLEMENTATION_STATUS.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 39,
-          "path": "scripts/test_swarm_integration.sh",
-          "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
@@ -7031,15 +7031,21 @@
         },
         {
           "commit": "working tree",
+          "line": 4129,
+          "path": "docs/sprints/WEEK_08.md",
+          "rule": "stripe-access-token"
+        },
+        {
+          "commit": "working tree",
           "line": 4136,
           "path": "docs/sprints/WEEK_08.md",
           "rule": "jwt"
         },
         {
-          "commit": "working tree",
-          "line": 4129,
-          "path": "docs/sprints/WEEK_08.md",
-          "rule": "stripe-access-token"
+          "commit": "d7a0a822fa49",
+          "line": 64,
+          "path": "docs/A2A_PROTOCOL.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "d7a0a822fa49",
@@ -7048,9 +7054,15 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "d7a0a822fa49",
-          "line": 64,
-          "path": "docs/A2A_PROTOCOL.md",
+          "commit": "6cb99bc9d96a",
+          "line": 39,
+          "path": "scripts/test_swarm_integration.sh",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "c418abaffa45",
+          "line": 277,
+          "path": "docs/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
           "rule": "curl-auth-header"
         },
         {
@@ -7060,16 +7072,16 @@
           "rule": "curl-auth-header"
         },
         {
-          "commit": "6cb99bc9d96a",
-          "line": 39,
-          "path": "scripts/test_swarm_integration.sh",
+          "commit": "ab71ffd8b542",
+          "line": 27,
+          "path": "docs/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
           "rule": "curl-auth-header"
         },
         {
-          "commit": "ba5a87cf90df",
-          "line": 16,
-          "path": "docs/OPENCODE_AUTO_COMPACT.md",
-          "rule": "generic-api-key"
+          "commit": "6cb99bc9d96a",
+          "line": 375,
+          "path": "docs/OPENCODE_SWARM_SETUP.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "beaa9f708d28",
@@ -7096,27 +7108,15 @@
           "rule": "curl-auth-header"
         },
         {
-          "commit": "6cb99bc9d96a",
-          "line": 375,
-          "path": "docs/OPENCODE_SWARM_SETUP.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "c418abaffa45",
-          "line": 277,
-          "path": "docs/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "ab71ffd8b542",
-          "line": 27,
-          "path": "docs/SESSION_SUMMARY_2026-01-02_OPERATORS.md",
-          "rule": "curl-auth-header"
-        },
-        {
           "commit": "21a99f2d62d7",
           "line": 20,
           "path": "json.bk2",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "ba5a87cf90df",
+          "line": 16,
+          "path": "docs/OPENCODE_AUTO_COMPACT.md",
           "rule": "generic-api-key"
         },
         {
@@ -7164,7 +7164,7 @@
       ],
       "name": "thearchitectit/radical-memory-mcp",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 38,
@@ -7188,14 +7188,32 @@
         },
         {
           "commit": "working tree",
-          "line": 347,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
+          "line": 20,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 22,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 23,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 16,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
           "rule": "stripe-access-token"
         },
         {
           "commit": "working tree",
-          "line": 348,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
+          "line": 17,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
           "rule": "stripe-access-token"
         },
         {
@@ -7224,32 +7242,14 @@
         },
         {
           "commit": "working tree",
-          "line": 20,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 22,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 23,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 16,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "line": 347,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
           "rule": "stripe-access-token"
         },
         {
           "commit": "working tree",
-          "line": 17,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "line": 348,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
           "rule": "stripe-access-token"
         },
         {
@@ -7272,6 +7272,18 @@
         },
         {
           "commit": "37f9dbad15eb",
+          "line": 16,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "rule": "stripe-access-token"
+        },
+        {
+          "commit": "37f9dbad15eb",
+          "line": 17,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "rule": "stripe-access-token"
+        },
+        {
+          "commit": "37f9dbad15eb",
           "line": 20,
           "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
           "rule": "generic-api-key"
@@ -7289,15 +7301,9 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "37f9dbad15eb",
-          "line": 16,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "37f9dbad15eb",
-          "line": 17,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-17.md",
+          "commit": "df20d1b8fb1f",
+          "line": 28,
+          "path": "vscode-extension/test-property-6.js",
           "rule": "stripe-access-token"
         },
         {
@@ -7311,12 +7317,6 @@
           "line": 27,
           "path": "vscode-extension/test-property-6.js",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "df20d1b8fb1f",
-          "line": 28,
-          "path": "vscode-extension/test-property-6.js",
-          "rule": "stripe-access-token"
         },
         {
           "commit": "b5f90b7b11e4",
@@ -7326,6 +7326,18 @@
         },
         {
           "commit": "b5f90b7b11e4",
+          "line": 347,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
+          "rule": "stripe-access-token"
+        },
+        {
+          "commit": "b5f90b7b11e4",
+          "line": 348,
+          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
+          "rule": "stripe-access-token"
+        },
+        {
+          "commit": "b5f90b7b11e4",
           "line": 364,
           "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
           "rule": "generic-api-key"
@@ -7347,18 +7359,6 @@
           "line": 367,
           "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "b5f90b7b11e4",
-          "line": 347,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "b5f90b7b11e4",
-          "line": 348,
-          "path": "agent_ops/40_evidence/OUTPUT_LOG_2025-12-14.md",
-          "rule": "stripe-access-token"
         },
         {
           "commit": "b5f90b7b11e4",
@@ -7369,7 +7369,7 @@
       ],
       "name": "thearchitectit/radical-skills-extension",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 32,
@@ -7434,16 +7434,40 @@
           "rule": "generic-api-key"
         },
         {
+          "commit": "afb6cf6f2feb",
+          "line": 862,
+          "path": "crates/server/src/main.rs",
+          "rule": "generic-api-key"
+        },
+        {
           "commit": "56e396619acc",
           "line": 280,
           "path": "docs/qa/s15-payload-versioning.md",
           "rule": "generic-api-key"
         },
         {
-          "commit": "afb6cf6f2feb",
-          "line": 862,
-          "path": "crates/server/src/main.rs",
-          "rule": "generic-api-key"
+          "commit": "12f92555e8c7",
+          "line": 39,
+          "path": "docs/openspec/implementation/oap-sprint1/gates.sh",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "12f92555e8c7",
+          "line": 41,
+          "path": "docs/openspec/implementation/oap-sprint1/gates.sh",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "12f92555e8c7",
+          "line": 39,
+          "path": "docs/openspec/implementation/oap-sprint1-2/gates.sh",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "12f92555e8c7",
+          "line": 41,
+          "path": "docs/openspec/implementation/oap-sprint1-2/gates.sh",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "a7bb8112bbd4",
@@ -7455,30 +7479,6 @@
           "commit": "a7bb8112bbd4",
           "line": 73,
           "path": "scripts/gates/auth-smoke.sh",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "12f92555e8c7",
-          "line": 39,
-          "path": "docs/openspec/implementation/oap-sprint1-2/gates.sh",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "12f92555e8c7",
-          "line": 41,
-          "path": "docs/openspec/implementation/oap-sprint1-2/gates.sh",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "12f92555e8c7",
-          "line": 39,
-          "path": "docs/openspec/implementation/oap-sprint1/gates.sh",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "12f92555e8c7",
-          "line": 41,
-          "path": "docs/openspec/implementation/oap-sprint1/gates.sh",
           "rule": "curl-auth-header"
         },
         {
@@ -7496,7 +7496,7 @@
       ],
       "name": "thearchitectit/radicalopenmcpplatform",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -7508,7 +7508,7 @@
       "locations": [],
       "name": "thearchitectit/radicalopenpresentation",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -7526,6 +7526,12 @@
         },
         {
           "commit": "working tree",
+          "line": 67,
+          "path": "RadicalTrainingPlatform.Web/js/views/scenarios-ticket.js",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 275,
           "path": "RadicalTrainingPlatform.Web/js/core/StateEngine.js",
           "rule": "generic-api-key"
@@ -7535,12 +7541,6 @@
           "line": 150,
           "path": "RadicalTrainingPlatform.Web/js/views/ai-tools.js",
           "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 67,
-          "path": "RadicalTrainingPlatform.Web/js/views/scenarios-ticket.js",
-          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
@@ -7622,14 +7622,14 @@
         },
         {
           "commit": "b61483706635",
-          "line": 275,
-          "path": "RadicalTrainingPlatform.Web/js/core/StateEngine.js",
+          "line": 76,
+          "path": "scripts/check-artifact-secrets.py",
           "rule": "generic-api-key"
         },
         {
           "commit": "b61483706635",
-          "line": 76,
-          "path": "scripts/check-artifact-secrets.py",
+          "line": 275,
+          "path": "RadicalTrainingPlatform.Web/js/core/StateEngine.js",
           "rule": "generic-api-key"
         },
         {
@@ -7658,14 +7658,14 @@
         },
         {
           "commit": "2e4f00828d94",
-          "line": 268,
-          "path": "CertForge.Legacy.WinForms/LabSimulator/Web/js/core/StateEngine.js",
+          "line": 104,
+          "path": "CertForge.Web/js/views/ai-monitoring.js",
           "rule": "generic-api-key"
         },
         {
           "commit": "2e4f00828d94",
-          "line": 104,
-          "path": "CertForge.Web/js/views/ai-monitoring.js",
+          "line": 268,
+          "path": "CertForge.Web/js/core/StateEngine.js",
           "rule": "generic-api-key"
         },
         {
@@ -7677,7 +7677,7 @@
         {
           "commit": "2e4f00828d94",
           "line": 268,
-          "path": "CertForge.Web/js/core/StateEngine.js",
+          "path": "CertForge.Legacy.WinForms/LabSimulator/Web/js/core/StateEngine.js",
           "rule": "generic-api-key"
         },
         {
@@ -7755,7 +7755,7 @@
       ],
       "name": "thearchitectit/radicaltrainingplatform",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -7876,7 +7876,7 @@
       ],
       "name": "thearchitectit/radimagemaker",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 18,
@@ -7888,7 +7888,7 @@
       "locations": [],
       "name": "thearchitectit/radimagetovisio",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -7900,7 +7900,7 @@
       "locations": [],
       "name": "thearchitectit/radoftheeearth",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -7912,7 +7912,7 @@
       "locations": [],
       "name": "thearchitectit/radpstrepairtool",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -7966,15 +7966,15 @@
         },
         {
           "commit": "ee940b8e1d32",
-          "line": 300,
-          "path": "docs/TROUBLESHOOTING.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "ee940b8e1d32",
           "line": 216,
           "path": "docs/MCP_TOOLS_REFERENCE.md",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "ee940b8e1d32",
+          "line": 300,
+          "path": "docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "ee940b8e1d32",
@@ -8009,7 +8009,7 @@
       ],
       "name": "thearchitectit/radredeye",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 14,
@@ -8021,15 +8021,15 @@
       "locations": [
         {
           "commit": "working tree",
-          "line": 300,
-          "path": "docs/TROUBLESHOOTING.md",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
           "line": 216,
           "path": "docs/MCP_TOOLS_REFERENCE.md",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "working tree",
+          "line": 300,
+          "path": "docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
@@ -8075,6 +8075,12 @@
         },
         {
           "commit": "084311516d9d",
+          "line": 230,
+          "path": "docs/standards/PROJECT_CONTEXT_TEMPLATE.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "084311516d9d",
           "line": 999,
           "path": "docs/TEAM_TOOLS.md",
           "rule": "curl-auth-header"
@@ -8090,12 +8096,6 @@
           "line": 1009,
           "path": "docs/TEAM_TOOLS.md",
           "rule": "curl-auth-header"
-        },
-        {
-          "commit": "084311516d9d",
-          "line": 230,
-          "path": "docs/standards/PROJECT_CONTEXT_TEMPLATE.md",
-          "rule": "generic-api-key"
         },
         {
           "commit": "084311516d9d",
@@ -8106,7 +8106,7 @@
       ],
       "name": "thearchitectit/radredeye-vision-review",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 14,
@@ -8118,7 +8118,7 @@
       "locations": [],
       "name": "thearchitectit/radreportgenerator",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8130,7 +8130,7 @@
       "locations": [],
       "name": "thearchitectit/radspotify",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8154,18 +8154,6 @@
         },
         {
           "commit": "working tree",
-          "line": 104,
-          "path": "docs/deployment-guide.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 46,
-          "path": "docs/user-guide-credentials.md",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "working tree",
           "line": 303,
           "path": "docs/rbac-implementation.md",
           "rule": "generic-api-key"
@@ -8178,14 +8166,26 @@
         },
         {
           "commit": "working tree",
-          "line": 18,
-          "path": "scanner/payloads/exfiltration.py",
+          "line": 46,
+          "path": "docs/user-guide-credentials.md",
+          "rule": "stripe-access-token"
+        },
+        {
+          "commit": "working tree",
+          "line": 104,
+          "path": "docs/deployment-guide.md",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 63,
           "path": "scanner/payloads/gateway_tenancy.py",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 18,
+          "path": "scanner/payloads/exfiltration.py",
           "rule": "generic-api-key"
         },
         {
@@ -8208,12 +8208,6 @@
         },
         {
           "commit": "working tree",
-          "line": 32,
-          "path": "scanner/tests/secrets/key_detection.py",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "working tree",
           "line": 31,
           "path": "scanner/tests/secrets/key_detection.py",
           "rule": "generic-api-key"
@@ -8226,15 +8220,39 @@
         },
         {
           "commit": "working tree",
-          "line": 24,
-          "path": "scanner/tests/safety/safety_checks.py",
-          "rule": "jwt"
+          "line": 32,
+          "path": "scanner/tests/secrets/key_detection.py",
+          "rule": "stripe-access-token"
         },
         {
           "commit": "working tree",
           "line": 23,
           "path": "scanner/tests/safety/safety_checks.py",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "working tree",
+          "line": 24,
+          "path": "scanner/tests/safety/safety_checks.py",
+          "rule": "jwt"
+        },
+        {
+          "commit": "working tree",
+          "line": 40,
+          "path": "tests/unit/test_gateway_telemetry_oracles.py",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 588,
+          "path": "scanner/web/templates/auditor/api_keys.html",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 118,
+          "path": "tests/unit/test_enterprise_security_config.py",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
@@ -8250,42 +8268,6 @@
         },
         {
           "commit": "working tree",
-          "line": 118,
-          "path": "tests/unit/test_enterprise_security_config.py",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 588,
-          "path": "scanner/web/templates/auditor/api_keys.html",
-          "rule": "curl-auth-header"
-        },
-        {
-          "commit": "working tree",
-          "line": 40,
-          "path": "tests/unit/test_gateway_telemetry_oracles.py",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 426,
-          "path": "tests/e2e/test_cli_network_fingerprint.py",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 433,
-          "path": "tests/e2e/test_cli_network_fingerprint.py",
-          "rule": "jwt"
-        },
-        {
-          "commit": "working tree",
-          "line": 38,
-          "path": "tests/unit/test_gateway_key_oracles.py",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 36,
           "path": "tests/unit/test_siem_output.py",
           "rule": "generic-api-key"
@@ -8298,14 +8280,26 @@
         },
         {
           "commit": "working tree",
+          "line": 30,
+          "path": "tests/unit/test_theft_telemetry.py",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 28,
           "path": "tests/unit/test_repo_audit_oracles.py",
           "rule": "stripe-access-token"
         },
         {
           "commit": "working tree",
-          "line": 30,
-          "path": "tests/unit/test_theft_telemetry.py",
+          "line": 38,
+          "path": "tests/unit/test_gateway_key_oracles.py",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 359,
+          "path": "tests/unit/test_llm_attack_scoring.py",
           "rule": "generic-api-key"
         },
         {
@@ -8316,14 +8310,20 @@
         },
         {
           "commit": "working tree",
-          "line": 235,
-          "path": "tests/unit/test_nessus_s8_s9_s10.py",
+          "line": 433,
+          "path": "tests/e2e/test_cli_network_fingerprint.py",
+          "rule": "jwt"
+        },
+        {
+          "commit": "working tree",
+          "line": 426,
+          "path": "tests/e2e/test_cli_network_fingerprint.py",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 359,
-          "path": "tests/unit/test_llm_attack_scoring.py",
+          "line": 235,
+          "path": "tests/unit/test_nessus_s8_s9_s10.py",
           "rule": "generic-api-key"
         },
         {
@@ -8381,15 +8381,15 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "3574e9256850",
-          "line": 38,
-          "path": "tests/unit/test_gateway_key_oracles.py",
-          "rule": "generic-api-key"
-        },
-        {
           "commit": "432fb0477667",
           "line": 63,
           "path": "scanner/payloads/gateway_tenancy.py",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "3574e9256850",
+          "line": 38,
+          "path": "tests/unit/test_gateway_key_oracles.py",
           "rule": "generic-api-key"
         },
         {
@@ -8444,7 +8444,7 @@
       "locations_omitted": 15,
       "name": "thearchitectit/radvulnerabilityscanner",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8456,7 +8456,7 @@
       "locations": [],
       "name": "thearchitectit/radzengardener",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8468,7 +8468,7 @@
       "locations": [],
       "name": "thearchitectit/repo-brainstorming",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8480,7 +8480,7 @@
       "locations": [],
       "name": "thearchitectit/repo-developement",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8492,7 +8492,7 @@
       "locations": [],
       "name": "thearchitectit/rjl-racing-dr1ft-k1ngs",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8515,21 +8515,21 @@
           "rule": "generic-api-key"
         },
         {
-          "commit": "503421f7c82e",
-          "line": 60,
-          "path": "src/config/constants.ts",
-          "rule": "generic-api-key"
-        },
-        {
           "commit": "555d26f3f06e",
           "line": 3,
           "path": "src/systems/SaveSystem.ts",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "503421f7c82e",
+          "line": 60,
+          "path": "src/config/constants.ts",
           "rule": "generic-api-key"
         }
       ],
       "name": "thearchitectit/rjl-zombie-plains",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 4,
@@ -8554,7 +8554,7 @@
       ],
       "name": "thearchitectit/robo-z",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 2,
@@ -8632,18 +8632,6 @@
         },
         {
           "commit": "working tree",
-          "line": 296,
-          "path": "guardrails-template/docs/plans/MCP_SERVER_PLAN.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 31,
-          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 34,
           "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
           "rule": "generic-api-key"
@@ -8656,15 +8644,15 @@
         },
         {
           "commit": "working tree",
-          "line": 277,
-          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "curl-auth-header"
+          "line": 296,
+          "path": "guardrails-template/docs/plans/MCP_SERVER_PLAN.md",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 539,
-          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "curl-auth-header"
+          "line": 31,
+          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
@@ -8740,9 +8728,15 @@
         },
         {
           "commit": "working tree",
-          "line": 53,
-          "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
-          "rule": "generic-api-key"
+          "line": 277,
+          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 539,
+          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "working tree",
@@ -8751,16 +8745,16 @@
           "rule": "jwt"
         },
         {
+          "commit": "working tree",
+          "line": 53,
+          "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
+          "rule": "generic-api-key"
+        },
+        {
           "commit": "f04e853d5bfe",
           "line": 216,
           "path": "guardrails-template/docs/MCP_TOOLS_REFERENCE.md",
           "rule": "stripe-access-token"
-        },
-        {
-          "commit": "f04e853d5bfe",
-          "line": 300,
-          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
-          "rule": "curl-auth-header"
         },
         {
           "commit": "f04e853d5bfe",
@@ -8788,9 +8782,9 @@
         },
         {
           "commit": "f04e853d5bfe",
-          "line": 230,
-          "path": "guardrails-template/docs/standards/PROJECT_CONTEXT_TEMPLATE.md",
-          "rule": "generic-api-key"
+          "line": 300,
+          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "f04e853d5bfe",
@@ -8809,6 +8803,12 @@
           "line": 1009,
           "path": "guardrails-template/docs/TEAM_TOOLS.md",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "f04e853d5bfe",
+          "line": 230,
+          "path": "guardrails-template/docs/standards/PROJECT_CONTEXT_TEMPLATE.md",
+          "rule": "generic-api-key"
         },
         {
           "commit": "f04e853d5bfe",
@@ -8842,6 +8842,18 @@
         },
         {
           "commit": "f04e853d5bfe",
+          "line": 277,
+          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "f04e853d5bfe",
+          "line": 539,
+          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
+          "rule": "curl-auth-header"
+        },
+        {
+          "commit": "f04e853d5bfe",
           "line": 91,
           "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
           "rule": "generic-api-key"
@@ -8851,24 +8863,12 @@
           "line": 92,
           "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "f04e853d5bfe",
-          "line": 147,
-          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "f04e853d5bfe",
-          "line": 148,
-          "path": "guardrails-template/mcp-server/DEPLOYMENT_GUIDE.md",
-          "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 12,
       "name": "thearchitectit/rson",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 62,
@@ -8893,7 +8893,7 @@
       ],
       "name": "thearchitectit/salescompel",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 2,
@@ -8905,7 +8905,7 @@
       "locations": [],
       "name": "thearchitectit/scratch-ci-t2-measurement-2026-11-30-s0",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8917,7 +8917,7 @@
       "locations": [],
       "name": "thearchitectit/sentinel-bevy",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8936,7 +8936,7 @@
       ],
       "name": "thearchitectit/sentinel-neural-defense",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 1,
@@ -8948,7 +8948,7 @@
       "locations": [],
       "name": "thearchitectit/smallcode",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8960,7 +8960,7 @@
       "locations": [],
       "name": "thearchitectit/socialmediacontent",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8972,7 +8972,7 @@
       "locations": [],
       "name": "thearchitectit/starshipidols",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -8991,7 +8991,7 @@
       ],
       "name": "thearchitectit/stitcher-codereview",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 1,
@@ -9021,12 +9021,6 @@
         },
         {
           "commit": "working tree",
-          "line": 69,
-          "path": "app/host/tests/agent-events.test.mjs",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 230,
           "path": "app/host/tests/agent-tools.test.mjs",
           "rule": "generic-api-key"
@@ -9036,6 +9030,12 @@
           "line": 81,
           "path": "app/host/src/screens/Serving.tsx",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 69,
+          "path": "app/host/tests/agent-events.test.mjs",
+          "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
@@ -9069,14 +9069,14 @@
         },
         {
           "commit": "working tree",
-          "line": 79,
-          "path": "docs/bench-results/2026-10-04-community-rtx4090-iq3xxs-200k-ru/config.json",
+          "line": 156,
+          "path": "docs/bench-results/2026-10-04-community-rtx4090-iq3xxs-200k-code/env.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 156,
-          "path": "docs/bench-results/2026-10-04-community-rtx4090-iq3xxs-200k-code/env.json",
+          "line": 79,
+          "path": "docs/bench-results/2026-10-04-community-rtx4090-iq3xxs-200k-ru/config.json",
           "rule": "generic-api-key"
         },
         {
@@ -9093,14 +9093,14 @@
         },
         {
           "commit": "working tree",
-          "line": 159,
-          "path": "docs/bench-results/2026-10-04-community-rtx4090-iq3xxs-200k-ru/runs.json",
+          "line": 61,
+          "path": "docs/bench-results/2026-10-04-rdna2-fp16-prompt/README.md",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
-          "line": 61,
-          "path": "docs/bench-results/2026-10-04-rdna2-fp16-prompt/README.md",
+          "line": 159,
+          "path": "docs/bench-results/2026-10-04-community-rtx4090-iq3xxs-200k-ru/runs.json",
           "rule": "generic-api-key"
         },
         {
@@ -9148,37 +9148,13 @@
         {
           "commit": "working tree",
           "line": 156,
-          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-code/env.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 156,
           "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-ru/env.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 159,
-          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-ru/runs.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 159,
-          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-code/runs.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 159,
-          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-ru/runs-0.1.40-baseline.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 159,
-          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-code/runs-0.1.40-baseline.json",
+          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-ru/runs-0.1.40.2-previous.json",
           "rule": "generic-api-key"
         },
         {
@@ -9190,7 +9166,31 @@
         {
           "commit": "working tree",
           "line": 159,
-          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-ru/runs-0.1.40.2-previous.json",
+          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-ru/runs.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 159,
+          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-ru/runs-0.1.40-baseline.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 156,
+          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-code/env.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 159,
+          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-code/runs.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 159,
+          "path": "docs/bench-results/2026-10-08-community-rtx4090-iq3xxs-200k-code/runs-0.1.40-baseline.json",
           "rule": "generic-api-key"
         },
         {
@@ -9225,12 +9225,6 @@
         },
         {
           "commit": "working tree",
-          "line": 117,
-          "path": "docs/bench-results/2026-10-09-community-rtx5090-9800x3d-swift-1m/data/overlap-prototype-manifest.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
           "line": 122,
           "path": "docs/bench-results/2026-10-09-community-rtx5090-9800x3d-swift-1m/data/screen-manifest.json",
           "rule": "generic-api-key"
@@ -9243,20 +9237,8 @@
         },
         {
           "commit": "working tree",
-          "line": 492,
-          "path": "docs/bench-results/2026-10-09-community-rtx5090-9800x3d-swift-1m/provenance.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 8,
-          "path": "docs/bench-results/2026-10-20-0.2.1-bench/p2003-rtx3060/run2-with-commit-and-optional-concurrency/provenance/corpus-build.json",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 8,
-          "path": "docs/bench-results/2026-10-20-0.2.1-bench/p2003-rtx3060/run3-with-fixes/provenance/corpus-build.json",
+          "line": 117,
+          "path": "docs/bench-results/2026-10-09-community-rtx5090-9800x3d-swift-1m/data/overlap-prototype-manifest.json",
           "rule": "generic-api-key"
         },
         {
@@ -9268,7 +9250,13 @@
         {
           "commit": "working tree",
           "line": 8,
-          "path": "docs/bench-results/2026-10-20-0.2.1-bench/z440-2xa4000/run2-with-commit-and-optional-concurrency/provenance/corpus-build.json",
+          "path": "docs/bench-results/2026-10-20-0.2.1-bench/p2003-rtx3060/run1-release-archive-as-shipped/provenance/corpus-build.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 8,
+          "path": "docs/bench-results/2026-10-20-0.2.1-bench/p2003-rtx3060/run3-with-fixes/provenance/corpus-build.json",
           "rule": "generic-api-key"
         },
         {
@@ -9280,13 +9268,19 @@
         {
           "commit": "working tree",
           "line": 8,
-          "path": "docs/bench-results/2026-10-20-0.2.1-bench/p2003-rtx3060/run1-release-archive-as-shipped/provenance/corpus-build.json",
+          "path": "docs/bench-results/2026-10-20-0.2.1-bench/p2003-rtx3060/run2-with-commit-and-optional-concurrency/provenance/corpus-build.json",
           "rule": "generic-api-key"
         },
         {
           "commit": "working tree",
           "line": 8,
-          "path": "docs/bench-results/2026-11-22-community-rx-9070-xt/standard/hy4-flash-sq-64/provenance/corpus-build.json",
+          "path": "docs/bench-results/2026-10-20-0.2.1-bench/z440-2xa4000/run2-with-commit-and-optional-concurrency/provenance/corpus-build.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 492,
+          "path": "docs/bench-results/2026-10-09-community-rtx5090-9800x3d-swift-1m/provenance.json",
           "rule": "generic-api-key"
         },
         {
@@ -9298,14 +9292,20 @@
         {
           "commit": "working tree",
           "line": 8,
-          "path": "docs/bench-results/2026-11-22-community-rx-9070-xt/standard/qwen38-flash-next-iq3_s/provenance/corpus-build.json",
+          "path": "docs/bench-results/2026-11-22-community-rx-9070-xt/standard/hy4-flash-sq-64/provenance/corpus-build.json",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
+          "line": 8,
+          "path": "docs/bench-results/2026-11-22-community-rx-9070-xt/standard/inkling-2-mini-sq-15/provenance/corpus-build.json",
           "rule": "generic-api-key"
         }
       ],
       "locations_omitted": 129,
       "name": "thearchitectit/strata",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 179,
@@ -9317,7 +9317,7 @@
       "locations": [],
       "name": "thearchitectit/street-hoops",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9329,7 +9329,7 @@
       "locations": [],
       "name": "thearchitectit/study-app",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9341,7 +9341,7 @@
       "locations": [],
       "name": "thearchitectit/sunset-earth",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9353,7 +9353,7 @@
       "locations": [],
       "name": "thearchitectit/sunset-rush",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9365,7 +9365,7 @@
       "locations": [],
       "name": "thearchitectit/sunstone-vale",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9377,15 +9377,15 @@
       "locations": [
         {
           "commit": "working tree",
-          "line": 216,
-          "path": "docs/MCP_TOOLS_REFERENCE.md",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "working tree",
           "line": 295,
           "path": "docs/TROUBLESHOOTING_PART2.md",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "working tree",
+          "line": 216,
+          "path": "docs/MCP_TOOLS_REFERENCE.md",
+          "rule": "stripe-access-token"
         },
         {
           "commit": "working tree",
@@ -9407,15 +9407,15 @@
         },
         {
           "commit": "6a0f7651f0bb",
-          "line": 216,
-          "path": "docs/MCP_TOOLS_REFERENCE.md",
-          "rule": "stripe-access-token"
-        },
-        {
-          "commit": "6a0f7651f0bb",
           "line": 300,
           "path": "docs/TROUBLESHOOTING.md",
           "rule": "curl-auth-header"
+        },
+        {
+          "commit": "6a0f7651f0bb",
+          "line": 216,
+          "path": "docs/MCP_TOOLS_REFERENCE.md",
+          "rule": "stripe-access-token"
         },
         {
           "commit": "e551ad2b7b0c",
@@ -9426,7 +9426,7 @@
       ],
       "name": "thearchitectit/swordofhope",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 8,
@@ -9441,6 +9441,12 @@
           "line": 216,
           "path": "guardrails-template/docs/MCP_TOOLS_REFERENCE.md",
           "rule": "stripe-access-token"
+        },
+        {
+          "commit": "3079dd590a5a",
+          "line": 300,
+          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
+          "rule": "curl-auth-header"
         },
         {
           "commit": "3079dd590a5a",
@@ -9465,12 +9471,6 @@
           "line": 204,
           "path": "guardrails-template/cpofopencode",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "3079dd590a5a",
-          "line": 300,
-          "path": "guardrails-template/docs/TROUBLESHOOTING.md",
-          "rule": "curl-auth-header"
         },
         {
           "commit": "3079dd590a5a",
@@ -9506,6 +9506,24 @@
           "commit": "3079dd590a5a",
           "line": 296,
           "path": "guardrails-template/docs/plans/MCP_SERVER_PLAN.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "3079dd590a5a",
+          "line": 34,
+          "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "3079dd590a5a",
+          "line": 265,
+          "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "3079dd590a5a",
+          "line": 31,
+          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
           "rule": "generic-api-key"
         },
         {
@@ -9594,38 +9612,20 @@
         },
         {
           "commit": "3079dd590a5a",
-          "line": 34,
-          "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "3079dd590a5a",
-          "line": 265,
-          "path": "guardrails-template/reports/guardrail_mcp_retest_report.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "3079dd590a5a",
-          "line": 31,
-          "path": "guardrails-template/reports/guardrail_mcp_test_report.md",
-          "rule": "generic-api-key"
+          "line": 60,
+          "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
+          "rule": "jwt"
         },
         {
           "commit": "3079dd590a5a",
           "line": 53,
           "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "3079dd590a5a",
-          "line": 60,
-          "path": "guardrails-template/mcp-server/internal/security/secrets_scanner_test.go",
-          "rule": "jwt"
         }
       ],
       "name": "thearchitectit/synthgrid",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 31,
@@ -9637,7 +9637,7 @@
       "locations": [],
       "name": "thearchitectit/terminal-coding-setup",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9649,7 +9649,7 @@
       "locations": [],
       "name": "thearchitectit/theaiarchitect",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9661,7 +9661,7 @@
       "locations": [],
       "name": "thearchitectit/time-monster",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9673,7 +9673,7 @@
       "locations": [],
       "name": "thearchitectit/towerdefense01",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9685,7 +9685,7 @@
       "locations": [],
       "name": "thearchitectit/trident-compact",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9697,7 +9697,7 @@
       "locations": [],
       "name": "thearchitectit/typing-rockets",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9734,7 +9734,7 @@
       ],
       "name": "thearchitectit/ci-host-a",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 4,
@@ -9746,7 +9746,7 @@
       "locations": [],
       "name": "thearchitectit/uncensored-model-setups",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9903,7 +9903,7 @@
       ],
       "name": "thearchitectit/vbrainstorm",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -9915,7 +9915,7 @@
       "locations": [],
       "name": "thearchitectit/velsyn",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -10012,7 +10012,7 @@
       ],
       "name": "thearchitectit/wormhole-runner",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 14,
@@ -10042,6 +10042,12 @@
         },
         {
           "commit": "working tree",
+          "line": 333,
+          "path": "ROADMAP.md",
+          "rule": "generic-api-key"
+        },
+        {
+          "commit": "working tree",
           "line": 635,
           "path": "PROJECT_SPEC.md",
           "rule": "generic-api-key"
@@ -10056,12 +10062,6 @@
           "commit": "working tree",
           "line": 1256,
           "path": "PROJECT_SPEC.md",
-          "rule": "generic-api-key"
-        },
-        {
-          "commit": "working tree",
-          "line": 333,
-          "path": "ROADMAP.md",
           "rule": "generic-api-key"
         },
         {
@@ -10071,6 +10071,12 @@
           "rule": "generic-api-key"
         },
         {
+          "commit": "1cff4eea55ce",
+          "line": 333,
+          "path": "ROADMAP.md",
+          "rule": "generic-api-key"
+        },
+        {
           "commit": "df20af6f3b7a",
           "line": 635,
           "path": "PROJECT_SPEC.md",
@@ -10087,17 +10093,11 @@
           "line": 1256,
           "path": "PROJECT_SPEC.md",
           "rule": "generic-api-key"
-        },
-        {
-          "commit": "1cff4eea55ce",
-          "line": 333,
-          "path": "ROADMAP.md",
-          "rule": "generic-api-key"
         }
       ],
       "name": "thearchitectit/yingyanghealthsocial",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "findings",
       "uncovered": 10,
@@ -10109,7 +10109,7 @@
       "locations": [],
       "name": "thearchitectit/zen-gardener-rust",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -10121,7 +10121,7 @@
       "locations": [],
       "name": "thearchitectit/zombie-diver",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -10133,7 +10133,7 @@
       "locations": [],
       "name": "thearchitectit/zombie-dock-fishing",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -10145,7 +10145,7 @@
       "locations": [],
       "name": "thearchitectit/zombie-hero-match",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -10157,7 +10157,7 @@
       "locations": [],
       "name": "thearchitectit/zombie-hospital",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -10169,7 +10169,7 @@
       "locations": [],
       "name": "thearchitectit/zombie-x-pinball",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
@@ -10181,7 +10181,7 @@
       "locations": [],
       "name": "thearchitectit/zombietoss",
       "reason": null,
-      "scanned_at": "2026-12-16T00:29:05Z",
+      "scanned_at": "2026-12-16T15:27:45Z",
       "scope": "all",
       "state": "clean",
       "uncovered": 0,
