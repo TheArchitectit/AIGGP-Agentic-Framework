@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-18T21:04:47Z
+# DevGate release checksums — generated 2026-12-18T21:05:04Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -159,7 +159,7 @@ a596c65c1d8a4705e3e81a5f2e343daf5ad091287c1060df4a864dac475340df  scripts/lane/s
 a4cb1db9ec21aecb59ea6f254791f5631d73cdf5db08a8ac24f66860dddb9895  scripts/lane/self-gate-verdict.sh
 e10dc9f0c2644a00651de2c76205813d56f2b3e2ab28f0045d39c129c29ded1b  scripts/lane/test-floors.sh
 bdb7f03667dc1cdb9071d606301fda260407127ab6e998de4d8a0575263a5a73  scripts/lane/verdict-summary.sh
-3dd79c2ac05641bcd797b46bc85b75b8e92ea7f148489a50eed56d951a6e6965  scripts/lib/gap_scaffold.py
+5b9f3b80b4134cb04444c5e6a973b0a837ae39c32a5bebb5f74f462f52542422  scripts/lib/gap_scaffold.py
 fda3b7494ac0c2c27b561bcabc7bd7174f6a3a40c5983d2ab9bc41ab96f8ad73  scripts/lib/gate_common.mjs
 1be656d38e231673871c8e5f90a06030768dbb53f4e833a0bdf9d1553c651661  scripts/lib/project-root.mjs
 b5f5a2a71210a15d5f7f579ac0105053dd2b79f2f5f264531fac62e0e86d7b79  scripts/lib/project_root.py
