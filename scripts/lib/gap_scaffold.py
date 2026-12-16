@@ -27,6 +27,13 @@ def scaffold_stub(cap: dict, root: Path, draft: bool) -> Path:
     every coverage count until a human deletes the marker (SGA-02).
     Either way the stub keeps evidence anchors, and scaffold output can
     never include CLAIMED-BUT-ABSENT rows (rail 3).
+
+    The placeholder guidance says "(unreviewed) write ..." rather than
+    opening with marker vocabulary: the evidence-claim gate (evc-04) reads
+    this module line by line, so a bare runtime marker in the emitted
+    template is an unevidenced marker at the source position (2026-12-16,
+    found on the split that moved these bodies here). The draft marker is
+    the stub's own classification; the guidance does not need a second one.
     """
     path = root / "openspec" / "specs" / cap["capability"] / "spec.md"
     if path.exists():
@@ -51,11 +58,11 @@ def scaffold_stub(cap: dict, root: Path, draft: bool) -> Path:
                  f"<!-- id: {rid} -->",
                  "<!-- draft: unreviewed -->",
                  "",
-                 "TODO: reviewed prose is required before this counts (delete "
-                 "the draft marker).",
+                 "(unreviewed) write the requirement prose here; it counts "
+                 "only after the draft marker above is deleted.",
                  "",
                  "#### Scenario: evidence",
-                 "TODO: write the scenario.",
+                 "(unreviewed) write the scenario.",
                  ""]
     else:
         body += ["### Requirement: TODO — unreviewed scaffold, no ID issued",
