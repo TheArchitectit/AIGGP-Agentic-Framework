@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The shipped checksum manifest describes this tree again.** Post-regeneration
+  edits in `f13a6f7`/`e87d1d6` left four stale digests in `CHECKSUMS.sha256`, so
+  `gen-checksums.py verify` reded CI on `main` and every branch cut from it. The
+  manifest is regenerated, and `tests/test_checksum_manifest_control.py` now
+  binds it to the checkout — the tool's prior controls only exercised temp repos,
+  which is how the drift shipped.
+- **The two oversized gates are split, not squeezed.** `spec_state_gate.py`
+  (530 lines) moved its ledger-row schema and validator to
+  `scripts/lib/spec_state_rows.py`; `spec_gap_scan.py` (507) moved its stub and
+  report writers to `scripts/lib/gap_scaffold.py`. Bodies moved unchanged, the
+  public names are imported back, the proof ledger is rebuilt, and both gates are
+  now under the 500-line hard limit.
+
 ## [1.9.10] - 2026-12-18
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-18T17:35:51Z",
+ "generated": "2026-12-18T21:04:47Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -5487,9 +5487,9 @@
     "sources": [
      {
       "path": "scripts/spec_gap_scan.py",
-      "sha256": "9d76ec9fa7e915b7aec50c5c10ea1ed7261f297734ad166a0056beb9b709a62f",
+      "sha256": "f55b0f0437538194b07598e123a5bbb4cc4399548db71da8482a8ab27187d387",
       "lines": [
-       79
+       84
       ]
      }
     ]
@@ -7514,7 +7514,7 @@
      },
      {
       "path": "tests/test_checksum_manifest_control.py",
-      "sha256": "0cfb1437522c8a2e93f3287dc267e7fb4c5d869be1874f07a7df8fd5ded65d94",
+      "sha256": "2a5458cb0560f12663f3e828af0a1e9c25f036d8a3d6b962d34260f7b1140054",
       "lines": [
        1
       ]
