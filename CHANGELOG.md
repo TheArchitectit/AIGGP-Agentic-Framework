@@ -5,6 +5,23 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **The shipped checksum manifest describes this tree again.** Post-regeneration
+  edits in `f13a6f7`/`e87d1d6` left four stale digests in `CHECKSUMS.sha256`, so
+  `gen-checksums.py verify` reded CI on `main` and every branch cut from it. The
+  manifest is regenerated, and `tests/test_checksum_manifest_control.py` now
+  binds it to the checkout — the tool's prior controls only exercised temp repos,
+  which is how the drift shipped.
+- **The two oversized gates are split, not squeezed.** `spec_state_gate.py`
+  (530 lines) moved its ledger-row schema and validator to
+  `scripts/lib/spec_state_rows.py`; `spec_gap_scan.py` (507) moved its stub and
+  report writers to `scripts/lib/gap_scaffold.py`. Bodies moved unchanged, the
+  public names are imported back, the proof ledger is rebuilt, and both gates are
+  now under the 500-line hard limit.
+
 ## [1.9.0] - 2026-12-13
 
 ### Added

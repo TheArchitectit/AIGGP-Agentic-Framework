@@ -35,6 +35,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from spec_discovery import (ID, MARKER, collect_markers,  # noqa: E402
                             collect_requirements, find_spec_files)
 from gate_common import load_skip_dirs  # noqa: E402
+# The stub/report writers live in a sibling module so this scanner stays under
+# the 500-line hard limit (2026-12-16); imported back so the public names
+# (`scaffold_stub`, `write_report`, `DEFAULT_REPORT_REL`) are unchanged.
+from gap_scaffold import (DEFAULT_REPORT_REL, scaffold_stub,  # noqa: E402,F401
+                          write_report)
 
 GD_CODE_START = re.compile(r"^(const|var|signal|enum|func|static func|@export)\b")
 FUNC_DEF = re.compile(r"^static func |^func ")
@@ -350,70 +355,6 @@ def human_table(report: dict) -> list[str]:
         if s["claimed_but_absent"] > 20:
             out.append(f"    … {s['claimed_but_absent'] - 20} more (see --json)")
     return out
-
-
-def scaffold_stub(cap: dict, root: Path, draft: bool) -> Path:
-    """Evidence stub at openspec/specs/<capability>/spec.md — never prose.
-
-    --scaffold alone leaves the requirement slot EMPTY: no `<!-- id: -->`
-    marker, because a generated stub cannot claim coverage it has not
-    earned (SGA-01: the scanner does not author requirement prose).
-    --draft additionally fills one slot with a generated ID born
-    `<!-- draft: unreviewed -->` — spec_discovery excludes those from
-    every coverage count until a human deletes the marker (SGA-02).
-    Either way the stub keeps evidence anchors, and scaffold output can
-    never include CLAIMED-BUT-ABSENT rows (rail 3).
-    """
-    path = root / "openspec" / "specs" / cap["capability"] / "spec.md"
-    if path.exists():
-        return path  # idempotent: re-running proposes nothing over existing specs
-    evidence = "\n".join(f"- `{a['path']}:{a['line']}-{a['end_line']}` "
-                         f"({a['lines']} lines)" for a in cap["anchors"])
-    body = [f"# {cap['capability']}",
-            "",
-            "<!-- scaffolded by spec_gap_scan.py — evidence pointers only. -->",
-            "",
-            "## Purpose",
-            "",
-            "Capability anchors observed in source; this stub records where,",
-            "not what. Fill the requirement slot(s) after reading the code.",
-            "",
-            "## Requirements",
-            ""]
-    if draft:
-        rid = f"{cap['capability']}-gap-01"
-        body += [f"### Requirement: {cap['capability']} SHALL implement "
-                 "its evidenced behavior",
-                 f"<!-- id: {rid} -->",
-                 "<!-- draft: unreviewed -->",
-                 "",
-                 "TODO: reviewed prose is required before this counts (delete "
-                 "the draft marker).",
-                 "",
-                 "#### Scenario: evidence",
-                 "TODO: write the scenario.",
-                 ""]
-    else:
-        body += ["### Requirement: TODO — unreviewed scaffold, no ID issued",
-                 "(no requirement is claimed until a human authors it and "
-                 "adds an id marker; the text of this stub must never contain "
-                 "one, even as an example — discovery would parse it)",
-                 ""]
-    body += ["", "## Evidence", "", evidence, ""]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(body), encoding="utf-8")
-    return path
-
-
-DEFAULT_REPORT_REL = Path(".guardrails") / "spec-gap-report.json"
-
-
-def write_report(report: dict, dest: Path) -> Path:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_suffix(dest.suffix + ".tmp")
-    tmp.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
-    tmp.replace(dest)
-    return dest
 
 
 def main() -> int:
