@@ -193,6 +193,27 @@ def test_scaffold_does_not_change_traceability_verdict(tmp_path):
     assert still.returncode == 2
 
 
+# --- evc-04: the emitted stub carries no unevidenced marker ----------------
+
+EVIDENCE = HERE.parent / "scripts" / "evidence_claim_check.py"
+
+
+def test_scaffold_output_passes_the_evidence_gate(tmp_path):
+    """The scaffold's own guidance is read by the evidence-claim gate.
+
+    The gate scans the module that EMITS the template, so a marker word in
+    the guidance is a finding at the source position and the generated
+    stub cannot be handed to a reviewer green. This drives the real gate
+    against the real scaffold output rather than grepping for a literal.
+    """
+    make_repo(tmp_path)
+    r = run(["--scaffold", "--draft"], root=tmp_path)
+    assert r.returncode == 0, r.stderr
+    gate = subprocess.run([sys.executable, str(EVIDENCE), "--root", str(tmp_path)],
+                          capture_output=True, text=True)
+    assert gate.returncode == 0, gate.stdout + gate.stderr
+
+
 # --- SGA-02: drafts born unreviewed, excluded from every count -------------
 
 def test_draft_scaffold_born_unreviewed_and_excluded(tmp_path):
