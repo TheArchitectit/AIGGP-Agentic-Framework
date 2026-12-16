@@ -50,24 +50,15 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS / "lib"))
 import spec_discovery  # noqa: E402  (sibling module)
+# The row schema and its validator live in a sibling module so this gate stays
+# under the 500-line hard limit (2026-12-16); the names are imported back, so
+# `spec_state_gate.validate_row` and the row vocabulary keep their contract.
+from spec_state_rows import (DIGEST, OPTIONAL_FIELDS, REQ_ID, ROW_FIELDS,  # noqa: E402,F401
+                             STATES, STATUS_REQ, TERMINAL, cell_of,
+                             ledger_rows, row_key, validate_row)
 
 EXIT_PASS, EXIT_VIOLATION, EXIT_USAGE, EXIT_NOTHING = 0, 1, 2, 3
 
-STATES = ("EXERCISED", "WIRED", "ABSENT", "NOT_RUN", "DIFFERS")
-TERMINAL = "EXERCISED"
-ROW_FIELDS = {
-    "schema": str, "spec": str, "req": str, "from": str, "to": str,
-    "opened_commit": str, "landed_commit": str, "tests": list,
-    "evidence": str, "evidence_digest": str, "at": str,
-}
-OPTIONAL_FIELDS = {"evidence", "evidence_digest"}  # required only with terminal `to`
-REQ_ID = re.compile(r"^[A-Za-z0-9-]+$")
-# The spec-level status line is its own ledger subject (2026-12-12): folding it
-# into every requirement's signature made a status edit demand a row per
-# requirement whose cell never moved — and a row with from == to is not a
-# transition, so a spec could never record an honest status correction.
-STATUS_REQ = "spec-status"
-DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 # Document-level status: `Status: CLOSED (...)`, `> **Status: DEFERRED** — ...`.
 # Only the preamble above `## Requirements` is consulted, so a per-requirement
 # "Status: planned" sentence inside a body is never mistaken for the spec's.
@@ -171,73 +162,6 @@ def tree_states(repo: Path, rev: str) -> tuple[dict[tuple[str, str], str], dict[
             parts = [f"cell:{cells[req]}"] if req in cells else []
             signatures[(cap, req)] = "|".join(parts) or "absent"
     return signatures, statuses
-
-
-def ledger_rows(repo: Path, rev: str, ledger: str) -> list[dict]:
-    rc, out = git(repo, "show", f"{rev}:{ledger}")
-    if rc != 0:
-        return []
-    rows = []
-    for line in out.splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        rows.append(json.loads(line))
-    return rows
-
-
-def row_key(row: dict) -> str:
-    return json.dumps(row, sort_keys=True, separators=(",", ":"))
-
-
-def cell_of(signature: str) -> str | None:
-    """The closure-cell state inside a composite signature, or None."""
-    for part in signature.split("|"):
-        if part.startswith("cell:"):
-            return part[len("cell:"):]
-    return None
-
-
-def validate_row(row: dict, index: int) -> list[str]:
-    where = f"row {index}"
-    problems = []
-    unknown = sorted(set(row) - set(ROW_FIELDS))
-    if unknown:
-        problems.append(f"{where}: unknown field(s) {unknown} — schema v1 is frozen")
-    for field, ftype in ROW_FIELDS.items():
-        if field not in row:
-            if field not in OPTIONAL_FIELDS:
-                problems.append(f"{where}: missing required field {field!r}")
-        elif not isinstance(row[field], ftype) or (ftype is str and not row[field].strip()):
-            problems.append(f"{where}: field {field!r} must be a non-empty {ftype.__name__}")
-    if problems:
-        return problems
-    if row["schema"] != "v1":
-        problems.append(f"{where}: schema must be exactly 'v1', got {row['schema']!r}")
-    if row["req"] == STATUS_REQ:
-        # A spec-scoped status transition: from/to are the status texts.
-        if row["from"] == row["to"]:
-            problems.append(f"{where}: status row repeats the same text — not a transition")
-        return problems
-    if row["to"] not in STATES:
-        problems.append(f"{where}: 'to' must be one of {STATES}, got {row['to']!r}")
-    if row["from"] != "OPEN" and row["from"] not in STATES:
-        problems.append(f"{where}: 'from' must be 'OPEN' or one of {STATES}, got {row['from']!r}")
-    if row["to"] == row["from"]:
-        problems.append(f"{where}: 'from' equals 'to' ({row['to']}) — not a transition")
-    if not REQ_ID.fullmatch(row["req"]):
-        problems.append(f"{where}: 'req' {row['req']!r} is not a requirement ID")
-    if not all(isinstance(t, str) and t.strip() for t in row["tests"]):
-        problems.append(f"{where}: 'tests' must contain non-empty strings")
-    if row["to"] == TERMINAL and not row["tests"]:
-        problems.append(f"{where}: terminal transition names no test — nothing exercises it")
-    if row["to"] == TERMINAL:
-        for field in ("evidence", "evidence_digest"):
-            if field not in row:
-                problems.append(f"{where}: terminal transition carries no {field!r} — no sealed bundle")
-    if "evidence_digest" in row and not DIGEST.fullmatch(row["evidence_digest"]):
-        problems.append(f"{where}: 'evidence_digest' must be 'sha256:' + 64 lowercase hex")
-    return problems
 
 
 def marked_source(repo: Path, opened: str, landed: str, req: str) -> str | None:
