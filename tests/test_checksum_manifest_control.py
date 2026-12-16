@@ -132,5 +132,19 @@ class ChecksumManifest(unittest.TestCase):
         self.assertIn("beta.py", v.stdout + v.stderr)
 
 
+class ChecksumManifestBinding(unittest.TestCase):
+    """The committed manifest describes THIS checkout (FAIL-a02abcc8 recurrence).
+
+    The synthetic-repo controls above exercise the tool against tmp trees, so
+    they stayed green while the committed manifest rotted: nothing bound the
+    inventory to the tree under test. This one does. A post-regeneration edit
+    that forgets to regenerate fails a test, not only the CI step.
+    """
+
+    def test_committed_manifest_matches_this_checkout(self) -> None:
+        v = gen(REPO, "verify")
+        self.assertEqual(v.returncode, 0, v.stdout + v.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
