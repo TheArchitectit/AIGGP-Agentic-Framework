@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-17
+
+### Fixed
+
+- Framework self-gates: manifest-join floor rows for four landed suites,
+  mutation-battery anchor moved to the scope contract, the evaluator image
+  slice now carries its reporter closure, and the release-coverage proof is
+  regenerated through the ceremony.
+
 ## [1.9.2] - 2026-12-17
 
 ### Changed
