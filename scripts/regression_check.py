@@ -207,10 +207,12 @@ def rules_for_file(rules: list[dict], file_path: str) -> list[dict]:
     """Scope rules to the file via their optional file_glob (full-path OR
     basename match); empty/missing glob = every file. exclude_glob is the
     rule's boundary-file exemption contract (guardrails-scan.mjs
-    `ruleAppliesTo` honors it) — both must, or the scanners disagree."""
+    `ruleAppliesTo` honors it) — both must, or the scanners disagree.
+    The plural `exclude_globs` spelling is accepted too: several consumer
+    pattern-rule files carry it, and ignoring it silently widened the rule."""
     scoped = []
     for rule in rules:
-        excludes = rule.get("exclude_glob") or []
+        excludes = rule.get("exclude_glob") or rule.get("exclude_globs") or []
         if excludes and glob_matches(file_path, excludes):
             continue
         globs = rule.get("file_glob") or []

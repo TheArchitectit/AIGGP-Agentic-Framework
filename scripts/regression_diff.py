@@ -361,7 +361,8 @@ def compile_registry_patterns(entries: list[dict]) -> tuple[list[dict], list[str
             )
         compiled.append({"entry": entry, "rx": rx,
                          "file_glob": entry.get("file_glob") or [],
-                         "exclude_glob": entry.get("exclude_glob") or []})
+                         "exclude_glob": (entry.get("exclude_glob")
+                                           or entry.get("exclude_globs") or [])})
     return compiled, warnings
 
 

@@ -51,3 +51,18 @@ def test_rule_exclude_glob_applies_without_file_glob():
     }
     assert rules_for_file([bare], "docs/notes.md") == [], "exclude_glob ignored on unscoped rule"
     assert rules_for_file([bare], "src/app.py") == [bare], "unscoped rule over-excluded"
+
+
+def test_rule_accepts_plural_exclude_globs():
+    """Consumer pattern-rule files spell the key `exclude_globs`; ignoring the
+    plural silently widened the rule (rad-gateway, 2026-12-17). Both scanners
+    must read either spelling."""
+    rule = {
+        "rule_id": "PREVENT-PLURAL",
+        "rule_type": "pattern",
+        "pattern": r"https?://",
+        "file_glob": ["src/**/*.ts"],
+        "exclude_globs": ["src/lib/**"],
+    }
+    assert rules_for_file([rule], "src/lib/postSeo.ts") == [], "exclude_globs not honored"
+    assert rules_for_file([rule], "src/community/identity.ts") == [rule], "plural key over-excluded"
