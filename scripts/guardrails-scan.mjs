@@ -104,8 +104,11 @@ function ruleAppliesTo(rule, file) {
 	// exclude_glob is the rule's boundary-file exemption contract — honored
 	// for every rule shape, with or without file_glob (regression_check.py
 	// rules_for_file agrees; a divergence here made one rule fire in one
-	// scanner and not the other, 2026-10-27).
-	const excludes = rule.exclude_glob;
+	// scanner and not the other, 2026-10-27). The plural spelling is accepted
+	// too: silent-success families and several consumer pattern-rule files use
+	// `exclude_globs`, and a key the scanner never read silently widened those
+	// rules (2026-12-17).
+	const excludes = rule.exclude_glob ?? rule.exclude_globs;
 	if (Array.isArray(excludes) && excludes.length > 0 && globMatchesAny(excludes, rel, basename(file))) return false;
 	const globs = rule.file_glob;
 	if (!Array.isArray(globs) || globs.length === 0) return true;

@@ -537,6 +537,21 @@ check("12b: exclude_glob silences the exempt path on an unscoped rule", !r.err.i
 check("12b: the same unscoped rule still fires outside the exemption", r.err.includes("src/app.ts"));
 cleanup(dir18);
 
+// --- 12c. the plural exclude_globs spelling is honored too (rad-gateway) ---
+const dir18b = mkdtempSync(join(tmpdir(), "devgate-scan-"));
+makeProject(dir18b, { "docs/notes.md": "see https://example.com for the spec\n", "src/app.ts": "export const url = \"https://example.com\";\n" });
+mkdirSync(join(dir18b, ".guardrails", "prevention-rules"), { recursive: true });
+writeFileSync(join(dir18b, ".guardrails", "prevention-rules", "pattern-rules.json"), JSON.stringify({
+	version: "1.0.0",
+	rules: [{ rule_id: "PREVENT-XI-PLURAL", name: "url literal", enabled: true,
+		pattern: "https?://", severity: "error", exclude_globs: ["docs/*"],
+		message: "url literal", suggestion: "-" }],
+}));
+r = runScan(dir18b);
+check("12c: exclude_globs silences the exempt path", !r.err.includes("docs/notes.md"));
+check("12c: the rule still fires outside the exemption", r.err.includes("src/app.ts"));
+cleanup(dir18b);
+
 // --- 19. Shared test-fixture modules are test code --------------------------
 // Measured 2026-10-27 (vbrainstorm acceptance tree): `invite-test-helpers.ts`
 // holds a synthetic `new Request(`http://localhost…`)` route-fixture builder
