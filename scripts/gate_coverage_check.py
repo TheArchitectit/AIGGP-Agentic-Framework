@@ -77,6 +77,14 @@ def shipped_scripts(repo: Path) -> set[str]:
     names = {Path(p).name for p in out.splitlines()
              if p.startswith(("scripts/", ".devgate/scripts/"))}
     if names:
+        # Provisioned tooling is untracked by contract (NEW_REPO_ONBOARDING:
+        # the .devgate checkout MUST NOT be committed), so the index alone can
+        # never see the framework scripts a consumer actually runs. Count the
+        # bounded provisioned scripts directory when it exists; the
+        # provisioning step verifies it against the reviewed pin.
+        devgate_scripts = repo / ".devgate" / "scripts"
+        if devgate_scripts.is_dir():
+            names.update(p.name for p in devgate_scripts.rglob("*") if p.is_file())
         return names
     # Not a git checkout (a fixture tree): fall back to the directory.
     for sub in ("scripts", ".devgate/scripts"):
