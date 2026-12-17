@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-17
+
+### Changed
+
+- OI-007 carries an owner triage disposition (deferred to 2027-01-16) so the
+  open-item aging gate has a live decision rather than an untriaged aged row.
+  The reconciliation itself remains scheduled work; no revocation or candidate
+  evidence is claimed.
+
 ## [1.9.1] - 2026-12-17
 
 ### Fixed
