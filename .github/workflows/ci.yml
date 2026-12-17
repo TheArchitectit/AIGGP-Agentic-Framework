@@ -127,10 +127,11 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: DevGate gates on DevGate
     runs-on: devgate
-    env:
-      # Every gate in this job reports through gate_report.py, which appends
-      # its verdict here; the NOT_RUN monitor reads it (docs/NOT-RUN.md).
-      GATE_REPORT_LOG: ${{ runner.temp }}/gate-verdicts.log
+    # Every gate in this job reports through gate_report.py, which appends its
+    # verdict to a log the NOT_RUN monitor reads (docs/NOT-RUN.md). The path is
+    # exported from the first shell step: the `runner` context is NOT available
+    # in job-level env, and GitHub rejects the whole workflow (zero jobs) —
+    # the same defect consumers hit on 2026-12-17.
     # EVERY gate step below carries `if: always()` and an `id`, and the last
     # step reads their outcomes (fw-ci-08). Without it, one failed step makes
     # GitHub skip all the rest: the job's first red hid the completion-audit
@@ -152,7 +153,9 @@ jobs:
       - name: Install pytest (test floors need collection)
         id: deps_pytest
         if: always()
-        run: python3 -m pip install --quiet pytest
+        run: |
+          echo "GATE_REPORT_LOG=$RUNNER_TEMP/gate-verdicts.log" >> "$GITHUB_ENV"
+          python3 -m pip install --quiet pytest
       - name: Pattern scan (own tree must be warning-clean)
         id: pattern_scan
         if: always()
