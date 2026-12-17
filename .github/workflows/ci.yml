@@ -166,6 +166,8 @@ jobs:
       # blocker is an anonymous skip and fails. Zero rows is NOT_RUN (exit 3)
       # — the monitor evaluated nothing — never a green pass.
       - name: NOT_RUN has an owner
+        id: not_run_monitor
+        if: always()
         env:
           GATE_REPORT_LOG: ${{ runner.temp }}/gate-verdicts.log
         run: |
@@ -456,6 +458,7 @@ jobs:
           SELF_GATE_OUTCOMES: >-
             deps_pytest=${{ steps.deps_pytest.outcome }}
             pattern_scan=${{ steps.pattern_scan.outcome }}
+            not_run_monitor=${{ steps.not_run_monitor.outcome }}
             gate_coverage=${{ steps.gate_coverage.outcome }}
             checksums=${{ steps.checksums.outcome }}
             semantic_scan=${{ steps.semantic_scan.outcome }}

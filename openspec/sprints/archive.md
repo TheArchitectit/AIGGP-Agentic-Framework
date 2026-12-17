@@ -744,3 +744,13 @@ No open claims — the record is complete. To reopen work, trace the original ta
 Historical checklist: 0 unchecked, 0 partial.
 
 No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+### 2026-12-13-hub-host-capacity-budget
+
+[Proposal](../changes/archive/2026-12-13-hub-host-capacity-budget/proposal.md) and [task record](../changes/archive/2026-12-13-hub-host-capacity-budget/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
+
+Published plan: [runner-monitoring](capabilities/runner-monitoring.md).
