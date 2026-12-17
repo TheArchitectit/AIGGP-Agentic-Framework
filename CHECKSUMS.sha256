@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-17T14:32:27Z
+# DevGate release checksums — generated 2026-12-17T14:36:50Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -94,7 +94,7 @@ a764cb44be2abdb10fee8abdb7052d93b0f50d66e7e67969e6df71c4ed233c02  scripts/bind_v
 f7e45dab9e7f664fe28e76e8b7ab144e8e4fff1a1da773a71de9fdfbece623c0  scripts/bundle-size-check.mjs
 f10eb4b487ac291c79face7a05ea202dd87e21548d0248531b39c9ceb5b7bc31  scripts/check_boundary.py
 fd5fb47ff632308d8542acc3ad16c7c063ab009d1353df67bea0fc5bfe95289e  scripts/check_charset.py
-fb362c2f7ad0e2436b93db21d33d23028fecebebc9ddc2758990497f457209a4  scripts/check_corruption.py
+b17e26d95589b6ac5c8a32ee6e87d9c6f909aab66862773cab3ba6be95752286  scripts/check_corruption.py
 f191ee90f927c0f5ef6399e611cce5db0acf765a74c40b88bc30feb0e2cb82bb  scripts/check_encoding.py
 515c43b8846117941819846512cf939e4e9f53225c1f86b0baad7a319b3b48b9  scripts/check_exec_bits.py
 3bfe6f020a1b19f6b3e4a530599d6f4335bbf7d4a9074899e981d153698ea8d3  scripts/check_manifest_join.py
