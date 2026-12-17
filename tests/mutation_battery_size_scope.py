@@ -49,7 +49,12 @@ import mutation_harness  # noqa: E402  (sibling module, tests/ is sys.path[0])
 
 SIZES = "scripts/regression_sizes.py"
 CHECK = "scripts/regression_check.py"
-COMMON = "scripts/gate_common.py"
+# The scope contract moved out of gate_common at the 500-line hard limit
+# (305b060c, 2026-12-12) and gate_common re-exports every name. The anchors
+# below track the LITERAL, so they live where the literal now lives. When the
+# list moves again, re-point this constant — a stale anchor is the battery's
+# own failure (ANCHOR), never a silent survivor.
+COMMON = "scripts/lib/scope_walk.py"
 T_SIZES = "tests/test_regression_sizes.py"
 
 # Re-pointed 2026-11-13: the tail of the tuple grew `.mjs`, `.cjs`, `.css`
@@ -63,7 +68,9 @@ TEST_PREFIX_WITH_SH = 'TEST_PREFIX_EXTENSIONS = (".py", ".sh", ".zig", ".mjs")'
 TEST_PREFIX_WITHOUT_SH = 'TEST_PREFIX_EXTENSIONS = (".py", ".zig", ".mjs")'
 
 # The candidate list moved to gate_common.load_source_dirs (2026-10-11) so the
-# overlay can extend it without forking. Anchors track that literal.
+# overlay can extend it without forking, then to scripts/lib/scope_walk.py
+# when the scope contract was split out of gate_common at the 500-line hard
+# limit (305b060c). Anchors track the literal's current home (COMMON above).
 DIRS_WITH_SCRIPTS = '"src", "lib", "app", "extensions", "scripts", "internal", "pkg", "cmd",'
 DIRS_WITHOUT_SCRIPTS = '"src", "lib", "app", "extensions", "internal", "pkg", "cmd",'
 DIRS_WITH_WEB = '    "web", "www", "public", "static"'

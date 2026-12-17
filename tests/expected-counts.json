@@ -73,6 +73,8 @@
     "test_hub_auth_integration": 3,
     "test_hub_boundary_validation": 2,
     "test_hub_build_report_wire": 8,
+    "test_hub_capacity": 16,
+    "test_hub_capacity_heartbeat": 1,
     "test_hub_coherence": 40,
     "test_hub_coherence_3d_qualification": 6,
     "test_hub_coherence_3d_slice": 10,
@@ -117,6 +119,7 @@
     "test_hub_local_network_qualification": 12,
     "test_hub_main": 9,
     "test_hub_monitor": 16,
+    "test_hub_monitor_capacity": 2,
     "test_hub_monitor_coherence": 3,
     "test_hub_monitor_default_deny": 4,
     "test_hub_monitor_image": 10,
@@ -216,6 +219,7 @@
     "test_spec_fleet_classify": 11,
     "test_spec_fleet_walk": 10,
     "test_spec_gap_scan": 23,
+    "test_spec_gap_scan_consumer_layout": 1,
     "test_spec_id_inventory": 16,
     "test_spec_id_inventory_control": 1,
     "test_spec_platform_qualification": 5,
@@ -234,5 +238,5 @@
     "test_workflow_read": 15,
     "test_not_run_monitor": 5
   },
-  "total_floor": 2555
+  "total_floor": 2585
 }

@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-13T05:30:36Z",
+ "generated": "2026-12-17T23:04:27Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1254,7 +1254,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
       "lines": [
        1
       ]
@@ -1294,7 +1294,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
       "lines": [
        1
       ]
@@ -2294,7 +2294,7 @@
     "sources": [
      {
       "path": "hub/registry.py",
-      "sha256": "65e5de504b431e7ce9fb342f6ad87aa0c6af48d6951b47a8a2c0a3c5779583d0",
+      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
       "lines": [
        156
       ]
@@ -2308,7 +2308,7 @@
      },
      {
       "path": "tests/test_hub_enroll_heartbeat.py",
-      "sha256": "117d6e5cbc9a9311692bc3910f06082f06b36760586c78193b18b4988c270aa3",
+      "sha256": "7a6da125710799b6b22501ec36ebf6257e3d00cb4ce21580e253011b8b57c51c",
       "lines": [
        1
       ]
@@ -4641,6 +4641,13 @@
       ]
      },
      {
+      "path": "templates/gitlab-ci/not-run-monitor.gitlab-ci.yml",
+      "sha256": "984641478a2f6d900e34979a1f4f858b4f64883dfe0f854b7711516679f8df38",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "templates/gitlab-ci/secret-validation.gitlab-ci.yml",
       "sha256": "142440a7b0eb1beedadd0018e44e3a07ec9b1df0c3677fce84581704e736ce63",
       "lines": [
@@ -4691,7 +4698,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -4768,7 +4775,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -4822,7 +4829,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -4841,7 +4848,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -4891,7 +4898,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
       "lines": [
        1
       ]
@@ -4917,22 +4924,22 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
       "lines": [
        1
       ]
      },
      {
       "path": "scripts/gate_coverage_check.py",
-      "sha256": "e6ef68832a9ef9b85ba5b8bc35390c6f90520d49efd6b378cdc9c9cfda0fdfe3",
+      "sha256": "e8ff82be84ed1d3c46d3715b0ee31f138f426cb1c0afaa49402b69573baa0104",
       "lines": [
        2,
-       134
+       142
       ]
      },
      {
       "path": "tests/test_gate_coverage_controls.py",
-      "sha256": "6125df1550fa4776d0084e73d41501cc3b5462c80b1c02bcbf9f4e1a054a60a0",
+      "sha256": "bae67e30a615e3691c77cb6385d76fef4dda76281453a4f8ee4157bdabe4d494",
       "lines": [
        11
       ]
@@ -4944,14 +4951,14 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
       "lines": [
        1
       ]
      },
      {
       "path": "scripts/gate_coverage_check.py",
-      "sha256": "e6ef68832a9ef9b85ba5b8bc35390c6f90520d49efd6b378cdc9c9cfda0fdfe3",
+      "sha256": "e8ff82be84ed1d3c46d3715b0ee31f138f426cb1c0afaa49402b69573baa0104",
       "lines": [
        2
       ]
@@ -4965,7 +4972,7 @@
      },
      {
       "path": "tests/test_gate_coverage_controls.py",
-      "sha256": "6125df1550fa4776d0084e73d41501cc3b5462c80b1c02bcbf9f4e1a054a60a0",
+      "sha256": "bae67e30a615e3691c77cb6385d76fef4dda76281453a4f8ee4157bdabe4d494",
       "lines": [
        11
       ]
@@ -5480,7 +5487,7 @@
     "sources": [
      {
       "path": "scripts/spec_gap_scan.py",
-      "sha256": "9337f4dae4f65b9445bfb9a0dd56ed2d0670bfd8d7af4631a362b46a5c9d288e",
+      "sha256": "9d76ec9fa7e915b7aec50c5c10ea1ed7261f297734ad166a0056beb9b709a62f",
       "lines": [
        79
       ]
@@ -5622,14 +5629,14 @@
     "sources": [
      {
       "path": "scripts/regression_check.py",
-      "sha256": "5719da216a64ab318095be6d2c2177950826c29d2ac7167321133db2fccb6d3c",
+      "sha256": "ebf577eae7e803055ef45c7d81450a123b19491f06433a7507e7ae87749b4067",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/regression_diff.py",
-      "sha256": "d5518373d604ae84eac83926f2ada30d60a2949f212cdab3b6bcf4aa04d6be83",
+      "sha256": "95ef2f1a7cb3fdf737e1d9c769b823c39108256666563abc9db8408fec3145b0",
       "lines": [
        2
       ]
@@ -6079,7 +6086,7 @@
      },
      {
       "path": "tests/test_gitlab_template_bootstrap.py",
-      "sha256": "8c333a719bdeca714cf5a318bdb0b0e2e0e2b8f85ba56f2a0af92052cdafb37a",
+      "sha256": "8994958c60a4f623ceaa690aa4c8772fa8766b731d64c4b5996dabb6c28c369d",
       "lines": [
        1
       ]
@@ -6159,7 +6166,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -6178,9 +6185,9 @@
     "sources": [
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
       "lines": [
-       155
+       132
       ]
      },
      {
@@ -6232,7 +6239,7 @@
      },
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
       "lines": [
        23
       ]
@@ -6265,7 +6272,7 @@
      },
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
       "lines": [
        23
       ]
@@ -6356,7 +6363,7 @@
     "sources": [
      {
       "path": "hub/registry.py",
-      "sha256": "65e5de504b431e7ce9fb342f6ad87aa0c6af48d6951b47a8a2c0a3c5779583d0",
+      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
       "lines": [
        8
       ]
@@ -6433,7 +6440,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -6459,14 +6466,14 @@
      },
      {
       "path": "hub/registry.py",
-      "sha256": "65e5de504b431e7ce9fb342f6ad87aa0c6af48d6951b47a8a2c0a3c5779583d0",
+      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
       "lines": [
        8
       ]
      },
      {
       "path": "hub/server.py",
-      "sha256": "df634e63fca1a7ca09ce17c543bc69e8b7bef79a38c6e3b2546a5601f397b757",
+      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
       "lines": [
        23
       ]
@@ -6480,7 +6487,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -6513,7 +6520,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -6581,7 +6588,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "6af0f932fb98ec53fc67bddb7e0cfe61e45f279041e3674bc19fce76f8574efa",
+      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
       "lines": [
        1
       ]
@@ -6649,7 +6656,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        21
       ]
@@ -6748,7 +6755,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        19
       ]
@@ -6821,7 +6828,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        21
       ]
@@ -7255,7 +7262,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ef842e4bf1640d0f4a85f703d82906c33dc3ddd6aaf75176c617709d0a9cbe7",
+      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
       "lines": [
        1
       ]
@@ -7604,7 +7611,7 @@
      },
      {
       "path": "scripts/regression_check.py",
-      "sha256": "5719da216a64ab318095be6d2c2177950826c29d2ac7167321133db2fccb6d3c",
+      "sha256": "ebf577eae7e803055ef45c7d81450a123b19491f06433a7507e7ae87749b4067",
       "lines": [
        2
       ]
@@ -7772,9 +7779,9 @@
     "sources": [
      {
       "path": "scripts/check_corruption.py",
-      "sha256": "a03aed782791b04c86d4cb6b26a96e9d259ab1a9fa9212cf64fa0d33d8ec524f",
+      "sha256": "b17e26d95589b6ac5c8a32ee6e87d9c6f909aab66862773cab3ba6be95752286",
       "lines": [
-       357
+       373
       ]
      },
      {
@@ -7965,12 +7972,45 @@
    }
   },
   "runner-monitoring": {
+   "mon-capacity-01": {
+    "spec": "openspec/specs/runner-monitoring/spec.md",
+    "sources": [
+     {
+      "path": "hub/capacity.py",
+      "sha256": "f2e6d59177f482497f011b0b3ea9e1d8aff8b83568ebf3a484ef0905ef6f0765",
+      "lines": [
+       24
+      ]
+     },
+     {
+      "path": "tests/test_hub_capacity.py",
+      "sha256": "420dbb76c867db2819c74ab5858c25ee2c6b23a0ff24d03d6f8bf77922b8e4bf",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_hub_capacity_heartbeat.py",
+      "sha256": "9c9cc7d15c90f23c353bfc605a68f27eb6d5be8bfe51618e60e2d147f3529d89",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_hub_monitor_capacity.py",
+      "sha256": "bcaa64509bd24fa2188ef8f22c8a93e6a94e21a15ccc64fe7ce20c84d0f97b31",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
    "mon-drift-01": {
     "spec": "openspec/specs/runner-monitoring/spec.md",
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -7996,7 +8036,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -8015,7 +8055,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -8041,7 +8081,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "c1395191e8bdae0655b7df7ae24bf92dd46527a10a63b5f9bd12979c41c8bd3c",
+      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
       "lines": [
        16
       ]
@@ -8337,7 +8377,7 @@
     "sources": [
      {
       "path": "scripts/guardrails-scan.mjs",
-      "sha256": "1b0d9ca164ce636444cc0235c83fd30a1b5e942b07339d1fb1fde54d9193f6c2",
+      "sha256": "3ff2dceef24ac239b7d156d07f789043ac6809dc5946ff74a3c0d64377a287ec",
       "lines": [
        2
       ]
@@ -8920,7 +8960,7 @@
      },
      {
       "path": "scripts/spec_index.py",
-      "sha256": "6388f1f87a0142eb821aefed140478823d00374fb6ab464b809f02cabceed622",
+      "sha256": "870befbe2a07ee8fd0c5175c1680c5e2763602b13f3036f9ee036ac026dc7112",
       "lines": [
        2
       ]
@@ -9519,8 +9559,8 @@
   }
  },
  "summary": {
-  "total": 357,
-  "proven": 337,
+  "total": 358,
+  "proven": 338,
   "unproven": 20
  }
 }
