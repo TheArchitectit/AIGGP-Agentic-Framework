@@ -143,13 +143,24 @@ def content_findings(text: str) -> list[str]:
 def scan_content(root: Path, gc, skip_dirs, allow: dict[str, str],
                  baseline: dict[str, int], max_report: int) -> int:
     files = [f for f in tracked_files(root) if gc.is_text_file(f)]
-    # Compare against the path RELATIVE to the scanned root. tracked_files()
-    # yields root-absolute paths, and matching those parts against a skip list
-    # means any repo living under a directory whose name appears in the list
-    # (e.g. /mnt/data/git/...) matches every file and scans zero anchors.
-    # Observed 2026-12-12 on a consumer checkout under /mnt/data/git (#76).
+    # Match the skip list against the path RELATIVE to the scanned root.
+    # `git ls-files` already yields repo-relative paths; a caller that hands
+    # scan_content an absolute path is normalised the same way. Matching raw
+    # absolute parts made any repo living under a directory whose name
+    # appears in the list (e.g. /mnt/data/git/...) match every file and scan
+    # zero anchors (#76, 2026-12-12); calling relative_to() unconditionally
+    # then crashed on the relative paths (2026-12-17).
+    def _repo_relative(f: str) -> Path:
+        p = Path(f)
+        if not p.is_absolute():
+            return p
+        try:
+            return p.relative_to(root)
+        except ValueError:
+            return p
+
     files = [f for f in files
-             if not any(part in skip_dirs for part in Path(f).relative_to(root).parts)]
+             if not any(part in skip_dirs for part in _repo_relative(f).parts)]
     per_file: dict[str, list[str]] = {}
     scanned = 0
     for rel in files:
