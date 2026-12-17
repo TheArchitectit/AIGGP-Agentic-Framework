@@ -54,7 +54,24 @@ def host_smoke() -> int:
             ("scripts/corruption_git.py", "scripts/corruption_git.py"),
             ("scripts/corruption_reviews.py", "scripts/corruption_reviews.py"),
             ("scripts/gate_common.py", "scripts/gate_common.py"),
+            # gate_common re-exports the scope contract from scripts/lib/
+            # (split out at the 500-line hard limit), and the gate reports
+            # through gate_report on exit. Both are import-time dependencies
+            # of check_corruption; a partial image that omits them fails at
+            # `import gate_report` (ModuleNotFoundError) while still exiting
+            # 1 — the exact status the strict-finding case expects — so the
+            # smoke could pass the status check and only the output assertion
+            # caught it.
+            ("scripts/gate_report.py", "scripts/gate_report.py"),
+            ("scripts/lib/scope_walk.py", "scripts/lib/scope_walk.py"),
             ("scripts/lib/project_root.py", "scripts/lib/project_root.py"),
+            # gate_report's subject commitment canonicalizes through
+            # hub/coherence/canon.py (stdlib-only; the package __init__ is a
+            # docstring). Without it the commitment degrades to
+            # sha256:unavailable with zero inputs, and an OK verdict is forced
+            # to NOT_RUN (exit 3) — every exit-0 assertion would fail.
+            ("hub/coherence/__init__.py", "hub/coherence/__init__.py"),
+            ("hub/coherence/canon.py", "hub/coherence/canon.py"),
             (".guardrails/scope.json", ".guardrails/scope.json"),
             ("tests/test_corruption_reviews.py", "tests/test_corruption_reviews.py"),
             ("tests/protected_store_smoke.py", "tests/protected_store_smoke.py"),
@@ -70,6 +87,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git \\
 COPY scripts/ /opt/aiggp/scripts/
 COPY .guardrails/ /opt/aiggp/.guardrails/
 COPY tests/ /opt/aiggp/tests/
+COPY hub/ /opt/aiggp/hub/
 WORKDIR /
 ENTRYPOINT ["python3", "-I", "/opt/aiggp/tests/protected_store_smoke.py", "--inside-container"]
 """,
@@ -180,6 +198,13 @@ def real_store_checks() -> int:
                 [sys.executable, "-I", "/opt/aiggp/scripts/check_corruption.py",
                  "--repo", str(case.root), "--range", case.oid_range, *flags],
                 text=True, capture_output=True, user=65534, group=65534, extra_groups=[],
+                # gate_report binds its subject commitment to the CWD (the
+                # documented invocation: run a gate from the repository root).
+                # The image's WORKDIR is /, so without this the report would
+                # walk the container root instead of the subject --bind sha256
+                # over every unlisted directory beneath / (and an OK verdict
+                # whose commitment cannot be computed is forced to NOT_RUN).
+                cwd=str(case.root),
             )
             output = proc.stdout + proc.stderr
             if proc.returncode != expected or (contains and contains not in output):
