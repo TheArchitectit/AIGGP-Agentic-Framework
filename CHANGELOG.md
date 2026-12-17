@@ -5,6 +5,23 @@ All notable changes to the DevGate Agentic Framework will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.9.1] - 2026-12-17
+
+### Fixed
+
+- **Consumer-facing gate defects**: the credential-example comment in
+  `guardrails-scan.mjs` that tripped consumer Security Scans; the plural
+  `exclude_globs` key now honored by both pattern scanners; the corruption
+  scanner's repo-relative path crash; `gate_coverage_check.py` now counts a
+  verified provisioned `.devgate`.
+- **Framework self-gates**: the eight upstream unit failures (exec bit,
+  GitLab mirror, hub symbol, self-gate ordering, sprint catalog, action
+  pins); the self-gates workflow's job-level `runner` context that made
+  GitHub reject CI with zero jobs; evidence-claim exact-line dispositions
+  for detector fixtures.
+
 ## [1.9.0] - 2026-12-13
 
 ### Added

@@ -76,3 +76,14 @@ tests/platform_caps.py
 
 # Detector regex literal is not a live TODO marker; exact path, line, bytes, and repo.
 line-sha256 TheArchitectit/AIGGP-Agentic-Framework templates/silent-success-rules.default.json:124 64d363b60dba29737401a9b641f21548886802b48edb7dcc8d220d0379109d92
+
+# Detector fixture strings: the scope-honoring test builds a tree whose
+# generated file contains marker text and asserts the gate ignores ignored
+# paths. Exact path, line and bytes; a change to the fixture invalidates this.
+line-sha256 TheArchitectit/AIGGP-Agentic-Framework tests/test_scope_honoring_gates.py:141 67eacc6a8a4ecf85d6897ea44bb83ecdb14ab6d157fc53216cd9992d30965ade
+line-sha256 TheArchitectit/AIGGP-Agentic-Framework tests/test_scope_honoring_gates.py:142 571cf60153fd09b603a38ec01eb2bb11d3937afa6eca961d386a713e9efebaba
+line-sha256 TheArchitectit/AIGGP-Agentic-Framework tests/test_scope_honoring_gates.py:157 67eacc6a8a4ecf85d6897ea44bb83ecdb14ab6d157fc53216cd9992d30965ade
+line-sha256 TheArchitectit/AIGGP-Agentic-Framework tests/test_scope_honoring_gates.py:158 a38a4e4020767dc25ed18af67f1555460048adbaee90fd1989f7e18ebc7862e5
+
+# Archived spec scenario quoting the fixture marker as an inline literal.
+line-sha256 TheArchitectit/AIGGP-Agentic-Framework openspec/changes/archive/2026-12-13-detector-input-honesty/specs/evidence-claims/spec.md:15 1bc54ab6eb1623c1c9985ca9dff3f78c70323c82f08cd4698e69caf836d67dd0
