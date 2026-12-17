@@ -42,7 +42,7 @@ def test_glf01_all_github_workflow_templates_have_pinned_gitlab_mirrors():
     with a digest-pinned image."""
     mirrors = verify_gitlab_ci_template_mirrors(REPO)
     gh_count = len(list((REPO / "templates" / "github-workflows").glob("*.yml")))
-    assert len(mirrors) == gh_count == 10
+    assert len(mirrors) == gh_count == 11
     assert "guardrails-compliance.gitlab-ci.yml" in mirrors
     assert "secret-validation.gitlab-ci.yml" in mirrors
 

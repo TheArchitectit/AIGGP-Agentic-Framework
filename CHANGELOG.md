@@ -345,6 +345,18 @@ Suite: 2650 passed + 281 subtests, 0 failed.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The eight upstream unit failures at `a7e7b23a`.** `scripts/not_run_monitor.py`
+  carries the exec bit its shebang promises; the missing
+  `templates/gitlab-ci/not-run-monitor.gitlab-ci.yml` mirror now exists and the
+  GLF-01/GLF-12 controls cover all eleven reusable GitHub templates;
+  `hub.server._scan_state_ok` resolves again at the boundary; the self-gates
+  `NOT_RUN has an owner` step carries `id:`/`if: always()` and is named in the
+  verdict; the `runner-monitoring` plan covers `mon-capacity-01`; and the
+  NOT_RUN monitor's `actions/checkout`/`actions/download-artifact` refs are
+  pinned to commit SHAs.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added

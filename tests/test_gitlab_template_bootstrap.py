@@ -42,6 +42,7 @@ REQUIRED_BY_MIRROR = {
         "scripts/check_encoding.py scripts/regression_check.py "
         "scripts/secret-scan.sh scripts/spec_traceability.py"
     ),
+    "not-run-monitor.gitlab-ci.yml": "scripts/not_run_monitor.py",
     "secret-validation.gitlab-ci.yml": "scripts/secret-scan.sh",
     "smoke-gate.gitlab-ci.yml": "scripts/game_regression.py scripts/scene_inventory.py",
     "spec-coherence.gitlab-ci.yml": "hub/coherence/__init__.py hub/coherence/__main__.py",
@@ -91,10 +92,10 @@ def _bootstrap_block() -> str:
     return command
 
 
-def test_all_ten_mirrors_include_bootstrap_and_declare_their_actual_inputs() -> None:
+def test_all_mirrors_include_bootstrap_and_declare_their_actual_inputs() -> None:
     files = sorted(MIRRORS.glob("*.gitlab-ci.yml"))
     assert {path.name for path in files} == set(REQUIRED_BY_MIRROR)
-    assert len(verify_gitlab_ci_template_mirrors(REPO)) == 10
+    assert len(verify_gitlab_ci_template_mirrors(REPO)) == 11
     for path in files:
         text = path.read_text(encoding="utf-8")
         assert "  - local: '/templates/gitlab-ci/includes/devgate-bootstrap.yml'" in text

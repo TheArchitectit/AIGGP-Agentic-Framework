@@ -32,7 +32,7 @@ import threading
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import bind_policy, capacity, tokens
+from . import bind_policy, capacity, scan_view, tokens
 from . import toolchain_api
 from .auth import AuthHealth
 from .config import Config
@@ -44,8 +44,13 @@ from .request_limits import (
     FIELD_CAPS, MAX_LABELS, MAX_LABEL_LEN, MAX_SCAN_FIELD_LEN,
     MAX_SCAN_REPOS, MAX_SCAN_REPO_NAME, InvalidContentLength, PayloadTooLarge,
 )
-from .scan_view import scan_state_ok
 from .services import Services
+
+# The boundary predicate keeps its historical `_scan_state_ok` name on
+# hub.server (request_limits.py documents that contract, and the boundary
+# tests import it here). scan_view.py owns the implementation so the
+# renderer and the transport agree on one shape check, not two.
+_scan_state_ok = scan_view.scan_state_ok
 
 # A strict owner/name: the repo string flows into API paths
 # (f"/repos/{repo}/...") and the registry schema. The old `[^/]+` accepted
@@ -347,7 +352,7 @@ class HubHandler(BaseHTTPRequestHandler):
                 self._send(400, {"ok": False, "error": "bad_request",
                                  "detail": f"{key} must be a boolean or null"})
                 return
-        if data.get("scan_state") is not None and not scan_state_ok(data["scan_state"]):
+        if data.get("scan_state") is not None and not _scan_state_ok(data["scan_state"]):
             self._send(400, {"ok": False, "error": "bad_request",
                              "detail": "scan_state must be a bounded fleet-sweep report"})
             return

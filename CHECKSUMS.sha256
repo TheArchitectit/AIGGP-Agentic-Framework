@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-17T16:03:21Z
+# DevGate release checksums — generated 2026-12-17T17:01:46Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -69,7 +69,7 @@ cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522  hub/monitor.py
 bae9ff4a0a375c531657f6a668d87a0a64127620e637b1c58e0d5e1bbc554142  hub/reviewer_sarif.py
 1837fb1d0fd23d390b5daa0bb85719f35e31b7d686a63617b2b8c49453529ad5  hub/safe_redirects.py
 fb739dbec96d3ea0543d856263fb01922d1de0e53acae672228970dc1ad87ebd  hub/scan_view.py
-f3de3f81b55ccd9966c27362661b1f731cf3dd75dfd2baf4e745c7e65d0069d1  hub/server.py
+c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af  hub/server.py
 cf2e94bf903d90d3f3eb30c56dd3f096c6b07b4f351a92ae50aaa620388ee5ae  hub/services.py
 6872780b9cfaa14631217b177d4f85a6ec3d1c3854cf3db9d80bf7f509b354ad  hub/sessions.py
 dda0e5063f24890b16f92b9a29a5b469533239873382fcba368c1a7fa9e68a1a  hub/sweep.py
