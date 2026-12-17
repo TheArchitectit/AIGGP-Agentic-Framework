@@ -348,8 +348,9 @@ function main() {
 							// Test-scope inversion: when forbidden_context is test
 							// vocabulary (test|spec|mock|…) the exclusion belongs to
 							// tests. In a production file a line that merely matches
-							// the context — `password = "sample_key"` against
-							// PREVENT-003's (example|placeholder|test|…) — must NOT
+							// the context — a literal password assigned the
+							// sample-key value against PREVENT-003's
+							// (example|placeholder|test|…) — must NOT
 							// silence the hit; it keeps the exclusion only when the
 							// file is a test file or the line itself carries the
 							// generic test words. (The earlier shape of this branch
