@@ -49,6 +49,22 @@ def test_a_repo_that_ships_every_gate_is_covered(tmp_path: Path) -> None:
     assert "gate-coverage OK" in out
 
 
+def test_a_provisioned_untracked_devgate_counts_as_shipped(tmp_path: Path) -> None:
+    """The onboarding contract requires .devgate to be untracked, so the index
+    can never see the framework scripts a consumer actually runs. A verified
+    provisioned .devgate/scripts must satisfy the census (2026-12-17)."""
+    names = suite_names()
+    provisioned = names[0]
+    shipped = [n for n in names if n != provisioned]
+    build(tmp_path, [("python3", f"scripts/{n}") for n in names], shipped)
+    devgate = tmp_path / ".devgate" / "scripts"
+    devgate.mkdir(parents=True)
+    (devgate / provisioned).write_text("# gate\n", encoding="utf-8")
+    rc, out = run(tmp_path)
+    assert rc == 0, out
+    assert "gate-coverage OK" in out
+
+
 def test_a_missing_gate_is_a_gap(tmp_path: Path) -> None:
     names = suite_names()
     # every gate but the proof gate is wired and shipped
