@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.13] - 2026-12-18
+
+### Fixed
+
+- The 1.9.12 registry row quoting the marker vocabulary is exempted by an
+  exact-line evidence disposition, so the open-item detector stays green.
+
 ## [1.9.12] - 2026-12-18
 
 ### Fixed
