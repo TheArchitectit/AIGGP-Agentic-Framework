@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-18T15:47:31Z",
+ "generated": "2026-12-18T16:16:50Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -7722,7 +7722,7 @@
     "sources": [
      {
       "path": "scripts/corruption_diff.py",
-      "sha256": "50652d16dbd88af164c3f7bbfc008b900fde4aba783b8079551451779c5886a1",
+      "sha256": "db98e549aafa23cf6345292c436f160ff4732075797d4292b7d6fea61f3fd727",
       "lines": [
        43
       ]
@@ -7779,9 +7779,9 @@
     "sources": [
      {
       "path": "scripts/corruption_diff.py",
-      "sha256": "50652d16dbd88af164c3f7bbfc008b900fde4aba783b8079551451779c5886a1",
+      "sha256": "db98e549aafa23cf6345292c436f160ff4732075797d4292b7d6fea61f3fd727",
       "lines": [
-       397
+       405
       ]
      },
      {
