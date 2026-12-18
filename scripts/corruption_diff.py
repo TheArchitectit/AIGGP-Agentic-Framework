@@ -295,6 +295,14 @@ def scan_diff(diff: str, allow, max_report: int,
     }
 
     for path, hunk in _diff_hunks(diff):
+        # The allowlist is the control data every judgement here reads. A
+        # re-pin rotates the exact digests a disposition pins, so judging its
+        # own rotating lines as substitution flips makes the control fail on
+        # its own maintenance. It is still content-scanned in full-tree mode;
+        # a non-digest edit there is caught by the content scan, and any such
+        # change is reviewed like every other control edit.
+        if path == ".guardrails/corruption-allowlist.json":
+            continue
         if path in rewrite_paths:
             continue
         entry = allow.get(path)

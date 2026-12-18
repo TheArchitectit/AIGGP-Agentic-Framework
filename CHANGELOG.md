@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.7] - 2026-12-18
+
+### Fixed
+
+- The corruption diff judge flagged the allowlist's own re-pinned digest lines
+  as substitution flips; the control file is now skipped in diff judgement and
+  still content-scanned.
+- The protected-store smoke image omitted `corruption_allow.py`, so the gate
+  failed at import in the disposable namespace.
+
 ## [1.9.6] - 2026-12-18
 
 ### Fixed

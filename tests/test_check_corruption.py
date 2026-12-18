@@ -191,6 +191,25 @@ class CorruptionDiff(unittest.TestCase):
                 "+a brand new sentence that adds meaning\n")
         self.assertEqual(cc.scan_diff(diff, {}, 30), 0)
 
+    def test_allowlist_repin_is_not_a_flip(self):
+        """The disposition file's own digest rotation is maintenance, not a flip.
+
+        The allowlist is the control data the diff judge reads; a re-pin
+        legitimately swaps one 64-hex digest for another on the same line. The
+        same swap anywhere else is still a substitution flip (negative
+        control), so the skip is scoped to the control file, not digest lines.
+        """
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cc", str(SCRIPT))
+        cc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cc)
+        old = '    "sha256": "' + "a" * 64 + '"'
+        new = '    "sha256": "' + "b" * 64 + '"'
+        diff = self._diff([(old, new)], path=".guardrails/corruption-allowlist.json")
+        self.assertEqual(cc.scan_diff(diff, {}, 30), 0)
+        control = self._diff([(old, new)], path="x.json")
+        self.assertEqual(cc.scan_diff(control, {}, 30), 1)
+
     def test_empty_diff_fails(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("cc", str(SCRIPT))

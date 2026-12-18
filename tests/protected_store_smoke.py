@@ -50,6 +50,7 @@ def host_smoke() -> int:
         context = Path(temp)
         for source, target in (
             ("scripts/check_corruption.py", "scripts/check_corruption.py"),
+            ("scripts/corruption_allow.py", "scripts/corruption_allow.py"),
             ("scripts/corruption_diff.py", "scripts/corruption_diff.py"),
             ("scripts/corruption_git.py", "scripts/corruption_git.py"),
             ("scripts/corruption_reviews.py", "scripts/corruption_reviews.py"),
