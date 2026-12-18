@@ -28,6 +28,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mass-rewrite rule alone, so a generator run that changed fewer than eight
   lines left its rotated digest flagged as corruption; the diff judge now
   reads the same disposition for flips, and content is still scanned.
+- **The scaffold guidance carries no bare marker vocabulary.**
+  `evidence_claim_check.py` reads emitters line by line, and the gate split
+  moved two template lines that opened `TODO:` into
+  `scripts/lib/gap_scaffold.py`, where they read as unevidenced work. The
+  guidance is reworded as prose; `tests/test_spec_gap_scan.py` drives the real
+  evidence gate over the real scaffold output.
 
 ## [1.9.10] - 2026-12-18
 
