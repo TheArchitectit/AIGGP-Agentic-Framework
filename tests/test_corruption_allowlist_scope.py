@@ -12,7 +12,8 @@ Split from tests/test_check_corruption.py (600-line test hard limit). Locks:
   * an allowlisted rewrite is counted (fatal under --strict-mass-rewrite)
     unless every added line is line-pinned;
   * allowlisted paths still count toward BULK MUTATION;
-  * a declared generated file (whole_file + generated_by) passes a rewrite.
+  * a declared generated file (whole_file + generated_by) passes a rewrite,
+    and its small digest rotation is exempt from flip judgement.
 """
 from __future__ import annotations
 
@@ -256,6 +257,38 @@ class AllowlistDiff(unittest.TestCase):
             verdict = cc.scan_diff(diff, allow, 30, strict_mass_rewrite=True)
         self.assertEqual(verdict, 0, out.getvalue())
         self.assertIn("generated-file rewrite", out.getvalue())
+
+    def test_declared_generated_file_small_digest_rotation_passes(self):
+        """A generated file's single rotated digest is not a substitution flip.
+
+        whole_file was honoured only by the mass-rewrite rule, so a generator
+        run that changed fewer than eight lines left its digest rotation judged
+        as corruption (the v1.9.11 landing's three-line ledger diff).
+        """
+        cc = _load_cc()
+        path = ".guardrails/generated.json"
+        diff = rewrite_diff([('"sha256": "' + "a" * 64 + '"',
+                              '"sha256": "' + "b" * 64 + '"')], path=path)
+        allow = {path: corruption_allow.AllowEntry(
+            path=path, reason="generated", whole_file=True,
+            generated_by="scripts/generate.py --write")}
+        out = io.StringIO()
+        with redirect_stdout(out):
+            verdict = cc.scan_diff(diff, allow, 30)
+        self.assertEqual(verdict, 0, out.getvalue())
+        self.assertIn("generated-file hunk(s) exempt", out.getvalue())
+
+    def test_small_digest_rotation_without_disposition_still_fails(self):
+        """The same rotation with no disposition stays a blocking flip."""
+        cc = _load_cc()
+        path = ".guardrails/generated.json"
+        diff = rewrite_diff([('"sha256": "' + "a" * 64 + '"',
+                              '"sha256": "' + "b" * 64 + '"')], path=path)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            verdict = cc.scan_diff(diff, {}, 30)
+        self.assertEqual(verdict, 1, out.getvalue())
+        self.assertIn("substitution flip", out.getvalue())
 
 
 if __name__ == "__main__":

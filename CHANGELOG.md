@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.11] - 2026-12-18
+
 ### Fixed
 
 - **The shipped checksum manifest describes this tree again.** Post-regeneration
@@ -21,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   report writers to `scripts/lib/gap_scaffold.py`. Bodies moved unchanged, the
   public names are imported back, the proof ledger is rebuilt, and both gates are
   now under the 500-line hard limit.
+- **A declared generated file's small digest rotation is no longer judged a
+  substitution flip.** The whole-file disposition was honoured by the
+  mass-rewrite rule alone, so a generator run that changed fewer than eight
+  lines left its rotated digest flagged as corruption; the diff judge now
+  reads the same disposition for flips, and content is still scanned.
 
 ## [1.9.10] - 2026-12-18
 

@@ -269,6 +269,7 @@ def scan_diff(diff: str, allow, max_report: int,
     allowed_rotations = 0
     covered_rewrites = 0
     generated_rewrites = 0
+    generated_rotations = 0
 
     # Flip detection: pair removed/added lines ONLY inside the contiguous -/+
     # run git reports, in order; a same-length line with a high character-level
@@ -306,6 +307,13 @@ def scan_diff(diff: str, allow, max_report: int,
         if path in rewrite_paths:
             continue
         entry = allow.get(path)
+        if entry is not None and entry.whole_file:
+            # A declared generated file has no line correspondence: its
+            # generator rewrites every byte, so a digest-shaped substitution is
+            # a rotation, not corruption. The mass-rewrite rule below reads the
+            # same row; content is still scanned in full-tree mode.
+            generated_rotations += 1
+            continue
         for rems, adds in _replacement_blocks(hunk):
             for i in range(min(len(rems), len(adds))):
                 ln, new = adds[i]
@@ -434,6 +442,8 @@ def scan_diff(diff: str, allow, max_report: int,
         detail += f", {covered_rewrites} fully line-pinned rewrite(s)"
     if generated_rewrites:
         detail += f", {generated_rewrites} generated-file rewrite(s)"
+    if generated_rotations:
+        detail += f", {generated_rotations} generated-file hunk(s) exempt"
     print(f"check-corruption: OK - diff scan clean ({detail}"
           + (f", {skipped} gitlink pin update(s) skipped" if skipped else "")
           + ")")

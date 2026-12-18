@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-18T21:05:08Z
+# DevGate release checksums — generated 2026-12-18T21:06:45Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -100,7 +100,7 @@ f191ee90f927c0f5ef6399e611cce5db0acf765a74c40b88bc30feb0e2cb82bb  scripts/check_
 3bfe6f020a1b19f6b3e4a530599d6f4335bbf7d4a9074899e981d153698ea8d3  scripts/check_manifest_join.py
 9dfe0f6c4b8a52aaaa3144e2ddc6e7367ba68a43402ce6b7df561a9d8b9b81ad  scripts/check_version_truth.py
 394908d61be505fbd02115feb05ca67b73b7825b01b99cd5f95bd12ed330ee2d  scripts/corruption_allow.py
-db98e549aafa23cf6345292c436f160ff4732075797d4292b7d6fea61f3fd727  scripts/corruption_diff.py
+6e9ba92f1959c07cf840b7e811e75c8089143fb59d070d267030e144bbc66719  scripts/corruption_diff.py
 4160ca90c19d9457ca9bc27e7519926a7a7f9369cd90dc6e167a07e4c056c4ae  scripts/corruption_git.py
 a29917efd4d46fa08cbef7f0663288b26c03bf7b55c2a0acced862114e0db5c3  scripts/corruption_review.py
 90cdfc20b3f38d9241608a62c7709742ccf269cd7a634d2ccbf9110bec196adf  scripts/corruption_reviews.py
