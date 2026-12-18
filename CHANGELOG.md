@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.6] - 2026-12-18
+
+### Fixed
+
+- The v1.9.5 release rotated the gap-features digests and the acceptance claim
+  without re-pinning the corruption dispositions; the pushed-range scan then
+  reported two substitution flips. The exact post-image lines are pinned in the
+  same change, and the two audit-fix registry rows now name the commit a ref
+  carries (2f2b8384) instead of the rebase orphan.
+
 ## [1.9.5] - 2026-12-18
 
 ### Fixed
