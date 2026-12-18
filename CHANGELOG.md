@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.8] - 2026-12-18
+
+### Fixed
+
+- The proof ledger's corruption disposition is now whole-file with its generator
+  named. Pinning individual rotating rows made every rebuild rotate an
+  unpinned digest and fail the gate that guards the ledger.
+
 ## [1.9.7] - 2026-12-18
 
 ### Fixed

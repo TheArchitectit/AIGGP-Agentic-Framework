@@ -3,141 +3,9 @@
   {
    "path": ".guardrails/openspec-proof-ledger.json",
    "repository": "TheArchitectit/AIGGP-Agentic-Framework",
-   "line_sha256": [
-    {
-     "line": 717,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 731,
-     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
-    },
-    {
-     "line": 743,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 769,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 790,
-     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
-    },
-    {
-     "line": 816,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 849,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 903,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 1466,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 1494,
-     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
-    },
-    {
-     "line": 1553,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 1814,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 2009,
-     "sha256": "93db870159ea786cf824aff579d7c3d95d0c2aff45b9e426b0d87ea6b5bb90c6"
-    },
-    {
-     "line": 2478,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 4708,
-     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
-    },
-    {
-     "line": 4716,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 4785,
-     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
-    },
-    {
-     "line": 4792,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 7692,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 7713,
-     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
-    },
-    {
-     "line": 7725,
-     "sha256": "11bd5f9bcb565ac9ee7afad9cea4154fce1fa2e6c8769ff2dd2d0dc1461c9487"
-    },
-    {
-     "line": 7732,
-     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
-    },
-    {
-     "line": 7751,
-     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
-    },
-    {
-     "line": 7770,
-     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
-    },
-    {
-     "line": 7782,
-     "sha256": "11bd5f9bcb565ac9ee7afad9cea4154fce1fa2e6c8769ff2dd2d0dc1461c9487"
-    },
-    {
-     "line": 7789,
-     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
-    },
-    {
-     "line": 7907,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 8769,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 8795,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 8821,
-     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
-    },
-    {
-     "line": 9073,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 9106,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    },
-    {
-     "line": 9139,
-     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
-    }
-   ],
-   "reason": "The proof-gate ledger rebuild (writer-run: openspec_proof_gate.py --build, normally via regenerate_openspec.py without --check) rotates the sha256 proof lines when a proven source file is edited. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the proof itself: CI runs openspec_proof_gate.py --check, which re-hashes every bound source and never rewrites the ledger. Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail (a rewrite the pins do not cover is counted as MASS REWRITE). Refresh these pins in the same change that rotates the lines."
+   "whole_file": true,
+   "generated_by": "scripts/openspec_proof_gate.py --build",
+   "reason": "The proof ledger is fully generated: --build rewrites every row (artifact digests and binding rows) in one deterministic serialization, so any edit is a whole-file generator rewrite rather than a line rotation. Content corruption is still scanned. The gate refuses a whole_file row without a named generator."
   },
   {
    "path": ".guardrails/gap-features.json",
@@ -145,11 +13,11 @@
    "line_sha256": [
     {
      "line": 9,
-     "sha256": "81ee68f5f4727fffa659c33725ef4046ab633bb9c69a435bbbab933be693878a"
+     "sha256": "2a3774d309bb0b8859539bd479cee4bd1f1a549b45da0f5073575488011e9e02"
     },
     {
      "line": 204,
-     "sha256": "fd93de0ca07ede2b2fb861facc009d9938c099a3bfe9827eeefc572c924e1b4f"
+     "sha256": "49044b1c69e7374f0e2cdc4164faacf752c50f1e4f93636064baf4c85c3e6f78"
     }
    ],
    "reason": "regenerate_openspec.py (writer-run, without --check) re-pins each entry's sha256 and, after the acceptance re-seal, the acceptance.sha256 line when an artifact changes. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the proof: seal-gap-acceptance.py re-resolves every entry against its bytes, and CI re-derives the seal with --check (it does not write). Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail."
@@ -160,15 +28,15 @@
    "line_sha256": [
     {
      "line": 14,
-     "sha256": "5b872a488cdb97a79bc4b4408577350d8031c7d5bbc49b499105d3e6aac7f98a"
+     "sha256": "78a29c17eea0962ca41e454cc2052f50fc8cf7d5583d0aa426e4c3e67ae0382f"
     },
     {
      "line": 153,
-     "sha256": "18c2b71acfba3244eff9f80ec8bf2665c0736b65a064b4422022ab684fa1031b"
+     "sha256": "ad683f546c8154b35049c89e915c6f6ec7907ce724934a358edc2a15cbf0e139"
     },
     {
      "line": 198,
-     "sha256": "c24bfe64faa05fca6daa069ea16e1f4c8d49a579b3e70ab1a400bb8b3705147f"
+     "sha256": "ff8d3b88ff2741b62ebc2e6172ce2653cdf50cc92470f20faed168447de5de3e"
     }
    ],
    "reason": "The acceptance re-seal (writer-run: regenerate_openspec.py without --check invokes seal-gap-acceptance.py --verifier audit-agent) rotates each bound artifact's digest and the claim's bound_digests.entries and subject_digest lines when the gap manifest is re-pinned. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the seal's proof: the seal re-resolves every cited artifact against its bytes before writing. CI runs seal-gap-acceptance.py --check, which re-derives the claim; it does not re-seal (the earlier reason's claim that a push re-derives the seal was wrong: CI runs the writer-run regeneration with --check only). Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail."
