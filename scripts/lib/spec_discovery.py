@@ -46,7 +46,13 @@ ID = re.compile(r"[A-Za-z0-9-]+")
 # read is an uncovered requirement forever. No .gd file exists in this repo
 # and MergeKingdom has no markers yet, so no existing number shifts.
 SCAN_EXTS = {".rs", ".py", ".mjs", ".js", ".ts", ".tsx", ".sh", ".zig", ".gd", ".sql", ".lua", ".go"}
-SCAN_SKIP = {"target", "node_modules", ".git", "openspec", ".devgate"}
+# `.claude` holds agent tooling and, in a developer checkout, the untracked
+# agent worktrees (`.claude/worktrees/<agent>/...`) -- full copies of the tree.
+# Walking them binds a requirement to every copy and multiplies the marker
+# count; a ledger built that way carries paths that do not exist in a clean
+# clone, so every proven requirement reads as hash drift there (the 1.9.3
+# proof-gate repo-red). Agent worktrees are not implementation sources.
+SCAN_SKIP = {"target", "node_modules", ".git", "openspec", ".devgate", ".claude"}
 YAML_EXTS = {".yml", ".yaml"}
 YAML_SOURCE_ROOTS = {
     (".github", "workflows"),
