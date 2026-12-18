@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.4] - 2026-12-17
+
+### Fixed
+
+- Spec discovery no longer walks `.claude/worktrees`: the proof ledger had
+  bound agent-worktree copies that exist only in a developer checkout, so a
+  clean clone (and CI) saw every proven requirement drift.
+- The acceptance claim's re-seal digest rotation carries a reasoned
+  corruption disposition.
+
 ## [1.9.3] - 2026-12-17
 
 ### Fixed
