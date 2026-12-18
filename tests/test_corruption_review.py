@@ -54,16 +54,11 @@ class DetachedCorruptionReview(unittest.TestCase):
         return subprocess.run(["git", "-C", str(root), *args], check=True,
                               capture_output=True, text=True).stdout.strip()
 
-    def _repo(self, root: Path, changed: bytes | None = None,
-              extra_allowlist: bool = False) -> tuple[str, str]:
+    def _repo(self, root: Path, changed: bytes | None = None) -> tuple[str, str]:
         make_repo(root, {"x.md": self.old})
         base = self._git(root, "rev-parse", "HEAD")
         if changed is not None:
             (root / "x.md").write_bytes(changed)
-            if extra_allowlist:
-                (root / ".guardrails/corruption-allowlist.json").write_text(
-                    json.dumps({"entries": [{"path": "x.md", "reason": "self-approved"}]}),
-                    encoding="utf-8")
             self._git(root, "add", "-A")
             self._git(root, "commit", "-qm", "candidate")
         return base, self._git(root, "rev-parse", "HEAD^{tree}")
@@ -101,16 +96,33 @@ class DetachedCorruptionReview(unittest.TestCase):
             self.assertIn("REVIEWED: " + flip, result.stdout)
 
     def test_subject_allowlist_cannot_suppress_exact_range_finding(self):
+        # A pin that DOES cover the ordinary-mode rotation: ordinary mode
+        # passes, while the exact-range modes (which never read the subject
+        # allowlist) still report the flip.
+        old = '  "sha256": "' + "a" * 64 + '"'
+        new = '  "sha256": "' + "b" * 64 + '"'
         with tempfile.TemporaryDirectory() as d:
             root = Path(d) / "repo"
             root.mkdir()
-            base, _tree = self._repo(root, self.new, extra_allowlist=True)
+            make_repo(root, {"x.md": old.encode() + b"\n"})
+            base = self._git(root, "rev-parse", "HEAD")
+            (root / "x.md").write_bytes(new.encode() + b"\n")
+            (root / ".guardrails/corruption-allowlist.json").write_text(
+                json.dumps({"entries": [{
+                    "path": "x.md",
+                    "line_sha256": [{
+                        "line": 1,
+                        "sha256": hashlib.sha256(new.encode()).hexdigest()}],
+                    "reason": "pinned digest rotation"}]}), encoding="utf-8")
+            self._git(root, "add", "-A")
+            self._git(root, "commit", "-qm", "candidate")
             result = self._command(root, "--range", f"{base}..HEAD",
                                    "--repository-id", "Org/repo")
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertIn("substitution flip", result.stdout)
-            legacy = self._command(root, "--range", f"{base}..HEAD")
-            self.assertEqual(legacy.returncode, 0, legacy.stdout + legacy.stderr)
+            ordinary = self._command(root, "--range", f"{base}..HEAD")
+            self.assertEqual(ordinary.returncode, 0,
+                             ordinary.stdout + ordinary.stderr)
 
     def test_valid_stale_review_does_not_fail_clean_range(self):
         with tempfile.TemporaryDirectory() as d:

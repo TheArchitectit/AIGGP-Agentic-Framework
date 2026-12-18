@@ -80,6 +80,11 @@ MARKER_RE = re.compile(r"(?://|#|--)\s*spec:[ \t]*([A-Za-z0-9-]+(?:[ \t]*,[ \t]*
 MARKER_ID_RE = re.compile(r"[A-Za-z0-9-]+")
 MARKER_EXTS = {".rs", ".py", ".mjs", ".js", ".ts", ".tsx", ".sh", ".zig",
                ".gd", ".sql", ".lua", ".go"}
+# `.claude` holds agent tooling and, in a developer checkout, untracked agent
+# worktrees (`.claude/worktrees/<agent>/...`) that are full copies of the tree.
+# Walking them multiplies marker counts and a ledger built that way carries
+# paths a clean clone does not have. Agent worktrees are not implementation
+# sources (same contract as spec_discovery.SCAN_SKIP).
 MARKER_SKIP = {"target", "node_modules", ".git", "openspec", ".devgate",
                ".claude"}
 
@@ -94,7 +99,12 @@ def _source_markers(subject_root: str) -> set:
     for path in root.rglob("*"):
         if not path.is_file() or path.suffix not in MARKER_EXTS:
             continue
-        if MARKER_SKIP & set(path.parts):
+        # Skip by the path RELATIVE to the subject root. An absolute path
+        # carries the root's own ancestors; when the root is itself an agent
+        # worktree under `.claude/worktrees/<agent>` every file matched
+        # `.claude` and the scan found zero markers (#76's shape, repeated in
+        # this evaluator).
+        if any(part in MARKER_SKIP for part in path.relative_to(root).parts):
             continue
         try:
             text = path.read_text(encoding="utf-8", errors="replace")

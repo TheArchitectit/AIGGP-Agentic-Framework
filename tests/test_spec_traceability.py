@@ -75,6 +75,34 @@ def test_marker_satisfies_requirement(tmp_path):
     assert "router-req-01: covered" in result.stdout
 
 
+def test_claude_tree_markers_do_not_count(tmp_path):
+    """A `.claude` marker is agent tooling, never implementation coverage.
+
+    The skip is the WHOLE `.claude` tree (agent config plus the untracked
+    `.claude/worktrees/<agent>/` copies), not only the worktrees path.
+    """
+    write(tmp_path / "openspec/specs/router/spec.md", SPEC)
+    write(tmp_path / ".claude/worktrees/agent/router/src/lib.rs",
+          "// spec: router-req-01\n")
+    result = run(tmp_path, "--report")
+    assert "router-req-01: UNCOVERED" in result.stdout, result.stdout
+
+
+def test_worktree_rooted_scan_finds_markers(tmp_path):
+    """A root inside `.claude/worktrees/...` scans its own relative tree.
+
+    The skip names must be matched against the path relative to the scanned
+    root; otherwise the root's own `.claude` ancestor matches every file and
+    the scan reports zero markers.
+    """
+    root = tmp_path / ".claude" / "worktrees" / "agent" / "subject"
+    write(root / "openspec/specs/router/spec.md", SPEC)
+    write(root / "router/src/lib.rs", "// spec: router-req-01\nfn x() {}\n")
+    result = run(root, "--report")
+    assert result.returncode == 0, result.stdout
+    assert "router-req-01: covered" in result.stdout
+
+
 # spec: spec-fmt-07
 def test_go_implementation_and_test_markers_count_as_coverage(tmp_path):
     """Go uses the already-supported // comment syntax; both production and test files are source."""

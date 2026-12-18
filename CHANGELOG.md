@@ -7,13 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Corruption dispositions are line-scoped: the allowlist now pins exact
+  post-image digest lines instead of exempting a whole path from the content
+  scan, substitution-flip pairing, and mass-rewrite counting. Content
+  corruption, a non-digest flip, and an uncovered rewrite still fail; whole
+  file scope is limited to a declared generated file.
+- The coherence evaluator matches its marker skip list against the path
+  relative to the scanned root, so a scan rooted inside a worktree finds its
+  markers instead of skipping every file through an ancestor `.claude` part.
+- `CHANGELOG.md` corrected the 1.9.4 wording: spec discovery skips the whole
+  `.claude` tree, not only `.claude/worktrees`.
+
 ## [1.9.4] - 2026-12-17
 
 ### Fixed
 
-- Spec discovery no longer walks `.claude/worktrees`: the proof ledger had
-  bound agent-worktree copies that exist only in a developer checkout, so a
-  clean clone (and CI) saw every proven requirement drift.
+- Spec discovery no longer walks anything under `.claude` (agent tooling,
+  including the untracked `.claude/worktrees/<agent>/` copies): the proof
+  ledger had bound agent-worktree copies that exist only in a developer
+  checkout, so a clean clone (and CI) saw every proven requirement drift.
 - The acceptance claim's re-seal digest rotation carries a reasoned
   corruption disposition.
 

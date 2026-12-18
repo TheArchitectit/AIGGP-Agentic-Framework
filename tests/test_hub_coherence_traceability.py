@@ -186,6 +186,41 @@ class TestTraceabilityMarkerScan(unittest.TestCase):
             self.assertEqual(sorted(f["subject_locations"][0] for f in fs),
                              ["r1", "r2"])
 
+    def test_claude_worktree_copy_does_not_cover(self):
+        """Dedicated behavior test for the `.claude` skip (not list equality).
+
+        A developer checkout carries untracked agent worktrees under
+        `.claude/worktrees/<agent>/`, each a full copy of the tree. Their
+        markers are not implementation sources and must not cover a
+        requirement.
+        """
+        with tempfile.TemporaryDirectory() as td:
+            subj = Path(td) / "subject"
+            copy = subj / ".claude" / "worktrees" / "agent" / "src"
+            copy.mkdir(parents=True)
+            (copy / "app.py").write_text("// spec: r1, r2\n", encoding="utf-8")
+            fs = evaluators.traceability_completeness(
+                self._assertion(), dict(self.PKG), str(subj))
+            self.assertEqual(sorted(f["subject_locations"][0] for f in fs),
+                             ["r1", "r2"])
+
+    def test_worktree_rooted_scan_finds_markers(self):
+        """A root INSIDE an agent worktree still scans its own tree.
+
+        Matching skip names against absolute parts skipped every file when
+        the subject root itself lived under `.claude/worktrees/...`; the
+        scan found zero markers and reported every requirement unmarked.
+        Relative parts make the root's own ancestors out of scope.
+        """
+        with tempfile.TemporaryDirectory() as td:
+            subj = (Path(td) / ".claude" / "worktrees" / "agent" / "subject")
+            (subj / "src").mkdir(parents=True)
+            (subj / "src" / "app.py").write_text(
+                "// spec: r1, r2\n", encoding="utf-8")
+            fs = evaluators.traceability_completeness(
+                self._assertion(), dict(self.PKG), str(subj))
+            self.assertEqual(fs, [])
+
     def test_off_by_default(self):
         a = self._assertion()
         a["parameters"] = {}

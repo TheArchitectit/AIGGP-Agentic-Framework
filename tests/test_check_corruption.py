@@ -7,7 +7,6 @@ Locks the contract:
   * a mojibake sequence FAILS;
   * a C1 control char FAILS;
   * a zero-width / bidi char FAILS;
-  * a reviewed allowlist entry PASSES;
   * a malformed allowlist row refuses to run (exit 2);
   * a zero-file scan FAILS (no vacuous green);
   * the ratchet grandfathers existing corruption but blocks new;
@@ -20,6 +19,11 @@ Locks the contract:
   * diff scan: a 100%-similarity rename (pure file move) PASSES for the
     same reason - the move is a real range with nothing textual to judge,
     while a rename WITH edits is still judged line-by-line.
+
+Allowlist scope controls (content corruption stays fatal, line dispositions
+cover only pinned digest rotations, rewrites are counted, generated files are
+declared) live in tests/test_corruption_allowlist_scope.py: the split keeps
+this file under the 600-line test hard limit.
 """
 from __future__ import annotations
 
@@ -98,15 +102,6 @@ class CorruptionContent(unittest.TestCase):
             r = run(t)
             self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
             self.assertIn("zero-width", r.stdout)
-
-    def test_allowlisted_fixture_passes(self):
-        with tempfile.TemporaryDirectory() as d:
-            t = Path(d)
-            make_repo(t, {"fixtures/bad.txt": "x\ufffdy\n".encode()},
-                      allowlist={"entries": [
-                          {"path": "fixtures/bad.txt", "reason": "fixture"}]})
-            r = run(t)
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_allowlist_without_reason_is_usage_error(self):
         with tempfile.TemporaryDirectory() as d:

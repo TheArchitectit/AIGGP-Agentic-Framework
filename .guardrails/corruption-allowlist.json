@@ -2,15 +2,176 @@
  "entries": [
   {
    "path": ".guardrails/openspec-proof-ledger.json",
-   "reason": "The proof-gate ledger rebuild rotates the sha256 proof lines when a proven source file is edited or a requirement realizes \u2014 a fixed-length hex digest swap is exactly the substitution-flip shape, and the rotation is the proof itself (re-hashed at --build). The row names the ledger; every other file stays under the flip rule."
+   "repository": "TheArchitectit/AIGGP-Agentic-Framework",
+   "line_sha256": [
+    {
+     "line": 717,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 731,
+     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
+    },
+    {
+     "line": 743,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 769,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 790,
+     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
+    },
+    {
+     "line": 816,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 849,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 903,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 1466,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 1494,
+     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
+    },
+    {
+     "line": 1553,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 1814,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 2009,
+     "sha256": "93db870159ea786cf824aff579d7c3d95d0c2aff45b9e426b0d87ea6b5bb90c6"
+    },
+    {
+     "line": 2478,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 4708,
+     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
+    },
+    {
+     "line": 4716,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 4785,
+     "sha256": "6a6e5bedd569ff4e782b60352d35b7b8bc4e6d7a94b5ff78e47e93df2a4128ec"
+    },
+    {
+     "line": 4792,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 7692,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 7713,
+     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
+    },
+    {
+     "line": 7725,
+     "sha256": "11bd5f9bcb565ac9ee7afad9cea4154fce1fa2e6c8769ff2dd2d0dc1461c9487"
+    },
+    {
+     "line": 7732,
+     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
+    },
+    {
+     "line": 7751,
+     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
+    },
+    {
+     "line": 7770,
+     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
+    },
+    {
+     "line": 7782,
+     "sha256": "11bd5f9bcb565ac9ee7afad9cea4154fce1fa2e6c8769ff2dd2d0dc1461c9487"
+    },
+    {
+     "line": 7789,
+     "sha256": "5d93647cf76ac953705d701e6a990dd7389a2deb4fef7b702c437ea541555c35"
+    },
+    {
+     "line": 7907,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 8769,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 8795,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 8821,
+     "sha256": "c6fdd52ccf8266160e29fc0383ada8f79d5f5ecd9a266b33322fdcc3204148a9"
+    },
+    {
+     "line": 9073,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 9106,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    },
+    {
+     "line": 9139,
+     "sha256": "02951f66d74a7dcaa365a6440c3c6ecb92132e5c47b6d2ab5fa2686d113dba63"
+    }
+   ],
+   "reason": "The proof-gate ledger rebuild (writer-run: openspec_proof_gate.py --build, normally via regenerate_openspec.py without --check) rotates the sha256 proof lines when a proven source file is edited. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the proof itself: CI runs openspec_proof_gate.py --check, which re-hashes every bound source and never rewrites the ledger. Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail (a rewrite the pins do not cover is counted as MASS REWRITE). Refresh these pins in the same change that rotates the lines."
   },
   {
    "path": ".guardrails/gap-features.json",
-   "reason": "The regeneration's gap-manifest re-pin rotates each entry's sha256 when its artifact changes \u2014 a fixed-length hex digest swap with ~65% characters changed is exactly the substitution-flip signature, and the rotation is the proof itself (seal-gap-acceptance re-resolves every entry against the bytes, and openspec_proof_gate --check re-hashes them). The row names the manifest only; every other file, and every non-digest edit, stays under the flip rule."
+   "repository": "TheArchitectit/AIGGP-Agentic-Framework",
+   "line_sha256": [
+    {
+     "line": 9,
+     "sha256": "1f6890289330035b3bc0a1ec665722303fedcd4e522858d6b5dcc19f60c4982f"
+    },
+    {
+     "line": 204,
+     "sha256": "0144f28a2dd741011ca58d268ea202a421102301d411c6309e3fa69aefbbc425"
+    }
+   ],
+   "reason": "regenerate_openspec.py (writer-run, without --check) re-pins each entry's sha256 and, after the acceptance re-seal, the acceptance.sha256 line when an artifact changes. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the proof: seal-gap-acceptance.py re-resolves every entry against its bytes, and CI re-derives the seal with --check (it does not write). Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail."
   },
   {
    "path": ".guardrails/gap-acceptance.claim.json",
-   "reason": "The acceptance re-seal rotates the claim's bound_digests.entries digest when the gap manifest is re-pinned \u2014 a fixed-length hex digest swap is exactly the substitution-flip shape, and the rotation is the seal's proof (seal-gap-acceptance re-resolves every cited artifact against its bytes and re-signs the observation before writing the claim; regenerate_openspec re-derives it on every push). The row names the claim only; every other file, and every non-digest edit, stays under the flip rule."
+   "repository": "TheArchitectit/AIGGP-Agentic-Framework",
+   "line_sha256": [
+    {
+     "line": 14,
+     "sha256": "3a3e0f40972ea3e3080fe7dbac1d46b3420db198d4ee3b8f03372e0e32e3a682"
+    },
+    {
+     "line": 153,
+     "sha256": "6ab41e7732d9b77132d43e9ddb24705898a750746159f056acff3623fbcc1441"
+    },
+    {
+     "line": 198,
+     "sha256": "e435cee4357dacb0a6849e5a0d46419c2f51b973fb5aae0bb0eb570946f790a3"
+    }
+   ],
+   "reason": "The acceptance re-seal (writer-run: regenerate_openspec.py without --check invokes seal-gap-acceptance.py --verifier audit-agent) rotates each bound artifact's digest and the claim's bound_digests.entries and subject_digest lines when the gap manifest is re-pinned. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the seal's proof: the seal re-resolves every cited artifact against its bytes before writing. CI runs seal-gap-acceptance.py --check, which re-derives the claim; it does not re-seal (the earlier reason's claim that a push re-derives the seal was wrong: CI runs the writer-run regeneration with --check only). Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail."
   }
  ]
 }
