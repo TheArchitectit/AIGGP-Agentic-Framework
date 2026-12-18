@@ -255,8 +255,27 @@ class CommitReviews(unittest.TestCase):
     def test_subject_path_allowlist_does_not_grant_a_review(self):
         overlay = self.root / ".guardrails" / "corruption-allowlist.json"
         overlay.parent.mkdir()
-        overlay.write_text(json.dumps({"entries": [{"path": self.path, "reason": "synthetic"}]}))
-        self.assertEqual(self.scan(reviewed=False)[0], 0)
+        # A valid line-scoped row pinning this post-image line is inert:
+        # the line carries no 64-hex digest, so it is not a rotation
+        # disposition and the prose flip still blocks. A bare path row (the
+        # old schema) now refuses to load outright.
+        overlay.write_text(json.dumps({"entries": [{
+            "path": self.path,
+            "line_sha256": [{
+                "line": 1,
+                "sha256": hashlib.sha256(self.after.encode()).hexdigest()}],
+            "reason": "synthetic"}]}), encoding="utf-8")
+        self.assertEqual(self.scan(reviewed=False)[0], 1)
+        overlay.write_text(json.dumps(
+            {"entries": [{"path": self.path, "reason": "synthetic"}]}),
+            encoding="utf-8")
+        self.assertEqual(self.scan(reviewed=False)[0], 2)
+        overlay.write_text(json.dumps({"entries": [{
+            "path": self.path,
+            "line_sha256": [{
+                "line": 1,
+                "sha256": hashlib.sha256(self.after.encode()).hexdigest()}],
+            "reason": "synthetic"}]}), encoding="utf-8")
         self.provision([])
         code, output = self.scan()
         self.assertEqual(code, 1, output)

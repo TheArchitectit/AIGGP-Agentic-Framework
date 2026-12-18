@@ -28,6 +28,7 @@
     "test_consumer_evidence_boundary": 10,
     "test_consumer_policy_qualification": 5,
     "test_consumer_promotion_rehearsal": 9,
+    "test_corruption_allowlist_scope": 10,
     "test_corruption_authority_modes": 4,
     "test_corruption_review": 11,
     "test_corruption_reviews": 15,

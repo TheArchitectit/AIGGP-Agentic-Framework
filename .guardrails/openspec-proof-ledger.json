@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-18T00:01:51Z",
+ "generated": "2026-12-18T14:47:14Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -714,7 +714,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -728,7 +728,7 @@
      },
      {
       "path": "tests/test_hub_coherence_traceability.py",
-      "sha256": "0d31aaa8ff4fe64c12e2711e45fc64f8477bb5972202a7fd8d9f01390def9f59",
+      "sha256": "fab5f7e8cc24c2ddeabf0e25a6953e44b1847fe6b4d84f8c904bbf479ea443d2",
       "lines": [
        1
       ]
@@ -740,7 +740,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -766,7 +766,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -787,7 +787,7 @@
      },
      {
       "path": "tests/test_hub_coherence_traceability.py",
-      "sha256": "0d31aaa8ff4fe64c12e2711e45fc64f8477bb5972202a7fd8d9f01390def9f59",
+      "sha256": "fab5f7e8cc24c2ddeabf0e25a6953e44b1847fe6b4d84f8c904bbf479ea443d2",
       "lines": [
        1
       ]
@@ -813,7 +813,7 @@
      },
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -846,7 +846,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -900,7 +900,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
        1
       ]
@@ -1463,7 +1463,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -1491,7 +1491,7 @@
      },
      {
       "path": "tests/test_hub_coherence_traceability.py",
-      "sha256": "0d31aaa8ff4fe64c12e2711e45fc64f8477bb5972202a7fd8d9f01390def9f59",
+      "sha256": "fab5f7e8cc24c2ddeabf0e25a6953e44b1847fe6b4d84f8c904bbf479ea443d2",
       "lines": [
        1
       ]
@@ -1550,7 +1550,7 @@
      },
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -1811,7 +1811,7 @@
      },
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -2006,7 +2006,7 @@
      },
      {
       "path": "tests/test_corruption_review.py",
-      "sha256": "87ac33e9fe6c289b82c493570e9431b7acdb3839c15510d45b6c03fe7cbaa920",
+      "sha256": "84c92562addfa1abee3b722bdd8156c8e3d693b6720889b88a41f0a08889b26d",
       "lines": [
        2
       ]
@@ -2475,7 +2475,7 @@
      },
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -4705,7 +4705,7 @@
      },
      {
       "path": "tests/test_hub_coherence_traceability.py",
-      "sha256": "0d31aaa8ff4fe64c12e2711e45fc64f8477bb5972202a7fd8d9f01390def9f59",
+      "sha256": "fab5f7e8cc24c2ddeabf0e25a6953e44b1847fe6b4d84f8c904bbf479ea443d2",
       "lines": [
        98,
        144
@@ -4713,10 +4713,10 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
-       252,
-       262
+       280,
+       290
       ]
      }
     ]
@@ -4782,16 +4782,16 @@
      },
      {
       "path": "tests/test_hub_coherence_traceability.py",
-      "sha256": "0d31aaa8ff4fe64c12e2711e45fc64f8477bb5972202a7fd8d9f01390def9f59",
+      "sha256": "fab5f7e8cc24c2ddeabf0e25a6953e44b1847fe6b4d84f8c904bbf479ea443d2",
       "lines": [
        98
       ]
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
-       262
+       290
       ]
      }
     ]
@@ -7689,9 +7689,9 @@
     "sources": [
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
-       78
+       106
       ]
      }
     ]
@@ -7710,7 +7710,7 @@
      },
      {
       "path": "tests/test_corruption_reviews.py",
-      "sha256": "290d3e10f9b73c12e5810f46229013a0ee350742b9410d226e348d8b74ede9dd",
+      "sha256": "cc9260492343936a0ecb0d61f5dccbc48d27e8d629ca1d02bbe111fcc0445915",
       "lines": [
        223
       ]
@@ -7722,14 +7722,14 @@
     "sources": [
      {
       "path": "scripts/corruption_diff.py",
-      "sha256": "4fb7c79654e3e9871ee9e584958836ed6d29fee926293d665c1226bb9aeabe3d",
+      "sha256": "50652d16dbd88af164c3f7bbfc008b900fde4aba783b8079551451779c5886a1",
       "lines": [
-       29
+       43
       ]
      },
      {
       "path": "tests/test_corruption_reviews.py",
-      "sha256": "290d3e10f9b73c12e5810f46229013a0ee350742b9410d226e348d8b74ede9dd",
+      "sha256": "cc9260492343936a0ecb0d61f5dccbc48d27e8d629ca1d02bbe111fcc0445915",
       "lines": [
        115
       ]
@@ -7748,7 +7748,7 @@
      },
      {
       "path": "tests/test_corruption_reviews.py",
-      "sha256": "290d3e10f9b73c12e5810f46229013a0ee350742b9410d226e348d8b74ede9dd",
+      "sha256": "cc9260492343936a0ecb0d61f5dccbc48d27e8d629ca1d02bbe111fcc0445915",
       "lines": [
        124
       ]
@@ -7767,7 +7767,7 @@
      },
      {
       "path": "tests/test_corruption_reviews.py",
-      "sha256": "290d3e10f9b73c12e5810f46229013a0ee350742b9410d226e348d8b74ede9dd",
+      "sha256": "cc9260492343936a0ecb0d61f5dccbc48d27e8d629ca1d02bbe111fcc0445915",
       "lines": [
        238
       ]
@@ -7778,15 +7778,15 @@
     "spec": "openspec/changes/provision-exact-corruption-reviews/specs/reviewed-corruption-transitions/spec.md",
     "sources": [
      {
-      "path": "scripts/check_corruption.py",
-      "sha256": "b17e26d95589b6ac5c8a32ee6e87d9c6f909aab66862773cab3ba6be95752286",
+      "path": "scripts/corruption_diff.py",
+      "sha256": "50652d16dbd88af164c3f7bbfc008b900fde4aba783b8079551451779c5886a1",
       "lines": [
-       373
+       397
       ]
      },
      {
       "path": "tests/test_corruption_reviews.py",
-      "sha256": "290d3e10f9b73c12e5810f46229013a0ee350742b9410d226e348d8b74ede9dd",
+      "sha256": "cc9260492343936a0ecb0d61f5dccbc48d27e8d629ca1d02bbe111fcc0445915",
       "lines": [
        190
       ]
@@ -7904,7 +7904,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
        1
       ]
@@ -8766,7 +8766,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
        1
       ]
@@ -8792,7 +8792,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
        1
       ]
@@ -8818,7 +8818,7 @@
      },
      {
       "path": "tests/test_spec_traceability.py",
-      "sha256": "af0455244060f43e3efb4b88543db57e3c5e093704a316b2ce3a03fda31d0a2e",
+      "sha256": "15dfd4ad4fa1f4d9be2579f5d30c4fe56f603b082408cbac8984d8b99f81446e",
       "lines": [
        1
       ]
@@ -9070,7 +9070,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -9103,7 +9103,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
@@ -9136,7 +9136,7 @@
     "sources": [
      {
       "path": "hub/coherence/evaluators.py",
-      "sha256": "d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0",
+      "sha256": "31b9a1f1af0b550ee5f33e33c49d681b87a02dd7052d42dfc13f9a954d949db2",
       "lines": [
        1
       ]
