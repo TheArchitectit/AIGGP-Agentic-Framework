@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.10] - 2026-12-18
+
+### Fixed
+
+- The coherence workflow template's DevGate pin now names the release commit
+  that carries the re-pinned evaluator digest, so the template test and the
+  release record agree.
+
 ## [1.9.9] - 2026-12-18
 
 ### Fixed

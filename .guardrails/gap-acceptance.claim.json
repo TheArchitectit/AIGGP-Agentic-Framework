@@ -11,7 +11,7 @@
     {
       "id": "release-main-coverage-01",
       "path": "CHANGELOG.md",
-      "sha256": "c6bc5960f7766f666b83ddb2a130b53ced8e2c5e85cced847b5d68688ee2a181"
+      "sha256": "1e72c6726b46efd38ef4f94c7634b22b9972d59ced1e66d7451e5fe50c14fbd7"
     },
     {
       "id": "coh-consumer-evidence-01",
@@ -150,7 +150,7 @@
     }
   ],
   "bound_digests": {
-    "entries": "sha256:2a334d3d00790d8cea53ac24a550701755f1ccc1cd6d655e16ff20488f2f553f"
+    "entries": "sha256:1712f9beba37691756d1582a8f1d3bf57d467d21088cae6b4304899f2abd71d1"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
@@ -195,7 +195,7 @@
   "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
   "sealed_by": "regenerate_openspec.py",
   "state": "VERIFIED",
-  "subject_digest": "sha256:2a334d3d00790d8cea53ac24a550701755f1ccc1cd6d655e16ff20488f2f553f",
+  "subject_digest": "sha256:1712f9beba37691756d1582a8f1d3bf57d467d21088cae6b4304899f2abd71d1",
   "transitions": [
     {
       "reason": "created",
