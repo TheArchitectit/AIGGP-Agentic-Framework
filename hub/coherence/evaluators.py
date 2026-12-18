@@ -80,7 +80,8 @@ MARKER_RE = re.compile(r"(?://|#|--)\s*spec:[ \t]*([A-Za-z0-9-]+(?:[ \t]*,[ \t]*
 MARKER_ID_RE = re.compile(r"[A-Za-z0-9-]+")
 MARKER_EXTS = {".rs", ".py", ".mjs", ".js", ".ts", ".tsx", ".sh", ".zig",
                ".gd", ".sql", ".lua", ".go"}
-MARKER_SKIP = {"target", "node_modules", ".git", "openspec", ".devgate"}
+MARKER_SKIP = {"target", "node_modules", ".git", "openspec", ".devgate",
+               ".claude"}
 
 
 def _source_markers(subject_root: str) -> set:

@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-17T23:37:50Z
+# DevGate release checksums — generated 2026-12-17T23:58:21Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -23,7 +23,7 @@ c8e08a35c3a9ae6a1c716abba770b07d15172598e02f49003aa8ffde60205326  hub/coherence/
 d595e7247d295d7d07dbc3dffc9f9f47b47c11f0fe44f10053f3041015f3faa7  hub/coherence/ed25519.py
 b3c3680763d5f2ce92b472270e6733248e5a3dd51e0ce0d3e4fffb785e678e7b  hub/coherence/ed25519_vetted.py
 37e71ebb92a013396a43eb307437fc27fafcde28af0e09e03c5c4beef36d4daa  hub/coherence/evaluate.py
-c804a617e7fe078e9ef9eca59e277fe6a3cd85a8df68b9bb4ea0cbb901189353  hub/coherence/evaluators.py
+d4f5b2315814a7d1a61846b344dabb7208a9c4e3f246a86e035e87cc922728f0  hub/coherence/evaluators.py
 44db7063f286f8ac5661872fda5619e6714fc9644b48cda6cdfbf34150f38ce4  hub/coherence/evidence.py
 3ba1457e5e4d3da2223e2a6302b315aed40644e4ac29efaa5a5f7a59b5e95587  hub/coherence/invoke.py
 5f9262c4a8fba07af604988f1c4d5bbf9e16c18076015f05e9caca698dcc8514  hub/coherence/issue.py
@@ -167,7 +167,7 @@ d428532da0eabccf62a62258b25eadfa3bc665382f416f943ffcf4e04ea8e427  scripts/lib/ru
 3f242a069f4763bd010f695f5888f2919aecb35303072a6eeec5aab431a0f6c3  scripts/lib/scope_walk.py
 b5ca1f2d2c9aa41c6103bda81f137414f6521f1346561132df07b6485375a602  scripts/lib/semantic-checkers.mjs
 5e58be06454f4300b38384b67af86225e5d9e43bee0d03fa3afe123d420266a5  scripts/lib/spec_catalog.py
-2698cd08fa86bfebddc01dcc00c068472dc9073626c890a3c580a609bc83b05c  scripts/lib/spec_discovery.py
+82b8a8081b9487e086674b4fb2d2f2baf3b0edcb6656ec316cb1eb9b55958180  scripts/lib/spec_discovery.py
 72ebf577d603fbca883af6e48d5843719db23fbe3f537991f3d613577fb218c2  scripts/lib/test-runner-select.mjs
 d0db7d8b8bfc1c77e171acc9e9f0d7cd8d1afe4737f5745c8cb3de31ceb012f5  scripts/lib/toolchain_probe.py
 613710df77848b71f64697154297ee795579ee01311285114113d2be076f4c4d  scripts/log_failure.py
