@@ -118,7 +118,7 @@ jobs:
       # resolves, i.e. the one `podman pull image@digest` can fetch).
       COHERENCE_IMAGE: ghcr.io/thearchitectit/aiggp-agentic-framework/devgate-coherence
       COHERENCE_PROFILE: linux-amd64-v1
-      COHERENCE_IMAGE_MANIFEST_DIGEST: sha256:ebfd043ff7809b56b43ef86afe3053d9a94c0b395f6105e0d68fe2de6b04a7d9
+      COHERENCE_IMAGE_MANIFEST_DIGEST: sha256:7d2ff35db310050be62b3d26a9ee16289747fd42084b09787cc67a01ae7d99b6
       # CUSTOMIZE (3/4): what to gate. Subjects are directories in THIS repo
       # that declare a coherence package. An EMPTY list is not a pass.
       COHERENCE_SUBJECTS: ""

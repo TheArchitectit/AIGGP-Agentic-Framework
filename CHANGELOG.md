@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.9] - 2026-12-18
+
+### Fixed
+
+- The evaluator image record now names the digest the publish job serves
+  (sha256:7d2ff35d…), so the release pin check no longer blocks the suite.
+
 ## [1.9.8] - 2026-12-18
 
 ### Fixed
