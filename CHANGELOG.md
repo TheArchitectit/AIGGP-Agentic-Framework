@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.12] - 2026-12-18
+
+### Fixed
+
+- The 1.9.11 changelog quoted a bare marker vocabulary item and tripped the
+  open-item evidence-claim detector; the line now describes it in prose.
+
 ## [1.9.11] - 2026-12-18
 
 ### Fixed
@@ -30,7 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reads the same disposition for flips, and content is still scanned.
 - **The scaffold guidance carries no bare marker vocabulary.**
   `evidence_claim_check.py` reads emitters line by line, and the gate split
-  moved two template lines that opened `TODO:` into
+  moved two template lines that opened the marker vocabulary into
   `scripts/lib/gap_scaffold.py`, where they read as unevidenced work. The
   guidance is reworded as prose; `tests/test_spec_gap_scan.py` drives the real
   evidence gate over the real scaffold output.

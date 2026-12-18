@@ -6,7 +6,7 @@
    "id": "release-main-coverage-01",
    "implementation": {
     "path": "CHANGELOG.md",
-    "sha256": "9bbaef06a7cfbad5dd004572e3ada8cc15b52b5e02286f060340ac72d0991efa"
+    "sha256": "2e6cefe7ec1277e84f4c48e7ae04f4cc64ec8fafb1366511c7559c9442fc604f"
    }
   },
   {
@@ -201,6 +201,6 @@
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:c3a5dea5a985c07c7220a93fb1fc2b44d7546f9092f7a25e86db7f9109b73864"
+  "sha256": "sha256:e56f4733acc62927f159d27c3a154ab3d6e91acb04c88911a36e98312a8ee87e"
  }
 }
