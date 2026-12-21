@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-18T22:33:43Z",
+ "generated": "2026-12-21T01:23:12Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -4328,7 +4328,7 @@
   },
   "fleet-manager-reconciliation": {
    "fleet-003-01": {
-    "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/fleet-manager-reconciliation/spec.md",
+    "spec": "openspec/specs/fleet-manager-reconciliation/spec.md",
     "sources": [
      {
       "path": "fleet-manager/fleet_manager/__init__.py",
@@ -4361,7 +4361,7 @@
     ]
    },
    "fleet-003-02": {
-    "spec": "openspec/changes/qualify-dg02-duplicate-partition-gaps/specs/fleet-manager-reconciliation/spec.md",
+    "spec": "openspec/specs/fleet-manager-reconciliation/spec.md",
     "sources": [
      {
       "path": "fleet-manager/fleet_manager/__init__.py",
@@ -4401,7 +4401,7 @@
     ]
    },
    "fleet-003-03": {
-    "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/fleet-manager-reconciliation/spec.md",
+    "spec": "openspec/specs/fleet-manager-reconciliation/spec.md",
     "sources": [
      {
       "path": "fleet-manager/fleet_manager/__init__.py",
@@ -7437,11 +7437,11 @@
   },
   "reconciliation-proof-qualification": {
    "dg02-recon-proof-01": {
-    "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
+    "spec": "openspec/specs/reconciliation-proof-qualification/spec.md",
     "sources": [
      {
       "path": "fleet-manager/tests/test_dg02_recon_proof.py",
-      "sha256": "8bb07aaa3c83e956fee43a777e5f1ecf4b1176697ffaaac9e525f2bd0183507c",
+      "sha256": "c1fc2bb2886c5da05929d110c512cee562ebc2d755f8b39aed1636df40503fba",
       "lines": [
        1
       ]
@@ -7455,7 +7455,7 @@
      },
      {
       "path": "tests/test_dg02_recon_proof.py",
-      "sha256": "906c52d149171c3f384d9bcd3dbc39a3ab2d22ea39a721a6aec0fe36f4a43105",
+      "sha256": "a6a3a0e4ddcff3f881e97ce0c754f8ebd85e3f46d055ec7dd490da994457da36",
       "lines": [
        1
       ]
@@ -7463,11 +7463,11 @@
     ]
    },
    "dg02-recon-proof-02": {
-    "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
+    "spec": "openspec/specs/reconciliation-proof-qualification/spec.md",
     "sources": [
      {
       "path": "fleet-manager/tests/test_dg02_recon_proof.py",
-      "sha256": "8bb07aaa3c83e956fee43a777e5f1ecf4b1176697ffaaac9e525f2bd0183507c",
+      "sha256": "c1fc2bb2886c5da05929d110c512cee562ebc2d755f8b39aed1636df40503fba",
       "lines": [
        1
       ]
@@ -7482,7 +7482,7 @@
     ]
    },
    "dg02-recon-proof-03": {
-    "spec": "openspec/changes/qualify-dg02-reconciliation-proof-gaps/specs/reconciliation-proof-qualification/spec.md",
+    "spec": "openspec/specs/reconciliation-proof-qualification/spec.md",
     "sources": [
      {
       "path": "scripts/lib/spec_catalog.py",
@@ -7493,7 +7493,7 @@
      },
      {
       "path": "tests/test_dg02_recon_proof.py",
-      "sha256": "906c52d149171c3f384d9bcd3dbc39a3ab2d22ea39a721a6aec0fe36f4a43105",
+      "sha256": "a6a3a0e4ddcff3f881e97ce0c754f8ebd85e3f46d055ec7dd490da994457da36",
       "lines": [
        1
       ]

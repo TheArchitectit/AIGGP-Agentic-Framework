@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.14] - 2026-12-20
+
+### Changed
+
+- **Thirteen completed OpenSpec change packages are archived and their delta
+  surfaces published.** Eleven fully checked DG-02 qualification packages plus
+  the boundary-contract and extraction/lifecycle packages (tasks 1.1 and 4.3
+  closed by the independent audit) moved under
+  `openspec/changes/archive/2026-12-20-*` after their cited evidence was re-run
+  green at `e96762d1` — 1,131 cited nodes plus the package suites. The
+  published `fleet-manager-reconciliation` text for `fleet-003-01..03` was
+  normalized to the validator's 500-character requirement limit without
+  dropping a SHALL clause, and the new `reconciliation-proof-qualification`
+  capability (`dg02-recon-proof-01..03`) published with a written Purpose,
+  three sealed evidence bundles and terminal ledger rows.
+- The archive routing table, the capability sprint plans and `SPRINTS.md` now
+  link the archived package paths; the new capability carries its sprint plan,
+  and the proof ledger, gap acceptance, spec index and checksum manifest were
+  regenerated in the same diff.
+
 ## [1.9.13] - 2026-12-18
 
 ### Fixed

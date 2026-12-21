@@ -13,7 +13,7 @@ core catalog may not run inside the extracted package.
 Each control names the requirement it demonstrates and asserts the
 scenario's WHEN/THEN against the outcome — never a scenario-words match.
 
-Source: openspec/changes/qualify-dg02-reconciliation-proof-gaps
+Source: openspec/changes/archive/2026-12-20-qualify-dg02-reconciliation-proof-gaps
 (design.md — "Qualification controls" 3, 4, 5).
 """
 from __future__ import annotations

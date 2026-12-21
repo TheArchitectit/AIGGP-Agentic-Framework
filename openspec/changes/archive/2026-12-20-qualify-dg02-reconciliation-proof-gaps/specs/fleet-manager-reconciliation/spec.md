@@ -43,20 +43,13 @@ produce the same identity and the same document, byte for byte.
 
 ### Requirement: The reconciler never disturbs work it cannot prove finished
 <!-- id: fleet-003-03 -->
-The reconciler SHALL NOT emit a destructive change against a host whose report
-shows a runner, SHALL NOT assign work to a host that has not reported, SHALL
-report a runner that no assignment accounts for without touching it, and SHALL
-NOT adopt a report from a host that is not in the desired state.
-
-A draining host SHALL have a positive observation before the reconciler emits
-the destructive `complete_drain` change. A missing observation is not evidence
-that the host is empty and SHALL produce `drain_blocked` with no
-`complete_drain` candidate, including when no desired assignment remains. An
-explicit observation with zero runners is positive evidence and SHALL proceed
-through the ordinary convergence limits and disruption budget.
-
-More than one report for the same host SHALL be refused, because deciding
-between them is not this layer's guess.
+The reconciler SHALL NOT emit a destructive change against a host whose
+report shows a runner, assign work to a host that has not reported, touch an
+unaccounted runner, or adopt a report from a host not in the desired state. A
+`complete_drain` SHALL require a positive observation: a missing one SHALL
+produce `drain_blocked` with no candidate, even with no assignment left; an
+explicit empty observation SHALL proceed under the ordinary limits. Two
+reports for one host SHALL be refused.
 
 #### Scenario: a drain with a runner still reported
 

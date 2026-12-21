@@ -16,8 +16,16 @@
   values reach captured output or written artifacts. Workflow-authored shell
   cases are tested; issuer-owned token output/state files remain an open
   boundary and this task is not claimed complete.
-- [ ] 2.2 Verify the input and trigger contract, run the focused enrollment
-  suite and pinned repository gates, and obtain independent review.
+- [x] 2.2 Verify the input and trigger contract, run the focused enrollment
+  suite and pinned repository gates, and obtain independent review. **CLOSED by
+  independent audit 2026-12-20 at the 1.9.14 release head:** the focused
+  suites `tests/test_fleet_app_enroll_workflow.py` +
+  `tests/test_fleet_app_enroll.py` passed 24/24; the input/trigger contract
+  was read directly (pinned `actions/create-github-app-token`,
+  `FLEET_APP_TOKEN` fed from the pinned action output, empty-mint refusal
+  before the reconciler, no `github.token` fallback); and the pinned
+  repository gates ran green at the audit head. Task 2.1 (issuer-owned
+  output/state transport) remains open and is not claimed here.
 
 ## Local verification
 

@@ -32,6 +32,6 @@ Record the source and test revisions, actual inputs, expected and observed outco
 
 DG-02 tracks DG02-U-095, DG02-U-096, DG02-U-097. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
 
-Coordinate overlapping work with [gate-scope-honesty](../../changes/gate-scope-honesty/sprint-plan.md), [qualify-dg02-monitor-scanner-security-gaps](../../changes/qualify-dg02-monitor-scanner-security-gaps/sprint-plan.md), [qualify-dg02-package-release-rule-gaps](../../changes/qualify-dg02-package-release-rule-gaps/sprint-plan.md).
+Coordinate overlapping work with [gate-scope-honesty](../../changes/gate-scope-honesty/sprint-plan.md), [qualify-dg02-monitor-scanner-security-gaps](../../changes/archive/2026-12-20-qualify-dg02-monitor-scanner-security-gaps/sprint-plan.md), [qualify-dg02-package-release-rule-gaps](../../changes/archive/2026-12-20-qualify-dg02-package-release-rule-gaps/sprint-plan.md).
 
 [Published specification](../../specs/rule-coverage-truth/spec.md) and [sprint dispatch](../../SPRINTS.md).

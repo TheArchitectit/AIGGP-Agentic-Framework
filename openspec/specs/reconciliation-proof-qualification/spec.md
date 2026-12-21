@@ -1,6 +1,12 @@
-# Reconciliation proof qualification Specification
+# reconciliation-proof-qualification Specification
 
-## ADDED Requirements
+## Purpose
+Keep reconciliation qualifications honest: identity inputs are named and
+immutable, a missing observation never authorizes a destructive completion,
+and every reviewed row carries a sealed, independently accepted bundle before
+a lifecycle transition is proposed.
+
+## Requirements
 
 ### Requirement: Identity inputs are explicit and immutable
 <!-- id: dg02-recon-proof-01 -->
@@ -51,7 +57,6 @@ proposed. Unsupported claims SHALL remain `UNPROVEN`.
 
 - **WHEN** a historical bundle or expected digest is absent
 - **THEN** the row SHALL remain `UNPROVEN` and the state gate SHALL create no transition
-
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |

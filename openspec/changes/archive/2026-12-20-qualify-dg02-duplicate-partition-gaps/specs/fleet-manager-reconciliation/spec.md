@@ -4,24 +4,13 @@
 
 ### Requirement: Convergence is bounded and every deferral is named
 <!-- id: fleet-003-02 -->
-A reconciler SHALL submit at most the declared number of drains, replacements
-and host mutations in one batch, and SHALL respect each affected pool's
-disruption budget for destructive changes. A candidate that does not fit SHALL
-be returned as a deferral carrying the change and the reason; it SHALL NOT be
-dropped.
-
-A limit of zero SHALL submit nothing. A halted reconciler SHALL submit nothing
-while still returning the drifts and the deferrals.
-
-The batch's partition of its candidates SHALL be exact. Each candidate is one
-change and is proposed once in the batch; the submitted changes and the
-deferrals are the two disjoint halves of the batch — every candidate appears
-exactly once in the outcome, as submitted or as deferred, never both and never
-neither, and neither half carries a change the batch did not propose. The
-submitted changes and the deferrals appear in the batch's candidate order. A
-value that repeats a candidate, splits one change across both halves, carries
-a change that is not a candidate, or lists its deferrals out of candidate order
-SHALL be refused naming the list at fault.
+A reconciler SHALL submit at most the declared drains, replacements
+and host mutations per batch, respect each pool's disruption budget, and
+return an unfitting candidate as a named deferral — never drop it.
+Zero limits or a halt SHALL submit nothing while returning drifts and
+deferrals. The partition SHALL be exact: each candidate proposed once;
+submitted and deferred are disjoint halves in candidate order; neither
+carries a stranger. A violating value SHALL be refused, naming the list.
 
 #### Scenario: more work than the cap
 

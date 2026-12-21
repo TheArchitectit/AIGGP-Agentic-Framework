@@ -754,3 +754,107 @@ Historical checklist: 0 unchecked, 0 partial.
 No open claims — the record is complete. To reopen work, trace the original task and successor evidence.
 
 Published plan: [runner-monitoring](capabilities/runner-monitoring.md).
+
+### 2026-12-20-qualify-dg02-agent-operations-boundary-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-agent-operations-boundary-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-agent-operations-boundary-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. Rows DG02-U-121..132 remain UNPROVEN permanently by design; the record binds the channel, operation and boundary behavior to named tests and names every absent conjunct in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-coh-ctx-ev-game-reg-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-coh-ctx-ev-game-reg-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-coh-ctx-ev-game-reg-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. Rows DG02-U-047..058 and DG02-U-062..064 record exercised behavior and named NOT_RUN boundaries; the unregistered-secret exclusion residual and the shared-test conflict are routed in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-coh-eval-rt-dec-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-coh-eval-rt-dec-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-coh-eval-rt-dec-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. The coh-eval, coh-rt and coh-dec rows are bound to 138 cited nodes; the lead follow-ups (expected-counts floor rows) are listed in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-coh-policy-assert-identity-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-coh-policy-assert-identity-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-coh-policy-assert-identity-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. The coh-policy, coh-assert and coh-identity rows are bound to 214 cited nodes; registry stamps, expected-counts rows and the two out-of-scope suite failures are recorded as lead follow-ups in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-duplicate-partition-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-duplicate-partition-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-duplicate-partition-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. The fleet-003-02 partition delta is published; the O3 absolute-order wording and the state-model design question remain routed residuals recorded in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-monitor-scanner-security-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-monitor-scanner-security-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-monitor-scanner-security-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. The monitoring, scanner and security rows are bound to 87 cited nodes; DG02-U-108 and the template-provenance rows stay UNPROVEN permanently, and the stale pointer correction is routed in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-mon-session-rule-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-mon-session-rule-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-mon-session-rule-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. The mon, session, toolchain, rule and fleet rows are bound to 101 cited nodes; the `rule-fresh-01` adjudication and the canonical schema-config name are routed to the lead in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-package-release-rule-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-package-release-rule-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-package-release-rule-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. Package resolution, release safety and rule coverage are bound to 91 cited nodes; eight lead follow-ups and the historical-row assessment are recorded in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-reconciliation-proof-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-reconciliation-proof-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-reconciliation-proof-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. Publication created the `reconciliation-proof-qualification` capability (`dg02-recon-proof-01..03`) with three sealed evidence bundles and terminal ledger rows in the archive diff; the fleet-003-01/003-03 text is published.
+
+### 2026-12-20-qualify-dg02-spec-3d-fleet-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-spec-3d-fleet-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-spec-3d-fleet-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. The spec-platform, 3D-subject and fleet-adapter rows are bound to 77 cited nodes; rows DG02-U-116..120 remain UNPROVEN permanently and the checksum lead action is regenerated in this diff.
+
+### 2026-12-20-qualify-dg02-zig-base-fw-screen-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-zig-base-fw-screen-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-zig-base-fw-screen-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. The zig, baseline, CI-template, framework-CI, gate and screen rows are bound to 129 cited nodes; the `fw-ci-02` warning-clean clause remains a maintainer decision recorded in `evidence.md`.
+
+### 2026-12-20-qualify-dg02-boundary-contract-domain-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-boundary-contract-domain-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-boundary-contract-domain-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. Task 1.1 was closed by the independent audit on 2026-12-20 with push CI run 50402618015 (boundary step succeeded at `4a1ae428`, covering this change's landing commit `97017521`); rows DG02-U-133..144 remain UNPROVEN permanently.
+
+### 2026-12-20-qualify-dg02-extraction-lifecycle-plan-gaps
+
+[Proposal](../changes/archive/2026-12-20-qualify-dg02-extraction-lifecycle-plan-gaps/proposal.md) and [task record](../changes/archive/2026-12-20-qualify-dg02-extraction-lifecycle-plan-gaps/tasks.md).
+
+Historical checklist: 0 unchecked, 0 partial.
+
+No open tasks. Task 4.3 was closed by the independent audit on 2026-12-20: the behavioral controls replayed green and no row is conjunctively supported, so nothing was submitted; rows DG02-U-145..156 remain UNPROVEN permanently.

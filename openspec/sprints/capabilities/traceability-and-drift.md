@@ -28,6 +28,6 @@ Route acceptance to the **coherence service maintainer**. Bring pinned context, 
 
 Record the source and test revisions, actual inputs, expected and observed outcomes, exit status and receipt location. Give the independent auditor the artifact and expected digest. Mark an unexecuted check with its reason.
 
-Coordinate overlapping work with [qualify-dg02-spec-3d-fleet-gaps](../../changes/qualify-dg02-spec-3d-fleet-gaps/sprint-plan.md).
+Coordinate overlapping work with [qualify-dg02-spec-3d-fleet-gaps](../../changes/archive/2026-12-20-qualify-dg02-spec-3d-fleet-gaps/sprint-plan.md).
 
 [Published specification](../../specs/traceability-and-drift/spec.md) and [sprint dispatch](../../SPRINTS.md).

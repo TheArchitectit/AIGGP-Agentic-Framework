@@ -8,4 +8,4 @@
   inputs; verify no synthetic token is printed.
 - [x] 1.4 Record the isolated evidence and keep live fallback/fleet work
   `NOT_RUN`.
-- [ ] 1.5 Independent audit and owner CI/App readback (lead-owned).
+- [ ] 1.5 Independent audit and owner CI/App readback (lead-owned). **Audit half performed by an independent session 2026-12-20 at the 1.9.14 release head:** `tests/test_auth_selection_readback.py` passed 7/7 and the evidence's claims were read against the four workflows. **Remaining deliverable:** the owner CI/App readback (owner: AIGGP CI/App operator), which needs live App receipts and was not performed; `NOT_RUN` for the live half.

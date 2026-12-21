@@ -13,11 +13,10 @@ Decide which plan the observed world calls for, bounded by declared convergence 
 A reconciliation SHALL compare one desired-state revision with one observation
 per host and SHALL return a diff.
 
-The reconciliation SHALL have an identity that is a digest of exactly its base
-revision, the observations and the convergence limits, recomputed when the
-value is constructed. Two reconcilers reading the same revision and the same
-reports under the same limits SHALL produce the same identity and the same
-document, byte for byte.
+Its identity SHALL be a digest of exactly the base revision, the observations,
+the convergence limits and the halted state, recomputed at construction. Two
+reconcilers over the same revision and reports under the same limits and halt
+state SHALL produce the same identity and document, byte for byte.
 
 #### Scenario: a reconciliation is not an apply
 
@@ -37,7 +36,7 @@ document, byte for byte.
 #### Scenario: an edited reconciliation
 
 - **WHEN** a reconciliation is constructed whose identity does not match its
-  revision, reports, limits and halt state
+  revision, reports, limits or halt state
 - **THEN** it is refused as an edited value
 
 #### Scenario: an order that is not a total order
@@ -49,14 +48,12 @@ document, byte for byte.
 
 ### Requirement: Convergence is bounded and every deferral is named
 <!-- id: fleet-003-02 -->
-A reconciler SHALL submit at most the declared number of drains, replacements
-and host mutations in one batch, and SHALL respect each affected pool's
-disruption budget for destructive changes. A candidate that does not fit SHALL
-be returned as a deferral carrying the change and the reason; it SHALL NOT be
-dropped.
-
-A limit of zero SHALL submit nothing. A halted reconciler SHALL submit nothing
-while still returning the drifts and the deferrals.
+A reconciler SHALL submit at most the declared drains, replacements
+and host mutations per batch, respect each pool's disruption budget, and
+return an unfitting candidate as a named deferral — never drop it. Zero limits
+or a halt SHALL submit nothing, returning drifts and deferrals. The partition
+SHALL be exact: each candidate once; submitted and deferred disjoint, in
+candidate order; no strangers. A violation SHALL be refused, naming the list.
 
 #### Scenario: more work than the cap
 
@@ -82,17 +79,35 @@ while still returning the drifts and the deferrals.
 #### Scenario: every candidate accounted for
 
 - **WHEN** a batch is bounded
-- **THEN** each candidate appears exactly once, as submitted or as deferred
+- **THEN** each candidate appears exactly once in the batch and exactly once in
+  the outcome, as submitted or as deferred
+- **AND** no change appears both as submitted and as deferred, and no outcome
+  carries a change the batch did not propose
+
+#### Scenario: the same change proposed twice
+
+- **WHEN** a batch proposes the same change more than once
+- **THEN** it is refused naming the duplicate, because one batch proposes each
+  change once
+
+#### Scenario: outcomes out of candidate order
+
+- **WHEN** a reconciliation is constructed whose submitted changes or
+  deferrals are not listed in candidate order
+- **THEN** it is refused naming the list that is out of order
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-003-02` (Convergence is bounded and every deferral is named) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py`, `fleet-manager/fleet_manager/reconcile_values.py` | `fleet-manager/tests/test_reconcile_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py` |
 
 ### Requirement: The reconciler never disturbs work it cannot prove finished
 <!-- id: fleet-003-03 -->
-The reconciler SHALL NOT emit a destructive change against a host whose report
-shows a runner, SHALL NOT assign work to a host that has not reported, SHALL
-report a runner that no assignment accounts for without touching it, and SHALL
-NOT adopt a report from a host that is not in the desired state.
-
-More than one report for the same host SHALL be refused, because deciding
-between them is not this layer's guess.
+The reconciler SHALL NOT emit a destructive change against a host reporting
+a runner, assign work to a host that has not reported, touch an unknown
+runner, or adopt a report from a host outside the desired state. A
+`complete_drain` SHALL require a positive observation: a missing one SHALL
+produce `drain_blocked`, no candidate; an explicit empty observation SHALL
+proceed under ordinary limits. Two reports for one host SHALL be refused.
 
 #### Scenario: a drain with a runner still reported
 
@@ -110,6 +125,20 @@ between them is not this layer's guess.
 - **WHEN** an active host has no observation
 - **THEN** it is reported as `host_not_reporting` and receives no assignment
 
+#### Scenario: a silent draining host
+
+- **WHEN** a draining host has no observation, including when it has no desired
+  assignment
+- **THEN** the drift is `drain_blocked` and no `complete_drain` candidate is
+  emitted
+
+#### Scenario: an explicitly empty draining host
+
+- **WHEN** a draining host reports an observation with zero runners and no
+  assignment remains
+- **THEN** the drift is `drain_completable` and `complete_drain` is considered
+  under the ordinary convergence limits
+
 #### Scenario: an unknown host
 
 - **WHEN** a report arrives from a host that is not in the desired state
@@ -119,6 +148,11 @@ between them is not this layer's guess.
 
 - **WHEN** two observations carry the same host id
 - **THEN** reconciliation is refused naming the conflict
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `fleet-003-01` (Reconciliation is a deterministic diff, never a state) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py`, `fleet-manager/fleet_manager/reconcile_values.py` | `fleet-manager/tests/test_reconcile_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py` |
+| `fleet-003-03` (The reconciler never disturbs work it cannot prove finished) | **EXERCISED** | `fleet-manager/fleet_manager/reconcile.py`, `fleet-manager/fleet_manager/reconcile_values.py` | `fleet-manager/tests/test_reconcile_v1.py`, `fleet-manager/tests/test_reconcile_partition_v1.py` |
 
 ### Requirement: Deterministic fixtures are the evidence
 <!-- id: fleet-003-04 -->

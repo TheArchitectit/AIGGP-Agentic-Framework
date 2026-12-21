@@ -32,6 +32,6 @@ Record the source and test revisions, actual inputs, expected and observed outco
 
 DG-02 tracks DG02-U-098, DG02-U-099, DG02-U-100, DG02-U-101. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
 
-Coordinate overlapping work with [dg09-gitlab-runner-live-monitoring](../../changes/dg09-gitlab-runner-live-monitoring/sprint-plan.md), [qualify-dg02-monitor-scanner-security-gaps](../../changes/qualify-dg02-monitor-scanner-security-gaps/sprint-plan.md).
+Coordinate overlapping work with [dg09-gitlab-runner-live-monitoring](../../changes/dg09-gitlab-runner-live-monitoring/sprint-plan.md), [qualify-dg02-monitor-scanner-security-gaps](../../changes/archive/2026-12-20-qualify-dg02-monitor-scanner-security-gaps/sprint-plan.md).
 
 [Published specification](../../specs/runner-monitoring/spec.md) and [sprint dispatch](../../SPRINTS.md).

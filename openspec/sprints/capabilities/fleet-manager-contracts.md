@@ -33,6 +33,6 @@ Record the source and test revisions, actual inputs, expected and observed outco
 
 DG-02 tracks DG02-U-134, DG02-U-135, DG02-U-136, DG02-U-137, DG02-U-138, DG02-U-139. [Row dispositions and batch seals](../../changes/dg-02-evidence-ledger-reconciliation/README.md).
 
-Coordinate overlapping work with [qualify-dg02-boundary-contract-domain-gaps](../../changes/qualify-dg02-boundary-contract-domain-gaps/sprint-plan.md).
+Coordinate overlapping work with [qualify-dg02-boundary-contract-domain-gaps](../../changes/archive/2026-12-20-qualify-dg02-boundary-contract-domain-gaps/sprint-plan.md).
 
 [Published specification](../../specs/fleet-manager-contracts/spec.md) and [sprint dispatch](../../SPRINTS.md).

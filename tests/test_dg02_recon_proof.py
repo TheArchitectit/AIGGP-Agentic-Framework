@@ -32,9 +32,8 @@ for p in (str(REPO), str(REPO / "scripts")):
 import spec_index  # noqa: E402
 import spec_state_gate  # noqa: E402
 
-DELTA_SPEC = (REPO / "openspec" / "changes"
-              / "qualify-dg02-reconciliation-proof-gaps" / "specs"
-              / "reconciliation-proof-qualification" / "spec.md")
+SPEC = (REPO / "openspec" / "specs"
+        / "reconciliation-proof-qualification" / "spec.md")
 
 
 # --- dg02-recon-proof-01: identity inputs are explicit and immutable --------
@@ -47,7 +46,7 @@ def test_dg02_recon_proof_01_halted_is_named_by_the_specification():
     package's suite must keep. (This half asserts the SPEC side; the identity
     values are asserted beside the code.)
     """
-    text = DELTA_SPEC.read_text(encoding="utf-8")
+    text = SPEC.read_text(encoding="utf-8")
     block = text[text.index("<!-- id: dg02-recon-proof-01 -->"):]
     block = block[:block.index("<!-- id: dg02-recon-proof-02 -->")]
     assert "halted" in block, "the identity contract must name `halted`"

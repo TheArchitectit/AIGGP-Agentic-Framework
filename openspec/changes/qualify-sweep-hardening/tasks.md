@@ -29,8 +29,15 @@
 
 ## Closeout
 
-- [ ] 3.1 Run strict OpenSpec validation, traceability, index check, and the
-  applicable DevGate gates at the reviewed head.
+- [x] 3.1 Run strict OpenSpec validation, traceability, index check, and the
+  applicable DevGate gates at the reviewed head. **CLOSED by independent audit
+  2026-12-20 at the 1.9.14 release head:** pinned OpenSpec 1.14.3 strict
+  91/91; traceability OK (338/358 covered, 20 advisory); spec index,
+  proof gate, checksums, spec-state, evidence-claim, ID inventory, gap scan,
+  pattern/semantic/secret/silent-success scans, regression, charset, encoding,
+  exec-bits, manifest-join, artifact hygiene, rules, allowlist review and the
+  pushed-range corruption scan all green. The live candidate CI and companion
+  App readback (task 2.2) remain open and are not claimed here.
 - [x] 3.2 Update the public README and generated index; keep private paths,
   credentials, internal aliases, and row-level fleet data out of the package.
 - [ ] 3.3 Archive only after task completion and accepted evidence bundles are

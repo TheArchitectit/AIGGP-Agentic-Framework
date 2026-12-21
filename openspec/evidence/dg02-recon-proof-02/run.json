@@ -1,0 +1,1 @@
+{"command":"python3 -m pytest tests/test_dg02_recon_proof.py fleet-manager/tests/test_dg02_recon_proof.py -p no:cacheprovider -q","head":"e96762d1c960679eddd8122b490833dd8aecaa52","ran_at":"2026-12-21T01:04:16Z","result":"passed","tool":"pytest"}
