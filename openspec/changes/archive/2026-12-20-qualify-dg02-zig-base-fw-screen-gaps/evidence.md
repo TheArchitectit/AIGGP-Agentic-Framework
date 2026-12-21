@@ -135,14 +135,14 @@ normalize unrecognized names to `unknown` (`KNOWN_ENGINES` in
 The sealed review recorded "The prevention-rule and registry scans used
 different windows. The specified post-tag critical pattern was missed by the
 prevention-rule scan." Reproduced against the reviewed tree (probe: fixture
-repo, tag `v0.1.0`, then a clean-tree commit adding `password = "hunter2"`,
+repo, tag `v0.1.0`, then a clean-tree commit adding `password = "hunter2"`, <!-- guardrails-allow PREVENT-003: quoted probe value in the recorded reproduction; not a credential -->
 the shipped PREVENT-003 critical rule loaded):
 
 ```text
 # at the reviewed tree 666cbed7caa59d315fb1ecde780a7661eb4828ac
 changed (reviewed-head get_changed_files): []
 PATTERN ARM (666cbed7) -> []            # the post-tag critical pattern: MISSED
-REGISTRY ARM added lines (666cbed7) -> [('src/app.py', 1, 'password = "hunter2"')]
+REGISTRY ARM added lines (666cbed7) -> [('src/app.py', 1, 'password = "hunter2"')] <!-- guardrails-allow PREVENT-003: quoted probe value in the recorded reproduction; not a credential -->
 ```
 
 `get_changed_files` had no `--all` channel at that head, so on a clean tree the

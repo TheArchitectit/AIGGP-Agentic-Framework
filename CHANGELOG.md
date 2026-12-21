@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.15] - 2026-12-21
+
+### Fixed
+
+- **The archive range scans its quoted probe as a probe.** The zig package's
+  archived evidence quotes the PREVENT-003 red-first probe inside a recorded
+  reproduction. The two quoted lines now carry the required inline allow with
+  its reason, so the record stays auditable and the range scan no longer
+  reads the quote as a credential.
+- **The re-pinned gap-manifest digest lines carry their dispositions.** The
+  acceptance re-seal rotates two 64-hex lines in
+  `.guardrails/gap-features.json`; the corruption allowlist pins the new
+  post-image bytes (line-scoped, writer-maintained), so the rotation is
+  allowed while any non-digest edit still fails.
+
 ## [1.9.14] - 2026-12-20
 
 ### Changed

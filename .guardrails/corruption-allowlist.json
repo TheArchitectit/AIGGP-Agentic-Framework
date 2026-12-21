@@ -13,11 +13,11 @@
    "line_sha256": [
     {
      "line": 9,
-     "sha256": "7bb3850c62ca62998a4f5bcab239c87eb5d611f45b425c187cbc5213d07a91bf"
+     "sha256": "90fe7f0578bfdc1488a10229e3e7eb99a1c4a5049d6d23af4e4d97f1691f2c82"
     },
     {
      "line": 204,
-     "sha256": "2b46add6d0df9c29c3202486bc28f06b22128cc8366054e1fc70bb2acdb6b7f6"
+     "sha256": "b7f0e189ab4c9e7247595473817a7b38cd169ab36b603a54d6109de7705b31f5"
     }
    ],
    "reason": "regenerate_openspec.py (writer-run, without --check) re-pins each entry's sha256 and, after the acceptance re-seal, the acceptance.sha256 line when an artifact changes. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the proof: seal-gap-acceptance.py re-resolves every entry against its bytes, and CI re-derives the seal with --check (it does not write). Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail."
