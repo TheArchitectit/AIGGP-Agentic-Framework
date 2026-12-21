@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.16] - 2026-12-21
+
+### Fixed
+
+- **The acceptance claim's rotated digest lines carry their dispositions.**
+  The 1.9.15 re-seal rotated three pinned lines in
+  `.guardrails/gap-acceptance.claim.json`; the corruption allowlist now pins
+  the final post-image bytes, so the pushed-range scan reads the seal's
+  rotation rather than a substitution flip.
+
 ## [1.9.15] - 2026-12-21
 
 ### Fixed
