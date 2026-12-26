@@ -378,12 +378,12 @@ def self_test() -> int:
     """Negative control with placeholder names: the gate must be able to fail."""
     doc = {"version": 1, "rules": [
         {"id": "runner", "type": "literal", "values": ["runner-01"]},
-        {"id": "private-net", "type": "cidr", "values": ["10.0.0.0/8"]},
+        {"id": "private-net", "type": "cidr", "values": ["192.0.2.0/24"]},
         {"id": "internal-dns", "type": "dns_suffix", "values": ["example.internal"]},
         {"id": "node", "type": "regex", "values": [r"build-node-\d+"], "examples": ["build-node-7"]},
     ]}
-    dirty = ["runs-on: runner-01", "addr 10.1.2.3", "db.example.internal", "on build-node-4"]
-    clean = ["runs-on: self-hosted", "addr 192.0.2.10", "db.example.com", "on a build node"]
+    dirty = ["runs-on: runner-01", "addr 192.0.2.10", "db.example.internal", "on build-node-4"]
+    clean = ["runs-on: self-hosted", "addr 203.0.113.10", "db.example.com", "on a build node"]
     with tempfile.TemporaryDirectory() as tmp:
         denylist = Path(tmp) / "list.json"
         denylist.write_text(json.dumps(doc), encoding="utf-8")
