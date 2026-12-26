@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-DEFAULT_DEVGATE_SHA = "bdbd450e0275a05b319ce29d83f761e8ed552e69"
+DEFAULT_DEVGATE_SHA = "f8e02b1790ef786699de4688ad72ee54e30ca09b"
 WORKFLOW_SOURCE = "templates/github-workflows/text-integrity.yml"
 PLACEHOLDER = "REPLACE_WITH_REVIEWED_FULL_40_HEX_COMMIT"
 FILES = (

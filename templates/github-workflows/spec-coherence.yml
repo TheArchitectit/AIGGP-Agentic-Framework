@@ -105,7 +105,7 @@ jobs:
       # the forced order and refuses to finish unless this file and the pin's
       # tree agree (`REPIN_CHECK_ONLY=1` re-checks it alone).
       DEVGATE_REPO: https://github.com/TheArchitectit/AIGGP-Agentic-Framework.git
-      DEVGATE_PIN: ea1995a83e0d7d4f9643ca17289a9cb1aece3970
+      DEVGATE_PIN: 03489a23b3fd05f40eea5bec10ae937c50649eb7
       # CUSTOMIZE (2/4): the pinned evaluator image. What is pinned is the
       # DIGEST, not the tag — the driver refuses a ref/digest disagreement, so
       # a stale copy of these two lines fails closed in the summary rather

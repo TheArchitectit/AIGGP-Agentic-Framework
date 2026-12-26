@@ -230,8 +230,8 @@ class CorruptionDiff(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("cc", str(SCRIPT))
         cc = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cc)
-        old = "955c6f2a42c0d3c8596183bdd45430657bb040fc"
-        new = "b01d5e1ba3f0e7b007921a1d4b18c9f8b0c381e5"
+        old = "b71bc773e7d72d97f9f0671aecc21ab78e2ad85f"
+        new = "b7b88494f0dafba55399205f16354ecfe8fe39be"
         diff = ("diff --git a/.devgate b/.devgate\n"
                 f"index {old[:7]}..{new[:7]} 160000\n"
                 "--- a/.devgate\n"

@@ -10,7 +10,7 @@ The materializer creates a local Git repository, prints its consumer commit, and
 
 ## Pilot approval and scope
 
-The owner-approved DevGate pin for this pilot is `bdbd450e0275a05b319ce29d83f761e8ed552e69`. The originally proposed pin was `80d18b0f0f4e080c9e47d4e534cc2c56c29308ca`. The published `templates/github-workflows/text-integrity.yml` at those two commits has Git blob `5d5076ddfb6cc611653040e02c724f3e2f8c90ce` at both commits. Materialization replaces only its SHA placeholder with the approved pin.
+The owner-approved DevGate pin for this pilot is `f8e02b1790ef786699de4688ad72ee54e30ca09b`. The originally proposed pin was `fac7e41197f22f1d8b53dc174c9aa208ff553c22`. The published `templates/github-workflows/text-integrity.yml` at those two commits has Git blob `5d5076ddfb6cc611653040e02c724f3e2f8c90ce` at both commits. Materialization replaces only its SHA placeholder with the approved pin.
 
 That approval selects a tool revision for this synthetic reference consumer. It does not select or authorize an external repository, establish required-check branch protection, qualify a non-hosted runner or another forge, or approve a production deployment.
 

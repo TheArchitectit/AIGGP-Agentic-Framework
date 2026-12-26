@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-APPROVED_REFERENCE_DEVGATE_SHA = "bdbd450e0275a05b319ce29d83f761e8ed552e69"
+APPROVED_REFERENCE_DEVGATE_SHA = "f8e02b1790ef786699de4688ad72ee54e30ca09b"
 WORKFLOWS = {
     "drift-scan.yml": (
         "Bootstrap pinned DevGate for target detection",
