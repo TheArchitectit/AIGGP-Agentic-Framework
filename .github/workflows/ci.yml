@@ -447,6 +447,14 @@ jobs:
           fi
           exit "$rc"
 
+      # topology-deny-01..topology-allow-01: the hub ships the topology gate;
+      # this negative control proves it can fail. No organization deny-list
+      # belongs in this public repository.
+      - name: Topology hygiene negative control (topology-fail-closed-01)
+        id: topology_self_test
+        if: always()
+        run: python3 scripts/topology_hygiene.py --self-test
+
       # fw-ci-08: the verdict over the run. Every gate above carries
       # `if: always()` and an id; this step reads the outcomes and FAILS when
       # any of them is not `success` — a `skipped` gate is a gate that never
@@ -484,6 +492,7 @@ jobs:
             proof_negative_control=${{ steps.proof_negative_control.outcome }}
             regeneration=${{ steps.regeneration.outcome }}
             game_phase=${{ steps.game_phase.outcome }}
+            topology_self_test=${{ steps.topology_self_test.outcome }}
         run: bash scripts/lane/self-gate-verdict.sh
 
   # fw-gate-suite-02: the FLEET's gate-suite coverage, reported from the hub.

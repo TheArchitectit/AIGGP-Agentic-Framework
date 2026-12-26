@@ -237,7 +237,8 @@
     "test_tree_clean_control": 4,
     "test_watchdog_deadman_qualification": 6,
     "test_workflow_read": 15,
-    "test_not_run_monitor": 5
+    "test_not_run_monitor": 5,
+    "test_topology_hygiene": 27
   },
-  "total_floor": 2585
+  "total_floor": 2612
 }

@@ -25,6 +25,7 @@ from hub.forge.instance import verify_gitlab_ci_template_mirrors  # noqa: E402
 
 
 REQUIRED_BY_MIRROR = {
+    "topology-hygiene.gitlab-ci.yml": "scripts/topology_hygiene.py",
     "bundle-size-check.gitlab-ci.yml": "scripts/bundle-size-check.mjs",
     "drift-scan.gitlab-ci.yml": (
         ".guardrails/failure-registry.jsonl "
@@ -95,7 +96,7 @@ def _bootstrap_block() -> str:
 def test_all_mirrors_include_bootstrap_and_declare_their_actual_inputs() -> None:
     files = sorted(MIRRORS.glob("*.gitlab-ci.yml"))
     assert {path.name for path in files} == set(REQUIRED_BY_MIRROR)
-    assert len(verify_gitlab_ci_template_mirrors(REPO)) == 11
+    assert len(verify_gitlab_ci_template_mirrors(REPO)) == 12
     for path in files:
         text = path.read_text(encoding="utf-8")
         assert "  - local: '/templates/gitlab-ci/includes/devgate-bootstrap.yml'" in text

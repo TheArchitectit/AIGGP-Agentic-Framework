@@ -1,0 +1,64 @@
+# Topology Hygiene -- reusable CI template
+#
+# Fails the build when committed content names your infrastructure: runner
+# names, host labels, private address ranges, internal DNS suffixes.
+# Full guide: docs/TOPOLOGY-HYGIENE.md
+#
+# SETUP
+#   1. Copy this file to .github/workflows/topology-hygiene.yml
+#   2. Copy scripts/topology_hygiene.py to scripts/ in your repository.
+#   3. Write your deny-list and store it as the Actions secret
+#      TOPOLOGY_DENYLIST (the JSON text). A private repository may commit
+#      .guardrails/topology-denylist.json instead. A public repository must
+#      not: the list is itself a map of your network.
+#   4. Audit once by hand:  python3 scripts/topology_hygiene.py --all
+#   5. Self-hosted runners: set runs-on to your label.
+#
+# A missing deny-list FAILS the job. Pull requests from forks get no secrets,
+# so they fail too; that is deliberate.
+
+name: Topology Hygiene
+
+on:
+  push: {}
+  pull_request: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  topology:
+    name: Topology hygiene (deny-list over committed content)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      - name: Scan the tree, then the pushed commits
+        env:
+          DENYLIST_JSON: ${{ secrets.TOPOLOGY_DENYLIST }}
+          TOPOLOGY_EXTERNAL_ONLY: ${{ github.event.repository.private && '0' || '1' }}
+          EV_BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -eu
+          if [ ! -f scripts/topology_hygiene.py ]; then
+            echo "FAIL: scripts/topology_hygiene.py is missing (SETUP step 2)."
+            exit 1
+          fi
+          if [ -n "$DENYLIST_JSON" ]; then
+            umask 077
+            printf '%s' "$DENYLIST_JSON" > "$RUNNER_TEMP/topology-denylist.json"
+            export TOPOLOGY_DENYLIST="$RUNNER_TEMP/topology-denylist.json"
+            trap 'rm -f "$TOPOLOGY_DENYLIST"' EXIT
+          fi
+          python3 scripts/topology_hygiene.py --tree
+          BASE="${PR_BASE:-${EV_BEFORE:-}}"
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            python3 scripts/topology_hygiene.py --range "$BASE..HEAD"
+          else
+            echo "::notice::no usable base commit -- sweeping the full history"
+            python3 scripts/topology_hygiene.py --all
+          fi

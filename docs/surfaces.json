@@ -10,6 +10,7 @@
     {"name": "forge-spec-coherence", "compare": "exists", "paths": ["templates/github-workflows/spec-coherence.yml", "templates/gitlab-ci/spec-coherence.gitlab-ci.yml"]},
     {"name": "forge-specs", "compare": "exists", "paths": ["templates/github-workflows/specs.yml", "templates/gitlab-ci/specs.gitlab-ci.yml"]},
     {"name": "forge-storage-hygiene", "compare": "exists", "paths": ["templates/github-workflows/storage-hygiene.yml", "templates/gitlab-ci/storage-hygiene.gitlab-ci.yml"]},
+    {"name": "forge-topology-hygiene", "compare": "exists", "paths": ["templates/github-workflows/topology-hygiene.yml", "templates/gitlab-ci/topology-hygiene.gitlab-ci.yml"]},
     {"name": "forge-text-integrity", "compare": "exists", "paths": ["templates/github-workflows/text-integrity.yml", "templates/gitlab-ci/text-integrity.gitlab-ci.yml"]}
   ]
 }

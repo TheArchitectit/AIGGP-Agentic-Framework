@@ -29,3 +29,19 @@
   pass_filenames: false
   require_serial: true
   stages: [pre-commit]
+
+# Topology hygiene (docs/TOPOLOGY-HYGIENE.md): blocks infrastructure names
+# before they are committed. Set TOPOLOGY_DENYLIST to your deny-list file, or
+# commit .guardrails/topology-denylist.json in a PRIVATE repository.
+- id: topology-hygiene
+  name: topology-hygiene (staged content)
+  entry: scripts/topology_hygiene.py --staged
+  language: script
+  pass_filenames: false
+  stages: [pre-commit]
+
+- id: topology-hygiene-message
+  name: topology-hygiene (commit message)
+  entry: scripts/topology_hygiene.py --message-file
+  language: script
+  stages: [commit-msg]

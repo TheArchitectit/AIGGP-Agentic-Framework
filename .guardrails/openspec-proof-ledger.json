@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-21T02:42:33Z",
+ "generated": "2026-12-26T07:15:25Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1254,7 +1254,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
+      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
       "lines": [
        1
       ]
@@ -1294,7 +1294,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
+      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
       "lines": [
        1
       ]
@@ -4698,7 +4698,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -4775,7 +4775,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -4829,7 +4829,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -4848,7 +4848,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -4898,7 +4898,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
+      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
       "lines": [
        1
       ]
@@ -4924,7 +4924,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
+      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
       "lines": [
        1
       ]
@@ -4951,7 +4951,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
+      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
       "lines": [
        1
       ]
@@ -6086,7 +6086,7 @@
      },
      {
       "path": "tests/test_gitlab_template_bootstrap.py",
-      "sha256": "8994958c60a4f623ceaa690aa4c8772fa8766b731d64c4b5996dabb6c28c369d",
+      "sha256": "c8a36689c73ecbbd239128c9b688c6b2fb2262520c7413178fa29a8b4bf33d2b",
       "lines": [
        1
       ]
@@ -6440,7 +6440,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -6487,7 +6487,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -6520,7 +6520,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -6588,7 +6588,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "8d140c04881dd076c43c5bfd62c6fd809cc7d93881e91dd347c1a49791e8e4c2",
+      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
       "lines": [
        1
       ]
@@ -7262,7 +7262,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3490212798888a8f4101aad02f0fe4d91d2751838628a463de1b41e28ff0d52c",
+      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
       "lines": [
        1
       ]
@@ -9349,6 +9349,75 @@
     ]
    }
   },
+  "topology-hygiene": {
+   "topology-allow-01": {
+    "spec": "openspec/changes/2026-12-26-topology-hygiene-gate/specs/topology-hygiene/spec.md",
+    "sources": [
+     {
+      "path": "scripts/topology_hygiene.py",
+      "sha256": "0f08afa2bc9eaeb883630e25b4cf764fc52d0a3a807c5c306bab33f88ea5f8d7",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "topology-deny-01": {
+    "spec": "openspec/changes/2026-12-26-topology-hygiene-gate/specs/topology-hygiene/spec.md",
+    "sources": [
+     {
+      "path": "scripts/topology_hygiene.py",
+      "sha256": "0f08afa2bc9eaeb883630e25b4cf764fc52d0a3a807c5c306bab33f88ea5f8d7",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "templates/gitlab-ci/topology-hygiene.gitlab-ci.yml",
+      "sha256": "704d7931569298d9f8bb192f646bf55b086295715f1f089d6d19141ebe9639da",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "topology-fail-closed-01": {
+    "spec": "openspec/changes/2026-12-26-topology-hygiene-gate/specs/topology-hygiene/spec.md",
+    "sources": [
+     {
+      "path": "scripts/topology_hygiene.py",
+      "sha256": "0f08afa2bc9eaeb883630e25b4cf764fc52d0a3a807c5c306bab33f88ea5f8d7",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "topology-redact-01": {
+    "spec": "openspec/changes/2026-12-26-topology-hygiene-gate/specs/topology-hygiene/spec.md",
+    "sources": [
+     {
+      "path": "scripts/topology_hygiene.py",
+      "sha256": "0f08afa2bc9eaeb883630e25b4cf764fc52d0a3a807c5c306bab33f88ea5f8d7",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "topology-scan-01": {
+    "spec": "openspec/changes/2026-12-26-topology-hygiene-gate/specs/topology-hygiene/spec.md",
+    "sources": [
+     {
+      "path": "scripts/topology_hygiene.py",
+      "sha256": "0f08afa2bc9eaeb883630e25b4cf764fc52d0a3a807c5c306bab33f88ea5f8d7",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   }
+  },
   "traceability-and-drift": {
    "trace-01": {
     "spec": "openspec/specs/traceability-and-drift/spec.md",
@@ -9559,8 +9628,8 @@
   }
  },
  "summary": {
-  "total": 358,
-  "proven": 338,
+  "total": 363,
+  "proven": 343,
   "unproven": 20
  }
 }

@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-21T02:42:34Z
+# DevGate release checksums — generated 2026-12-26T07:15:31Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -225,5 +225,6 @@ eecb89c3a43a5c4ea87b497551de3011c898f4a234172561166b7166d9752b39  scripts/spec_s
 f0750b560d53476afbf37cfaf75f90dd4d0cb85f533380134b6056e359239ee1  scripts/stitcher-local.mjs
 ce7f7ac89adc9fc6d069c19a12ac387a935f8d90e31fbd6dbed24b0c45725d24  scripts/surface_reach_check.py
 0f78218b6fa5d429fc539b06e5d705c12760991b017fe44323b370a47c88fd33  scripts/test_art_creation_scan.py
+0f08afa2bc9eaeb883630e25b4cf764fc52d0a3a807c5c306bab33f88ea5f8d7  scripts/topology_hygiene.py
 711268e11cf90ff0f0875881aff360fc780c7f1c24224de20c77c087aeb51b79  scripts/tree_clean_check.py
 fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9  scripts/world_slice_tool.py

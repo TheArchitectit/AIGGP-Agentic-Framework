@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Topology hygiene gate** (`scripts/topology_hygiene.py`). A per-organization
+  deny-list (literals, regexes, CIDRs, DNS suffixes) is scanned against tracked
+  files, staged changes, commit messages, a pushed range or full history.
+  Fail-closed, never prints a matched value, with GitHub and GitLab templates,
+  pre-commit hooks and `docs/TOPOLOGY-HYGIENE.md`.
+
 ## [1.9.16] - 2026-12-21
 
 ### Fixed

@@ -1,0 +1,37 @@
+# spec: topology-deny-01
+# Reusable GitLab CI template mirroring templates/github-workflows/topology-hygiene.yml
+#
+# Set TOPOLOGY_DENYLIST as a CI/CD variable of type "File" (GitLab exports the
+# file's path under that name). A private project may commit
+# .guardrails/topology-denylist.json instead. See docs/TOPOLOGY-HYGIENE.md.
+
+include:
+  - local: '/templates/gitlab-ci/includes/devgate-bootstrap.yml'
+
+default:
+  # Version record (ci-sec-01): DevGate runner image — digest pinned
+  # 2026-11-02; the digest is authoritative. Update this comment and the
+  # digest together when re-pinning.
+  image: ghcr.io/aiggp/devgate-runner@sha256:4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b
+  tags:
+    - aiggp-self-hosted
+
+topology-hygiene:
+  extends: .devgate-bootstrap
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+  variables:
+    GIT_DEPTH: "0"
+    DEVGATE_REQUIRED_PATHS: "scripts/topology_hygiene.py"
+  script:
+    - if [ "$CI_PROJECT_VISIBILITY" != "private" ]; then export TOPOLOGY_EXTERNAL_ONLY=1; fi
+    - python3 "${DEVGATE_DIR:-.devgate}/scripts/topology_hygiene.py" --tree
+    - |
+      if [ -n "${CI_COMMIT_BEFORE_SHA:-}" ] && git cat-file -e "${CI_COMMIT_BEFORE_SHA}^{commit}" 2>/dev/null; then
+        python3 "${DEVGATE_DIR:-.devgate}/scripts/topology_hygiene.py" --range "${CI_COMMIT_BEFORE_SHA}..HEAD"
+      else
+        python3 "${DEVGATE_DIR:-.devgate}/scripts/topology_hygiene.py" --all
+      fi

@@ -167,6 +167,13 @@ bash .devgate/scripts/deploy.sh 1.0.0             # gated publish (npm/cargo/pip
 that exit 2. `--all` is a scheduled drift sweep; use `--base origin/main` for a
 pull-request-style range.
 
+### Topology hygiene gate
+
+`scripts/topology_hygiene.py` fails when committed content names your
+infrastructure (runner names, host labels, private CIDRs, internal DNS
+suffixes) from a deny-list you write. It is opt-in per repository and fails
+closed without a list. See [docs/TOPOLOGY-HYGIENE.md](docs/TOPOLOGY-HYGIENE.md).
+
 ### Open-item gates (wired 2026-11-15)
 
 Six gates, two layers with distinct jobs. The local layer (git hooks) blocks

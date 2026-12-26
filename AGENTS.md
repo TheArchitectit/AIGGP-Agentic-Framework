@@ -85,6 +85,9 @@ node .devgate/scripts/semantic-scan.mjs
 # Regression check (file sizes, package audit, failure-registry patterns)
 python3 .devgate/scripts/regression_check.py --staged --pre-commit
 
+# Topology hygiene: infrastructure names (needs your deny-list; docs/TOPOLOGY-HYGIENE.md)
+python3 .devgate/scripts/topology_hygiene.py --staged
+
 # Silent-success scan (skips when no detector families are enabled)
 bash .devgate/scripts/silent-success-scan.sh
 
