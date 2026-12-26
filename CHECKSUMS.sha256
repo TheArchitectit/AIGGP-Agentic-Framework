@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-26T08:14:49Z
+# DevGate release checksums — generated 2026-12-26T16:47:22Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -227,4 +227,4 @@ ce7f7ac89adc9fc6d069c19a12ac387a935f8d90e31fbd6dbed24b0c45725d24  scripts/surfac
 0f78218b6fa5d429fc539b06e5d705c12760991b017fe44323b370a47c88fd33  scripts/test_art_creation_scan.py
 4b49bfa44031a26f1875e8cd085048ea4ef16e8f48766d4c8de15960918d9e31  scripts/topology_hygiene.py
 711268e11cf90ff0f0875881aff360fc780c7f1c24224de20c77c087aeb51b79  scripts/tree_clean_check.py
-fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9  scripts/world_slice_tool.py
+041d9b6eb176ea1ed1c59f494e3b21fd5a57ae6e8e66c848d509ea709ec8a9be  scripts/world_slice_tool.py

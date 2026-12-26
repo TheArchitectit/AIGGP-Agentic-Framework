@@ -87,4 +87,4 @@ line-sha256 TheArchitectit/AIGGP-Agentic-Framework tests/test_scope_honoring_gat
 
 # Archived spec scenario quoting the fixture marker as an inline literal.
 line-sha256 TheArchitectit/AIGGP-Agentic-Framework openspec/changes/archive/2026-12-13-detector-input-honesty/specs/evidence-claims/spec.md:15 1bc54ab6eb1623c1c9985ca9dff3f78c70323c82f08cd4698e69caf836d67dd0
-line-sha256 TheArchitectit/AIGGP-Agentic-Framework .guardrails/failure-registry.jsonl:228 519383d441290482ef76bed0c5be906f6be0bc4ee6591e45dd0817be736d5e20
+line-sha256 TheArchitectit/AIGGP-Agentic-Framework .guardrails/failure-registry.jsonl:228 633973f61411da4c3d3a3e929ec3b92392db1d3b23675db237996d0bc59591b8

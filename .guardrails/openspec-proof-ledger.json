@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-26T08:14:48Z",
+ "generated": "2026-12-26T16:47:21Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -827,7 +827,7 @@
      },
      {
       "path": "scripts/world_slice_tool.py",
-      "sha256": "fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9",
+      "sha256": "041d9b6eb176ea1ed1c59f494e3b21fd5a57ae6e8e66c848d509ea709ec8a9be",
       "lines": [
        2
       ]
@@ -6616,7 +6616,7 @@
      },
      {
       "path": "tests/test_coherence_workflow_template.py",
-      "sha256": "3e131264bafbab092f1f6a91f4570a796198b79568289e4e93cd986c4c08c530",
+      "sha256": "7cc624f6195ba2ef818879af0e2a32c417df1ee33883cb4f29e0972a60b37a9e",
       "lines": [
        1
       ]
@@ -6689,7 +6689,7 @@
      },
      {
       "path": "scripts/world_slice_tool.py",
-      "sha256": "fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9",
+      "sha256": "041d9b6eb176ea1ed1c59f494e3b21fd5a57ae6e8e66c848d509ea709ec8a9be",
       "lines": [
        2
       ]
@@ -6802,7 +6802,7 @@
      },
      {
       "path": "tests/test_coherence_workflow_template.py",
-      "sha256": "3e131264bafbab092f1f6a91f4570a796198b79568289e4e93cd986c4c08c530",
+      "sha256": "7cc624f6195ba2ef818879af0e2a32c417df1ee33883cb4f29e0972a60b37a9e",
       "lines": [
        1
       ]
@@ -9044,7 +9044,7 @@
      },
      {
       "path": "scripts/world_slice_tool.py",
-      "sha256": "fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9",
+      "sha256": "041d9b6eb176ea1ed1c59f494e3b21fd5a57ae6e8e66c848d509ea709ec8a9be",
       "lines": [
        2
       ]
@@ -9077,7 +9077,7 @@
      },
      {
       "path": "scripts/world_slice_tool.py",
-      "sha256": "fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9",
+      "sha256": "041d9b6eb176ea1ed1c59f494e3b21fd5a57ae6e8e66c848d509ea709ec8a9be",
       "lines": [
        2
       ]
@@ -9110,7 +9110,7 @@
      },
      {
       "path": "scripts/world_slice_tool.py",
-      "sha256": "fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9",
+      "sha256": "041d9b6eb176ea1ed1c59f494e3b21fd5a57ae6e8e66c848d509ea709ec8a9be",
       "lines": [
        2
       ]
@@ -9150,7 +9150,7 @@
      },
      {
       "path": "scripts/world_slice_tool.py",
-      "sha256": "fe00c56e544760d7eb0ed4b31ad610681a8d3210fd64e4ba11dc2b98230833d9",
+      "sha256": "041d9b6eb176ea1ed1c59f494e3b21fd5a57ae6e8e66c848d509ea709ec8a9be",
       "lines": [
        2
       ]

@@ -374,7 +374,7 @@ def _find_godot_binary() -> str | None:
     which = shutil.which("godot")
     if which:
         return which
-    fallback = Path("/home/ci-user/.local/bin/godot")
+    fallback = (Path.home() / ".local/bin/godot")
     if fallback.is_file():
         return str(fallback)
     return None
