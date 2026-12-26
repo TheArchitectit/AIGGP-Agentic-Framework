@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-26T07:35:18Z",
+ "generated": "2026-12-26T07:58:22Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -4353,7 +4353,7 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
+      "sha256": "277153d6f27c8032357112b27aa2591dd9cc4baa49b3ee7212cebc8745d0c61c",
       "lines": [
        1
       ]
@@ -4393,7 +4393,7 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
+      "sha256": "277153d6f27c8032357112b27aa2591dd9cc4baa49b3ee7212cebc8745d0c61c",
       "lines": [
        1
       ]
@@ -4426,7 +4426,7 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
+      "sha256": "277153d6f27c8032357112b27aa2591dd9cc4baa49b3ee7212cebc8745d0c61c",
       "lines": [
        1
       ]
@@ -4459,7 +4459,7 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
+      "sha256": "277153d6f27c8032357112b27aa2591dd9cc4baa49b3ee7212cebc8745d0c61c",
       "lines": [
        1
       ]
