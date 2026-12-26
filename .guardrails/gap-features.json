@@ -6,7 +6,7 @@
    "id": "release-main-coverage-01",
    "implementation": {
     "path": "CHANGELOG.md",
-    "sha256": "947a49704fcf91ec2c51550bc2d539c74cb416938d091a5c8eaa2f8741c10adf"
+    "sha256": "dcd2f9c54dbc4c851b793ca838c823457bce8a526299aeb7387e487fa63f91f2"
    }
   },
   {
@@ -62,28 +62,28 @@
    "id": "ci-consumer-qual-01",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
    }
   },
   {
    "id": "ci-consumer-qual-02",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
    }
   },
   {
    "id": "ci-consumer-qual-03",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
    }
   },
   {
    "id": "ci-consumer-qual-04",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
    }
   },
   {
@@ -174,14 +174,14 @@
    "id": "spec-state-13",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
-    "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+    "sha256": "182c7e8839742d0f474148f0def872aea45d372beeaafe89c4b48497e42eeb0c"
    }
   },
   {
    "id": "spec-state-14",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
-    "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+    "sha256": "182c7e8839742d0f474148f0def872aea45d372beeaafe89c4b48497e42eeb0c"
    }
   },
   {
@@ -201,6 +201,6 @@
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:c4a2f66fd9847bb4191579f48171b3c99452dcd8669f9b775dcaf4d447b4480e"
+  "sha256": "sha256:f1c0769b6892e6aa4406f05b24157137f810bdfc2d9e80b3106476446d72fe86"
  }
 }

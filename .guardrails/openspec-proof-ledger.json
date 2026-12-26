@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-26T07:15:25Z",
+ "generated": "2026-12-26T07:35:18Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1254,7 +1254,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
+      "sha256": "099920034a598bb0fd510a52fbf53a61b3754bde013fdb1979ca144e2f641b88",
       "lines": [
        1
       ]
@@ -1268,7 +1268,7 @@
      },
      {
       "path": ".github/workflows/secret-fleet.yml",
-      "sha256": "18605c6fcc8f921ceccd4e87e964fabdb3cd9e13f030fbaed6ee2f2875b4d634",
+      "sha256": "eca2e429d191a4191a1927defc554ba9d38e88d6764d6e76d7b82ca24c994a0e",
       "lines": [
        1
       ]
@@ -1294,7 +1294,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
+      "sha256": "099920034a598bb0fd510a52fbf53a61b3754bde013fdb1979ca144e2f641b88",
       "lines": [
        1
       ]
@@ -1308,7 +1308,7 @@
      },
      {
       "path": ".github/workflows/secret-fleet.yml",
-      "sha256": "18605c6fcc8f921ceccd4e87e964fabdb3cd9e13f030fbaed6ee2f2875b4d634",
+      "sha256": "eca2e429d191a4191a1927defc554ba9d38e88d6764d6e76d7b82ca24c994a0e",
       "lines": [
        1
       ]
@@ -2308,7 +2308,7 @@
      },
      {
       "path": "tests/test_hub_enroll_heartbeat.py",
-      "sha256": "7a6da125710799b6b22501ec36ebf6257e3d00cb4ce21580e253011b8b57c51c",
+      "sha256": "cf749e5884f267f3da74634841ce98da2f16018e3f52764a2c7dc95f5f3f7dad",
       "lines": [
        1
       ]
@@ -3368,14 +3368,14 @@
      },
      {
       "path": "fleet-manager/tests/test_channel_boundary_qualification_v1.py",
-      "sha256": "edfa5c9a946a657909c81d475219bb8d0d81212d06036c9a506190918190e737",
+      "sha256": "fb7099e501eef2d2cab5add8de199c7872226bc025a3f11d57ca6803ec2f8ca0",
       "lines": [
        1
       ]
      },
      {
       "path": "fleet-manager/tests/test_channel_v1.py",
-      "sha256": "d8402c579e6cb080bb2151f66f4ddd4a878f5d1bb0fa406270203f2c89d09d46",
+      "sha256": "88ae14f1f4aa9f26e2d033c5b68860459ff98fa45fa3f95a4bd78a99f3aec6e5",
       "lines": [
        1
       ]
@@ -3401,14 +3401,14 @@
      },
      {
       "path": "fleet-manager/tests/test_channel_qualification_v1.py",
-      "sha256": "b1a70545dbcd63c506e9a3db0a7625c6429aa36e9f69ff5054dd3ce56e4d19e2",
+      "sha256": "0231505b22fe0dc444f8e1dced32caa78153f86d69f13c625264531a588a3e84",
       "lines": [
        1
       ]
      },
      {
       "path": "fleet-manager/tests/test_channel_v1.py",
-      "sha256": "d8402c579e6cb080bb2151f66f4ddd4a878f5d1bb0fa406270203f2c89d09d46",
+      "sha256": "88ae14f1f4aa9f26e2d033c5b68860459ff98fa45fa3f95a4bd78a99f3aec6e5",
       "lines": [
        1
       ]
@@ -3434,14 +3434,14 @@
      },
      {
       "path": "fleet-manager/tests/test_channel_qualification_v1.py",
-      "sha256": "b1a70545dbcd63c506e9a3db0a7625c6429aa36e9f69ff5054dd3ce56e4d19e2",
+      "sha256": "0231505b22fe0dc444f8e1dced32caa78153f86d69f13c625264531a588a3e84",
       "lines": [
        1
       ]
      },
      {
       "path": "fleet-manager/tests/test_channel_v1.py",
-      "sha256": "d8402c579e6cb080bb2151f66f4ddd4a878f5d1bb0fa406270203f2c89d09d46",
+      "sha256": "88ae14f1f4aa9f26e2d033c5b68860459ff98fa45fa3f95a4bd78a99f3aec6e5",
       "lines": [
        1
       ]
@@ -3467,14 +3467,14 @@
      },
      {
       "path": "fleet-manager/tests/test_channel_qualification_v1.py",
-      "sha256": "b1a70545dbcd63c506e9a3db0a7625c6429aa36e9f69ff5054dd3ce56e4d19e2",
+      "sha256": "0231505b22fe0dc444f8e1dced32caa78153f86d69f13c625264531a588a3e84",
       "lines": [
        1
       ]
      },
      {
       "path": "fleet-manager/tests/test_channel_v1.py",
-      "sha256": "d8402c579e6cb080bb2151f66f4ddd4a878f5d1bb0fa406270203f2c89d09d46",
+      "sha256": "88ae14f1f4aa9f26e2d033c5b68860459ff98fa45fa3f95a4bd78a99f3aec6e5",
       "lines": [
        1
       ]
@@ -3500,14 +3500,14 @@
      },
      {
       "path": "fleet-manager/tests/test_channel_qualification_v1.py",
-      "sha256": "b1a70545dbcd63c506e9a3db0a7625c6429aa36e9f69ff5054dd3ce56e4d19e2",
+      "sha256": "0231505b22fe0dc444f8e1dced32caa78153f86d69f13c625264531a588a3e84",
       "lines": [
        1
       ]
      },
      {
       "path": "fleet-manager/tests/test_channel_v1.py",
-      "sha256": "d8402c579e6cb080bb2151f66f4ddd4a878f5d1bb0fa406270203f2c89d09d46",
+      "sha256": "88ae14f1f4aa9f26e2d033c5b68860459ff98fa45fa3f95a4bd78a99f3aec6e5",
       "lines": [
        1
       ]
@@ -3794,7 +3794,7 @@
      },
      {
       "path": "fleet-manager/tests/test_contracts_v1.py",
-      "sha256": "5ee74db04b1cfc751d0b724d326659c9330e4c35ca50d8ca32e494dccb8f4d2b",
+      "sha256": "efc4747f34dd337682e766f56bff948a37b6a4b4614073eb30b59f0aaf76b09e",
       "lines": [
        1
       ]
@@ -3813,7 +3813,7 @@
      },
      {
       "path": "fleet-manager/tests/test_contracts_v1.py",
-      "sha256": "5ee74db04b1cfc751d0b724d326659c9330e4c35ca50d8ca32e494dccb8f4d2b",
+      "sha256": "efc4747f34dd337682e766f56bff948a37b6a4b4614073eb30b59f0aaf76b09e",
       "lines": [
        1
       ]
@@ -3839,7 +3839,7 @@
      },
      {
       "path": "fleet-manager/tests/test_contracts_v1.py",
-      "sha256": "5ee74db04b1cfc751d0b724d326659c9330e4c35ca50d8ca32e494dccb8f4d2b",
+      "sha256": "efc4747f34dd337682e766f56bff948a37b6a4b4614073eb30b59f0aaf76b09e",
       "lines": [
        1
       ]
@@ -3858,7 +3858,7 @@
      },
      {
       "path": "fleet-manager/tests/test_contracts_v1.py",
-      "sha256": "5ee74db04b1cfc751d0b724d326659c9330e4c35ca50d8ca32e494dccb8f4d2b",
+      "sha256": "efc4747f34dd337682e766f56bff948a37b6a4b4614073eb30b59f0aaf76b09e",
       "lines": [
        1
       ]
@@ -3877,7 +3877,7 @@
      },
      {
       "path": "fleet-manager/tests/test_contracts_v1.py",
-      "sha256": "5ee74db04b1cfc751d0b724d326659c9330e4c35ca50d8ca32e494dccb8f4d2b",
+      "sha256": "efc4747f34dd337682e766f56bff948a37b6a4b4614073eb30b59f0aaf76b09e",
       "lines": [
        1
       ]
@@ -3903,7 +3903,7 @@
      },
      {
       "path": "fleet-manager/tests/test_contracts_v1.py",
-      "sha256": "5ee74db04b1cfc751d0b724d326659c9330e4c35ca50d8ca32e494dccb8f4d2b",
+      "sha256": "efc4747f34dd337682e766f56bff948a37b6a4b4614073eb30b59f0aaf76b09e",
       "lines": [
        1
       ]
@@ -3938,7 +3938,7 @@
      },
      {
       "path": "fleet-manager/tests/test_model_v1.py",
-      "sha256": "16660b64a562cc49e5b2cbb0c2ecf96a7edd2be6429f972f31e980430cbd37c0",
+      "sha256": "4b2d8b0486cfb27b18b72e0f99b629192778911323ed0ac8f47ab7b641f82210",
       "lines": [
        1
       ]
@@ -3971,7 +3971,7 @@
      },
      {
       "path": "fleet-manager/tests/test_model_v1.py",
-      "sha256": "16660b64a562cc49e5b2cbb0c2ecf96a7edd2be6429f972f31e980430cbd37c0",
+      "sha256": "4b2d8b0486cfb27b18b72e0f99b629192778911323ed0ac8f47ab7b641f82210",
       "lines": [
        1
       ]
@@ -3997,7 +3997,7 @@
      },
      {
       "path": "fleet-manager/tests/test_model_v1.py",
-      "sha256": "16660b64a562cc49e5b2cbb0c2ecf96a7edd2be6429f972f31e980430cbd37c0",
+      "sha256": "4b2d8b0486cfb27b18b72e0f99b629192778911323ed0ac8f47ab7b641f82210",
       "lines": [
        1
       ]
@@ -4016,7 +4016,7 @@
      },
      {
       "path": "fleet-manager/tests/test_model_v1.py",
-      "sha256": "16660b64a562cc49e5b2cbb0c2ecf96a7edd2be6429f972f31e980430cbd37c0",
+      "sha256": "4b2d8b0486cfb27b18b72e0f99b629192778911323ed0ac8f47ab7b641f82210",
       "lines": [
        1
       ]
@@ -4035,7 +4035,7 @@
      },
      {
       "path": "fleet-manager/tests/test_model_v1.py",
-      "sha256": "16660b64a562cc49e5b2cbb0c2ecf96a7edd2be6429f972f31e980430cbd37c0",
+      "sha256": "4b2d8b0486cfb27b18b72e0f99b629192778911323ed0ac8f47ab7b641f82210",
       "lines": [
        1
       ]
@@ -4226,7 +4226,7 @@
      },
      {
       "path": "fleet-manager/tests/test_plan_apply_v1.py",
-      "sha256": "885f0be060c5bfc3c088dae08b6c1d62fc83d8ba3a81fc445f43becef8fb8575",
+      "sha256": "cb7321990b1c3bd87b239290eff436db6b31af38309702e01cd6c63ddb4b286a",
       "lines": [
        1
       ]
@@ -4259,7 +4259,7 @@
      },
      {
       "path": "fleet-manager/tests/test_plan_apply_v1.py",
-      "sha256": "885f0be060c5bfc3c088dae08b6c1d62fc83d8ba3a81fc445f43becef8fb8575",
+      "sha256": "cb7321990b1c3bd87b239290eff436db6b31af38309702e01cd6c63ddb4b286a",
       "lines": [
        1
       ]
@@ -4292,7 +4292,7 @@
      },
      {
       "path": "fleet-manager/tests/test_plan_apply_v1.py",
-      "sha256": "885f0be060c5bfc3c088dae08b6c1d62fc83d8ba3a81fc445f43becef8fb8575",
+      "sha256": "cb7321990b1c3bd87b239290eff436db6b31af38309702e01cd6c63ddb4b286a",
       "lines": [
        1
       ]
@@ -4318,7 +4318,7 @@
      },
      {
       "path": "fleet-manager/tests/test_plan_apply_v1.py",
-      "sha256": "885f0be060c5bfc3c088dae08b6c1d62fc83d8ba3a81fc445f43becef8fb8575",
+      "sha256": "cb7321990b1c3bd87b239290eff436db6b31af38309702e01cd6c63ddb4b286a",
       "lines": [
        1
       ]
@@ -4353,7 +4353,7 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "7ec4396d17de728feab7a0417cf45eb5bf6f812778ce54d1be4c0f415048ffed",
+      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
       "lines": [
        1
       ]
@@ -4386,14 +4386,14 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_partition_v1.py",
-      "sha256": "c162a6f15cb3f256d9facdb86d19419913dcb3479ec5b55203a343945a71dcd1",
+      "sha256": "cb2403de670ac893c3d6b410378c032c3a67040fff3548975993d700c29a10ae",
       "lines": [
        1
       ]
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "7ec4396d17de728feab7a0417cf45eb5bf6f812778ce54d1be4c0f415048ffed",
+      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
       "lines": [
        1
       ]
@@ -4426,7 +4426,7 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "7ec4396d17de728feab7a0417cf45eb5bf6f812778ce54d1be4c0f415048ffed",
+      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
       "lines": [
        1
       ]
@@ -4459,7 +4459,7 @@
      },
      {
       "path": "fleet-manager/tests/test_reconcile_v1.py",
-      "sha256": "7ec4396d17de728feab7a0417cf45eb5bf6f812778ce54d1be4c0f415048ffed",
+      "sha256": "53ec062cb8732392844c2176035c92059b3dbdadd285636830a96d5941ab3a12",
       "lines": [
        1
       ]
@@ -4698,7 +4698,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -4775,7 +4775,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -4829,7 +4829,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -4848,7 +4848,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -4898,7 +4898,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
+      "sha256": "099920034a598bb0fd510a52fbf53a61b3754bde013fdb1979ca144e2f641b88",
       "lines": [
        1
       ]
@@ -4924,7 +4924,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
+      "sha256": "099920034a598bb0fd510a52fbf53a61b3754bde013fdb1979ca144e2f641b88",
       "lines": [
        1
       ]
@@ -4951,7 +4951,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
+      "sha256": "099920034a598bb0fd510a52fbf53a61b3754bde013fdb1979ca144e2f641b88",
       "lines": [
        1
       ]
@@ -5832,7 +5832,7 @@
      },
      {
       "path": "scripts/lane/app-positive-control.sh",
-      "sha256": "3b70bd8e97ed821142cf5227547acc42f7cc594c85ce045fe04180c6cd05bd14",
+      "sha256": "d8bfdb1c78374573caa3453d1d034671e8f05e42a2346edcc484eb317e2a893d",
       "lines": [
        2
       ]
@@ -6377,7 +6377,7 @@
      },
      {
       "path": "tests/test_registry_hygiene_qualification.py",
-      "sha256": "3bc5759b5bcafd612df58a803b2518957d5fc98060e23fdf7e4b77aaea638f9f",
+      "sha256": "f06a7975de96593864d949825f989c6d3f1f764fc2e9f92debc3a5043a8d74f1",
       "lines": [
        1
       ]
@@ -6440,7 +6440,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -6487,7 +6487,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -6520,7 +6520,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -6588,7 +6588,7 @@
      },
      {
       "path": "tests/test_gitlab_forge_support.py",
-      "sha256": "3d6e7f987edc74651d3e0621919b26f98bf9b813ae80d3402849c4d3c0e56dbc",
+      "sha256": "e41fe8a5caf01c9448e3e691a7a4c322c996caa2b94f309750862ee890522b75",
       "lines": [
        1
       ]
@@ -7262,7 +7262,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "19da9980997fe93f3de03805aba6210a183c35a5503968a4c3970c847e2d2eb0",
+      "sha256": "099920034a598bb0fd510a52fbf53a61b3754bde013fdb1979ca144e2f641b88",
       "lines": [
        1
       ]
@@ -7441,7 +7441,7 @@
     "sources": [
      {
       "path": "fleet-manager/tests/test_dg02_recon_proof.py",
-      "sha256": "c1fc2bb2886c5da05929d110c512cee562ebc2d755f8b39aed1636df40503fba",
+      "sha256": "0412dc054feaca7dcb7309374363d9a53d6bb1431f0ff98f944cc22fc97477e8",
       "lines": [
        1
       ]
@@ -7467,7 +7467,7 @@
     "sources": [
      {
       "path": "fleet-manager/tests/test_dg02_recon_proof.py",
-      "sha256": "c1fc2bb2886c5da05929d110c512cee562ebc2d755f8b39aed1636df40503fba",
+      "sha256": "0412dc054feaca7dcb7309374363d9a53d6bb1431f0ff98f944cc22fc97477e8",
       "lines": [
        1
       ]
@@ -7998,7 +7998,7 @@
      },
      {
       "path": "tests/test_hub_monitor_capacity.py",
-      "sha256": "bcaa64509bd24fa2188ef8f22c8a93e6a94e21a15ccc64fe7ce20c84d0f97b31",
+      "sha256": "2751f8e797a60bd7cbcc0f7d62294d8f89db24cacb9defef7f3d5bbe149d7506",
       "lines": [
        1
       ]

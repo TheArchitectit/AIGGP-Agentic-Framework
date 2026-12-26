@@ -11,7 +11,7 @@
     {
       "id": "release-main-coverage-01",
       "path": "CHANGELOG.md",
-      "sha256": "947a49704fcf91ec2c51550bc2d539c74cb416938d091a5c8eaa2f8741c10adf"
+      "sha256": "dcd2f9c54dbc4c851b793ca838c823457bce8a526299aeb7387e487fa63f91f2"
     },
     {
       "id": "coh-consumer-evidence-01",
@@ -51,22 +51,22 @@
     {
       "id": "ci-consumer-qual-01",
       "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
     },
     {
       "id": "ci-consumer-qual-02",
       "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
     },
     {
       "id": "ci-consumer-qual-03",
       "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
     },
     {
       "id": "ci-consumer-qual-04",
       "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "e96a1411b59cd7d801b81191d9a6089e6da70afa8d22334553dae15a4d13d3d9"
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
     },
     {
       "id": "doc-readiness-01",
@@ -131,12 +131,12 @@
     {
       "id": "spec-state-13",
       "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
-      "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+      "sha256": "182c7e8839742d0f474148f0def872aea45d372beeaafe89c4b48497e42eeb0c"
     },
     {
       "id": "spec-state-14",
       "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
-      "sha256": "927903f3563034350f23062af8a76c586f0f11c30912fdf03a502ef361fa879b"
+      "sha256": "182c7e8839742d0f474148f0def872aea45d372beeaafe89c4b48497e42eeb0c"
     },
     {
       "id": "drift-setup-note-01",
@@ -150,7 +150,7 @@
     }
   ],
   "bound_digests": {
-    "entries": "sha256:e0b2fc10164da6cdc41cc421172f61d017b866d60893c2d8c68dccadc795d5ca"
+    "entries": "sha256:ce0e73dab6aed7acf014c4805618f2955f8c80febbcabb2a0ae32889c2d4aa73"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
@@ -195,7 +195,7 @@
   "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
   "sealed_by": "regenerate_openspec.py",
   "state": "VERIFIED",
-  "subject_digest": "sha256:e0b2fc10164da6cdc41cc421172f61d017b866d60893c2d8c68dccadc795d5ca",
+  "subject_digest": "sha256:ce0e73dab6aed7acf014c4805618f2955f8c80febbcabb2a0ae32889c2d4aa73",
   "transitions": [
     {
       "reason": "created",

@@ -1,4 +1,4 @@
-# DevGate release checksums — generated 2026-12-26T07:15:31Z
+# DevGate release checksums — generated 2026-12-26T07:35:19Z
 # Verify before use: python3 scripts/gen-checksums.py verify
 3ba50bc8b31743b05c2d11a2fe8156c44477548600ac9c2e1b4fa8f78e09c378  hub/__init__.py
 3f94eb030eac7482562f42bfc50aca50d86203fbe12ea4ecab6f2f21ab178a07  hub/adapters.py
@@ -133,7 +133,7 @@ dfe4d8b37e4c6d3d00b920de98d206a3d60ccbc1f24734832ab95820c803b604  scripts/instal
 ff7cf7d5547fc9c288106fdadcbd953e5e9789dc95385b15faf19202335df8a1  scripts/lane/app-credential-pair-secret-fleet.sh
 5c0c51d70abe86ee08b3a7d6e3b8423a2ecfd64455a0e1056aec606880530870  scripts/lane/app-credential-pair-spec-fleet.sh
 e31305482cf5526b93b8e34af18bcf9c891070b8284325460991f73500120ec5  scripts/lane/app-credential-pair.sh
-3b70bd8e97ed821142cf5227547acc42f7cc594c85ce045fe04180c6cd05bd14  scripts/lane/app-positive-control.sh
+d8bfdb1c78374573caa3453d1d034671e8f05e42a2346edcc484eb317e2a893d  scripts/lane/app-positive-control.sh
 fbf9847660183f633a2ff95e3d0ff8d803fd317ef60041ab71c1b5f740f30bc0  scripts/lane/bench-golden.sh
 cfa98ec00b2046095e26fdc3e8251797a09922a0d4b048458700d74a65d4d3b7  scripts/lane/bench-noop.sh
 55bfcd376e0b373682bc3c6dbaf2e9d2613485db948706bc2658a249c79c60b6  scripts/lane/corruption-review-inputs.sh
@@ -212,7 +212,7 @@ aeabab26a0c4a4216257a9a3740019b7e97ecb7ceeb5fa9399313b885f31868e  scripts/secret
 4cfde4335cb136b206a6980fefbc0d4a1bcb6144e66d7ef7c6ddbeb6110cb5d5  scripts/semantic-scan.mjs
 2c84e6d7bea835af93c198adc795adddd76841b385f8503bc1f5d9e6bf2f996e  scripts/silent-success-scan.sh
 a2179fe169783ea8b75b6d70d02f5f5c00b3a6571e6d6a33fc192307fac14c87  scripts/spec-fleet-classify.py
-709e41596562a6f3e135efb1cac1aa30b6c323d717d80b1ab47e1bd455028ffb  scripts/spec-fleet-walk.sh
+a1a83438e072be610287a7501188020dfbcc2de6dc51a7bee12d53047198b469  scripts/spec-fleet-walk.sh
 e07921a00a6cc1e12761fe6a08eb4765f1af7677e9157b430275bd6ee30f3fdc  scripts/spec-state-validate-negative-control.sh
 f55b0f0437538194b07598e123a5bbb4cc4399548db71da8482a8ab27187d387  scripts/spec_gap_scan.py
 5241b81b1ef80bd43640e31fc1d4b1fc5baba71932512e950b64a0a0447a24b9  scripts/spec_id_inventory.py

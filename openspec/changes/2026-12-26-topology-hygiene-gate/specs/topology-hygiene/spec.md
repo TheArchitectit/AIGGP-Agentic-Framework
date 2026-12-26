@@ -48,8 +48,6 @@ An exception SHALL name one rule, one exact path and a non-empty reason.
 - **WHEN** only a different path is excepted
 - **THEN** the finding stands
 
-## Requirement Closure
-
 States stay WIRED until an independent audit seals the evidence (task 3.1); the named tests run in CI.
 
 | Requirement | Status | Implementation | Verification |
