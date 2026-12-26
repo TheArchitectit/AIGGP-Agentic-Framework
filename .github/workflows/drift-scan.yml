@@ -53,7 +53,7 @@ jobs:
           set -euo pipefail
           rm -rf .devgate
           git clone https://github.com/TheArchitectit/AIGGP-Agentic-Framework.git .devgate
-          git -C .devgate checkout 8c2d0a9c680309bd90e6be7d5d43dd21e948fc20
+          git -C .devgate checkout 6bc90e0b81253e48f0ccaf8b9c9f51eae099ec4b
 
       # aiggp-08 stages 7 and 3: the vendored reviewer's whole-repo mode and
       # reverse-drift mode, on the schedule that owns full-tree sweeps.

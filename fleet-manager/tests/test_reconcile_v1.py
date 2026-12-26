@@ -388,11 +388,11 @@ class TestTheReconciliationIsAValueNotAState(unittest.TestCase):
         report_ucs04 = Observation(
             host_id="ucs04", observed_at="2026-10-24T06:00:00+00:00", runners=()
         )
-        report_ci-host-a = Observation(
+        report_ci_host_a = Observation(
             host_id="ci-host-a", observed_at="2026-10-24T06:00:00+00:00", runners=()
         )
         result = reconcile(
-            state, (report_ci-host-a, report_ucs04),
+            state, (report_ci_host_a, report_ucs04),
             limits=ConvergenceLimits(max_host_mutations=2),
         )
         self.assertEqual(
