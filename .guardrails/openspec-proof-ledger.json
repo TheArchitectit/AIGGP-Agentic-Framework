@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-27T00:23:38Z",
+ "generated": "2026-12-27T00:43:01Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -9355,7 +9355,7 @@
     "sources": [
      {
       "path": "scripts/topology_hygiene.py",
-      "sha256": "0fc808e18e35fefac4d56637504552eaed0d2a69934165dfdb70543267e77711",
+      "sha256": "926ce71e755d5a37393e24b345c15cf2a03b5e75eca4cf437bdd803fb9396996",
       "lines": [
        2
       ]
@@ -9367,7 +9367,7 @@
     "sources": [
      {
       "path": "scripts/topology_hygiene.py",
-      "sha256": "0fc808e18e35fefac4d56637504552eaed0d2a69934165dfdb70543267e77711",
+      "sha256": "926ce71e755d5a37393e24b345c15cf2a03b5e75eca4cf437bdd803fb9396996",
       "lines": [
        2
       ]
@@ -9386,7 +9386,7 @@
     "sources": [
      {
       "path": "scripts/topology_hygiene.py",
-      "sha256": "0fc808e18e35fefac4d56637504552eaed0d2a69934165dfdb70543267e77711",
+      "sha256": "926ce71e755d5a37393e24b345c15cf2a03b5e75eca4cf437bdd803fb9396996",
       "lines": [
        2
       ]
@@ -9398,7 +9398,7 @@
     "sources": [
      {
       "path": "scripts/topology_hygiene.py",
-      "sha256": "0fc808e18e35fefac4d56637504552eaed0d2a69934165dfdb70543267e77711",
+      "sha256": "926ce71e755d5a37393e24b345c15cf2a03b5e75eca4cf437bdd803fb9396996",
       "lines": [
        2
       ]
@@ -9410,7 +9410,7 @@
     "sources": [
      {
       "path": "scripts/topology_hygiene.py",
-      "sha256": "0fc808e18e35fefac4d56637504552eaed0d2a69934165dfdb70543267e77711",
+      "sha256": "926ce71e755d5a37393e24b345c15cf2a03b5e75eca4cf437bdd803fb9396996",
       "lines": [
        2
       ]
@@ -9422,7 +9422,7 @@
     "sources": [
      {
       "path": "scripts/topology_hygiene.py",
-      "sha256": "0fc808e18e35fefac4d56637504552eaed0d2a69934165dfdb70543267e77711",
+      "sha256": "926ce71e755d5a37393e24b345c15cf2a03b5e75eca4cf437bdd803fb9396996",
       "lines": [
        2
       ]
