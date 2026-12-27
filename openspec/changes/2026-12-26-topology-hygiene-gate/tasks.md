@@ -10,4 +10,4 @@
 
 ## 3. Acceptance
 - [ ] 3.1 Independent audit, then publish the capability spec with its closure rows.
-- [ ] 3.2 Add to the fleet gate suite once consuming repositories carry a deny-list.
+- [x] 3.2 Add to the fleet gate suite; a repository without a deny-list reports NOT_RUN.

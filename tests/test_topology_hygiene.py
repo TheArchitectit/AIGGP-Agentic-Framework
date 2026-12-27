@@ -1,5 +1,5 @@
 """spec: topology-deny-01, topology-scan-01, topology-fail-closed-01,
-topology-redact-01, topology-allow-01 -- the topology hygiene gate, run as a
+topology-redact-01, topology-allow-01, topology-suite-01 -- the topology hygiene gate, run as a
 real process against real git repositories. All names are placeholders."""
 from __future__ import annotations
 
@@ -231,3 +231,40 @@ def test_self_test_passes():
     """topology-fail-closed-01: the CI negative control."""
     run = subprocess.run([sys.executable, str(GATE), "--self-test"], capture_output=True, text=True)
     assert run.returncode == 0 and "4/4" in run.stdout
+
+
+def test_gate_is_listed_in_the_uniform_suite():
+    """topology-suite-01: the manifest runs it in suite mode; the README lists it."""
+    suite = json.loads((ROOT / ".guardrails" / "openspec-gate-suite.json").read_text(encoding="utf-8"))
+    entry = next(g for g in suite["gates"] if g["id"] == "topology-hygiene")
+    assert entry["script"] == GATE.name
+    assert entry["args"] == ["--repo", ".", "--tree", "--suite"]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    listing = readme.split("### Uniform gate suite", 1)[1].split("###", 1)[0]
+    assert f"same {len(suite['gates'])} gates" in listing
+    for gate in suite["gates"]:
+        assert f"`{gate['id']}`" in listing
+
+
+def test_suite_run_without_a_list_is_a_named_not_run(repo):
+    """topology-suite-01."""
+    run = _gate(repo, "--tree", "--suite", denylist=None)
+    assert run.returncode == 3, run.stdout + run.stderr
+    assert "gate-report: topology-hygiene NOT_RUN" in run.stdout
+    assert "no topology deny-list configured" in run.stdout
+    assert "owner:@" in run.stdout
+
+
+def test_suite_run_with_a_list_fails_closed(repo, rules, tmp_path):
+    """topology-suite-01: dirty fails, clean passes, a broken list is not a skip."""
+    clean = _gate(repo, "--tree", "--suite", denylist=rules)
+    assert clean.returncode == 0, clean.stdout + clean.stderr
+    assert "gate-report: topology-hygiene OK" in clean.stdout
+    _commit(repo, "notes.md", "runs-on: runner-01\n")
+    dirty = _gate(repo, "--tree", "--suite", denylist=rules)
+    assert dirty.returncode == 1, dirty.stdout + dirty.stderr
+    assert "gate-report: topology-hygiene FAIL" in dirty.stdout
+    assert _gate(repo, "--tree", "--suite", denylist=tmp_path / "absent.json").returncode == 2
+    env = _gate(repo, "--tree", "--suite", denylist=None,
+                TOPOLOGY_DENYLIST=str(tmp_path / "absent.json"))
+    assert env.returncode == 2

@@ -18,6 +18,7 @@ CI reports after a push; only local hooks act before it. Hosted pull request
 refs, forks, logs and issue text are not scanned. Encoded or compressed content
 is not decoded.
 
-## Open
-Adding the gate to `.guardrails/openspec-gate-suite.json` waits until the
-consuming repositories carry a list.
+## In the uniform suite
+None. The gate is in `.guardrails/openspec-gate-suite.json`. A repository
+without a list reports NOT_RUN there (`topology-suite-01`), so it did not need
+to wait for every consumer to carry one.

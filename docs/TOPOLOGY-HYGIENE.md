@@ -1,7 +1,8 @@
 # Topology hygiene gate
 
 Requirement ids: `topology-deny-01`, `topology-scan-01`,
-`topology-fail-closed-01`, `topology-redact-01`, `topology-allow-01`.
+`topology-fail-closed-01`, `topology-redact-01`, `topology-allow-01`,
+`topology-suite-01`.
 
 A secret scanner catches credentials. It says nothing about a runner name, a
 host label, an overlay network address or an internal DNS name, and those map
@@ -67,6 +68,26 @@ python3 scripts/topology_hygiene.py --self-test          # the gate can fail
 
 Output names the rule, path, line and commit. The matched value is never
 printed.
+
+## In the uniform gate suite
+
+The gate is `topology-hygiene` in `.guardrails/openspec-gate-suite.json`, listed
+after `secret-scan`. The suite runs:
+
+```bash
+python3 scripts/topology_hygiene.py --repo . --tree --suite
+```
+
+| Deny-list | Suite verdict |
+|---|---|
+| Configured, no match | OK |
+| Configured, a match | FAIL (exit 1) |
+| Named but missing, or invalid | exit 2, a failure |
+| Not configured at all | NOT_RUN (exit 3) with a named blocker |
+
+The suite step checks the current tree only. Keep the standalone job (pushed
+commits and messages) and the local hooks. A consumer with a hand-written suite
+runner has to add this gate to it.
 
 ## Roll it into a repository
 

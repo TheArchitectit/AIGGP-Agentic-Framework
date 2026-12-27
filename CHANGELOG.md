@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   files, staged changes, commit messages, a pushed range or full history.
   Fail-closed, never prints a matched value, with GitHub and GitLab templates,
   pre-commit hooks and `docs/TOPOLOGY-HYGIENE.md`.
+- **`topology-hygiene` is in the uniform gate suite** (31 gates). Without a
+  deny-list a suite run reports `NOT_RUN` with a named blocker; with one it
+  fails closed. The standalone job and hooks are unchanged.
 
 ## [1.9.16] - 2026-12-21
 

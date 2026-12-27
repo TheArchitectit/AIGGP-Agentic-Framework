@@ -19,5 +19,8 @@ publishing it. By then the fix is a history rewrite.
 None.
 
 ## Impact
-Consumers adopt it per repository. It is not yet in the mandatory fleet gate
-suite, because a repository without a deny-list fails it.
+Consumers adopt it per repository.
+
+## Suite membership
+The gate is listed in the fleet gate suite (`topology-suite-01`). Without a
+deny-list the suite run is NOT_RUN; the standalone job and hooks fail closed.

@@ -15,6 +15,7 @@
     {"id": "pattern-scan",          "script": "guardrails-scan.mjs",         "runner": "node",   "args": [], "openspec": false},
     {"id": "semantic-scan",         "script": "semantic-scan.mjs",           "runner": "node",   "args": [], "openspec": false},
     {"id": "secret-scan",           "script": "secret-scan.sh",              "runner": "bash",   "args": ["--repo", ".", "--tree"], "openspec": false},
+    {"id": "topology-hygiene",      "script": "topology_hygiene.py",         "runner": "python3","args": ["--repo", ".", "--tree", "--suite"], "openspec": false},
     {"id": "silent-success",        "script": "silent-success-scan.sh",      "runner": "bash",   "args": [], "openspec": false},
     {"id": "regression",            "script": "regression_check.py",         "runner": "python3","args": ["--all"], "openspec": false},
     {"id": "artifact-hygiene",      "script": "artifact_hygiene.py",         "runner": "python3","args": ["--repo", ".", "--audit"], "openspec": false},

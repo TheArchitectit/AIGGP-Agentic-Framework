@@ -167,12 +167,28 @@ bash .devgate/scripts/deploy.sh 1.0.0             # gated publish (npm/cargo/pip
 that exit 2. `--all` is a scheduled drift sweep; use `--base origin/main` for a
 pull-request-style range.
 
+### Uniform gate suite
+
+Every fleet repository runs the same 31 gates, defined in
+[`.guardrails/openspec-gate-suite.json`](.guardrails/openspec-gate-suite.json).
+A gate that cannot run reports `NOT_RUN` with a reason. In manifest order:
+
+`pattern-scan`, `semantic-scan`, `secret-scan`, `topology-hygiene`,
+`silent-success`, `regression`, `artifact-hygiene`, `baseline-ownership`,
+`boundary`, `charset`, `corruption`, `encoding`, `exec-bits`, `manifest-join`,
+`version-truth`, `failure-registry`, `not-run-monitor`, `negative-controls`,
+`rules-check`, `allowlist-health`, `evidence-claim`, `proof-gate`,
+`proof-negative-control`, `traceability`, `spec-state`, `spec-index`,
+`gap-scan`, `id-inventory`, `checksums`, `completion-audit`,
+`openspec-validate`.
+
 ### Topology hygiene gate
 
 `scripts/topology_hygiene.py` fails when committed content names your
 infrastructure (runner names, host labels, private CIDRs, internal DNS
-suffixes) from a deny-list you write. It is opt-in per repository and fails
-closed without a list. See [docs/TOPOLOGY-HYGIENE.md](docs/TOPOLOGY-HYGIENE.md).
+suffixes) from a deny-list you write. It is the `topology-hygiene` gate in the
+[uniform gate suite](#uniform-gate-suite): without a list the suite reports
+NOT_RUN, while the standalone job and hooks fail closed. See [docs/TOPOLOGY-HYGIENE.md](docs/TOPOLOGY-HYGIENE.md).
 
 ### Open-item gates (wired 2026-11-15)
 

@@ -455,6 +455,32 @@ jobs:
         if: always()
         run: python3 scripts/topology_hygiene.py --self-test
 
+      # topology-suite-01: the suite gate over this tree. With the
+      # TOPOLOGY_DENYLIST secret set it fails closed; without it the gate
+      # reports NOT_RUN with a named blocker and the step passes.
+      - name: Topology hygiene suite gate (topology-suite-01)
+        id: topology_hygiene
+        if: always()
+        env:
+          DENYLIST_JSON: ${{ secrets.TOPOLOGY_DENYLIST }}
+          TOPOLOGY_EXTERNAL_ONLY: "1"
+        run: |
+          set -u
+          if [ -n "$DENYLIST_JSON" ]; then
+            umask 077
+            printf '%s' "$DENYLIST_JSON" > "$RUNNER_TEMP/topology-denylist.json"
+            export TOPOLOGY_DENYLIST="$RUNNER_TEMP/topology-denylist.json"
+            trap 'rm -f "$TOPOLOGY_DENYLIST"' EXIT
+          fi
+          set +e
+          python3 scripts/topology_hygiene.py --repo . --tree --suite
+          rc=$?
+          if [ "$rc" -eq 3 ] && [ -z "$DENYLIST_JSON" ]; then
+            echo "topology-hygiene: NOT_RUN accepted: no TOPOLOGY_DENYLIST secret"
+            exit 0
+          fi
+          exit "$rc"
+
       # fw-ci-08: the verdict over the run. Every gate above carries
       # `if: always()` and an id; this step reads the outcomes and FAILS when
       # any of them is not `success` — a `skipped` gate is a gate that never
@@ -493,6 +519,7 @@ jobs:
             regeneration=${{ steps.regeneration.outcome }}
             game_phase=${{ steps.game_phase.outcome }}
             topology_self_test=${{ steps.topology_self_test.outcome }}
+            topology_hygiene=${{ steps.topology_hygiene.outcome }}
         run: bash scripts/lane/self-gate-verdict.sh
 
   # fw-gate-suite-02: the FLEET's gate-suite coverage, reported from the hub.

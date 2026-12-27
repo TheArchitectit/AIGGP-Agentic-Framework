@@ -48,6 +48,16 @@ An exception SHALL name one rule, one exact path and a non-empty reason.
 - **WHEN** only a different path is excepted
 - **THEN** the finding stands
 
+### Requirement: the gate is part of the uniform suite
+<!-- id: topology-suite-01 -->
+The uniform gate suite SHALL list the topology gate, and a suite run SHALL
+report NOT_RUN with a named blocker when no deny-list is configured, while a
+deny-list that is named but missing or invalid SHALL still fail.
+
+#### Scenario: a repository without a deny-list runs the suite
+- **WHEN** the gate runs in suite mode and no list is configured
+- **THEN** it reports NOT_RUN, names the blocker and exits 3
+
 States stay WIRED until an independent audit seals the evidence (task 3.1); the named tests run in CI.
 
 | Requirement | Status | Implementation | Verification |
@@ -57,3 +67,4 @@ States stay WIRED until an independent audit seals the evidence (task 3.1); the 
 | `topology-fail-closed-01` | **WIRED** | `scripts/topology_hygiene.py` | `tests/test_topology_hygiene.py` |
 | `topology-redact-01` | **WIRED** | `scripts/topology_hygiene.py` | `tests/test_topology_hygiene.py` |
 | `topology-allow-01` | **WIRED** | `scripts/topology_hygiene.py` | `tests/test_topology_hygiene.py` |
+| `topology-suite-01` | **WIRED** | `scripts/topology_hygiene.py` | `tests/test_topology_hygiene.py` |

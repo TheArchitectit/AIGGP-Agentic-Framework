@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: topology-deny-01, topology-scan-01, topology-fail-closed-01, topology-redact-01, topology-allow-01
+# // spec: topology-deny-01, topology-scan-01, topology-fail-closed-01, topology-redact-01, topology-allow-01, topology-suite-01
 """topology_hygiene.py -- keep infrastructure names out of committed content.
 
 A secret scanner does not know that a runner name, a host label, an overlay
@@ -15,7 +15,11 @@ line, path or commit/tag message that matches it.
   topology_hygiene.py --check-config          validate the deny-list only
   topology_hygiene.py --self-test             dirty fixture fails, clean passes
 
-  [--repo DIR] [--denylist FILE] [--allowlist FILE] [--external-only]
+  [--repo DIR] [--denylist FILE] [--allowlist FILE] [--external-only] [--suite]
+
+--suite is how the uniform gate suite runs it: with no deny-list configured at
+all, the verdict is NOT_RUN (exit 3) with a named blocker. A list that is named
+but missing, or invalid, still exits 2.
 
 Deny-list: --denylist, else $TOPOLOGY_DENYLIST, else
 <repo>/.guardrails/topology-denylist.json. A PUBLIC repository must keep its
@@ -45,10 +49,17 @@ RULE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 IPV4 = re.compile(r"(?<![0-9.])(?:\d{1,3}\.){3}\d{1,3}(?![0-9]|\.[0-9])")
 IPV6 = re.compile(r"(?<![0-9A-Za-z:.])[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?![0-9A-Za-z:])")
 MESSAGE = "<commit-or-tag-message>"
+# The NOT_RUN monitor requires a skip to name its blocker and an owner.
+BLOCKER = ("no topology deny-list configured (set TOPOLOGY_DENYLIST; "
+           "docs/TOPOLOGY-HYGIENE.md) owner:@repository-maintainer")
 
 
 class ConfigError(Exception):
     """The gate cannot be trusted to have evaluated anything."""
+
+
+class NotConfigured(Exception):
+    """Suite run in a repository that has not been given a deny-list."""
 
 
 class Rule:
@@ -416,6 +427,9 @@ def run(args: argparse.Namespace) -> int:
     chosen = args.denylist or os.environ.get("TOPOLOGY_DENYLIST") or ""
     path = Path(chosen).resolve() if chosen else top / DEFAULT_DENYLIST
     if not path.is_file():
+        # lexists: a dangling in-tree list is a broken list, not an absent one.
+        if args.suite and not chosen and not os.path.lexists(path):
+            raise NotConfigured
         raise ConfigError("no deny-list found (--denylist, TOPOLOGY_DENYLIST, or "
                           f"{DEFAULT_DENYLIST}); an unconfigured gate is not a pass")
     inside = path.resolve().is_relative_to(top) if hasattr(Path, "is_relative_to") \
@@ -464,7 +478,8 @@ def run(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None,
+         status: dict | None = None) -> int:
     ap = argparse.ArgumentParser(prog="topology_hygiene")
     scope = ap.add_mutually_exclusive_group(required=True)
     for flag in ("--tree", "--staged", "--all", "--check-config", "--self-test"):
@@ -475,20 +490,33 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--denylist")
     ap.add_argument("--allowlist")
     ap.add_argument("--external-only", action="store_true")
+    ap.add_argument("--suite", action="store_true",
+                    help="suite run: no deny-list configured is NOT_RUN, not an error")
     args = ap.parse_args(argv)
     try:
         return run(args)
+    except NotConfigured:
+        if status is not None:
+            status["blocker"] = BLOCKER
+        print(f"[topology] NOT_RUN: {BLOCKER}", file=sys.stderr)
+        return EXIT_NOTHING
     except ConfigError as exc:
         print(f"[topology] UNUSABLE: {exc}", file=sys.stderr)
         return EXIT_CONFIG
 
 
 if __name__ == "__main__":
-    code = main()
+    status: dict = {}
+    code = main(status=status)
     try:
         import gate_report
     except ImportError:  # copied alone into a consumer: the verdict stands
         sys.exit(code)
     if "--check-config" in sys.argv or "--message-file" in sys.argv:
         sys.exit(code)
+    if status.get("blocker"):
+        sys.exit(gate_report.report(
+            "topology-hygiene", "NOT_RUN", 0, "no deny-list configured",
+            standard=gate_report.standard_digest(Path.cwd(), [__file__]),
+            details=status["blocker"]))
     sys.exit(gate_report.finish("topology-hygiene", code, standard=[__file__]))
