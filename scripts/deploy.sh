@@ -211,9 +211,9 @@ if [ -f "CHANGELOG.md" ]; then
 	fi
 	RELEASE_DATE="$(date -u +%Y-%m-%d)"
 	# The fold moves the [Unreleased] body under the new dated heading; an
-	# empty body would publish an empty release, so END refuses it.
+	# empty body would publish an empty release (END refuses). Fold first only (FAIL-2a9c7e05).
 	awk -v ver="$NEW_VERSION" -v date="$RELEASE_DATE" '
-		/^## \[Unreleased\]/ { print; print ""; print "## [" ver "] - " date; insec = 1; next }
+		/^## \[Unreleased\]/ && !folded { print; print ""; print "## [" ver "] - " date; insec = 1; folded = 1; next }
 		insec && /^## \[/ { insec = 0 }
 		insec && NF { found = 1 }
 		{ print }
@@ -251,9 +251,9 @@ if [ -f "VERSION" ]; then
 	fi
 	echo "[deploy] tag $TAG agrees with VERSION ($VERSION_CONTENT)"
 fi
-if [ -f "CHANGELOG.md" ] && ! grep -q "^## \[$NEW_VERSION\]" CHANGELOG.md; then
-	echo "[deploy] FAIL: doc-version-01 — CHANGELOG.md has no '## [$NEW_VERSION]' section for tag $TAG" >&2
-	exit 1
+if [ -f "CHANGELOG.md" ]; then
+	HEADING_COUNT="$(grep -c "^## \[$NEW_VERSION\]" CHANGELOG.md || true)"
+	[ "$HEADING_COUNT" -eq 1 ] || { echo "[deploy] FAIL: doc-version-01 — CHANGELOG.md has $HEADING_COUNT '## [$NEW_VERSION]' headings for tag $TAG; want exactly 1 (FAIL-2a9c7e05)" >&2; exit 1; }
 fi
 
 echo "[deploy] pushing commits + tag"

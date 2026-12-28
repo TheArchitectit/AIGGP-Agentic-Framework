@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Release preflight re-pins derived openspec digests and refuses a red
+  proof gate** (`scripts/release_preflight.sh`, FAIL-6b2e4d19). The v1.10.0
+  fold moved `CHANGELOG.md`, whose digest `gap-features.json` binds for
+  `release-main-coverage-01`, so the released tree failed its own hard proof
+  gate. The tag path now runs `regenerate_openspec.py`, stages the re-pinned
+  gap/acceptance/proof/index digests in the release commit, and refuses the
+  release unless `openspec_proof_gate.py --check` passes on the tree being
+  tagged. The v1.10.0 tag keeps the stale digest as published; this release
+  carries the re-pin.
+- **The changelog fold targets only the first `[Unreleased]` section**
+  (`scripts/deploy.sh`, FAIL-2a9c7e05). The fold awk inserted a dated heading
+  after every `[Unreleased]` section, and this changelog has carried a second
+  legacy one near `1.5.0` for a long time — so the v1.10.0 release commit
+  published a second `## [1.10.0]` heading over 1.5.x-era unreleased work
+  (removed here; the tag keeps the scar as published). The fold now matches
+  the first section only, and the tag ⇄ VERSION ⇄ CHANGELOG agreement check
+  requires the new heading to appear exactly once.
+
 ## [1.10.0] - 2026-12-28
 
 ### Added
@@ -576,8 +596,6 @@ Suite: 2650 passed + 281 subtests, 0 failed.
   OAP's).
 
 ## [Unreleased]
-
-## [1.10.0] - 2026-12-28
 
 ### Fixed
 

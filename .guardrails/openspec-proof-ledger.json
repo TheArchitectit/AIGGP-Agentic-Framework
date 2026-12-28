@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-28T00:47:31Z",
+ "generated": "2026-12-28T00:55:42Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -2369,7 +2369,7 @@
      },
      {
       "path": "scripts/deploy.sh",
-      "sha256": "05432442d426d74ce8b70544e32b7a2a1d9020c30c485f3dd16e8c606e1faf2f",
+      "sha256": "35a30abe8ea7fa5ce9f39831004c8f39b429f19fa33e3bd177db7da69b100e1e",
       "lines": [
        2
       ]
@@ -7477,7 +7477,7 @@
     "sources": [
      {
       "path": "scripts/deploy.sh",
-      "sha256": "05432442d426d74ce8b70544e32b7a2a1d9020c30c485f3dd16e8c606e1faf2f",
+      "sha256": "35a30abe8ea7fa5ce9f39831004c8f39b429f19fa33e3bd177db7da69b100e1e",
       "lines": [
        2
       ]
@@ -7541,7 +7541,7 @@
     "sources": [
      {
       "path": "scripts/deploy.sh",
-      "sha256": "05432442d426d74ce8b70544e32b7a2a1d9020c30c485f3dd16e8c606e1faf2f",
+      "sha256": "35a30abe8ea7fa5ce9f39831004c8f39b429f19fa33e3bd177db7da69b100e1e",
       "lines": [
        2
       ]
@@ -7739,7 +7739,7 @@
     "sources": [
      {
       "path": "scripts/deploy.sh",
-      "sha256": "05432442d426d74ce8b70544e32b7a2a1d9020c30c485f3dd16e8c606e1faf2f",
+      "sha256": "35a30abe8ea7fa5ce9f39831004c8f39b429f19fa33e3bd177db7da69b100e1e",
       "lines": [
        2
       ]

@@ -21,6 +21,41 @@
 
 set -euo pipefail
 
+# Derived-digest re-pin (v1.10.0 lesson). The CHANGELOG/VERSION fold is part
+# of the release commit, and gap-features.json binds CHANGELOG.md as the
+# implementation digest of release-main-coverage-01 — so the fold moved a
+# pinned digest and the released tree failed its own hard proof gate. The
+# release commit must carry gap-manifest, acceptance-claim, proof-ledger and
+# index digests of the tree being tagged: the same R12 contract that
+# CHECKSUMS.sha256 already has. regenerate_openspec.py is the tree's ceremony
+# for exactly these re-pins, and the proof gate then has to pass on the tree
+# being tagged or the release refuses to exist.
+if [ -f scripts/regenerate_openspec.py ]; then
+	out="$(python3 scripts/regenerate_openspec.py 2>&1)" || {
+		printf '%s\n' "$out" >&2
+		echo "[preflight] FAIL: could not re-pin derived openspec digests — refusing to tag a tree whose proof bindings are unknown" >&2
+		exit 1
+	}
+	echo "[preflight] regenerate_openspec: derived digests re-pinned for the release tree"
+	for derived in .guardrails/gap-features.json .guardrails/gap-acceptance.claim.json \
+		.guardrails/openspec-proof-ledger.json openspec/INDEX.md; do
+		[ -f "$derived" ] || {
+			echo "[preflight] FAIL: regenerate_openspec did not produce $derived — refusing to tag" >&2
+			exit 1
+		}
+		git add "$derived"
+	done
+	if ! out="$(python3 scripts/openspec_proof_gate.py --root . --check 2>&1)"; then
+		printf '%s\n' "$out" >&2
+		echo "[preflight] FAIL: openspec proof gate red on the tree being tagged — refusing to release over a hard gate" >&2
+		exit 1
+	fi
+	echo "[preflight] $out" | tail -1
+else
+	echo "[preflight] FAIL: required gate script missing: scripts/regenerate_openspec.py — a missing gate is a hard error, never a silent pass" >&2
+	exit 1
+fi
+
 if [ -f scripts/gen-checksums.py ]; then
 	out="$(python3 scripts/gen-checksums.py generate 2>&1)" || {
 		printf '%s\n' "$out" >&2
