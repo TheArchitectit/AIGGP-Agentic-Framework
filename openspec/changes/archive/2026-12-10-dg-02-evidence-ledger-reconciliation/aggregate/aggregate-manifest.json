@@ -38,7 +38,7 @@
    "row_count": 12
   },
   "batch-005": {
-   "batch_disposition_sha256": "sha256:81b2b8641c5ccf97609759b33578023f2a1637db86a465100349102fb24dd809",
+   "batch_disposition_sha256": "sha256:679189cc261471f6ddf9d0343c34fa5a57691beb874276ab32cf2782bc275be5",
    "batch_row_schema": "dg02-batch-review-row/v1",
    "evidence_manifest_digest": "sha256:517a5a7c24967cfcdc6cfd469f179148d0b31fb9036c9c6dd67925db56649c69",
    "first_row": "DG02-U-049",
@@ -47,7 +47,7 @@
    "row_count": 12
   },
   "batch-006": {
-   "batch_disposition_sha256": "sha256:175332377207a1469262ec1a36278e5de4c75eb9ac63664125f467338046364a",
+   "batch_disposition_sha256": "sha256:8c78c9182788cf5b2f3cc1a2c7d6dd5f9e56a4213c79f8ec2821a157f9e24956",
    "batch_row_schema": "dg02-batch-review-row/v1",
    "evidence_manifest_digest": "sha256:83420bbfdc1c52bc76fdfae9e168b734d58f0329277465e6116d712c2ed95d1e",
    "first_row": "DG02-U-061",
@@ -146,7 +146,7 @@
    "row_count": 8
   },
   "batch-017": {
-   "batch_disposition_sha256": "sha256:f8f59c59336691ff6ad00249d7011bc60d3d5c5f09cec12e17bccdfccd5ff0f4",
+   "batch_disposition_sha256": "sha256:18b92794272c129452359e5db119e84fbebf6ca70261c8682c41b35cb6aa3f6a",
    "batch_row_schema": "dg02-batch-review-row/v1",
    "evidence_manifest_digest": "sha256:3e2aa69673c41495c179296be96690b94441fbbe5be75d6ca5039af587328ac1",
    "first_row": "DG02-U-173",

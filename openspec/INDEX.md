@@ -201,7 +201,7 @@ Every published capability and requirement is linked to its canonical specificat
 
 ## Active changes
 
-15 active changes are cataloged from their change directories.
+16 active changes are cataloged from their change directories.
 
 | Change | Links |
 |---|---|
@@ -209,6 +209,7 @@ Every published capability and requirement is linked to its canonical specificat
 | Discover Go source and test markers across scanner surfaces (`2026-12-02-go-source-marker-traceability`) | [sprint plan](changes/2026-12-02-go-source-marker-traceability/sprint-plan.md) · [proposal](changes/2026-12-02-go-source-marker-traceability/proposal.md) · [tasks](changes/2026-12-02-go-source-marker-traceability/tasks.md) · [design](changes/2026-12-02-go-source-marker-traceability/design.md) · [delta: requirement-id-inventory/spec](changes/2026-12-02-go-source-marker-traceability/specs/requirement-id-inventory/spec.md) · [OpenSpec metadata](changes/2026-12-02-go-source-marker-traceability/.openspec.yaml) |
 | Digest follow-ups (hit list), AIGGP-Agentic-Framework, 2026-12-07 (`2026-12-07-digest-followups`) | [sprint plan](changes/2026-12-07-digest-followups/sprint-plan.md) · [proposal](changes/2026-12-07-digest-followups/proposal.md) · [tasks](changes/2026-12-07-digest-followups/tasks.md) · [delta: secret-allowlist-review/spec](changes/2026-12-07-digest-followups/specs/secret-allowlist-review/spec.md) |
 | Topology hygiene gate (`2026-12-26-topology-hygiene-gate`) | [sprint plan](changes/2026-12-26-topology-hygiene-gate/sprint-plan.md) · [proposal](changes/2026-12-26-topology-hygiene-gate/proposal.md) · [tasks](changes/2026-12-26-topology-hygiene-gate/tasks.md) · [design](changes/2026-12-26-topology-hygiene-gate/design.md) · [delta: topology-hygiene/spec](changes/2026-12-26-topology-hygiene-gate/specs/topology-hygiene/spec.md) · [OpenSpec metadata](changes/2026-12-26-topology-hygiene-gate/.openspec.yaml) |
+| Collaborative slices (`add-collaborative-slices`) | [sprint plan](changes/add-collaborative-slices/sprint-plan.md) · [proposal](changes/add-collaborative-slices/proposal.md) · [tasks](changes/add-collaborative-slices/tasks.md) · [design](changes/add-collaborative-slices/design.md) · [delta: collaborative-slices/spec](changes/add-collaborative-slices/specs/collaborative-slices/spec.md) · [OpenSpec metadata](changes/add-collaborative-slices/.openspec.yaml) |
 | Proposal: add-gitlab-forge-support (`add-gitlab-forge-support`) | [sprint plan](changes/add-gitlab-forge-support/sprint-plan.md) · [proposal](changes/add-gitlab-forge-support/proposal.md) · [tasks](changes/add-gitlab-forge-support/tasks.md) · [design](changes/add-gitlab-forge-support/design.md) · [delta: forge-parity/spec](changes/add-gitlab-forge-support/specs/forge-parity/spec.md) · [delta: instance-and-runner/spec](changes/add-gitlab-forge-support/specs/instance-and-runner/spec.md) |
 | Audit AIGGP business readiness (`audit-aiggp-future-readiness`) | [sprint plan](changes/audit-aiggp-future-readiness/sprint-plan.md) · [proposal](changes/audit-aiggp-future-readiness/proposal.md) · [tasks](changes/audit-aiggp-future-readiness/tasks.md) · [design](changes/audit-aiggp-future-readiness/design.md) · [acceptance-record](changes/audit-aiggp-future-readiness/acceptance-record.md) · [delta: business-readiness/spec](changes/audit-aiggp-future-readiness/specs/business-readiness/spec.md) · [OpenSpec metadata](changes/audit-aiggp-future-readiness/.openspec.yaml) |
 | Audit bank AI tooling platform fit (`audit-bank-ai-tooling-platform-fit`) | [sprint plan](changes/audit-bank-ai-tooling-platform-fit/sprint-plan.md) · [proposal](changes/audit-bank-ai-tooling-platform-fit/proposal.md) · [tasks](changes/audit-bank-ai-tooling-platform-fit/tasks.md) · [bank-platform-fit](changes/audit-bank-ai-tooling-platform-fit/bank-platform-fit.md) · [OpenSpec metadata](changes/audit-bank-ai-tooling-platform-fit/.openspec.yaml) |
@@ -328,6 +329,7 @@ Every published capability and requirement is linked to its canonical specificat
 
 Entry points for project context, standalone records, evidence, audits, and lifecycle data.
 
+- [SHA-PROVENANCE.md](SHA-PROVENANCE.md)
 - [SPRINTS.md](SPRINTS.md)
 - [UNKNOWN-DISPOSITIONS.md](UNKNOWN-DISPOSITIONS.md)
 - [config.yaml](config.yaml)

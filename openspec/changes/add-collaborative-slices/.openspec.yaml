@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Let humans and AI agents share OpenSpec packages concurrently through declared partition claims, exact-revision check-in, independent review and separate child-agent work-session traces.

@@ -49,6 +49,11 @@ REQUIREMENTS_HEADING = re.compile(r"^##+\s+Requirements\b", re.M)
 CELL = re.compile(r"^\|\s*(?:`|\*\*)?([A-Za-z0-9-]+)(?:`|\*\*)?[^|]*\|\s*\**([A-Z_]+)\**\s*\|", re.M)
 TITLE = re.compile(r"^#\s+(.+?)\s*$", re.M)
 EXERCISED_COUNT = re.compile(r"\(EXERCISED\s+(\d+)\)")
+PROVENANCE_FILE = "openspec/SHA-PROVENANCE.md"
+PROV_DATE = re.compile(r"Authored-at:\**\s*(\d{4}-\d{2}-\d{2})")
+PROV_AGAINST = re.compile(r"Authored-against:\**\s*`([0-9a-f]{40})`")
+PROV_CITE = re.compile(r"`([0-9a-f]{40})`")
+BACKTICK_HEX = re.compile(r"`([0-9a-fA-F]{7,})`")
 
 HEADER = """# OpenSpec index
 
@@ -244,6 +249,74 @@ def render(root: Path, ledger: Path, unproven: Path) -> str:
     return head + "\n".join(entries) + "\n" + FOOTER + spec_catalog.render(root, capabilities)
 
 
+def active_packages(root: Path) -> list[str]:
+    changes = root / "openspec" / "changes"
+    if not changes.is_dir():
+        return []
+    names = []
+    for entry in sorted(changes.iterdir()):
+        if not entry.is_dir() or entry.name == "archive":
+            continue
+        if any((entry / m).is_file() for m in ("proposal.md", ".openspec.yaml", "tasks.md")):
+            names.append(entry.name)
+    return names
+
+
+def check_provenance(root: Path) -> int:
+    """Enforce pinned full-SHA provenance for every active change package.
+
+    Absence of this check is unwired gates: a package with no `Authored-at`
+    date and full-SHA `Authored-against`/`Citations` pins nothing its claims
+    were checked against, and an abbreviated SHA is not provenance. Archived
+    packages under `openspec/changes/archive/` predate the policy and are out
+    of scope. Exit 0 pinned/none-active, 1 missing or malformed provenance.
+    """
+    packages = active_packages(root)
+    if not packages:
+        return 0
+    path = root / PROVENANCE_FILE
+    if not path.is_file():
+        print(f"spec-index: PROVENANCE - {PROVENANCE_FILE} is missing for "
+              f"{len(packages)} active change package(s)", file=sys.stderr)
+        return 1
+    text = path.read_text(encoding="utf-8")
+    sections: dict[str, str] = {}
+    current = None
+    body: list[str] = []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if current is not None:
+                sections[current] = "\n".join(body)
+            current, body = line[3:].strip(), []
+        elif current is not None:
+            body.append(line)
+    if current is not None:
+        sections[current] = "\n".join(body)
+    errors = []
+    for name in packages:
+        if name not in sections:
+            errors.append(f"{PROVENANCE_FILE}: no '## {name}' section")
+            continue
+        sec = sections[name]
+        if not PROV_DATE.search(sec):
+            errors.append(f"{PROVENANCE_FILE}: {name} lacks an Authored-at ISO date")
+        if not PROV_AGAINST.search(sec):
+            errors.append(f"{PROVENANCE_FILE}: {name} lacks a full 40-hex Authored-against")
+        if "### Citations" not in sec or not PROV_CITE.search(sec.split("### Citations", 1)[1]):
+            errors.append(f"{PROVENANCE_FILE}: {name} lacks a full-SHA citation")
+    for match in BACKTICK_HEX.finditer(text):
+        if len(match.group(1)) != 40:
+            errors.append(f"{PROVENANCE_FILE}: '{match.group(1)}' is not a full 40-hex SHA")
+    if errors:
+        for err in errors:
+            print(f"spec-index: PROVENANCE - {err}", file=sys.stderr)
+        print("spec-index: PROVENANCE - unenforced provenance is unwired; pin "
+              "'Authored-at' + full-SHA citations per active package", file=sys.stderr)
+        return 1
+    print(f"spec-index: provenance OK - {len(packages)} active package(s) pinned")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Render openspec/INDEX.md from spec data.")
     ap.add_argument("--repo", default=None, help="repo root (default: this script's repo)")
@@ -277,9 +350,10 @@ def main() -> int:
         return 0
     if args.check:
         committed = index.read_text(encoding="utf-8")
+        status = check_provenance(root)
         if committed == rendered:
             print(f"spec-index: OK - {index.name} matches the generator")
-            return 0
+            return status
         with tempfile.NamedTemporaryFile("w", suffix="-INDEX.md", delete=False,
                                          encoding="utf-8") as tf:
             tf.write(rendered)

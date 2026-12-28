@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Collaborative slices** (`scripts/collaboration.py`,
+  `docs/COLLABORATIVE_SLICES.md`). Existing OpenSpec packages can be worked
+  concurrently without sharing a checkout: an explicit
+  `devgate.collaboration/v1` manifest declares parent `SL-nnnn` slices and
+  disjoint `PT-nnnn` partitions (never inferred from headings or checkbox
+  order), and a JSON-first surface covers `next`/`status`/`checkout`/
+  `check-in`/`accept`/`release` for humans and agents. Check-in pushes the
+  `work/` branch and submits the exact revision for independent review —
+  never a merge or self-acceptance — on an append-only protected
+  `slice-ledger` branch whose pushes are verified.
+- **Agent and subagent work-session trace** (`session-*` / `agent-*`
+  commands). A partition holder records named child workers, assigned TK IDs,
+  UTC checkpoints, heartbeats and completed or abandoned exact revisions;
+  session check-in never claims, merges or accepts, and the parent integrates
+  completed child commits before its own check-in.
+
 - **Topology hygiene gate** (`scripts/topology_hygiene.py`). A per-organization
   deny-list (literals, regexes, CIDRs, DNS suffixes) is scanned against tracked
   files, staged changes, commit messages, a pushed range or full history.
@@ -17,6 +33,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`topology-hygiene` is in the uniform gate suite** (31 gates). Without a
   deny-list a suite run reports `NOT_RUN` with a named blocker; with one it
   fails closed. The standalone job and hooks are unchanged.
+
+### Fixed
+
+- **Three DG-02 batch seals re-pinned to their committed bytes.** Batch-005,
+  batch-006 and batch-017 manifests (and their aggregate entries) sealed
+  disposition digests that match no recoverable bytes — the sealed pre-images
+  were never committed and the audit's subject commit was orphaned by the
+  documented history rewrites, so `tests/test_dg02_batch_attributes.py` failed
+  at base. The committed disposition bytes are the only backable truth and are
+  now sealed; the original digests are preserved in the failure registry
+  (`FAIL-3d8f0a21`) and in `independent-audit.json`, which is left unedited as
+  the audit's historical claim.
 
 ## [1.9.16] - 2026-12-21
 

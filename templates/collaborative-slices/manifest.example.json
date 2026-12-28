@@ -1,0 +1,71 @@
+{
+  "schema": "devgate.collaboration/v1",
+  "packages": [
+    {
+      "change": "example-add-shared-reader",
+      "alias": "shared-reader",
+      "disposition": "active",
+      "integration": "main",
+      "depends_on": [],
+      "partitions": [
+        {
+          "title": "reader-core",
+          "depends_on": [],
+          "blocked_on": [],
+          "requirements": [
+            {
+              "id": "reader-parses-input",
+              "title": "Reader parses a manifest without executing it",
+              "spec_path": "specs/example/spec.md",
+              "task_refs": ["impl-core", "test-core"]
+            }
+          ],
+          "tasks": [
+            {"id": "impl-core", "section": "implementation", "text": "Implement the reader core.", "checked": false},
+            {"id": "test-core", "section": "tests", "text": "Exercise the reader core with a real fixture.", "checked": false}
+          ]
+        },
+        {
+          "title": "reader-report",
+          "depends_on": [],
+          "blocked_on": [],
+          "requirements": [
+            {
+              "id": "reader-reports-scope",
+              "title": "Reader reports generated scope without inventing completion",
+              "spec_path": "specs/example/spec.md",
+              "task_refs": ["impl-report", "test-report"]
+            }
+          ],
+          "tasks": [
+            {"id": "impl-report", "section": "implementation", "text": "Render the scope report.", "checked": false},
+            {"id": "test-report", "section": "tests", "text": "Call the report path and compare deterministic output.", "checked": false}
+          ]
+        }
+      ]
+    },
+    {
+      "change": "example-follow-up",
+      "alias": "follow-up",
+      "disposition": "planning-only",
+      "integration": "main",
+      "depends_on": ["shared-reader"],
+      "partitions": [
+        {
+          "title": "follow-up-plan",
+          "requirements": [
+            {
+              "id": "follow-up-design",
+              "title": "Design the follow-up work",
+              "spec_path": "specs/example/spec.md",
+              "task_refs": ["plan-task"]
+            }
+          ],
+          "tasks": [
+            {"id": "plan-task", "section": "planning", "text": "Write the follow-up design.", "checked": false}
+          ]
+        }
+      ]
+    }
+  ]
+}

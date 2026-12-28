@@ -232,6 +232,7 @@ green anywhere in this wiring.
 | `regression_check.py` | Changed-file failure-registry checks, file-size limits, package audit, and blocking soft violations. |
 | `run-tests.mjs` | Per-file process isolation, up to eight workers, serial lanes, flake adjudication, and hang-on-exit detection. |
 | `deploy.sh` | Gated build, test, lint, and publish for npm, cargo, pip, or Go projects. |
+| `collaboration.py` | Concurrent parent/partition claims, JSON status, exact-SHA check-in and independent review, with separate child-agent work-session tracing. |
 | `schema-health-check.mjs` | Adapter-based SQLite, PostgreSQL, and MySQL schema validation; skips when unconfigured. |
 | `bundle-size-check.mjs` | Per-file build-output budget (vite's chunkSizeWarningLimit, made fatal) from a `.guardrails/bundle-size.json` overlay; fail-closed on empty input. |
 | `findings_to_spec.py` | Converts registry entries and live findings into OpenSpec requirement skeletons. |
@@ -248,6 +249,29 @@ green anywhere in this wiring.
 | `secret_rotation_check.py` | Scrubbing from `HEAD` is not revocation; an unrevoked detection past its window fails the rotation ledger. |
 | `surface_reach_check.py` | Every declared surface of one artifact must exist and hold identical content. |
 | `evidence_claim_check.py` | `DEFERRED` needs owner, reason, and a future review date; mocks and stubs must point at the real thing or a tracked issue. |
+
+### Concurrent slice coordination
+
+Existing OpenSpec stages can be worked concurrently without sharing a
+checkout. Authors explicitly declare parent slices and distinct requirement/
+task partitions in a manifest; the generator never infers independence from
+headings or task order. After publishing generated `openspec/slices` metadata
+and running the one explicit ledger initialization, humans and agents use the
+same JSON-first interface to discover claimable work, check out a partition,
+check in an exact revision, renew or release claims and submit independent
+reviews. Parent slices remain the integration gates.
+
+Delegated agents and subagents have a **separate work-session trace** inside an
+already held partition: named workers, assigned TK IDs, UTC checkpoints and a
+completed or abandoned child revision. A session check-in is neither a PT
+check-in nor acceptance; the parent integrates completed child commits before
+its own check-in. The tool never runs manifests, spawns/stops LLMs or agents,
+or controls hardware.
+
+See [Collaborative slices and agent work sessions](docs/COLLABORATIVE_SLICES.md)
+for the manifest contract, commands, JSON shapes, review independence and
+operational boundaries, plus the
+[example manifest](templates/collaborative-slices/manifest.example.json).
 
 The six open-item gates run at the enforcement points listed above.
 Push-time CI reports findings after a change lands. The local hook and

@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-27T00:43:01Z",
+ "generated": "2026-12-28T00:47:31Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1560,6 +1560,141 @@
       "sha256": "5edbe5eedadd016c2cf77aba98e4e1a727184e8b0e88952de130151a0128f772",
       "lines": [
        1
+      ]
+     }
+    ]
+   }
+  },
+  "collaborative-slices": {
+   "collab-checkin-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/collaboration.py",
+      "sha256": "9d4b9a7b2eac25ff87b7edfaf33cae1dec37238eec47adfca99f8347ca92fa8b",
+      "lines": [
+       9
+      ]
+     }
+    ]
+   },
+   "collab-claim-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/collaboration_claim.sh",
+      "sha256": "9ed158f417f6b59a8a1de4c4ed008cfd9d0d520901da4edb2471ff332298203e",
+      "lines": [
+       7
+      ]
+     },
+     {
+      "path": "scripts/slice_partitions.py",
+      "sha256": "b20e735c1fd325aa223fe0d918dc54f0415390d27d0b563756ded2edcf89b7bd",
+      "lines": [
+       15
+      ]
+     }
+    ]
+   },
+   "collab-release-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/slice_ledger.py",
+      "sha256": "8376b7208b84e7e87f4e0945309f24e14918705ee817031bb7833e8c08875c41",
+      "lines": [
+       13
+      ]
+     },
+     {
+      "path": "scripts/slice_partitions.py",
+      "sha256": "b20e735c1fd325aa223fe0d918dc54f0415390d27d0b563756ded2edcf89b7bd",
+      "lines": [
+       15
+      ]
+     }
+    ]
+   },
+   "collab-review-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/slice_partition_replay.py",
+      "sha256": "341b95dc2e80ea73c1d7981469e3c7f0983b48fdf6851493863a940ad75216a7",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/slice_partition_store.py",
+      "sha256": "6c8e3ecbd2abfcaaf57c308413aeaefe07a621996ad8a5489e3652d06d3e612a",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "collab-scope-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/collaborative_slices_render.py",
+      "sha256": "876a9f5c70452fd6c335d29a425166ad7e770d1112b64a1641d3e4172e996310",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/collaborative_slices_setup.py",
+      "sha256": "5067eba51934b6ada42c5f3139b10f9bbe504ffe04f1080e7446d5ad6763441f",
+      "lines": [
+       9
+      ]
+     },
+     {
+      "path": "scripts/slice_partition_store.py",
+      "sha256": "6c8e3ecbd2abfcaaf57c308413aeaefe07a621996ad8a5489e3652d06d3e612a",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "collab-sessions-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/slice_session_state.py",
+      "sha256": "19e032ea3c315e338576582ccea064b1e910566255dba92fcf35873c3b10b70b",
+      "lines": [
+       6
+      ]
+     },
+     {
+      "path": "scripts/slice_sessions.py",
+      "sha256": "9a25e208f8e45f3b9f0c6b39f9395d12a295b7f865b0c4ee703a642f76faf7ce",
+      "lines": [
+       7
+      ]
+     }
+    ]
+   },
+   "collab-status-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/collaboration.py",
+      "sha256": "9d4b9a7b2eac25ff87b7edfaf33cae1dec37238eec47adfca99f8347ca92fa8b",
+      "lines": [
+       9
+      ]
+     },
+     {
+      "path": "scripts/collaboration_view.py",
+      "sha256": "5688ca8947ca4e784a8fdbc59c8732fa3bbfd541df6df8b8e829ca83fe8516ee",
+      "lines": [
+       7
       ]
      }
     ]
@@ -8960,7 +9095,7 @@
      },
      {
       "path": "scripts/spec_index.py",
-      "sha256": "870befbe2a07ee8fd0c5175c1680c5e2763602b13f3036f9ee036ac026dc7112",
+      "sha256": "2ff99bdc0a011d0557a9371a63f46ef53f19abb0bdb244f7c94ad09ef94d4a45",
       "lines": [
        2
       ]
@@ -9640,8 +9775,8 @@
   }
  },
  "summary": {
-  "total": 364,
-  "proven": 344,
+  "total": 371,
+  "proven": 351,
   "unproven": 20
  }
 }

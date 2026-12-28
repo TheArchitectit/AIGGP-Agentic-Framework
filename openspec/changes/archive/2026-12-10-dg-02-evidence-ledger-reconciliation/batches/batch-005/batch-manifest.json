@@ -1,6 +1,6 @@
 {
   "batch": "batch-005",
-  "batch_disposition_sha256": "sha256:81b2b8641c5ccf97609759b33578023f2a1637db86a465100349102fb24dd809",
+  "batch_disposition_sha256": "sha256:679189cc261471f6ddf9d0343c34fa5a57691beb874276ab32cf2782bc275be5",
   "canonical_discovery": {
     "checked_in_manifests_reviewed": [
       "openspec/changes/dg-02-evidence-ledger-reconciliation/batches/batch-001/evidence/evidence-manifest.json",
