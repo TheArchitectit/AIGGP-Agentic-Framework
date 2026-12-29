@@ -56,17 +56,23 @@ git push origin main
 python3 .devgate/scripts/slice_partitions.py init
 ```
 
-Initialization creates the remote `slice-ledger` branch only after partition
-metadata exists. It never overwrites an existing ledger and verifies the pushed
-ref. Preserve that protected branch: existing parent events, evidence,
+Initialization creates the remote claim ref `refs/claims/ledger` only after
+partition metadata exists. It never overwrites an existing ledger and verifies
+the pushed ref. Preserve that protected ref: existing parent events, evidence,
 baselines and dependencies remain in `events/`; new PT events use
 `partitions/`. Boards are derived files, not authority to edit history.
 
-The ledger is an ordinary Git branch whose protection and read/write access
-are configured by the repository owner. Protect it against force pushes and
-rewrites. Read operations fetch current refs. Write operations append a
-commit, use a normal push and verify the new remote revision. No command in
-this feature force-pushes or creates a forge issue or pull request.
+The ledger is an ordinary Git ref, not a branch, whose protection and
+read/write access are configured by the repository owner. Protect the ref
+namespace against force pushes and rewrites. Read operations fetch current
+refs. Write operations append a commit, use a normal push and verify the new
+remote revision. No command in this feature force-pushes or creates a forge
+issue or pull request.
+
+A repository that already ran a `slice-ledger` branch migrates by pointing the
+claim ref at the branch tip (`git update-ref refs/claims/ledger
+refs/heads/slice-ledger`) and pushing it; replay reads the same history, and
+the branch can then be deleted without losing claim state.
 
 ## Manifest reference
 
@@ -131,16 +137,19 @@ Missing metadata is an explicit error, not an empty successful candidate list.
 These are observations, not reservations. Re-read status before choosing work
 or retrying. A claim is what reserves a partition.
 
-### Check out and check in a slice
+### Check out and check in a partition
 
 ```bash
 python3 .devgate/scripts/collaboration.py checkout PT-0001 \
-  --agent writer-one --job example-task --slug reader-core
+  --agent writer-one --job example-task
 ```
 
-Checkout atomically validates eligibility, reserves the PT and creates
-`work/reader-core` from the claim's fetched metadata revision. It writes the
-claim handle only to that checkout's Git metadata directory. Find the handle
+Checkout atomically validates eligibility, reserves the PT and creates a
+generated `work/<UTC date>-pt-0001-<claim handle>` branch from the claim's
+fetched metadata revision. Branch names are generated, never chosen: a
+caller-supplied `--slug` is refused, and an `SL-nnnn` parent id is not
+claimable because slice state is derived from its partitions. Checkout writes
+the claim handle only to that checkout's Git metadata directory. Find the handle
 path with `git rev-parse --git-path slice-claims/PT-0001`. The accompanying
 `.env` contains `PARTITION_ID`, `SLICE_ID` and `SLICE_CLAIM`; no script exports
 variables into your shell. Do not commit claim files or share a checkout
@@ -192,23 +201,12 @@ claim cannot accept their own PT. Repository owners must also enforce actual
 reviewer independence, not merely different audit labels. Use `reject --reason`
 instead when the reviewer requests changes.
 
-After all required PTs are accepted, check out their parent to claim and open
-an integration branch:
-
-```bash
-python3 .devgate/scripts/collaboration.py checkout SL-0001 \
-  --agent integrator --slug sl-0001-integration
-python3 .devgate/scripts/collaboration.py check-in SL-0001 \
-  --agent integrator --evidence evidence/example-integration.md
-python3 .devgate/scripts/collaboration.py accept SL-0001 \
-  --agent independent-parent-reviewer --note evidence/example-integration.md
-```
-
-Every accepted PT commit must be an ancestor of the parent integration commit.
-The parent reviewer must also be independent of its PT holders and workers.
-`integrate SL-0001 --agent integrator` is the alternative claim-only command
-when you already have an appropriate `work/` integration branch; it does not
-switch branches. Revalidate rather than starting from an outdated branch.
+After all required PTs are accepted the parent slice's derived state becomes
+accepted on the same commit; a parent is never claimed and has no integration
+branch of its own. Every accepted PT commit must be an ancestor of the
+integration branch, and the reviewer of each PT must be independent of its
+holders and workers. Slice-level events under `events/<SL>.jsonl` are
+archived history: they stay readable for replay and are never extended.
 
 Finally, request the replay gates at the actual revision:
 

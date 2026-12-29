@@ -39,6 +39,35 @@
    boards. Protocol subtools emit `devgate.collaboration.status/v1`. Missing
    published metadata is an error, never an empty successful candidate list.
 
+9. **Claim state lives on a non-branch ref.** The ledger is
+   `refs/claims/ledger`, never a branch, so consumer branch listings and
+   branch-hygiene gates stay clean. Writes build on the fetched tip of the
+   ref, push normally, verify with `ls-remote` that the remote retained the
+   exact revision, and only then update the local ref. Repository owners
+   protect the ref namespace against force pushes and rewrites. A repository
+   migrating from a `slice-ledger` branch points the claim ref at the branch
+   tip first, so history is preserved and the branch can be deleted.
+10. **Only partitions are claimable; slice state is derived.** An `SL-nnnn`
+    parent is an integration gate, never a claimable unit. Its state derives
+    from the registry baseline, archived slice-level events replayed
+    read-only, and its partitions: accepted when the baseline or archive is
+    accepted, or when it has at least one partition and every partition is
+    accepted; otherwise proposed. Registry `blocked_on` entries still block an
+    unaccepted slice. The `integration` claim command is retired, and legacy
+    `events/<SL>.jsonl` history is never extended.
+11. **Work branch names are generated, never chosen.** Checkout creates
+    `work/<UTC claim date>-<pt>-<claim handle>` from the claim output, writes
+    the handle's `.branch` pointer in the checkout's Git metadata, and refuses
+    a caller-supplied `--slug`. The handle makes each claim's branch unique,
+    the date orders branches, and a branch-hygiene check reports any work
+    branch left open without a live claim.
+12. **Landing and retirement are compare-and-delete.** `finish-work` pushes
+    the branch tip to the integration branch, fast-forwards the local
+    integration branch and deletes the work branch only while the remote still
+    equals the reviewed SHA; `retire-work` closes a landed or abandoned branch
+    under the same guard and refuses a branch with a live claim. No helper
+    force-pushes.
+
 ## Limits
 Agent IDs and timestamps are audit labels, not identities or trusted clocks;
 real independence must be enforced by the repository's review permissions. The

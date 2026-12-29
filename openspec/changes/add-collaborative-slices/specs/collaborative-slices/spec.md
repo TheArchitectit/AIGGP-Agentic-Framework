@@ -119,6 +119,94 @@ sessions and integrate completed child commits before its own check-in.
 - **THEN** the trace records the reason and the abandoned revision is not
   required in the parent integration
 
+## MODIFIED Requirements
+
+### Requirement: checking out claims a partition and opens a work branch
+<!-- id: collab-claim-01 -->
+Checkout SHALL atomically validate eligibility, reserve one `PT-nnnn`
+partition, record the claim handle only in the checkout's Git metadata
+directory, and create a generated
+`work/<UTC claim date>-<pt>-<claim handle>` branch from the claim's fetched
+metadata revision; eligibility SHALL honor disposition, parent state,
+dependencies and literal blockers. A slice id is never claimable, and a
+caller-supplied branch slug is refused.
+
+#### Scenario: a second writer checks out a held partition
+- **WHEN** a partition is already claimed, in review or blocked
+- **THEN** checkout fails and reports the current holder and state
+
+#### Scenario: a dependency is not accepted
+- **WHEN** a partition depends on a partition that is not accepted
+- **THEN** checkout refuses and names what the partition waits on
+
+#### Scenario: a slice id is offered for checkout
+- **WHEN** a caller names an `SL-nnnn` parent instead of a partition
+- **THEN** checkout refuses it and points at the partition tool
+
+#### Scenario: a caller chooses a branch slug
+- **WHEN** checkout is called with `--slug`
+- **THEN** it refuses the slug and creates no branch
+
+## ADDED Requirements
+
+### Requirement: claim state lives on a non-branch ref
+<!-- id: collab-ref-01 -->
+Claim state SHALL live on `refs/claims/ledger`, never on a branch. Every write
+SHALL build on the fetched tip of the ref, push normally, verify the remote
+ref retained the exact revision, and update the local ref only afterwards. A
+repository migrating from a `slice-ledger` branch SHALL preserve that branch's
+history by pointing the claim ref at its tip before the branch is deleted.
+
+#### Scenario: two writers race a claim
+- **WHEN** both push a claim commit and the second push is not a fast-forward
+- **THEN** the loser refetches, re-validates and retries, and no claim is
+  reported until the remote retains its commit
+
+#### Scenario: a consumer migrates a slice-ledger branch
+- **WHEN** the claim ref is initialized from an existing `slice-ledger`
+  branch tip
+- **THEN** replay reads the same history and the branch can be deleted without
+  losing claim state
+
+### Requirement: a slice's state is derived from its partitions
+<!-- id: collab-derived-01 -->
+A parent slice SHALL NOT be claimed. Its state SHALL be derived from the
+registry baseline, archived slice-level events replayed read-only, and the
+states of its partitions: accepted when the baseline or archive is accepted,
+or when it has at least one partition and every partition is accepted;
+otherwise proposed. Registry `blocked_on` entries SHALL still block an
+unaccepted slice, and the slice board SHALL follow the derived state on the
+same commit as the partition event that changed it.
+
+#### Scenario: the last partition is accepted
+- **WHEN** every partition of a proposed slice is accepted
+- **THEN** the derived slice state is accepted on the same commit
+
+#### Scenario: a legacy slice-level claim exists
+- **WHEN** replay reads archived `events/<SL>.jsonl` history
+- **THEN** that history stays readable and is never extended by a new
+  slice-level claim
+
+### Requirement: work branches are generated from the claim
+<!-- id: collab-branch-01 -->
+Checkout SHALL name the work branch
+`work/<UTC claim date>-<pt>-<claim handle>` from the claim output and SHALL
+write the handle's `.branch` pointer in the checkout's Git metadata. A branch
+left open without a live claim SHALL be reported by the branch-hygiene check,
+and finish-work or retire-work SHALL remove it only under the
+compare-and-delete guard.
+
+#### Scenario: a landed branch is left behind
+- **WHEN** a work branch's partition is accepted or abandoned but the branch
+  still exists
+- **THEN** the hygiene check reports it until finish-work or retire-work
+  removes it
+
+#### Scenario: a branch changes after review
+- **WHEN** the remote work branch no longer equals the reviewed SHA at
+  landing
+- **THEN** the compare-and-delete guard refuses to delete it
+
 States stay WIRED until an independent audit seals the evidence (task 4.1);
 the named tests run in CI.
 
