@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# spec: collab-branch-01
 # Land a reviewed work tip and retire only that exact branch. No ledger changes.
 set -euo pipefail
 die() { printf 'finish-work: %s\n' "$*" >&2; exit 1; }

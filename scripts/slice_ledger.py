@@ -18,7 +18,7 @@ Exit codes: 0 ok | 1 refused or gate FAIL | 2 usage | 3 gate NOT_RUN
             10 already held | 11 dependency or blocker unmet
             12 remote unreachable or push refused (fail closed) | 13 lost race
 """
-# spec: collab-release-01
+# spec: collab-ref-01, collab-release-01
 import argparse, datetime, json, os, random, signal, subprocess, sys, tempfile, time, uuid
 
 # Keep this executable and its imported form on one module/exception identity.

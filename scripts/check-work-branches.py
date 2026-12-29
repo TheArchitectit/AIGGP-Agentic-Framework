@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: collab-branch-01
 """check-work-branches.py — no work branch is left open without a live claim.
 
 Gate id: work-branches. Emits the uniform gate-report line.

@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-28T01:00:06Z",
+ "generated": "2026-12-29T21:41:51Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1566,14 +1566,47 @@
    }
   },
   "collaborative-slices": {
+   "collab-branch-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/check-work-branches.py",
+      "sha256": "e0661172fd2269061fe047b98426a8584566a28703066b923cfe5473566b39c8",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/collaboration_claim.sh",
+      "sha256": "1a4d18c7e89f8468c56159c04d2326e91a55fc15e4ea275eb22e8096450445d1",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/finish-work.sh",
+      "sha256": "9e7900b4f286be4e122ca85efd9f2973cc0f689be47eb1cdb6d4870d271aabba",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/retire-work.sh",
+      "sha256": "0fa2989d0376f2067bb9a173358495ae4e591586fdcb577410790117d510f4db",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
    "collab-checkin-01": {
     "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "9d4b9a7b2eac25ff87b7edfaf33cae1dec37238eec47adfca99f8347ca92fa8b",
+      "sha256": "96985f119487d4f87ba7af9ec32355b0331917658d8c752ba388d91d9d7b2743",
       "lines": [
-       9
+       11
       ]
      }
     ]
@@ -1583,16 +1616,62 @@
     "sources": [
      {
       "path": "scripts/collaboration_claim.sh",
-      "sha256": "9ed158f417f6b59a8a1de4c4ed008cfd9d0d520901da4edb2471ff332298203e",
+      "sha256": "1a4d18c7e89f8468c56159c04d2326e91a55fc15e4ea275eb22e8096450445d1",
       "lines": [
-       7
+       2,
+       15
       ]
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "b20e735c1fd325aa223fe0d918dc54f0415390d27d0b563756ded2edcf89b7bd",
+      "sha256": "41bbad7f5c621b2979105e1f95b30eb39a54c8b97af0c253a64387805f2f3daf",
       "lines": [
-       15
+       16
+      ]
+     }
+    ]
+   },
+   "collab-derived-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/slice_partition_replay.py",
+      "sha256": "f346de3d5c1f2a7b13e053e21fd4752f968f10ba5b40e8b4ac9198ab06c7289c",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/slice_partition_store.py",
+      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/slice_partitions.py",
+      "sha256": "41bbad7f5c621b2979105e1f95b30eb39a54c8b97af0c253a64387805f2f3daf",
+      "lines": [
+       16
+      ]
+     }
+    ]
+   },
+   "collab-ref-01": {
+    "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/slice_ledger.py",
+      "sha256": "9de5dc6dc3c3476138803001e68f3065555326eac128e5cdb209e872794226c4",
+      "lines": [
+       21
+      ]
+     },
+     {
+      "path": "scripts/slice_partition_store.py",
+      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
+      "lines": [
+       2
       ]
      }
     ]
@@ -1602,16 +1681,16 @@
     "sources": [
      {
       "path": "scripts/slice_ledger.py",
-      "sha256": "8376b7208b84e7e87f4e0945309f24e14918705ee817031bb7833e8c08875c41",
+      "sha256": "9de5dc6dc3c3476138803001e68f3065555326eac128e5cdb209e872794226c4",
       "lines": [
-       13
+       21
       ]
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "b20e735c1fd325aa223fe0d918dc54f0415390d27d0b563756ded2edcf89b7bd",
+      "sha256": "41bbad7f5c621b2979105e1f95b30eb39a54c8b97af0c253a64387805f2f3daf",
       "lines": [
-       15
+       16
       ]
      }
     ]
@@ -1621,14 +1700,14 @@
     "sources": [
      {
       "path": "scripts/slice_partition_replay.py",
-      "sha256": "341b95dc2e80ea73c1d7981469e3c7f0983b48fdf6851493863a940ad75216a7",
+      "sha256": "f346de3d5c1f2a7b13e053e21fd4752f968f10ba5b40e8b4ac9198ab06c7289c",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/slice_partition_store.py",
-      "sha256": "6c8e3ecbd2abfcaaf57c308413aeaefe07a621996ad8a5489e3652d06d3e612a",
+      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
       "lines": [
        2
       ]
@@ -1654,7 +1733,7 @@
      },
      {
       "path": "scripts/slice_partition_store.py",
-      "sha256": "6c8e3ecbd2abfcaaf57c308413aeaefe07a621996ad8a5489e3652d06d3e612a",
+      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
       "lines": [
        2
       ]
@@ -1685,9 +1764,9 @@
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "9d4b9a7b2eac25ff87b7edfaf33cae1dec37238eec47adfca99f8347ca92fa8b",
+      "sha256": "96985f119487d4f87ba7af9ec32355b0331917658d8c752ba388d91d9d7b2743",
       "lines": [
-       9
+       11
       ]
      },
      {
@@ -9775,8 +9854,8 @@
   }
  },
  "summary": {
-  "total": 371,
-  "proven": 351,
+  "total": 374,
+  "proven": 354,
   "unproven": 20
  }
 }

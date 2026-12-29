@@ -1,5 +1,5 @@
 """Partition metadata, eligibility and append-only Git transactions."""
-# spec: collab-review-01, collab-scope-01
+# spec: collab-ref-01, collab-derived-01, collab-review-01, collab-scope-01
 import hashlib
 import json
 import os

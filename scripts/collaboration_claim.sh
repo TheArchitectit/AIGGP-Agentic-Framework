@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# spec: collab-claim-01, collab-branch-01
 # Usage: collaboration_claim.sh <PT-ID|partition alias> --agent <id>
 # [--operator <login>] [--job <id>] [--base origin/main]
 # Only a partition is claimable; a slice-level id is refused.

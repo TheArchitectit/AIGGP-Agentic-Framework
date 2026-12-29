@@ -13,7 +13,7 @@ Imports resolve siblings from this checkout or origin/main for piped commands.
 Exit codes: 0 ok | 1 refused/gate FAIL | 2 usage | 3 NOT_RUN | 10 already held
 | 11 dependency/blocker unmet | 12 remote/push refused | 13 lost race.
 """
-# spec: collab-claim-01, collab-release-01
+# spec: collab-claim-01, collab-release-01, collab-derived-01
 import argparse
 import json
 import os

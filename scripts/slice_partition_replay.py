@@ -1,5 +1,5 @@
 """Global v1+v2 replay and acceptance-evidence checks for the protected ledger."""
-# spec: collab-review-01
+# spec: collab-derived-01, collab-review-01
 import copy
 import re
 import sys

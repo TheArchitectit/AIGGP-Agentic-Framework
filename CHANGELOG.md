@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-29
+
+### Added
+
+- **Collaborative slices: non-branch claim ledger, derived parents and
+  generated work branches** (`openspec/changes/add-collaborative-slices`,
+  tasks 5.1-5.6). Claim state moves to `refs/claims/ledger` with a
+  history-preserving migration from a `slice-ledger` branch; only PT
+  partitions are claimable and a slice's state is derived from its
+  partitions; checkout creates `work/<UTC date>-<pt>-<claim handle>` and
+  refuses `--slug`; consumer workflow helpers (`check-work-branches.py`,
+  `finish-work.sh`, `retire-work.sh`) land and retire work under a
+  compare-and-delete guard.
+
+### Changed
+
+- `collaboration.py`, `collaboration_claim.sh`, `slice_ledger.py`,
+  `slice_partitions.py`, `slice_partition_store.py` and
+  `slice_partition_replay.py` implement the amended protocol; the
+  `integration` command and slice-level claims are retired, and the slice
+  board follows derived state on the same commit as each partition event.
+
 ## [1.10.1] - 2026-12-28
 
 ### Fixed

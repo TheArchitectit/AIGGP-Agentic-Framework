@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# spec: collab-branch-01
 # Close one work/ branch by compare-and-delete. No ledger changes.
 # usage: bash scripts/retire-work.sh work/<name> <expected-full-sha> [--abandon]
 # Without --abandon the tip must already be contained in origin/main.
