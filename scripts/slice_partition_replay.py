@@ -45,8 +45,28 @@ def live_scope_error(store, event, pt=None, sid=None, at_claim=False):
     return None
 
 
+def derived_parents(reg, parts, states, replayed):
+    """A slice's state from its partitions, for replay-time eligibility.
+
+    `replayed` holds the slice-level state as replayed so far, so a slice the
+    archived slice-level events end in accepted stays accepted here too.
+    """
+    out = {}
+    for sid, row in reg.items():
+        state = ledger.baseline(row)
+        mine = [pt for pt in parts if parts[pt]["slice"] == sid]
+        base = (row.get("baseline") or {}).get("state", "proposed")
+        archived = replayed.get(sid, {}).get("state", "proposed")
+        if (base == "accepted" or archived == "accepted"
+                or (mine and all(states[pt]["state"] == "accepted" for pt in mine))):
+            state["state"] = "accepted"
+        out[sid] = state
+    return out
+
+
 def _replay(st, event, parents, reg, disp, parts, states, findings, pt):
     if event.get("type") == "claim" and pt in parts:
+        parents = derived_parents(reg, parts, states, parents)
         if not eligible(reg, parts, disp, parents, states, pt):
             sid = parts[pt]["slice"]
             reasons = []
@@ -96,7 +116,7 @@ def integration_error(sid, scope, parent, states, parts, reviewer=None):
 
 def check(store):
     def report(result, detail):
-        print("gate-report: slice-partitions %s — %s" % (result, detail))
+        print("gate-report: claim-ledger %s — %s" % (result, detail))
 
     try:
         store.led.fetch()
@@ -106,7 +126,7 @@ def check(store):
             return 3
         tip = store.led.tip()
         if tip is None:
-            raise Refused(1, "registry exists but ledger branch is missing")
+            raise Refused(1, "registry exists but the claim ref is missing")
         if ledger.git("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
             raise Refused(1, "shallow clone; check out with full history")
         findings = []
@@ -207,14 +227,15 @@ def check(store):
                                 findings.append(error)
                         if event["type"] == "release":
                             partition_scopes.pop(key, None)
+        derived = derived_parents(reg, parts, states, parents)
         for pt, p in parts.items():
             state, sid = states[pt], p["slice"]
             if state["state"] in ("claimed", "in_review", "blocked") and pt in partition_scopes:
                 error = live_scope_error(store, partition_scopes[pt], pt=pt, at_claim=True)
                 if error:
                     findings.append(error)
-            if state["state"] in ("claimed", "in_review", "blocked") and parents[sid]["state"] != "proposed":
-                findings.append("%s is live under a %s parent" % (pt, parents[sid]["state"]))
+            if state["state"] in ("claimed", "in_review", "blocked") and derived[sid]["state"] != "proposed":
+                findings.append("%s is live under a %s parent" % (pt, derived[sid]["state"]))
             if state["state"] == "accepted":
                 where = "%s/%s" % (store.led.remote, reg[sid].get("integration", store.led.default))
                 if not state["commit"] or ledger.git(
@@ -223,15 +244,13 @@ def check(store):
                 elif not state["note"] or ledger.git(
                         "cat-file", "-e", "%s:%s" % (state["commit"], state["note"]), ok=False).returncode:
                     findings.append("%s: reviewer note missing at accepted commit" % pt)
-        for finding in findings:
-            print("[slice-partitions] " + finding, file=sys.stderr)
         for sid, event in parent_scopes.items():
             if parents[sid]["state"] in ("claimed", "in_review", "blocked"):
                 error = live_scope_error(store, event, sid=sid, at_claim=True)
                 if error:
                     findings.append(error)
         for finding in findings:
-            print("[slice-partitions] " + finding, file=sys.stderr)
+            print("[claim-ledger] " + finding, file=sys.stderr)
         report("FAIL" if findings else "OK", "%d parents; %d partitions; %d finding(s); tip %s" % (
             len(reg), len(parts), len(findings), tip[:12]))
         return 1 if findings else 0

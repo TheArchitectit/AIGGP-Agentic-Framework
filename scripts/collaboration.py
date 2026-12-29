@@ -4,7 +4,9 @@
 Run from a consumer checkout after installing DevGate under .devgate. JSON is
 printed to stdout by default; use --human before status/next for boards or IDs.
 An agent name is an audit label, not an identity or authorization credential.
-Checkout reserves a partition. Check-in pushes and submits; it never accepts.
+Checkout reserves a partition and opens work/<UTC date>-<claimed id>-<claim
+handle>. Check-in pushes and submits; it never accepts. Finish-work lands and
+retires the branch; retire-work closes a landed or abandoned one.
 """
 # spec: collab-checkin-01, collab-status-01
 import argparse
@@ -98,13 +100,14 @@ def read_json(tool, *args):
 
 
 def canonical_unit(root, unit):
-    if unit.startswith("PT-"):
+    """Resolve a PT-nnnn or a partition alias to the canonical partition id."""
+    if re.fullmatch(r"PT-[0-9]{4}", unit or ""):
         return unit
     rows = [json.loads(line) for line in git(
-        root, "show", "origin/main:openspec/slices/registry.jsonl").splitlines() if line]
+        root, "show", "origin/main:openspec/slices/partitions.jsonl").splitlines() if line]
     matches = [row["id"] for row in rows if unit in (row["id"], row.get("alias"))]
     if len(matches) != 1:
-        raise Failure(1, "cannot resolve checked-out parent; inspect status before retrying")
+        raise Failure(2, "only a partition (PT-nnnn) is claimable; cannot resolve %s" % unit)
     return matches[0]
 
 
@@ -112,8 +115,8 @@ def checkin(args):
     unit = args.unit
     root = Path(git(".", "rev-parse", "--show-toplevel"))
     branch = git(root, "branch", "--show-current")
-    if not re.fullmatch(r"(?:SL|PT)-[0-9]{4}", unit or ""):
-        raise Usage("check-in requires the canonical SL-nnnn or PT-nnnn ID")
+    if not re.fullmatch(r"PT-[0-9]{4}", unit or ""):
+        raise Usage("check-in requires a partition (PT-nnnn) ID; slice claims are retired")
     if not branch.startswith("work/"):
         raise Failure(2, "check in from a work/ branch created by checkout, not the integration branch")
     if git(root, "status", "--porcelain"):
@@ -130,8 +133,7 @@ def checkin(args):
     observed = git(root, "ls-remote", "--heads", "origin", ref).split()
     if len(observed) != 2 or observed[0] != revision or observed[1] != ref:
         raise Failure(1, "remote work branch verification failed; nothing was submitted")
-    tool = "slice_partitions.py" if unit.startswith("PT-") else "slice_ledger.py"
-    return protocol("check-in", tool, "submit", unit, "--agent", args.agent,
+    return protocol("check-in", "slice_partitions.py", "submit", unit, "--agent", args.agent,
                     "--commit", revision, "--evidence", *args.evidence,
                     data={"unit": unit, "branch": branch, "commit": revision,
                           "state": "in_review", "review": "independent",
@@ -141,7 +143,7 @@ def checkin(args):
 def checkout(args):
     command = ["bash", str(SOURCE / "collaboration_claim.sh"),
                args.unit, "--agent", args.agent]
-    for name in ("operator", "job", "slug"):
+    for name in ("operator", "job"):
         value = getattr(args, name)
         if value:
             command += ["--" + name, value]
@@ -167,19 +169,16 @@ def parser():
         p = sub.add_parser(name)
         if name == "status":
             p.add_argument("unit", nargs="?")
-    p = sub.add_parser("checkout", help="claim a partition and create work/<slug>")
-    p.add_argument("unit", help="PT-nnnn, SL-nnnn, or a registry alias")
-    for name in ("agent", "operator", "job", "slug"):
+    p = sub.add_parser("checkout",
+                       help="claim a partition and open its dated, unique work/ branch")
+    p.add_argument("unit", help="PT-nnnn or a partition alias")
+    for name in ("agent", "operator", "job"):
         p.add_argument("--" + name, default=os.environ.get("SLICE_AGENT") if name == "agent" else None,
                        required=name == "agent" and not os.environ.get("SLICE_AGENT"))
     p = sub.add_parser("check-in", help="push work/ and submit HEAD for independent review")
     p.add_argument("unit")
     p.add_argument("--agent", default=os.environ.get("SLICE_AGENT"), required=True)
     p.add_argument("--evidence", nargs="+", required=True)
-    p = sub.add_parser("integrate", help="claim completed parent integration")
-    p.add_argument("unit")
-    p.add_argument("--agent", required=True)
-    p.add_argument("--operator")
     for name in ("accept", "reject"):
         p = sub.add_parser(name, help="independent reviewer operation")
         p.add_argument("unit")
@@ -222,11 +221,7 @@ def main(argv=None):
             return json_protocol(operation, "slice_partitions.py", *arguments)
         if operation in ("check", "init"):
             return protocol(operation, "slice_partitions.py", operation)
-        if operation == "integrate":
-            return protocol(operation, "slice_partitions.py", "integration", args.unit,
-                            "--agent", args.agent,
-                            *(["--operator", args.operator] if args.operator else []))
-        tool = "slice_partitions.py" if args.unit.startswith("PT-") else "slice_ledger.py"
+        tool = "slice_partitions.py"
         extra = []
         for name in ("commit", "note", "reason"):
             value = getattr(args, name, None)

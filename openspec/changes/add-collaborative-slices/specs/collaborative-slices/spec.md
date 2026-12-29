@@ -23,9 +23,11 @@ state.
 <!-- id: collab-claim-01 -->
 Checkout SHALL atomically validate eligibility, reserve one `PT-nnnn`
 partition, record the claim handle only in the checkout's Git metadata
-directory, and create a `work/` branch from the claim's fetched metadata
-revision; eligibility SHALL honor disposition, parent state, dependencies and
-literal blockers.
+directory, and create a generated
+`work/<UTC claim date>-<pt>-<claim handle>` branch from the claim's fetched
+metadata revision; eligibility SHALL honor disposition, parent state,
+dependencies and literal blockers. A slice id is never claimable, and a
+caller-supplied branch slug is refused.
 
 #### Scenario: a second writer checks out a held partition
 - **WHEN** a partition is already claimed, in review or blocked
@@ -34,6 +36,14 @@ literal blockers.
 #### Scenario: a dependency is not accepted
 - **WHEN** a partition depends on a partition that is not accepted
 - **THEN** checkout refuses and names what the partition waits on
+
+#### Scenario: a slice id is offered for checkout
+- **WHEN** a caller names an `SL-nnnn` parent instead of a partition
+- **THEN** checkout refuses it and points at the partition tool
+
+#### Scenario: a caller chooses a branch slug
+- **WHEN** checkout is called with `--slug`
+- **THEN** it refuses the slug and creates no branch
 
 ### Requirement: status shows who holds what and what blocks work
 <!-- id: collab-status-01 -->
@@ -119,36 +129,6 @@ sessions and integrate completed child commits before its own check-in.
 - **THEN** the trace records the reason and the abandoned revision is not
   required in the parent integration
 
-## MODIFIED Requirements
-
-### Requirement: checking out claims a partition and opens a work branch
-<!-- id: collab-claim-01 -->
-Checkout SHALL atomically validate eligibility, reserve one `PT-nnnn`
-partition, record the claim handle only in the checkout's Git metadata
-directory, and create a generated
-`work/<UTC claim date>-<pt>-<claim handle>` branch from the claim's fetched
-metadata revision; eligibility SHALL honor disposition, parent state,
-dependencies and literal blockers. A slice id is never claimable, and a
-caller-supplied branch slug is refused.
-
-#### Scenario: a second writer checks out a held partition
-- **WHEN** a partition is already claimed, in review or blocked
-- **THEN** checkout fails and reports the current holder and state
-
-#### Scenario: a dependency is not accepted
-- **WHEN** a partition depends on a partition that is not accepted
-- **THEN** checkout refuses and names what the partition waits on
-
-#### Scenario: a slice id is offered for checkout
-- **WHEN** a caller names an `SL-nnnn` parent instead of a partition
-- **THEN** checkout refuses it and points at the partition tool
-
-#### Scenario: a caller chooses a branch slug
-- **WHEN** checkout is called with `--slug`
-- **THEN** it refuses the slug and creates no branch
-
-## ADDED Requirements
-
 ### Requirement: claim state lives on a non-branch ref
 <!-- id: collab-ref-01 -->
 Claim state SHALL live on `refs/claims/ledger`, never on a branch. Every write
@@ -171,12 +151,11 @@ history by pointing the claim ref at its tip before the branch is deleted.
 ### Requirement: a slice's state is derived from its partitions
 <!-- id: collab-derived-01 -->
 A parent slice SHALL NOT be claimed. Its state SHALL be derived from the
-registry baseline, archived slice-level events replayed read-only, and the
-states of its partitions: accepted when the baseline or archive is accepted,
-or when it has at least one partition and every partition is accepted;
-otherwise proposed. Registry `blocked_on` entries SHALL still block an
-unaccepted slice, and the slice board SHALL follow the derived state on the
-same commit as the partition event that changed it.
+registry baseline, archived slice-level events replayed read-only, and its
+partitions: accepted when the baseline or archive is accepted, or when every
+partition is accepted; otherwise proposed. Registry `blocked_on` entries SHALL
+still block an unaccepted slice, and the slice board SHALL follow the derived
+state on the same commit as the partition event.
 
 #### Scenario: the last partition is accepted
 - **WHEN** every partition of a proposed slice is accepted
@@ -207,7 +186,7 @@ compare-and-delete guard.
   landing
 - **THEN** the compare-and-delete guard refuses to delete it
 
-States stay WIRED until an independent audit seals the evidence (task 4.1);
+States stay WIRED until an independent audit seals the evidence (tasks 4.1 and 5.6);
 the named tests run in CI.
 
 | Requirement | Status | Implementation | Verification |
@@ -219,3 +198,6 @@ the named tests run in CI.
 | `collab-review-01` | **WIRED** | `scripts/slice_partition_store.py`, `scripts/slice_partition_replay.py` | `tests/test_collaborative_slices_protocol.py` |
 | `collab-release-01` | **WIRED** | `scripts/slice_ledger.py`, `scripts/slice_partitions.py` | `tests/test_collaborative_slices_protocol.py` |
 | `collab-sessions-01` | **WIRED** | `scripts/slice_sessions.py`, `scripts/slice_session_state.py` | `tests/test_collaboration_workflow.py` |
+| `collab-ref-01` | **WIRED** | `scripts/slice_ledger.py`, `scripts/slice_partition_store.py` | `tests/test_collaborative_slices_protocol.py` |
+| `collab-derived-01` | **WIRED** | `scripts/slice_partition_store.py`, `scripts/slice_partition_replay.py` | `tests/test_collaborative_slices_protocol.py` |
+| `collab-branch-01` | **WIRED** | `scripts/collaboration_claim.sh`, `scripts/check-work-branches.py`, `scripts/finish-work.sh`, `scripts/retire-work.sh` | `tests/test_work_branch_policy.py`, `tests/test_finish_work.py` |

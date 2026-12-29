@@ -1,4 +1,4 @@
-"""Public collaboration CLI: setup, two writers, child traces and integration.
+"""Public collaboration CLI: setup, two writers, child traces and derived slice state.
 
 All remotes are disposable local bare repositories. Reviewer README files are
 fixture content, not claims of a real project review. No live ledger or hosted
@@ -62,6 +62,7 @@ class CollaborationTest(unittest.TestCase):
         self.a, self.b, self.reviewer, self.child = [root / name for name in
                                                       ("a", "b", "reviewer", "child")]
         self.command(self.a, "init")
+        self.branches = {}
 
     def tearDown(self):
         self.temp.cleanup()
@@ -94,8 +95,9 @@ class CollaborationTest(unittest.TestCase):
         return data
 
     def append_event(self, directory, unit, event):
-        git(self.reviewer, "fetch", "-q", "origin")
-        git(self.reviewer, "checkout", "-q", "-B", "audit-holder", "origin/slice-ledger")
+        git(self.reviewer, "fetch", "-q", "origin",
+            "+refs/claims/ledger:refs/claims/ledger")
+        git(self.reviewer, "checkout", "-q", "-B", "audit-holder", "refs/claims/ledger")
         path = self.reviewer / directory / (unit + ".jsonl")
         path.parent.mkdir(exist_ok=True)
         event.setdefault("ts", datetime.datetime.now(datetime.timezone.utc).strftime(
@@ -103,7 +105,7 @@ class CollaborationTest(unittest.TestCase):
         with path.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(event) + "\n")
         git(self.reviewer, "commit", "-qam", "append adversarial ledger fixture")
-        git(self.reviewer, "push", "-q", "origin", "HEAD:slice-ledger")
+        git(self.reviewer, "push", "-q", "origin", "HEAD:refs/claims/ledger")
 
     def checkout(self, writer, pt, agent):
         result = self.command(writer, "checkout", pt, "--agent", agent, "--job", "fixture")
@@ -111,7 +113,14 @@ class CollaborationTest(unittest.TestCase):
         self.assertEqual(result["partition"]["scope_commit"],
                          git(writer, "rev-parse", "origin/main").stdout.strip())
         self.assertFalse((writer / "one.txt").exists())
-        return result["partition"]["claim"]
+        # The branch name is generated from the claim: dated, the claimed id and
+        # the claim handle, so two claims of one unit never share a branch.
+        claim = result["partition"]["claim"]
+        today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        self.assertEqual(result["branch"], "work/%s-%s-%s" % (today, pt.lower(), claim))
+        self.assertEqual(git(writer, "branch", "--show-current").stdout.strip(), result["branch"])
+        self.branches[pt] = result["branch"]
+        return claim
 
     def write_and_checkin(self, writer, pt, agent):
         filename = "writer-" + pt.lower() + ".txt"
@@ -130,11 +139,12 @@ class CollaborationTest(unittest.TestCase):
         return git(self.reviewer, "rev-parse", "origin/main").stdout.strip()
 
     def accept(self, pt):
-        git(self.reviewer, "fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*")
+        git(self.reviewer, "fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*",
+            "+refs/claims/ledger:refs/claims/ledger")
         where = "partitions/%s.jsonl" % pt
-        last = git(self.reviewer, "show", "origin/slice-ledger:" + where).stdout.splitlines()[-1]
+        last = git(self.reviewer, "show", "refs/claims/ledger:" + where).stdout.splitlines()[-1]
         submitted = json.loads(last)["commit"]
-        merge = self.merge_work("work/" + pt.lower())
+        merge = self.merge_work(self.branches[pt])
         self.assertEqual(git(self.reviewer, "merge-base", "--is-ancestor", submitted, merge).returncode, 0)
         result = self.command(self.reviewer, "accept", pt, "--agent", "independent-reviewer",
                               "--note", "evidence/review.md")
@@ -155,7 +165,7 @@ class CollaborationTest(unittest.TestCase):
             self.accept(pt)
         self.command(self.a, "check")
 
-    def test_setup_two_writers_child_trace_and_parent_integration(self):
+    def test_setup_two_writers_child_trace_and_derived_slice(self):
         found = self.command(self.a, "next")
         self.assertEqual({row["id"] for row in found["claimable"]}, {"PT-0001", "PT-0002"})
         self.assertNotIn("PT-0003", json.dumps(found))
@@ -208,20 +218,16 @@ class CollaborationTest(unittest.TestCase):
         self.assertIn("participated", rejected["message"])
         self.command(self.reviewer, "accept", "PT-0001", "--agent", "independent-reviewer",
                      "--note", "evidence/review.md")
-        self.command(self.a, "integrate", "SL-0001", "--agent", "writer-a")
-        integration = self.command(self.a, "check-in", "SL-0001", "--agent", "writer-a",
-                                   "--evidence", "evidence/review.md")
-        self.command(self.reviewer, "accept", "SL-0001", "--agent", "independent-parent-reviewer",
-                     "--note", "evidence/review.md")
         final = self.command(self.b, "status")["status"]
-        self.assertEqual(final["slices"]["SL-0001"]["commit"], integration["commit"])
+        # A slice is never claimed: its state is derived from its partitions.
         self.assertEqual(final["slices"]["SL-0001"]["state"], "accepted")
         self.assertEqual(final["partitions"]["PT-0001"]["sessions"][session["session_id"]]["state"],
                          "completed")
+        landed = git(self.reviewer, "rev-parse", "origin/main").stdout.strip()
         for pt, commit in (("PT-0002", b["commit"]), ("PT-0001", merge)):
             self.assertEqual(git(self.reviewer, "merge-base", "--is-ancestor", commit,
-                                 final["slices"]["SL-0001"]["commit"]).returncode, 0, pt)
-        board = git(self.reviewer, "show", "origin/slice-ledger:PARTITIONS.md").stdout
+                                 landed).returncode, 0, pt)
+        board = git(self.reviewer, "show", "refs/claims/ledger:PARTITIONS.md").stdout
         self.assertIn("Last activity (UTC)", board)
         self.assertEqual(self.raw(self.reviewer, ".devgate/scripts/slice_ledger.py", "check").returncode, 0)
         self.assertEqual(self.raw(self.reviewer, ".devgate/scripts/slice_partitions.py", "check").returncode, 0)
@@ -239,27 +245,16 @@ class CollaborationTest(unittest.TestCase):
         check = self.raw(self.a, ".devgate/scripts/slice_partitions.py", "check")
         self.assertEqual(check.returncode, 1, check.stdout + check.stderr)
         self.assertIn("accepted commit differs from submitted commit", check.stderr)
-        events = git(self.reviewer, "show", "origin/slice-ledger:partitions/PT-0001.jsonl").stdout
+        events = git(self.reviewer, "show", "refs/claims/ledger:partitions/PT-0001.jsonl").stdout
         self.assertEqual(json.loads(events.splitlines()[1])["commit"], submitted["commit"])
 
-    def test_incomplete_parent_integration_is_refused_and_replay_fails(self):
+    def test_slice_level_lifecycle_is_refused(self):
         self.two_accepted()
-        self.command(self.a, "integrate", "SL-0001", "--agent", "writer-a")
-        first = git(self.a, "rev-parse", "origin/work/pt-0001").stdout.strip()
-        self.assertNotEqual(git(self.reviewer, "rev-parse", "origin/main").stdout.strip(), first)
-        failed = self.failure(self.a, "check-in", "SL-0001", "--agent", "writer-a",
-                              "--evidence", "evidence/review.md")
-        self.assertIn("does not contain PT-0002 accepted", failed["message"])
-        handle = (self.a / ".git" / "slice-claims" / "SL-0001").read_text().strip()
-        self.append_event("events", "SL-0001", {
-            "type": "submit", "slice": "SL-0001", "agent": "writer-a", "claim": handle,
-            "commit": first, "evidence": ["evidence/review.md"]})
-        self.append_event("events", "SL-0001", {
-            "type": "accept", "slice": "SL-0001", "agent": "independent-reviewer",
-            "commit": first, "note": "evidence/review.md"})
-        check = self.raw(self.a, ".devgate/scripts/slice_partitions.py", "check")
-        self.assertEqual(check.returncode, 1, check.stdout + check.stderr)
-        self.assertIn("does not contain accepted partitions: PT-0002", check.stderr)
+        for operation, extra in (("integrate", []),
+                                 ("check-in", ["--evidence", "evidence/review.md"])):
+            result = self.command(self.a, operation, "SL-0001", "--agent", "writer-a",
+                                  *extra, trusted=False)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

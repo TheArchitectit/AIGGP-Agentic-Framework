@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""slice_partitions.py: append-only partition claims (slice-ledger/v2).
+"""slice_partitions.py: append-only partition claims (claim-ledger/v1).
 
-The v1 parent ledger remains under events/. New partition events use
-partitions/<PT>.jsonl on the same protected branch; no history is rewritten.
-Each PT owns disjoint canonical requirements and stable TK identities. Distinct
-PTs may be worked concurrently; the parent accepts only after all its PTs.
+Partition events use partitions/<PT>.jsonl on the protected claim ref
+refs/claims/ledger; no history is rewritten. Each PT owns disjoint canonical
+requirements and stable TK identities. Distinct PTs may be worked concurrently.
+A slice is never claimed: its state is derived from its partitions. Legacy
+events/<SL>.jsonl history stays readable for replay and is never extended.
 Disposition, scope blockers and dependency eligibility fail closed. A claim is
 not device/model/driver authorization or independent acceptance.
 
@@ -60,13 +61,13 @@ session_rules = load("slice_session_state")
 check = load("slice_partition_replay").check
 
 Refused = ledger.Refused
-VERSION = "slice-ledger/v2"
-ID = re.compile(r"^(SL|PT)-\d{4}$")
+VERSION = "claim-ledger/v1"
+ID = re.compile(r"^PT-\d{4}$")
 
 
 def valid_id(value):
     if not value or not ID.match(value):
-        raise Refused(2, "invalid id %r (need SL-nnnn or PT-nnnn)" % value)
+        raise Refused(2, "invalid claim id %r: only a partition (PT-nnnn) is claimable" % value)
     return value
 
 
@@ -178,38 +179,6 @@ def change(store, args, type_):
     return store.transact(pt, build)
 
 
-def integration(store, args):
-    sid = valid_id(args.slice)
-    if sid.startswith("PT-"):
-        raise Refused(2, "integration needs a parent SL id")
-
-    def build(reg, parts, disp, parents, parts_st):
-        if sid not in reg:
-            raise Refused(2, "no slice %s" % sid)
-        if disp.get(reg[sid]["change"], {}).get("disposition") != "active":
-            raise Refused(11, "%s is not an active package" % sid)
-        if parents[sid]["state"] != "proposed":
-            raise Refused(10, "%s is %s" % (sid, parents[sid]["state"]))
-        if parent_unmet(reg, parents, sid):
-            raise Refused(11, "%s waits on %s" % (sid, parent_unmet(reg, parents, sid)))
-        mine = [pt for pt, p in parts.items() if p["slice"] == sid]
-        if not mine:
-            raise Refused(2, "%s has no partitions; claim it directly" % sid)
-        unfinished = [pt for pt in mine if parts_st[pt]["state"] != "accepted"]
-        if unfinished:
-            raise Refused(11, "integration needs every partition accepted: %s" % ", ".join(unfinished))
-        event = ev(args, sid, "claim", claim=uuid.uuid4().hex[:12],
-                   operator=args.operator, job="integration", workflow="partitioned",
-                   **scope_claim_metadata(store, sid=sid))
-        event.pop("partition", None)
-        return event
-
-    event = store.transact(None, build)
-    with open(ledger.handle_path(sid), "w") as f:
-        f.write(event["claim"] + "\n")
-    return sid, event["claim"]
-
-
 def next_units(store):
     store.led.fetch()
     reg, parts, disp = store.meta()
@@ -248,10 +217,6 @@ def main(argv=None):
             p.add_argument("--note", required=True)
         if name in ("reject", "block", "release", "reopen"):
             p.add_argument("--reason", required=True)
-    p = sub.add_parser("integration")
-    p.add_argument("slice")
-    p.add_argument("--agent", default=os.environ.get("SLICE_AGENT"))
-    p.add_argument("--operator")
     sessions.add_commands(sub, os.environ.get("SLICE_AGENT"))
     args = parser.parse_args(argv)
     store = Store(args)
@@ -263,12 +228,6 @@ def main(argv=None):
             return check(store)
         if args.command == "init":
             print(store.initialize())
-            return 0
-        if args.command == "integration":
-            if not args.agent:
-                raise Refused(2, "need --agent")
-            sid, cid = integration(store, args)
-            print("integration claim %s on %s ok" % (cid, sid))
             return 0
         if args.command in ("next", "board", "status"):
             store.led.fetch()

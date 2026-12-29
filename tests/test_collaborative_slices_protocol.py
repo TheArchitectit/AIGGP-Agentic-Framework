@@ -1,7 +1,7 @@
 """Two-clone tests for partition claims against disposable local Git remotes.
 
 No test touches the live protected ledger. Fixtures include genuine legacy
-parent events, two-writer scopes, integration completion and adversarial
+parent events, two-writer scopes, derived slice state and adversarial
 append-only event streams. Copies of the command-line tools under test are
 committed to each fixture so extracted/piped commands resolve their sibling.
 """
@@ -118,33 +118,12 @@ class PartitionTest(unittest.TestCase):
         self.ok(self.both(reviewer, "accept", pt, "--agent", "reviewer-" + pt,
                           "--note", "note.md"))
 
-    def complete_parent(self):
-        self.accept_partition("PT-0001", self.a, self.b)
-        self.accept_partition("PT-0002", self.b, self.a)
-        self.ok(self.both(self.a, "integration", "SL-0001", "--agent", "lead"))
-        self.ok(self.ledger(self.a, "submit", "SL-0001", "--agent", "lead",
-                            "--evidence", "note.md"))
-        self.ok(self.ledger(self.b, "accept", "SL-0001", "--agent", "reviewer",
-                            "--note", "note.md"))
-
-    def legacy_hold(self, agent="legacy"):
-        """Create an actual v1 claim while this fixture has no partition map."""
-        path = Path(self.a, "openspec/slices/partitions.jsonl")
-        text = path.read_text()
-        self.ok(sh(self.a, "git", "rm", "-q", "openspec/slices/partitions.jsonl"))
-        self.ok(sh(self.a, "git", "commit", "-qm", "before partition adoption"))
-        self.ok(sh(self.a, "git", "push", "-q", "origin", "main"))
-        self.ok(self.ledger(self.a, "claim", "SL-0001", "--agent", agent))
-        path.write_text(text)
-        self.ok(sh(self.a, "git", "add", "openspec/slices/partitions.jsonl"))
-        self.ok(sh(self.a, "git", "commit", "-qm", "adopt partitions"))
-        self.ok(sh(self.a, "git", "push", "-q", "origin", "main"))
-
     def append_event(self, directory, key, event):
         """Append-only adversarial fixture: no force push or history mutation."""
-        self.ok(sh(self.b, "git", "fetch", "-q", "origin"))
+        self.ok(sh(self.b, "git", "fetch", "-q", "origin",
+                   "+refs/claims/ledger:refs/claims/ledger"))
         self.ok(sh(self.b, "git", "checkout", "-q", "-B", "audit-holder",
-                   "origin/slice-ledger"))
+                   "refs/claims/ledger"))
         path = Path(self.b, directory, key + ".jsonl")
         path.parent.mkdir(exist_ok=True)
         event.setdefault("ts", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
@@ -152,7 +131,7 @@ class PartitionTest(unittest.TestCase):
             f.write(json.dumps(event) + "\n")
         self.ok(sh(self.b, "git", "add", str(path.relative_to(self.b))))
         self.ok(sh(self.b, "git", "commit", "-qm", "adversarial event"))
-        self.ok(sh(self.b, "git", "push", "-q", "origin", "HEAD:slice-ledger"))
+        self.ok(sh(self.b, "git", "push", "-q", "origin", "HEAD:refs/claims/ledger"))
 
     def test_distinct_partitions_claim_concurrently(self):
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
@@ -200,43 +179,90 @@ class PartitionTest(unittest.TestCase):
                                    "--note", "note.md", "--commit", reviewer_head).returncode, 1)
         self.ok(self.both(self.b, "accept", "PT-0001", "--agent", "rev", "--note", "note.md"))
         lines = self.ok(sh(self.b, "git", "show",
-                           "origin/slice-ledger:partitions/PT-0001.jsonl")).stdout.splitlines()
+                           "refs/claims/ledger:partitions/PT-0001.jsonl")).stdout.splitlines()
         accepted = json.loads(lines[-1])
         self.assertEqual(accepted["commit"], submitted)
         self.ok(self.both(self.b, "check"))
 
-    def test_parent_integration_completes_and_updates_boards(self):
+    def test_slice_state_is_derived_when_every_partition_is_accepted(self):
         self.accept_partition("PT-0001", self.a, self.b)
-        self.assertEqual(self.both(self.a, "integration", "SL-0001", "--agent", "lead").returncode, 11)
         self.accept_partition("PT-0002", self.b, self.a)
-        self.ok(self.both(self.a, "integration", "SL-0001", "--agent", "lead"))
-        handle = Path(self.a, ".git/slice-claims/SL-0001").read_text().strip()
-        self.assertRegex(handle, r"^[0-9a-f]{12}$")
-        self.ok(self.ledger(self.a, "submit", "SL-0001", "--agent", "lead",
-                            "--evidence", "note.md"))
-        self.ok(self.ledger(self.b, "accept", "SL-0001", "--agent", "reviewer",
-                            "--note", "note.md"))
-        board = self.ok(sh(self.b, "git", "show", "origin/slice-ledger:BOARD.md")).stdout
+        self.ok(sh(self.b, "git", "fetch", "-q", "origin",
+                   "+refs/claims/ledger:refs/claims/ledger"))
+        board = self.ok(sh(self.b, "git", "show", "refs/claims/ledger:BOARD.md")).stdout
         self.assertRegex(board, r"SL-0001\s+\| A\s+\| accepted")
         self.assertIn("PT-0001", sh(self.b, "git", "show",
-                                    "origin/slice-ledger:PARTITIONS.md").stdout)
+                                    "refs/claims/ledger:PARTITIONS.md").stdout)
         self.ok(self.both(self.b, "check"))
         self.assertEqual(self.both(self.a, "claim", "PT-0002", "--agent", "late").returncode, 10)
         self.assertNotIn("PT-0002", self.both(self.a, "next").stdout)
-        self.assertEqual(self.both(self.a, "integration", "SL-0001", "--agent", "late").returncode, 10)
 
-    def test_legacy_held_parent_refuses_partition_claim(self):
-        self.legacy_hold()
-        self.assertEqual(self.both(self.b, "claim", "PT-0001", "--agent", "two").returncode, 10)
+    def test_legacy_events_replay_without_blocking_partition_claims(self):
+        self.append_event("events", "SL-0001", {
+            "type": "claim", "slice": "SL-0001", "agent": "legacy", "claim": "aaaaaaaaaaaa"})
+        self.ok(self.both(self.b, "check"))
+        self.ok(self.both(self.b, "claim", "PT-0001", "--agent", "new"))
         self.ok(self.both(self.b, "check"))
 
-    def test_legacy_events_still_replay(self):
-        self.legacy_hold("one")
-        self.ok(self.ledger(self.a, "submit", "SL-0001", "--agent", "one",
-                            "--evidence", "note.md"))
-        self.ok(self.ledger(self.b, "accept", "SL-0001", "--agent", "rev", "--note", "note.md"))
+    def archive_accepted_slice(self, sid):
+        """Append the slice-level events a slice accepted before partitions existed."""
+        commit = sh(self.b, "git", "rev-parse", "origin/main").stdout.strip()
+        for event in (
+                {"type": "claim", "slice": sid, "agent": "legacy-holder", "claim": "bbbbbbbbbbbb"},
+                {"type": "submit", "slice": sid, "agent": "legacy-holder", "claim": "bbbbbbbbbbbb",
+                 "commit": commit, "evidence": ["note.md"]},
+                {"type": "accept", "slice": sid, "agent": "legacy-reviewer", "claim": "bbbbbbbbbbbb",
+                 "commit": commit, "note": "note.md"}):
+            self.append_event("events", sid, event)
+
+    def test_a_slice_accepted_by_archived_events_stays_accepted_and_satisfies_a_dependency(self):
+        path = Path(self.a, "openspec/slices/registry.jsonl")
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows[1]["depends_on"] = ["SL-0001"]
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        path = Path(self.a, "openspec/slices/dispositions.jsonl")
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows[1]["disposition"] = "active"
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        self.push_a()
+        self.ok(sh(self.b, "git", "fetch", "-q", "origin"))
+        self.assertEqual(self.both(self.b, "claim", "PT-0003", "--agent", "early").returncode, 11)
+
+        self.archive_accepted_slice("SL-0001")
+        self.ok(sh(self.b, "git", "fetch", "-q", "origin", "+refs/claims/ledger:refs/claims/ledger"))
+        board = self.ok(self.ledger(self.b, "board")).stdout
+        self.assertRegex(board, r"SL-0001\s+\| A\s+\| accepted")
+        self.assertRegex(board, r"SL-0002\s+\| B\s+\| proposed")
+        self.ok(self.both(self.b, "claim", "PT-0003", "--agent", "late"))
         self.ok(self.both(self.b, "check"))
-        self.assertEqual(self.both(self.b, "claim", "PT-0001", "--agent", "late").returncode, 10)
+
+    def test_a_missing_claim_ref_does_not_leave_the_branches_stale(self):
+        # Clone before the branch moves, so a fetch that skipped the branches
+        # would leave the clone's origin/main behind.
+        c = str(Path(self.a).parent / "c")
+        self.ok(sh(Path(self.a).parent, "git", "clone", "-q", "origin.git", "c"))
+        self.ident(c)
+        self.push_a()
+        self.ok(sh(self.a, "git", "push", "-q", "origin", "--delete", "refs/claims/ledger"))
+        result = self.ledger(c, "board")
+        self.assertEqual(result.returncode, 12, result.stdout + result.stderr)
+        self.assertIn("claim ref", result.stderr)
+        self.assertEqual(sh(c, "git", "rev-parse", "origin/main").stdout.strip(),
+                         sh(self.a, "git", "rev-parse", "HEAD").stdout.strip())
+
+    def test_a_push_on_a_stale_tip_is_rejected_and_claims_nothing(self):
+        self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
+        self.ok(sh(self.b, "git", "fetch", "-q", "origin", "+refs/claims/ledger:refs/claims/ledger"))
+        old = sh(self.b, "git", "rev-parse", "refs/claims/ledger").stdout.strip()
+        self.ok(self.both(self.a, "claim", "PT-0002", "--agent", "one"))
+        tree = sh(self.b, "git", "rev-parse", old + "^{tree}").stdout.strip()
+        late = sh(self.b, "git", "commit-tree", tree, "-p", old, "-m", "built on a stale tip").stdout.strip()
+        result = sh(self.b, "git", "push", "-q", "origin", late + ":refs/claims/ledger")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("rejected", result.stderr)
+        self.assertEqual(sh(self.b, "git", "ls-remote", "origin", "refs/claims/ledger").stdout.split()[0],
+                         sh(self.a, "git", "ls-remote", "origin", "refs/claims/ledger").stdout.split()[0])
+        self.assertIn("PT-0002", self.ok(self.both(self.a, "status")).stdout)
 
     def test_check_catches_rewritten_partition_history(self):
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
@@ -270,8 +296,14 @@ class PartitionTest(unittest.TestCase):
         self.assertEqual(self.both(self.b, "claim", "PT-0001", "--agent", "one").returncode, 11)
         self.assertIn("unknown partition PT-9999", self.both(self.b, "check").stderr)
 
-    def test_hand_pushed_partition_under_held_parent_fails_check(self):
-        self.legacy_hold()
+    def test_hand_pushed_partition_under_a_blocked_parent_fails_check(self):
+        path = Path(self.a, "openspec/slices/registry.jsonl")
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows[0]["blocked_on"] = ["BLOCKER-PARENT"]
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        self.ok(sh(self.a, "git", "add", "openspec/slices/registry.jsonl"))
+        self.ok(sh(self.a, "git", "commit", "-qm", "blocked parent fixture"))
+        self.ok(sh(self.a, "git", "push", "-q", "origin", "main"))
         self.append_event("partitions", "PT-0001", {
             "type": "claim", "slice": "PT-0001", "partition": "PT-0001",
             "agent": "intruder", "claim": "aaaaaaaaaaaa"})
@@ -279,33 +311,21 @@ class PartitionTest(unittest.TestCase):
         self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
         self.assertIn("claimed while ineligible", p.stderr)
 
-    def test_hand_pushed_premature_integration_fails_check(self):
-        self.accept_partition("PT-0001", self.a, self.b)
-        self.append_event("events", "SL-0001", {
-            "type": "claim", "slice": "SL-0001", "agent": "intruder",
-            "claim": "aaaaaaaaaaaa", "workflow": "partitioned", "job": "integration"})
-        p = self.both(self.a, "check")
-        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
-        self.assertIn("before every partition accepted", p.stderr)
-
-    def test_v1_routes_partition_claim_and_lifecycle(self):
-        self.ok(self.ledger(self.a, "claim", "PT-0001", "--agent", "one"))
-        self.ok(self.ledger(self.a, "heartbeat", "PT-0001", "--agent", "one"))
-        self.ok(self.ledger(self.a, "submit", "PT-0001", "--agent", "one",
-                            "--evidence", "note.md"))
-        self.ok(self.ledger(self.b, "accept", "PT-0001", "--agent", "two", "--note", "note.md"))
-        alias = self.ledger(self.b, "claim", "A", "--agent", "bypass")
-        self.assertEqual(alias.returncode, 11, alias.stdout + alias.stderr)
+    def test_partition_lifecycle_and_slice_alias_refusal(self):
+        self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
+        self.ok(self.both(self.a, "heartbeat", "PT-0001", "--agent", "one"))
+        self.ok(self.both(self.a, "submit", "PT-0001", "--agent", "one",
+                          "--evidence", "note.md"))
+        self.ok(self.both(self.b, "accept", "PT-0001", "--agent", "two", "--note", "note.md"))
+        alias = self.both(self.b, "claim", "A", "--agent", "bypass")
+        self.assertEqual(alias.returncode, 2, alias.stdout + alias.stderr)
         self.ok(self.both(self.b, "check"))
 
-    def test_v1_run_inherits_partition_environment_and_submits(self):
-        p = self.ledger(self.a, "run", "PT-0001", "--agent", "one", "--job", "fixture",
-                        "--evidence", "note.md", "--on-success", "submit", "--",
-                        sys.executable, "-c",
-                        "import os; assert os.environ['PARTITION_ID'] == 'PT-0001'; "
-                        "assert os.environ['SLICE_ID'] == 'SL-0001'")
-        self.ok(p)
-        self.assertIn('"state": "in_review"', self.both(self.b, "status").stdout)
+    def test_slice_level_ids_are_refused_everywhere(self):
+        for sub in ("claim", "submit", "release"):
+            p = self.ledger(self.a, sub, "SL-0001", "--agent", "one")
+            self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn('"state": "proposed"', self.both(self.b, "status").stdout)
 
     def test_piped_v2_and_raw_v1_next_find_the_helper(self):
         # Use the exact documented stdin form; no temporary sibling exists here.
@@ -322,10 +342,11 @@ class PartitionTest(unittest.TestCase):
         self.assertIn("PT-0001", out)
         self.assertIn("SL-0001", out)
 
-    def test_complete_parent_fixture_covers_final_state(self):
-        self.complete_parent()
+    def test_derived_slice_status_and_gate_report(self):
+        self.accept_partition("PT-0001", self.a, self.b)
+        self.accept_partition("PT-0002", self.b, self.a)
         self.assertIn("SL-0001 A accepted", self.ledger(self.a, "status", "SL-0001").stdout)
-        self.assertIn("slice-partitions OK", self.both(self.a, "check").stdout)
+        self.assertIn("gate-report: claim-ledger OK", self.both(self.a, "check").stdout)
     def test_unrelated_main_commit_does_not_invalidate_claim(self):
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
         before = self.ok(sh(self.a, "git", "rev-parse", "origin/main")).stdout.strip()
@@ -334,14 +355,14 @@ class PartitionTest(unittest.TestCase):
         self.ok(self.both(self.a, "heartbeat", "PT-0001", "--agent", "one"))
         self.ok(self.both(self.a, "check"))
         event = json.loads(self.ok(sh(self.a, "git", "show",
-                                      "origin/slice-ledger:partitions/PT-0001.jsonl")).stdout.splitlines()[0])
+                                      "refs/claims/ledger:partitions/PT-0001.jsonl")).stdout.splitlines()[0])
         self.assertEqual(event["scope_commit"], before)
         self.assertRegex(event["scope_sha256"], r"^[0-9a-f]{64}$")
 
     def test_scope_change_blocks_until_release_and_revalidation(self):
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
         original = json.loads(self.ok(sh(self.a, "git", "show",
-                                         "origin/slice-ledger:partitions/PT-0001.jsonl")).stdout.splitlines()[0])
+                                         "refs/claims/ledger:partitions/PT-0001.jsonl")).stdout.splitlines()[0])
         path = Path(self.a, "openspec/slices/task-map.jsonl")
         rows = [json.loads(line) for line in path.read_text().splitlines()]
         rows[0]["text_sha256"] = "0" * 64
@@ -359,7 +380,7 @@ class PartitionTest(unittest.TestCase):
         self.ok(self.both(self.a, "check"))
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
         fresh = json.loads(self.ok(sh(self.a, "git", "show",
-                                      "origin/slice-ledger:partitions/PT-0001.jsonl")).stdout.splitlines()[-1])
+                                      "refs/claims/ledger:partitions/PT-0001.jsonl")).stdout.splitlines()[-1])
         self.assertNotEqual(fresh["scope_sha256"], original["scope_sha256"])
         self.ok(self.both(self.a, "check"))
 

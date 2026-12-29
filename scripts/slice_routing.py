@@ -1,7 +1,7 @@
-"""Route the v1 command surface to v2 partition-aware lifecycle operations.
+"""Route the slice_ledger command surface to the partition claim lifecycle.
 
-Unpartitioned registries retain the v1 behavior. On a partitioned registry,
-whole-stage claims become integration claims and PT commands use v2 state.
+Only a partition (PT-nnnn) is claimable. A slice-level id is refused with a
+pointer to partition claims; a slice's own state is derived, never claimed.
 """
 import datetime
 import os
@@ -20,105 +20,43 @@ def _helper(args):
     led = ledger.Ledger(args)
     reg_path = "%s/partitions.jsonl" % os.path.dirname(led.path)
     if ledger.git("show", "%s:%s" % (led.registry_ref, reg_path), ok=False).returncode:
-        return None
+        raise ledger.Refused(3, "no partition scopes published; run setup on main first")
     return load("slice_partitions")
 
 
 def next_units(led, args):
     partitions = _helper(args)
-    if partitions:
-        return partitions.next_units(partitions.Store(args))
-    led.fetch()
-    reg, tip = led.registry(), led.tip()
-    if reg is None or tip is None:
-        raise ledger.Refused(3, "no registry or ledger")
-    states = led.states(tip, reg)
-    return "\n".join(ledger.line(reg, states, k) for k in ledger.ready(reg, states)) or "nothing is claimable"
+    return partitions.next_units(partitions.Store(args))
 
 
 def claim(led, args):
     led.fetch()
     partitions = _helper(args)
-    if partitions:
-        store = partitions.Store(args)
-        _, parts, _ = store.meta()
-        if args.slice in parts:
-            args.partition = args.slice
-            return partitions.do_claim(store, args)
-        sid = ledger.resolve(led.registry() or {}, args.slice)
-        if any(p["slice"] == sid for p in parts.values()):
-            args.slice = sid
-            return partitions.integration(store, args)
-    cid = uuid.uuid4().hex[:12]
-
-    def build(st, states, reg, key):
-        if st["state"] != "proposed":
-            raise ledger.Refused(10, ledger.line(reg, states, key))
-        missing = ledger.unmet(reg, states, key)
-        if missing:
-            raise ledger.Refused(11, "%s blocked, waiting on %s" % (key, ", ".join(missing)))
-        return ledger.ev(args, key, "claim", claim=cid, operator=args.operator, job=args.job)
-
-    key, _ = led.transact(args.slice, build)
-    with open(ledger.handle_path(key), "w") as f:
-        f.write(cid)
-    return key, cid
+    store = partitions.Store(args)
+    _, parts, _ = store.meta()
+    if args.slice not in parts:
+        raise ledger.Refused(2, "only a partition (PT-nnnn) is claimable; %s is not a partition" % args.slice)
+    args.partition = args.slice
+    return partitions.do_claim(store, args)
 
 
 def change(led, args, type_, **extra):
     led.fetch()
     partitions = _helper(args)
-    if partitions:
-        store = partitions.Store(args)
-        _, parts, _ = store.meta()
-        if args.slice in parts:
-            args.partition = args.slice
-            for field in ("commit", "evidence", "note", "reason"):
-                setattr(args, field, extra.get(field))
-            return args.slice, partitions.change(store, args, type_)
-
-    def build(st, states, reg, key):
-        fields = dict(extra, claim=ledger.my_claim(args, key))
-        if type_ in ("accept", "reject", "reopen"):
-            fields.pop("claim")
-        if type_ in ("submit", "accept"):
-            if type_ == "accept":
-                if st["state"] != "in_review" or not st.get("commit"):
-                    raise ledger.Refused(1, "%s is not in review with a submitted commit" % key)
-                if fields.get("commit") and fields["commit"] != st["commit"]:
-                    raise ledger.Refused(1, "accept must name the submitted commit %s" % st["commit"][:12])
-                fields["commit"] = st["commit"]
-            sha = ledger.git("rev-parse", "--verify", (fields.get("commit") or "HEAD") + "^{commit}").stdout.strip()
-            fields["commit"] = sha
-            where = "%s/%s" % (led.remote, reg[key].get("integration", led.default))
-            if type_ == "submit" and not ledger.git("branch", "-r", "--contains", sha).stdout.strip():
-                raise ledger.Refused(1, "commit %s is not pushed" % sha[:8])
-            if type_ == "accept":
-                if ledger.git("merge-base", "--is-ancestor", sha, where, ok=False).returncode:
-                    raise ledger.Refused(1, "commit %s is not on %s yet" % (sha[:8], where))
-                for path in [fields.get("note")] + st["evidence"]:
-                    if not path or ledger.git("cat-file", "-e", "%s:%s" % (sha, path), ok=False).returncode:
-                        raise ledger.Refused(1, "%s does not exist at %s" % (path, sha[:8]))
-        if partitions and any(p["slice"] == key for p in parts.values()):
-            parent = store.parent_state(led.tip(), reg)[key]
-            store_module = load("slice_partition_store")
-            store_module.guard_integration(
-                store, key, parent, type_,
-                commit=fields.get("commit") if type_ in ("submit", "accept") else None,
-                reviewer=args.agent if type_ == "accept" else None)
-        return ledger.ev(args, key, type_, **fields)
-
-    return led.transact(args.slice, build)
+    store = partitions.Store(args)
+    _, parts, _ = store.meta()
+    if args.slice not in parts:
+        raise ledger.Refused(2, "only a partition (PT-nnnn) is claimable; %s is not a partition" % args.slice)
+    args.partition = args.slice
+    for field in ("commit", "evidence", "note", "reason"):
+        setattr(args, field, extra.get(field))
+    return args.slice, partitions.change(store, args, type_)
 
 
 def handed_in(led, args, key, cid):
     led.fetch()
     tip = led.tip()
-    partitions = _helper(args)
-    if key.startswith("PT-") and partitions:
-        st = partitions.Store(args).part_state(tip, key)
-    else:
-        st = led.states(tip, led.registry())[key]
+    st = load("slice_partitions").Store(args).part_state(tip, key)
     return st["claim"] == cid and st["state"] in ("in_review", "accepted")
 
 
@@ -135,9 +73,8 @@ def run(led, args):
     args.slice, args.claim = key, cid
     log = args.log or os.path.join(tempfile.gettempdir(), "slice-%s-%s.log" % (key, cid))
     environment = dict(os.environ, SLICE_ID=key, SLICE_CLAIM=cid, SLICE_AGENT=args.agent)
-    if key.startswith("PT-"):
-        _, parts, _ = load("slice_partitions").Store(args).meta()
-        environment.update(SLICE_ID=parts[key]["slice"], PARTITION_ID=key)
+    _, parts, _ = load("slice_partitions").Store(args).meta()
+    environment.update(SLICE_ID=parts[key]["slice"], PARTITION_ID=key)
 
     def stop(signum, frame):
         raise KeyboardInterrupt

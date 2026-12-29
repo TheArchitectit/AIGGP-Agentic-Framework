@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""slice_ledger.py: one shared claims ledger for numbered slices (slice-ledger/v1).
+"""slice_ledger.py: the shared claim ledger state on one git ref (claim-ledger/v1).
 
-The lock is git itself. Every write builds a commit on the fetched tip of the
-`slice-ledger` branch and does a plain push. If someone else pushed first the
-push is rejected as non-fast-forward; we refetch, re-validate and retry. This
-file never force-pushes and never touches your working tree or index.
+Claim state lives on `refs/claims/ledger`, a ref that is not a branch. The lock
+is git itself. Every write builds a commit on the fetched tip of that ref and
+does a plain push. If someone else pushed first the push is rejected as
+non-fast-forward; we refetch, re-validate and retry. This file never
+force-pushes and never touches your working tree or index.
+
+Slice (SL) claims are retired: the only claimable unit is a partition (PT),
+and a partition id is not accepted here: use slice_partitions.py for a
+partition claim, check-in, submission or acceptance. The slice lifecycle
+commands exit 2 with a pointer to the partition tool.
+What remains here is the read-only surface (status/board/next), the append-only
+gate replay (`check`) and the helpers the partition tools import.
 
 Exit codes: 0 ok | 1 refused or gate FAIL | 2 usage | 3 gate NOT_RUN
             10 already held | 11 dependency or blocker unmet
@@ -16,8 +24,8 @@ import argparse, datetime, json, os, random, signal, subprocess, sys, tempfile, 
 # Keep this executable and its imported form on one module/exception identity.
 sys.modules.setdefault("slice_ledger", sys.modules[__name__])
 
-VERSION = "slice-ledger/v1"
-BRANCH = "slice-ledger"
+VERSION = "claim-ledger/v1"
+REF = "refs/claims/ledger"
 REGISTRY = "openspec/slices/registry.jsonl"
 STALE_HOURS = 48          # PROPOSED default, not final
 RETRIES = 5
@@ -45,11 +53,11 @@ def git(*args, data=None, env=None, ok=True):
     return p
 
 
-def verify_push(remote, branch, commit):
-    """Verify the authoritative ref immediately after every ledger write."""
-    observed = git("ls-remote", "--heads", remote, "refs/heads/" + branch).stdout.split()
-    if observed != [commit, "refs/heads/" + branch]:
-        raise Refused(13, "remote ledger ref did not retain the pushed revision; re-read status")
+def verify_push(remote, commit, ref=REF):
+    """Verify the authoritative claim ref immediately after every ledger write."""
+    observed = git("ls-remote", remote, ref).stdout.split()
+    if observed != [commit, ref]:
+        raise Refused(13, "remote claim ref did not retain the pushed revision; re-read status")
     return commit
 
 
@@ -57,20 +65,23 @@ class Ledger:
     def __init__(self, a):
         self.remote, self.default = a.remote, a.default_branch
         self.registry_ref = a.registry_ref or "%s/%s" % (a.remote, a.default_branch)
-        self.tracking = "refs/remotes/%s/%s" % (a.remote, BRANCH)
         self.path = a.registry
 
     # ---------- reading ----------
     def fetch(self):
+        # The branches are fetched on their own: a missing claim ref must not
+        # leave them stale. A clone does not fetch the claim ref, and an absent
+        # claim ref is normal before init, so that fetch may be a no-op.
         git("fetch", "--quiet", self.remote,
             "+refs/heads/*:refs/remotes/%s/*" % self.remote)
+        git("fetch", "--quiet", self.remote, "+%s:%s" % (REF, REF), ok=False)
 
     def tip(self):
-        out = git("ls-remote", "--heads", self.remote, BRANCH).stdout.split()
+        out = git("ls-remote", self.remote, REF).stdout.split()
         if not out:
             return None
-        git("fetch", "--quiet", self.remote, "+refs/heads/%s:%s" % (BRANCH, self.tracking))
-        return git("rev-parse", self.tracking).stdout.strip()
+        git("fetch", "--quiet", self.remote, "+%s:%s" % (REF, REF))
+        return git("rev-parse", REF).stdout.strip()
 
     def registry(self):
         p = git("show", "%s:%s" % (self.registry_ref, self.path), ok=False)
@@ -129,19 +140,20 @@ class Ledger:
                 raise Refused(3, "no registry at %s:%s" % (self.registry_ref, self.path))
             tip = self.tip()
             if tip is None:
-                raise Refused(12, "ledger branch missing on %s; run init once" % self.remote)
+                raise Refused(12, "claim ref missing on %s; run init once" % self.remote)
             key = resolve(reg, sid)
             states = self.states(tip, reg)
             event = build(states[key], states, reg, key)
             commit = self.write(tip, reg, key, event, "%s %s by %s" % (event["type"], key, event["agent"]))
-            p = git("push", "--quiet", self.remote, "%s:refs/heads/%s" % (commit, BRANCH), ok=False)
+            p = git("push", "--quiet", self.remote, "%s:%s" % (commit, REF), ok=False)
             if not p.returncode:
-                verify_push(self.remote, BRANCH, commit)
+                verify_push(self.remote, commit)
+                git("update-ref", REF, commit)
                 return key, event
             moved = moved or self.tip() != tip
             time.sleep(random.uniform(0.2, 1.5))
         if moved:
-            raise Refused(13, "ledger kept moving, %d pushes rejected; nothing was claimed" % RETRIES)
+            raise Refused(13, "claim ledger kept moving, %d pushes rejected; nothing was claimed" % RETRIES)
         raise Refused(12, "push refused: " + p.stderr.strip()[:300])
 
 
@@ -331,7 +343,7 @@ def do_run(led, a):
 def check(led):
     """Gate. Replays the ledger; 0 OK, 1 FAIL, 3 NOT_RUN (only when there is no registry)."""
     def report(result, detail):
-        print("gate-report: slice-ledger %s \u2014 %s" % (result, detail))
+        print("gate-report: claim-ledger %s \u2014 %s" % (result, detail))
 
     try:
         led.fetch()
@@ -341,7 +353,7 @@ def check(led):
             return 3
         tip = led.tip()
         if tip is None:
-            raise Refused(1, "registry exists but ledger branch is missing")
+            raise Refused(1, "registry exists but the claim ref is missing")
         if git("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
             raise Refused(1, "shallow clone; check out with full history")
         findings = []
@@ -386,7 +398,7 @@ def check(led):
                 elif not st["note"] or git("cat-file", "-e", "%s:%s" % (st["commit"], st["note"]), ok=False).returncode:
                     findings.append("%s: reviewer note missing at accepted commit" % k)
         for f in findings:
-            print("[slice-ledger] " + f, file=sys.stderr)
+            print("[claim-ledger] " + f, file=sys.stderr)
         report("FAIL" if findings else "OK", "%d checked; %d finding(s); tip %s" % (len(reg) + len(events), len(findings), tip[:12]))
         return 1 if findings else 0
     except (Refused, ValueError, KeyError) as exc:
@@ -449,15 +461,38 @@ def main(argv=None):
             if led.tip():
                 print("ledger already initialised")
                 return 0
-            commit = led.write(None, reg, None, None, "init slice ledger")
-            git("push", "--quiet", led.remote, "%s:refs/heads/%s" % (commit, BRANCH))
-            verify_push(led.remote, BRANCH, commit)
-            print("ledger initialised")
+            commit = led.write(None, reg, None, None, "init claim ledger")
+            git("push", "--quiet", led.remote, "%s:%s" % (commit, REF))
+            verify_push(led.remote, commit)
+            git("update-ref", REF, commit)
+            print("claim ledger initialised")
         elif c in ("status", "board", "next"):
             led.fetch()
             reg, tip = led.registry(), led.tip()
             if reg is None or tip is None:
-                raise Refused(3 if reg is None else 12, "no registry" if reg is None else "no ledger")
+                raise Refused(3 if reg is None else 12, "no registry" if reg is None else "no claim ref")
+            parts_path = os.path.join(os.path.dirname(led.path), "partitions.jsonl")
+            if not git("show", "%s:%s" % (led.registry_ref, parts_path), ok=False).returncode:
+                part_tool = load_sibling("slice_partitions")
+                store = part_tool.Store(led)
+                reg, parts, disp = store.meta()
+                parents, states = store.all_states(tip, reg, parts)
+                if c == "next":
+                    print(_route().next_units(led, a))
+                elif a.json:
+                    keys = [resolve(reg, a.slice)] if a.slice else list(reg)
+                    print(json.dumps({k: dict(parents[k], alias=reg[k].get("alias"))
+                                      for k in keys}, indent=2))
+                elif a.slice:
+                    print(line(reg, parents, resolve(reg, a.slice)))
+                elif c == "board":
+                    print(board(reg, parents), end="")
+                    print(part_tool.board(reg, parts, parents, states), end="")
+                else:
+                    print("\n".join("%s %s %s" % (pt, parts[pt]["title"], states[pt]["state"])
+                                    for pt in parts if states[pt]["holder"]
+                                    and states[pt]["state"] != "accepted") or "no live claims")
+                return 0
             states = led.states(tip, reg)
             if c == "next":
                 print(_route().next_units(led, a))
@@ -470,15 +505,9 @@ def main(argv=None):
                 print(board(reg, states), end="")
             else:
                 print("\n".join(line(reg, states, k) for k in reg if states[k]["holder"] and states[k]["state"] != "accepted") or "no live claims")
-        elif c == "claim":
-            key, cid = do_claim(led, a)
-            print("claimed %s (claim %s)" % (key, cid))
-        elif c == "run":
-            return do_run(led, a)
         else:
-            extra = {n: getattr(a, n, None) for n in ("commit", "evidence", "note", "reason")}
-            key, _ = change(led, a, c, **{k: v for k, v in extra.items() if v})
-            print("%s %s ok" % (c, key))
+            raise Refused(2, "%s is a retired slice-level command; partition claims use "
+                             "scripts/slice_partitions.py %s PT-nnnn" % (c, c))
         return 0
     except Refused as exc:
         print("refused: %s" % exc, file=sys.stderr)
