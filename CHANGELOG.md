@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **README rewritten for readers**: graphite banner and two diagrams
+  (`docs/assets/`), quick start, capability table, known limits, a humans and
+  agents contribution section and sponsorship. Detailed contracts and
+  verification records moved to `docs/REFERENCE.md`, with stale counts fixed
+  (workflow templates, mutation batteries, semantic checkers) and the link to a
+  non-public repository removed.
+
 ## [1.11.1] - 2026-12-29
 
 ### Added
