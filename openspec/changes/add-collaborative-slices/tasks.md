@@ -14,7 +14,7 @@
 - [x] 3.2 `docs/COLLABORATIVE_SLICES.md` with the separate agent/subagent session section, `templates/collaborative-slices/` manifest and demo scopes, README component and usage entries.
 
 ## 4. Acceptance
-- [ ] 4.1 Independent audit at the released revision, then publish the capability spec with its closure rows.
+- [x] 4.1 Independent audit at the released revision, then publish the capability spec with its closure rows.
 
 ## 5. Claim ref, derived parents and generated work branches
 - [x] 5.1 `scripts/slice_ledger.py`, `scripts/slice_partition_store.py`: move claim state to the non-branch `refs/claims/ledger` (normal push, `ls-remote` verification, local `update-ref` only after verification) with a history-preserving migration from a `slice-ledger` branch; update the protocol suites.
@@ -22,4 +22,4 @@
 - [x] 5.3 Generated work branches: `work/<UTC date>-<pt>-<claim handle>` from claim output, `--slug` refused, `.branch` pointer in Git metadata, handle/branch collision guards; update the workflow suite.
 - [x] 5.4 Consumer workflow helpers: `scripts/check-work-branches.py`, `scripts/finish-work.sh`, `scripts/retire-work.sh`, `scripts/claims-status.py` with the compare-and-delete and two-phase landing contract, and their tests.
 - [x] 5.5 Docs and closure rows: update `docs/COLLABORATIVE_SLICES.md`, the template README and README component entries to the claim ref, derived parents and generated branches; add the new requirement rows to the closure table.
-- [ ] 5.6 Independent audit at the released revision (a session that did not write the feature), then publish the capability spec with its closure rows and cut the framework release; this closes 4.1.
+- [x] 5.6 Independent audit at the released revision (a session that did not write the feature), then publish the capability spec with its closure rows and cut the framework release; this closes 4.1.
