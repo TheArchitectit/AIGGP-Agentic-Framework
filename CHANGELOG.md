@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.1] - 2026-12-29
+
+### Added
+
+- **Independent audit verdict for the amended collaborative-slices
+  capability** (`openspec/changes/add-collaborative-slices/evidence/independent-audit-v1.11.0.md`).
+  The audit at v1.11.0 returned PASS: 59 protocol/workflow/branch-policy
+  tests, strict openspec validation, the proof gate at 354/374 bound, and
+  every amended claim verified against the code. Tasks 4.1 and 5.6 are
+  closed.
+
 ## [1.11.0] - 2026-12-29
 
 ### Added
