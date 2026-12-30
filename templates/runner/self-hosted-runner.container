@@ -98,8 +98,8 @@ TimeoutStopSec=30
 # live process is using, and never fails the job. Mount it read-only from a
 # checkout of this repo on the host; adjust the left-hand path.
 #   scripts/runner-scratch-sweep.py   (source of truth; do not copy per lane)
-Volume=/home/user001/src/AIGGP-Agentic-Framework/scripts/runner-scratch-sweep.py:/usr/local/bin/runner-scratch-sweep.py:ro
-Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/runner-scratch-sweep.py
+Volume=/home/user001/src/AIGGP-Agentic-Framework/scripts:/usr/local/bin/scratch-sweep:ro
+Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/scratch-sweep/runner-scratch-sweep.sh
 [Install]
 # Enable so the unit starts on boot / user login.
 WantedBy=default.target

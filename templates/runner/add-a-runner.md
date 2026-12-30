@@ -18,15 +18,15 @@ in `self-hosted-runner.container`). Measured cause: 23 orphaned
 # one checkout of this repo on the host; the lane mounts the tool read-only
 git clone https://github.com/TheArchitectit/AIGGP-Agentic-Framework.git ~/src/AIGGP-Agentic-Framework
 # then in the lane's .container (the template already has these two lines):
-#   Volume=/home/user001/src/AIGGP-Agentic-Framework/scripts/runner-scratch-sweep.py:/usr/local/bin/runner-scratch-sweep.py:ro
-#   Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/runner-scratch-sweep.py
+#   Volume=/home/user001/src/AIGGP-Agentic-Framework/scripts:/usr/local/bin/scratch-sweep:ro
+#   Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/scratch-sweep/runner-scratch-sweep.sh
 systemctl --user daemon-reload && systemctl --user restart <project>-runner
 ```
 
 Verify, by hand, on the lane:
 
 ```sh
-podman exec <project>-runner runner-scratch-sweep --dry-run --df
+podman exec <project>-runner /usr/local/bin/scratch-sweep/runner-scratch-sweep.sh --dry-run --df
 ```
 
 The tool removes only `rustilio-rebuild-target-*` and `aiggp-gates.*`
