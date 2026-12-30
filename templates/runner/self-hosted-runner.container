@@ -61,18 +61,7 @@ Environment=CONFIGURED_ACTIONS_RUNNER_FILES_DIR=/_work/runner-config
 Environment=DISABLE_AUTOMATIC_DEREGISTRATION=true
 # RUNNER_TOKEN is intentionally NOT set here — set via the secrets env file above.
 
-# --- Scratch sweep after every job ---
-# A lane's /tmp accumulates orphaned build output: a cancelled or killed job
-# never reaches the `finally` that removes its mkdtemp target, and per-gate
-# log dirs are never removed. Measured 2026-12-30 on one lane: 23 orphaned
-# target directories, 279 GB, the volume at 94%, and the linker dying with
-# `ld terminated with signal 7 [Bus error]`. The runner calls this hook after
-# every job; the tool removes ONLY the two orphan classes, skips anything a
-# live process is using, and never fails the job. Mount it read-only from a
-# checkout of this repo on the host; adjust the left-hand path.
-#   scripts/runner-scratch-sweep.py   (source of truth; do not copy per lane)
-Volume=%h/src/AIGGP-Agentic-Framework/scripts/runner-scratch-sweep.py:/usr/local/bin/runner-scratch-sweep.py:ro
-Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/runner-scratch-sweep.py
+
 
 # --- Work volume ---
 # Persistent working directory so jobs share /_work across runs. A named volume
@@ -98,6 +87,19 @@ RestartSec=10
 # Graceful stop timeout (seconds) before SIGKILL.
 TimeoutStopSec=30
 
+
+# --- Scratch sweep after every job ---
+# A lane's /tmp accumulates orphaned build output: a cancelled or killed job
+# never reaches the `finally` that removes its mkdtemp target, and per-gate
+# log dirs are never removed. Measured 2026-12-30 on one lane: 23 orphaned
+# target directories, 279 GB, the volume at 94%, and the linker dying with
+# `ld terminated with signal 7 [Bus error]`. The runner calls this hook after
+# every job; the tool removes ONLY the two orphan classes, skips anything a
+# live process is using, and never fails the job. Mount it read-only from a
+# checkout of this repo on the host; adjust the left-hand path.
+#   scripts/runner-scratch-sweep.py   (source of truth; do not copy per lane)
+Volume=/home/user001/src/AIGGP-Agentic-Framework/scripts/runner-scratch-sweep.py:/usr/local/bin/runner-scratch-sweep.py:ro
+Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/runner-scratch-sweep.py
 [Install]
 # Enable so the unit starts on boot / user login.
 WantedBy=default.target
