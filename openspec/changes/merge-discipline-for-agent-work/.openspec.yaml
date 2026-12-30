@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Make agent-written work land by construction — every body of work has a claim home and a board row, parallel worker sessions are tracked and merged through one reviewed route, gates run once at the frozen landing tip, and "done" means on the integration line.
