@@ -6,6 +6,34 @@ a monitor-hub, existing quadlets) and you need to add the N+1th.
 Do NOT fork the entrypoint — all runners on a host share one bind-mounted
 `dg-entrypoint.sh`. Duplicating it creates a parallel maintenance surface.
 
+## Scratch sweep (every lane)
+
+Every lane mounts the shared sweep tool and sets the job-completed hook, so
+orphaned build output is removed after each job instead of filling the
+volume (the template carries both lines; see "Scratch sweep after every job"
+in `self-hosted-runner.container`). Measured cause: 23 orphaned
+`rustilio-rebuild-target-*` directories, 279 GB, on one lane.
+
+```sh
+# one checkout of this repo on the host; the lane mounts the tool read-only
+git clone https://github.com/TheArchitectit/AIGGP-Agentic-Framework.git ~/src/AIGGP-Agentic-Framework
+# then in the lane's .container (the template already has these two lines):
+#   Volume=%h/src/AIGGP-Agentic-Framework/scripts/runner-scratch-sweep.py:/usr/local/bin/runner-scratch-sweep.py:ro
+#   Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/runner-scratch-sweep.py
+systemctl --user daemon-reload && systemctl --user restart <project>-runner
+```
+
+Verify, by hand, on the lane:
+
+```sh
+podman exec <project>-runner runner-scratch-sweep --dry-run --df
+```
+
+The tool removes only `rustilio-rebuild-target-*` and `aiggp-gates.*`
+directories, skips anything a live process is using or modified in the last
+30 minutes, and always exits 0 so a cleanup problem never masks a job's
+own result.
+
 ## 1. Quadlet
 
 Copy the base pattern from an existing runner quadlet on the host. Change:
