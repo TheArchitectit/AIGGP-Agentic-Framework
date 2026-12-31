@@ -325,3 +325,21 @@ Audit labels and timestamps are coordination evidence, not cryptographic
 identities, trusted clocks, license to execute work, or a security kernel.
 Trace events and file paths do not prove tests meaningful or an agent's prose
 true. Independent reviewers still inspect the actual source and evidence.
+
+## Retiring and recovering a work branch
+
+Run `bash scripts/retire-work.sh work/<branch> <full-sha>` for a landed
+tip. For an unlanded tip, supply `--abandon` to preserve it under
+`preserve/`, or `--preserve <namespace>` to choose the archive namespace.
+Origin must support atomic pushes. The archive branch and a
+`retirement-review/` branch are published in the same transaction that removes
+the reviewed work ref. The receipt commit has the exact tip as its parent and records its source,
+archive ref, integration revision and disposition in its message. After a
+fresh clone, read it with `git show -s --format=%B origin/retirement-review/<tip>/<attempt>`.
+
+In a full checkout, run `python3 scripts/check-work-branches.py --recover`
+to inspect unreachable commits in the local object database. Supply one or
+more full commit IDs after `--recover` to check specific known bodies. A
+candidate is retained when a published branch or tag contains it. A candidate
+outside every advertised branch and tag is an open defect. An empty candidate
+inventory reports `NOT_RUN`.

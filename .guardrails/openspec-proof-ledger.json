@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-31T19:40:34Z",
+ "generated": "2026-12-31T20:26:54Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1575,7 +1575,7 @@
     "sources": [
      {
       "path": "scripts/check-work-branches.py",
-      "sha256": "e0661172fd2269061fe047b98426a8584566a28703066b923cfe5473566b39c8",
+      "sha256": "c155b87928eb3ac4bec0f6af47079c94a771c72693b388f03c881bcec77d8bb1",
       "lines": [
        2
       ]
@@ -1589,14 +1589,14 @@
      },
      {
       "path": "scripts/finish-work.sh",
-      "sha256": "9e7900b4f286be4e122ca85efd9f2973cc0f689be47eb1cdb6d4870d271aabba",
+      "sha256": "042dfde039de52977a777525adfe0918e5b05b8b5709540ecedfa5aab72b74eb",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/retire-work.sh",
-      "sha256": "0fa2989d0376f2067bb9a173358495ae4e591586fdcb577410790117d510f4db",
+      "sha256": "a4ac1e44d2e8a5fbc6a96b22d8a1016d926c26723d91195eaac02a97632126f2",
       "lines": [
        2
       ]
@@ -1679,7 +1679,29 @@
    },
    "collab-recover-01": {
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/check-work-branches.py",
+      "sha256": "c155b87928eb3ac4bec0f6af47079c94a771c72693b388f03c881bcec77d8bb1",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/finish-work.sh",
+      "sha256": "042dfde039de52977a777525adfe0918e5b05b8b5709540ecedfa5aab72b74eb",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/retire-work.sh",
+      "sha256": "a4ac1e44d2e8a5fbc6a96b22d8a1016d926c26723d91195eaac02a97632126f2",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "collab-recut-01": {
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
@@ -9891,7 +9913,7 @@
  },
  "summary": {
   "total": 383,
-  "proven": 354,
-  "unproven": 29
+  "proven": 355,
+  "unproven": 28
  }
 }

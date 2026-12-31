@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# spec: collab-branch-01
+# spec: collab-branch-01, collab-recover-01
 # Land a reviewed work tip and retire only that exact branch. No ledger changes.
 set -euo pipefail
 die() { printf 'finish-work: %s\n' "$*" >&2; exit 1; }
@@ -7,6 +7,10 @@ die() { printf 'finish-work: %s\n' "$*" >&2; exit 1; }
 branch=$1 tip=$2 ref=refs/heads/$1
 [[ $branch == work/* && $tip =~ ^[0-9a-f]{40}$ ]] || die 'need work/<branch> and a full SHA'
 git check-ref-format "$ref" || die 'invalid branch'
+retire_script=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/retire-work.sh
+# The later switch to main can replace this path. Keep the helper from the
+# same checkout as the running finish command until the reviewed tip retires.
+exec {retire_fd}<"$retire_script" || die 'retirement helper unavailable'
 cd "$(git rev-parse --show-toplevel)"
 [[ -z $(git status --porcelain) ]] || die 'commit and push work first'
 for state in MERGE_HEAD REBASE_HEAD CHERRY_PICK_HEAD rebase-merge rebase-apply; do
@@ -48,14 +52,9 @@ if git show-ref --verify --quiet refs/heads/main; then
 fi
 git switch main
 git merge --ff-only "$main"
-if [[ -n $remote ]]; then
-  # Compare-and-delete only. Never force-update main or delete a newer tip.
-  git push --force-with-lease="$ref:$tip" origin ":$ref"
+if [[ -n $remote || -n $local_tip ]]; then
+  bash -s -- "$branch" "$tip" --finish-landed <&"$retire_fd"
 fi
-remaining=$(git ls-remote --heads origin "$ref")
+remaining=$(git ls-remote --heads origin "$ref") || die 'remote cleanup could not be verified'
 [[ -z $remaining ]] || die 'remote branch still present'
-if [[ -n $local_tip ]]; then
-  [[ $(git rev-parse "$ref") == "$tip" ]] || die 'local work moved; retained'
-  git branch -d -- "$branch"
-fi
 printf 'Landed %s on origin/main %s; retired %s\n' "$tip" "$main" "$branch"

@@ -43,6 +43,76 @@ class FinishWork(unittest.TestCase):
             self.assertEqual(self.git('ls-remote', 'origin', 'main').split()[0], self.tip)
             self.assertEqual(self.git('ls-remote', 'origin', 'refs/claims/ledger').split()[0], self.base)
 
+        reader = self.root.parent / 'reader'
+        self.git('clone', '-q', '../remote.git', str(reader))
+        archive = f'preserve/example/{self.tip}'
+        self.assertEqual(self.git('-C', reader, 'rev-parse', 'origin/' + archive), self.tip)
+        receipts = self.git('-C', reader, 'for-each-ref', '--format=%(refname:short)',
+                            'refs/remotes/origin/retirement-review/' + self.tip).splitlines()
+        self.assertEqual(len(receipts), 1)
+        self.assertEqual(self.git('-C', reader, 'rev-parse', receipts[0] + '^'), self.tip)
+        message = self.git('-C', reader, 'show', '-s', '--format=%B', receipts[0]).splitlines()
+        for line in ('Source: refs/heads/work/example', 'Revision: ' + self.tip,
+                     'Preservation ref: refs/heads/' + archive, 'Disposition: landed'):
+            self.assertIn(line, message)
+
+    def test_rejected_receipt_retains_work_for_retry(self):
+        hook = self.root.parent / 'remote.git' / 'hooks' / 'update'
+        hook.write_text('#!/bin/sh\ncase "$1" in refs/heads/retirement-review/*) exit 1;; esac\n')
+        hook.chmod(0o755)
+        failed = self.finish()
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn('atomic retirement refused', failed.stderr)
+        self.assertEqual(self.git('ls-remote', 'origin', 'main').split()[0], self.tip)
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/work/example').split()[0],
+                         self.tip)
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/preserve/*',
+                                  'refs/heads/retirement-review/*'), '')
+        hook.unlink()
+        retried = self.finish()
+        self.assertEqual(retried.returncode, 0, retried.stderr)
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/work/example'), '')
+
+    def test_resume_with_only_landed_local_branch(self):
+        self.git('push', 'origin', self.tip + ':refs/heads/main', ':refs/heads/work/example')
+        resumed = self.finish()
+        self.assertEqual(resumed.returncode, 0, resumed.stderr)
+        self.assertEqual(self.git('branch', '--list', 'work/example'), '')
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/preserve/example/' +
+                                  self.tip).split()[0], self.tip)
+        self.assertTrue(self.git('ls-remote', 'origin', 'refs/heads/retirement-review/*'))
+
+    def test_finish_preserves_git_valid_work_branch_names(self):
+        branch = 'work/docs+review'
+        self.git('branch', '-m', branch)
+        self.git('push', '-q', 'origin', branch, ':refs/heads/work/example')
+        result = self.finish(branch)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/' + branch), '')
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/preserve/docs+review/' +
+                                  self.tip).split()[0], self.tip)
+
+    def test_checkout_of_newer_main_preserves_running_helpers(self):
+        scripts = self.root / 'scripts'
+        scripts.mkdir()
+        for name in ('finish-work.sh', 'retire-work.sh'):
+            (scripts / name).write_bytes((SCRIPT.parent / name).read_bytes())
+        self.git('add', 'scripts')
+        self.git('commit', '-qm', 'reviewed landing tools')
+        tip = self.git('rev-parse', 'HEAD')
+        self.git('push', '-q', 'origin', 'work/example', 'HEAD:refs/heads/main')
+        self.git('switch', 'main')
+        self.git('merge', '--ff-only', tip)
+        (scripts / 'retire-work.sh').write_text('#!/bin/sh\nexit 97\n')
+        self.git('commit', '-qam', 'different later retirement helper')
+        self.git('push', '-q', 'origin', 'main')
+        self.git('switch', 'work/example')
+        result = subprocess.run(['bash', 'scripts/finish-work.sh', 'work/example', tip],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/preserve/example/' +
+                                  tip).split()[0], tip)
+
     def test_new_remote_tip_survives(self):
         """collab-branch-01 keeps another writer's new revision after review."""
         other = self.git('commit-tree', 'HEAD^{tree}', '-p', self.tip, '-m', 'new work')

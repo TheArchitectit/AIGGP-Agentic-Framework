@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# spec: collab-branch-01
+# spec: collab-branch-01, collab-recover-01
 """check-work-branches.py — no work branch is left open without a live claim.
 
 Gate id: work-branches. Emits the uniform gate-report line.
@@ -18,6 +18,9 @@ is scripts/finish-work.sh (land it) or scripts/retire-work.sh (close it).
 Exit: 0 OK, 1 findings, 3 NOT_RUN (origin unreachable). Findings name the
 branch and its tip, never a secret.
 Usage: check-work-branches.py [--repo DIR] [--stale-days N]
+       check-work-branches.py [--repo DIR] --recover [FULL_COMMIT ...]
+Recovery checks named body revisions, or discovers unreachable local commits
+when none are supplied. Any branch or tag on origin can retain a revision.
 """
 from __future__ import annotations
 
@@ -140,16 +143,64 @@ def check(root: Path, stale_days: int = DEFAULT_STALE_DAYS) -> tuple[int, list[s
         GATE, checked, live)
 
 
+def recover(root: Path, candidates: list[str]) -> tuple[int, list[str], str]:
+    """Find body revisions absent from every published branch and tag."""
+    if not candidates:
+        inventory = git(root, "fsck", "--full", "--unreachable", "--no-reflogs", "--no-progress")
+        candidates = [line.split()[2] for line in inventory.splitlines()
+                      if line.startswith("unreachable commit ")]
+    if not candidates:
+        return 3, [], "gate-report: work-branches NOT_RUN — 0 checked; no recovery candidates"
+    commits = set(candidates)
+    for sha in commits:
+        if not re.fullmatch(r"[0-9a-f]{40}", sha) or git(root, "cat-file", "-t", sha).strip() != "commit":
+            raise Refused("recovery requires available full commit identities")
+    if git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
+        raise Refused("full history is required for recovery ancestry checks")
+    # Read the advertised tips from origin, including branches outside work/.
+    # Local tracking refs may be stale or the local checkout may be narrow.
+    advertised = git(root, "ls-remote", "--refs", "--heads", "--tags", "origin")
+    reachable_tips = set()
+    for line in advertised.splitlines():
+        sha, ref = line.split("\t")
+        probe = subprocess.run(["git", "cat-file", "-e", sha], cwd=root, capture_output=True)
+        if probe.returncode:
+            git(root, "fetch", "--quiet", "--no-tags", "origin", ref)
+            git(root, "cat-file", "-e", sha)
+        # A Git tag may legitimately point to a tree or blob.
+        peeled = subprocess.run(["git", "rev-parse", "--verify", sha + "^{commit}"],
+                                cwd=root, capture_output=True, text=True)
+        if peeled.returncode == 0:
+            reachable_tips.add(peeled.stdout.strip())
+    if reachable_tips:
+        walk = subprocess.run(["git", "rev-list", "--stdin"], cwd=root,
+                              input="\n".join(sorted(reachable_tips)) + "\n",
+                              text=True, capture_output=True)
+        if walk.returncode:
+            raise Refused("could not traverse published revisions")
+        commits.difference_update(walk.stdout.splitlines())
+    findings = [sha + ": open defect; no published branch or tag contains this body"
+                for sha in sorted(commits)]
+    verdict = "FAIL" if findings else "OK"
+    return int(bool(findings)), findings, (
+        f"gate-report: work-branches {verdict} — {len(set(candidates))} recovery candidate(s) checked; "
+        f"{len(findings)} without a published ref")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", default=".", type=Path)
     parser.add_argument("--stale-days", type=int, default=DEFAULT_STALE_DAYS)
+    parser.add_argument("--recover", nargs="*", metavar="FULL_COMMIT")
     args = parser.parse_args(argv)
     if args.stale_days < 1:
         print("check-work-branches: --stale-days must be positive", file=sys.stderr)
         return 2
     try:
-        code, findings, report = check(args.repo, args.stale_days)
+        if args.recover is None:
+            code, findings, report = check(args.repo, args.stale_days)
+        else:
+            code, findings, report = recover(args.repo.resolve(), args.recover)
     except Refused as exc:
         code, findings, report = 3, [], "gate-report: %s NOT_RUN — 0 checked; %s" % (GATE, exc)
     for finding in findings:
