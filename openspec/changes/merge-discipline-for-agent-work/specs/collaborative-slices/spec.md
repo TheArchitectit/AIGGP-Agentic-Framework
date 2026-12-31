@@ -107,6 +107,30 @@ rebased instead.
 - **THEN** the release gate refuses and the body is rebased onto the integration
   line
 
+### Requirement: work is pushed before any check runs
+<!-- id: collab-push-01 -->
+A check run SHALL run only on a commit that already exists on a remote branch.
+The work order is: commit and push, record `NOT_RUN` for each check not yet
+run, run the checks on that pushed commit, then commit and push the measured
+result. A result measured on local-only work is not evidence and the work can
+be lost with the checkout.
+
+#### Scenario: a check runs on uncommitted work
+- **WHEN** a check sequence is started while the checkout has local changes
+- **THEN** the gate refuses before any check runs and names the local change
+
+#### Scenario: a commit exists only locally
+- **WHEN** a branch has a commit its remote does not have, or the checked-out
+  commit is on no remote branch
+- **THEN** the gate refuses and names the branch or commit, and the work is
+  pushed before the sequence is re-run
+
+#### Scenario: the order is followed
+- **WHEN** a change is committed and pushed, its pending checks recorded as
+  `NOT_RUN`, and the checks then run on that pushed commit
+- **THEN** the measured result is committed and pushed against that revision,
+  and each `NOT_RUN` row is replaced by the measured result
+
 ### Requirement: retired tips stay clonable before any ref is deleted
 <!-- id: collab-recover-01 -->
 Before any branch or ref is deleted, its tip SHALL be recorded under a durable
