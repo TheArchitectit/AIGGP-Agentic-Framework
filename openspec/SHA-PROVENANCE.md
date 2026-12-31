@@ -233,3 +233,12 @@ package; the feature is coordination tooling and touches no device surface.
 
 - `1481ee3b74fbb205c021cd2bc4e18e8963c6cfc4` — derived authored-against tree (parent of the landing commit).
 - `d9d959844e4a0b93284d283ce9baeba1cde63533` — first commit that carried this package (landed-in citation).
+
+## merge-discipline-for-agent-work
+
+- **Authored-at:** 2026-12-30 (derived from the first commit carrying the package).
+- **Authored-against:**  `d0bc5fd44c7a921dd9db4266b9cd1071259a31d2` (parent of the first package commit).
+
+### Citations
+
+-  `3fadb80e19b4a50d85c586315c36246ba34c643a` — first commit carrying the proposal, tasks and collaborative-slices delta.
