@@ -74,8 +74,8 @@ def _replay(st, event, parents, reg, disp, parts, states, findings, pt):
                 reasons.append("parent is %s" % parents.get(sid, {}).get("state"))
             if disp.get(parts[pt]["change"], {}).get("disposition") != "active":
                 reasons.append("package is not active")
-            reasons += ["dependency %s" % d for d in parent_unmet(reg, parents, sid)]
-            reasons += ["partition dependency %s" % d for d in part_unmet(parts, states, pt)]
+            reasons += ["blocker %s" % d for d in parent_unmet(reg, parents, sid)]
+            reasons += ["partition blocker %s" % d for d in part_unmet(parts, states, pt)]
             findings.append("%s claimed while ineligible%s" % (
                 pt, ": " + ", ".join(reasons) if reasons else ""))
     try:
@@ -181,7 +181,7 @@ def check(store):
                                     findings.append("%s integration claimed before every partition accepted: %s" % (
                                         key, ", ".join(unfinished)))
                                 if parent_unmet(reg, parents, key):
-                                    findings.append("%s integration claimed with unmet dependencies: %s" % (
+                                    findings.append("%s integration claimed with active blockers: %s" % (
                                         key, parent_unmet(reg, parents, key)))
                                 if disp.get(reg[key]["change"], {}).get("disposition") != "active":
                                     findings.append("%s integration claimed for a non-active package" % key)

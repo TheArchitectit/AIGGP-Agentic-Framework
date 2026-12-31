@@ -3,7 +3,7 @@
 DevGate can coordinate concurrent writers on existing OpenSpec work without
 making the writers share a checkout. Parent `SL-nnnn` slices are integration
 gates. Distinct `PT-nnnn` partitions within a parent can be held concurrently
-when their declared requirements, tasks and dependencies are eligible.
+when their declared requirements, tasks and explicit blockers are eligible.
 
 **Scope is declared, not guessed.** Setup never decides independence from task
 headings, marker order or a fixed number of checkboxes. Canonical requirement
@@ -93,7 +93,7 @@ data only and is never executed.
 | `spec_path` | A repository-relative POSIX path to a regular file beneath the project root. Absolute paths, traversal and symlink escapes are refused. The whole file is hashed. |
 | `task_refs` | Raw task IDs anywhere in the same package, not just the requirement's own PT. A cross-PT reference creates an explicit derived PT dependency. |
 | `tasks` | One or more `{id, text}` objects with optional `section` and boolean `checked`. Raw IDs are unique within a package; the generator allocates global TK IDs and hashes UTF-8 task text. |
-| `blocked_on` | Literal blocker names, not partition aliases or titles. These block eligibility and remain distinct from real SL/PT dependencies. |
+| `blocked_on` | Literal blocker names, not partition aliases or titles. These block eligibility and remain distinct from advisory depends_on route metadata. |
 
 Cycles, duplicate canonical owners, duplicate or unknown task references,
 unsafe file paths and malformed types are errors. No contradictory blockers or
