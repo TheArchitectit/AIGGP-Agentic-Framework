@@ -3,7 +3,7 @@
 DevGate can coordinate concurrent writers on existing OpenSpec work without
 making the writers share a checkout. Parent `SL-nnnn` slices are integration
 gates. Distinct `PT-nnnn` partitions within a parent can be held concurrently
-when their declared requirements, tasks and dependencies are eligible.
+when their declared requirements, tasks and explicit blockers are eligible.
 
 **Scope is declared, not guessed.** Setup never decides independence from task
 headings, marker order or a fixed number of checkboxes. Canonical requirement
@@ -93,7 +93,7 @@ data only and is never executed.
 | `spec_path` | A repository-relative POSIX path to a regular file beneath the project root. Absolute paths, traversal and symlink escapes are refused. The whole file is hashed. |
 | `task_refs` | Raw task IDs anywhere in the same package, not just the requirement's own PT. A cross-PT reference creates an explicit derived PT dependency. |
 | `tasks` | One or more `{id, text}` objects with optional `section` and boolean `checked`. Raw IDs are unique within a package; the generator allocates global TK IDs and hashes UTF-8 task text. |
-| `blocked_on` | Literal blocker names, not partition aliases or titles. These block eligibility and remain distinct from real SL/PT dependencies. |
+| `blocked_on` | Literal blocker names, not partition aliases or titles. These block eligibility and remain distinct from advisory depends_on route metadata. |
 
 Cycles, duplicate canonical owners, duplicate or unknown task references,
 unsafe file paths and malformed types are errors. No contradictory blockers or
@@ -178,8 +178,16 @@ For a long claim, `heartbeat PT-0001 --agent writer-one` records liveness.
 blocked claim to the pool. It does not delete the branch or uncommitted work.
 An in-review claim is first rejected by the independent reviewer, then the
 holder can correct and resubmit it or release it with a reason. A blocked
-claim retains its recorded reason separately from metadata blockers. The stale
-claim threshold is 48 hours, not an automatic job termination.
+claim retains its recorded reason separately from metadata blockers. A claim
+is a 24-hour lease, not ownership: another session may release it after 24
+hours without activity, and the lead may release another holder's claim
+before that threshold only with `release --override --reason`, which records
+the override, reason and agent in the ledger. Active delegated work sessions
+still block release, and no override authorizes device, model or driver work.
+`depends_on` is route metadata, not a claim gate: a proposed partition is
+claimable even when another partition or slice is unfinished, so independent
+work can run in parallel. Unknown dependencies are still metadata findings,
+and an explicit `blocked_on` hold still prevents a claim.
 
 Review and integrate the source using the repository's normal controls before
 recording acceptance. The submitted commit must be reachable from the

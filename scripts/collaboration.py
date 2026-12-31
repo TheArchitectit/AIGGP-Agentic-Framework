@@ -192,6 +192,9 @@ def parser():
                        required=not os.environ.get("SLICE_AGENT"))
         if name in ("release", "block"):
             p.add_argument("--reason", required=True)
+        if name == "release":
+            p.add_argument("--override", action="store_true",
+                           help="lead override: release another holder's claim before the stale threshold")
     add_session_arguments(sub, os.environ.get("SLICE_AGENT"))
     return top
 
@@ -227,6 +230,8 @@ def main(argv=None):
             value = getattr(args, name, None)
             if value:
                 extra += ["--" + name, value]
+        if getattr(args, "override", False):
+            extra += ["--override"]
         return protocol(operation, tool, operation, args.unit, "--agent", args.agent, *extra)
     except Usage as exc:
         return emit(operation, 2, message=str(exc))

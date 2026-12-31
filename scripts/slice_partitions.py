@@ -6,12 +6,12 @@ refs/claims/ledger; no history is rewritten. Each PT owns disjoint canonical
 requirements and stable TK identities. Distinct PTs may be worked concurrently.
 A slice is never claimed: its state is derived from its partitions. Legacy
 events/<SL>.jsonl history stays readable for replay and is never extended.
-Disposition, scope blockers and dependency eligibility fail closed. A claim is
+Disposition and explicit scope blockers fail closed; depends_on is route metadata. A claim is
 not device/model/driver authorization or independent acceptance.
 
 Imports resolve siblings from this checkout or origin/main for piped commands.
 Exit codes: 0 ok | 1 refused/gate FAIL | 2 usage | 3 NOT_RUN | 10 already held
-| 11 dependency/blocker unmet | 12 remote/push refused | 13 lost race.
+| 11 blocker unmet | 12 remote/push refused | 13 lost race.
 """
 # spec: collab-claim-01, collab-release-01, collab-derived-01
 import argparse
@@ -117,7 +117,7 @@ def do_claim(store, args):
             if sid in parents and parents[sid]["state"] != "proposed":
                 raise Refused(10, "%s parent %s is %s" % (pt, sid, parents[sid]["state"]))
             raise Refused(11, "%s not claimable: %s" % (pt, ", ".join(
-                part_unmet(parts, parts_st, pt)) or "parent/disposition/dependency"))
+                part_unmet(parts, parts_st, pt)) or "parent/disposition/blocker"))
         return ev(args, pt, "claim", claim=cid, operator=args.operator, job=args.job,
                   **scope_claim_metadata(store, pt=pt))
 
@@ -150,6 +150,8 @@ def change(store, args, type_):
         extra = {"claim": my_claim(args, pt)}
         if type_ in ("accept", "reject", "reopen"):
             extra.pop("claim")
+        if type_ == "release" and getattr(args, "override", False):
+            extra["override"] = True
         for field in ("commit", "evidence", "note", "reason"):
             if getattr(args, field, None):
                 extra[field] = getattr(args, field)
@@ -217,6 +219,9 @@ def main(argv=None):
             p.add_argument("--note", required=True)
         if name in ("reject", "block", "release", "reopen"):
             p.add_argument("--reason", required=True)
+        if name == "release":
+            p.add_argument("--override", action="store_true",
+                           help="lead override: release another holder's claim before the stale threshold")
     sessions.add_commands(sub, os.environ.get("SLICE_AGENT"))
     args = parser.parse_args(argv)
     store = Store(args)
