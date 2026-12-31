@@ -35,6 +35,6 @@
 
 ## 9. Reconcile the earlier collaborative-slices scenarios
 
-- [ ] 9.1 Resolve the meaning of `depends_on` at checkout with the capability owner. The earlier `collab-claim-01` scenario refuses an unaccepted dependency. The current two-clone protocol tests permit either claim order and use `blocked_on` for an explicit hold. Preserve the existing behavior and both pieces of evidence pending that decision.
+- [x] 9.1 Align `collab-claim-01` with the approved checkout policy. `depends_on` allows parallel claims, and a named `blocked_on` hold refuses checkout with the reason. Both scenarios are exercised through the public checkout CLI in `tests/test_collaboration_workflow.py`.
 - [ ] 9.2 Reconcile the parent-integration refusal in `collab-review-01` with the retirement of slice-level integration. Exercise the applicable entry point with one accepted partition revision omitted and verify the named refusal.
 - [ ] 9.3 Exercise a real two-writer race through the claim command, including re-fetch, revalidation and remote readback. A rejected raw Git push alone does not establish the command's retry behavior.

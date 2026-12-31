@@ -245,6 +245,32 @@ class CollaborationTest(unittest.TestCase):
             result = self.failure(self.b, operation)
             self.assertIn("no partition scopes published", result["message"])
 
+    def publish_report_dependency(self, blocked_on):
+        catalog = self.a / "openspec/slices/partitions.jsonl"
+        partitions = [json.loads(line) for line in catalog.read_text().splitlines()]
+        report = next(row for row in partitions if row["id"] == "PT-0002")
+        report["depends_on"] = ["PT-0001"]
+        report["blocked_on"] = blocked_on
+        catalog.write_text("".join(json.dumps(row) + "\n" for row in partitions), encoding="utf-8")
+        git(self.a, "add", catalog)
+        git(self.a, "commit", "-qm", "declare report dependency and checkout holds")
+        git(self.a, "push", "-q", "origin", "main")
+
+    def test_checkout_allows_a_proposed_coordination_dependency(self):
+        self.publish_report_dependency(blocked_on=[])
+        self.checkout(self.b, "PT-0002", "report-writer")
+        self.checkout(self.a, "PT-0001", "core-writer")
+
+    def test_checkout_refuses_a_named_hold_without_claiming(self):
+        reason = "BLOCKER-REVIEW-REQUIRED"
+        self.publish_report_dependency(blocked_on=[reason])
+        ledger = git(self.origin, "rev-parse", "refs/claims/ledger").stdout
+        branches = git(self.b, "for-each-ref", "refs/heads").stdout
+        refusal = self.failure(self.b, "checkout", "PT-0002", "--agent", "report-writer")
+        self.assertIn(reason, refusal["message"])
+        self.assertEqual(git(self.origin, "rev-parse", "refs/claims/ledger").stdout, ledger)
+        self.assertEqual(git(self.b, "for-each-ref", "refs/heads").stdout, branches)
+
     def test_a_caller_chooses_a_branch_slug(self):
         before = git(self.a, "for-each-ref", "refs/heads").stdout
         ledger = git(self.origin, "rev-parse", "refs/claims/ledger").stdout
