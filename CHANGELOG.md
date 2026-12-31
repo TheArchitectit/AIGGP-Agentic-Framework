@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Claim leases and lead override**: a partition claim is now a 24-hour
+  lease rather than a 48-hour hold. Another session may release a claim after
+  24 hours without activity, and the lead may release another holder's claim
+  before that threshold only with `release --override --reason`, which records
+  the override, reason and agent in the ledger. Active delegated work sessions
+  still block release, and no override authorizes device, model or driver
+  work. The two-clone protocol suite covers fresh-claim refusal, override
+  recording and 25-hour stale release.
+
 ## [1.11.2] - 2026-12-29
 
 ### Documentation

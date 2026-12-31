@@ -178,8 +178,12 @@ For a long claim, `heartbeat PT-0001 --agent writer-one` records liveness.
 blocked claim to the pool. It does not delete the branch or uncommitted work.
 An in-review claim is first rejected by the independent reviewer, then the
 holder can correct and resubmit it or release it with a reason. A blocked
-claim retains its recorded reason separately from metadata blockers. The stale
-claim threshold is 48 hours, not an automatic job termination.
+claim retains its recorded reason separately from metadata blockers. A claim
+is a 24-hour lease, not ownership: another session may release it after 24
+hours without activity, and the lead may release another holder's claim
+before that threshold only with `release --override --reason`, which records
+the override, reason and agent in the ledger. Active delegated work sessions
+still block release, and no override authorizes device, model or driver work.
 
 Review and integrate the source using the repository's normal controls before
 recording acceptance. The submitted commit must be reachable from the

@@ -27,7 +27,7 @@ sys.modules.setdefault("slice_ledger", sys.modules[__name__])
 VERSION = "claim-ledger/v1"
 REF = "refs/claims/ledger"
 REGISTRY = "openspec/slices/registry.jsonl"
-STALE_HOURS = 48          # PROPOSED default, not final
+STALE_HOURS = 24          # a claim is a lease, not ownership
 RETRIES = 5
 FMT = "%Y-%m-%dT%H:%M:%SZ"
 
@@ -213,7 +213,7 @@ def apply_event(st, e, part=None):
                      for run in st.get("sessions", {}).values()),
              "close active work sessions before release")
         need(s in ("claimed", "blocked"), "nothing to release")
-        if not mine:
+        if not mine and not e.get("override"):
             need(age_hours(st["last"], datetime.datetime.strptime(e["ts"], FMT)) >= STALE_HOURS,
                  "not yours and not stale")
         need(e.get("reason"), "needs a reason")

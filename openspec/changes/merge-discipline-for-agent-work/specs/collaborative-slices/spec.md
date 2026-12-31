@@ -23,13 +23,7 @@ failing gate, a compile failure, a refused merge) SHALL not close a body.
 
 ### Requirement: every body of work has a claim home by registration
 <!-- id: collab-register-01 -->
-Setup SHALL expose a registration operation that publishes a follow-up partition
-— registry and partitions rows with canonical requirement bindings, task
-identities and dependencies — when a body of work's owning partition is already
-accepted or otherwise closed. The operation SHALL validate its rows exactly as
-first registration does (disjoint canonical owners, no dependency cycles, known
-task references, safe paths) and SHALL write the rows through the normal commit
-route. Check-in SHALL refuse a body whose claim does not cover its requirement.
+Setup SHALL register a follow-up partition when its owning partition is closed. The operation SHALL write canonical requirement, task and dependency rows through the normal commit route, validate them as first registration does, and check-in SHALL refuse a body whose claim does not cover its requirement.
 
 #### Scenario: the owning partition is accepted and more work exists
 - **WHEN** a body of work addresses a requirement whose partition is accepted

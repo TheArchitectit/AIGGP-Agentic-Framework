@@ -157,6 +157,41 @@ class PartitionTest(unittest.TestCase):
         self.assertIn("PT-0001 scope one proposed",
                       self.both(self.b, "status", "PT-0001").stdout)
 
+    def test_another_agent_cannot_release_a_fresh_claim(self):
+        self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
+        refused = self.both(self.b, "release", "PT-0001", "--agent", "two",
+                            "--reason", "not yours")
+        self.assertEqual(refused.returncode, 1)
+        self.assertIn("not yours and not stale", refused.stderr)
+
+    def test_lead_override_releases_a_fresh_claim_and_records_it(self):
+        self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
+        self.ok(self.both(self.b, "release", "PT-0001", "--agent", "two",
+                          "--override", "--reason", "lead override"))
+        self.assertIn("PT-0001 scope one proposed",
+                      self.both(self.b, "status", "PT-0001").stdout)
+        self.ok(sh(self.b, "git", "fetch", "-q", "origin",
+                   "+refs/claims/ledger:refs/claims/ledger"))
+        event = json.loads(sh(self.b, "git", "show",
+                              "refs/claims/ledger:partitions/PT-0001.jsonl").stdout.splitlines()[-1])
+        self.assertTrue(event["override"])
+        self.assertEqual(event["reason"], "lead override")
+        self.assertEqual(event["agent"], "two")
+
+    def test_a_claim_is_stale_after_24_hours(self):
+        self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
+        first = json.loads(sh(self.a, "git", "show",
+                              "refs/claims/ledger:partitions/PT-0001.jsonl").stdout.splitlines()[0])
+        old = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 25 * 3600))
+        self.append_event("partitions", "PT-0001", {
+            "type": "heartbeat", "slice": "PT-0001", "partition": "PT-0001",
+            "agent": "one", "claim": first["claim"], "ts": old,
+        })
+        self.ok(self.both(self.b, "release", "PT-0001", "--agent", "two",
+                          "--reason", "stale after 24 hours"))
+        self.assertIn("PT-0001 scope one proposed",
+                      self.both(self.b, "status", "PT-0001").stdout)
+
     def test_accept_requires_other_agent_and_pushed_evidence(self):
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
         self.ok(self.both(self.a, "submit", "PT-0001", "--agent", "one",
