@@ -16,7 +16,11 @@ die() { printf 'retire-work: %s\n' "$*" >&2; exit 1; }
 branch=$1 tip=$2 ref=refs/heads/$1
 shift 2
 namespace=""
-if [[ $# == 1 && $1 == --abandon ]]; then
+finish_landed=0
+if [[ $# == 1 && $1 == --finish-landed ]]; then
+  # finish-work can resume after the remote ref is gone but local cleanup remains.
+  finish_landed=1
+elif [[ $# == 1 && $1 == --abandon ]]; then
   namespace=preserve
 elif [[ $# == 2 && $1 == --preserve ]]; then
   namespace=$2
@@ -26,7 +30,10 @@ elif [[ $# == 2 && $1 == --preserve ]]; then
 elif [[ $# != 0 ]]; then
   die 'expected --abandon or --preserve <namespace>'
 fi
-[[ $branch == work/* && $branch != */ && $branch != *..* && $branch != *[!A-Za-z0-9._/-]* ]] || die 'need a work/ branch name'
+[[ $branch == work/* ]] || die 'need a work/ branch name'
+# finish-work historically accepts every Git-valid work/ name. Keep the
+# narrower operator-facing grammar for direct retirement and abandonment.
+[[ $finish_landed == 1 || $branch != *[!A-Za-z0-9._/-]* ]] || die 'invalid work/ branch name'
 [[ $tip =~ ^[0-9a-f]{40}$ ]] || die 'need the full SHA of the tip being retired'
 git check-ref-format "$ref" || die 'invalid branch'
 cd "$(git rev-parse --show-toplevel)"
@@ -36,9 +43,15 @@ done
 git fetch -q origin refs/heads/main:refs/remotes/origin/main
 before=$(git rev-parse origin/main)
 remote=$(git ls-remote --heads origin "$ref")
-[[ -n $remote ]] || die 'no such remote branch; nothing to retire'
-[[ $remote == "$tip"$'\t'"$ref" ]] || die 'remote branch moved; kept it'
-git fetch -q origin "$ref"
+delete_ref=()
+if [[ -n $remote ]]; then
+  [[ $remote == "$tip"$'\t'"$ref" ]] || die 'remote branch moved; kept it'
+  git fetch -q origin "$ref"
+  delete_ref=(":$ref")
+else
+  [[ $finish_landed == 1 ]] || die 'no such remote branch; nothing to retire'
+  [[ $(git rev-parse --verify -q "$ref") == "$tip" ]] || die 'no matching local branch to retire'
+fi
 git cat-file -e "$tip^{commit}" || die 'tip object missing after fetch; kept it'
 if git merge-base --is-ancestor "$tip" "$before"; then
   how='landed'
@@ -87,7 +100,7 @@ EOF
 )
 git push --atomic --force-with-lease="$ref:$tip" --force-with-lease="$record_ref:" \
   --force-with-lease="$preserved:${existing%%$'\t'*}" origin \
-  "$tip:$preserved" "$receipt:$record_ref" ":$ref" || die "atomic retirement refused; inspect the remote refs"
+  "$tip:$preserved" "$receipt:$record_ref" "${delete_ref[@]}" || die "atomic retirement refused; inspect the remote refs"
 remaining=$(git ls-remote --heads origin "$ref") || die "source deletion could not be verified"
 [[ -z $remaining ]] || die 'remote branch still present'
 archive_readback=$(git ls-remote --heads origin "$preserved") || die "archive could not be verified"
