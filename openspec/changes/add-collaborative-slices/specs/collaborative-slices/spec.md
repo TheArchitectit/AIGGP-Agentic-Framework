@@ -21,21 +21,24 @@ state.
 
 ### Requirement: checking out claims a partition and opens a work branch
 <!-- id: collab-claim-01 -->
-Checkout SHALL atomically validate eligibility, reserve one `PT-nnnn`
-partition, record the claim handle only in the checkout's Git metadata
-directory, and create a generated
-`work/<UTC claim date>-<pt>-<claim handle>` branch from the claim's fetched
-metadata revision; eligibility SHALL honor disposition, parent state,
-dependencies and literal blockers. A slice id is never claimable, and a
-caller-supplied branch slug is refused.
+Checkout SHALL atomically validate eligibility and reserve one `PT-nnnn`, store
+its handle only in local Git metadata, and open
+`work/<UTC claim date>-<pt>-<claim handle>` at the fetched claim metadata revision.
+Disposition, parent state and explicit `blocked_on` holds govern eligibility.
+`depends_on` records coordination and permits either claim order.
+Checkout SHALL refuse slice ids and caller-supplied branch slugs.
 
 #### Scenario: a second writer checks out a held partition
 - **WHEN** a partition is already claimed, in review or blocked
 - **THEN** checkout fails and reports the current holder and state
 
-#### Scenario: a dependency is not accepted
-- **WHEN** a partition depends on a partition that is not accepted
-- **THEN** checkout refuses and names what the partition waits on
+#### Scenario: a coordination dependency is still proposed
+- **WHEN** an otherwise eligible partition lists a proposed partition in `depends_on`
+- **THEN** checkout claims the dependent partition and creates its work branch
+
+#### Scenario: a named checkout hold is active
+- **WHEN** the partition has a named `blocked_on` hold
+- **THEN** checkout refuses, reports the hold, and creates neither a claim nor a work branch
 
 #### Scenario: a slice id is offered for checkout
 - **WHEN** a caller names an `SL-nnnn` parent instead of a partition
@@ -192,7 +195,7 @@ the named tests run in CI.
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `collab-scope-01` | **WIRED** | `scripts/collaborative_slices_setup.py` | `tests/test_collaborative_slices_setup.py` |
-| `collab-claim-01` | **WIRED** | `scripts/collaboration_claim.sh`, `scripts/slice_partitions.py` | `tests/test_collaborative_slices_protocol.py` |
+| `collab-claim-01` | **WIRED** | `scripts/collaboration_claim.sh`, `scripts/slice_partitions.py` | `tests/test_collaborative_slices_protocol.py`, `tests/test_collaboration_workflow.py` |
 | `collab-status-01` | **WIRED** | `scripts/collaboration_view.py`, `scripts/collaboration.py` | `tests/test_collaboration_workflow.py` |
 | `collab-checkin-01` | **WIRED** | `scripts/collaboration.py` | `tests/test_collaboration_workflow.py` |
 | `collab-review-01` | **WIRED** | `scripts/slice_partition_store.py`, `scripts/slice_partition_replay.py` | `tests/test_collaborative_slices_protocol.py` |

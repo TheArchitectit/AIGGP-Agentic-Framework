@@ -236,6 +236,115 @@ class CollaborationTest(unittest.TestCase):
         self.assertNotIn("Traceback", missing["message"])
         self.assertEqual(self.command(self.a, "next")["claimable"], [])
 
+    def test_status_before_partition_metadata_was_published(self):
+        """collab-status-01 rejects a missing partition catalog."""
+        git(self.a, "rm", "openspec/slices/partitions.jsonl")
+        git(self.a, "commit", "-qm", "fixture without published partition metadata")
+        git(self.a, "push", "-q", "origin", "main")
+        for operation in ("next", "status"):
+            result = self.failure(self.b, operation)
+            self.assertIn("no partition scopes published", result["message"])
+
+    def publish_report_dependency(self, blocked_on):
+        catalog = self.a / "openspec/slices/partitions.jsonl"
+        partitions = [json.loads(line) for line in catalog.read_text().splitlines()]
+        report = next(row for row in partitions if row["id"] == "PT-0002")
+        report["depends_on"] = ["PT-0001"]
+        report["blocked_on"] = blocked_on
+        catalog.write_text("".join(json.dumps(row) + "\n" for row in partitions), encoding="utf-8")
+        git(self.a, "add", catalog)
+        git(self.a, "commit", "-qm", "declare report dependency and checkout holds")
+        git(self.a, "push", "-q", "origin", "main")
+
+    def test_checkout_allows_a_proposed_coordination_dependency(self):
+        self.publish_report_dependency(blocked_on=[])
+        self.checkout(self.b, "PT-0002", "report-writer")
+        self.checkout(self.a, "PT-0001", "core-writer")
+
+    def test_checkout_refuses_a_named_hold_without_claiming(self):
+        reason = "BLOCKER-REVIEW-REQUIRED"
+        self.publish_report_dependency(blocked_on=[reason])
+        ledger = git(self.origin, "rev-parse", "refs/claims/ledger").stdout
+        branches = git(self.b, "for-each-ref", "refs/heads").stdout
+        refusal = self.failure(self.b, "checkout", "PT-0002", "--agent", "report-writer")
+        self.assertIn(reason, refusal["message"])
+        self.assertEqual(git(self.origin, "rev-parse", "refs/claims/ledger").stdout, ledger)
+        self.assertEqual(git(self.b, "for-each-ref", "refs/heads").stdout, branches)
+
+    def test_a_caller_chooses_a_branch_slug(self):
+        before = git(self.a, "for-each-ref", "refs/heads").stdout
+        ledger = git(self.origin, "rev-parse", "refs/claims/ledger").stdout
+        result = self.failure(self.a, "checkout", "PT-0001", "--agent", "writer-a", "--slug", "custom")
+        self.assertIn("--slug", result["message"])
+        self.assertEqual(git(self.a, "for-each-ref", "refs/heads").stdout, before)
+        self.assertEqual(git(self.origin, "rev-parse", "refs/claims/ledger").stdout, ledger)
+
+    def test_session_ends_unfinished(self):
+        """collab-sessions-01 preserves the abandonment reason without blocking handoff."""
+        unit = "PT-0001"
+        claim = self.checkout(self.a, unit, "writer-a")
+        task = self.command(self.a, "status", unit)["status"]["task_ids"][0]
+        worker = ("--holder", "writer-a", "--worker", "worker")
+        session = self.command(self.a, "session-checkout", unit, *worker, "--tasks", task)["session"]
+        git(self.child, "switch", "-qc", "work/unfinished")
+        git(self.child, "commit", "--allow-empty", "-qm", "unfinished child revision")
+        unfinished = git(self.child, "rev-parse", "HEAD").stdout.strip()
+        git(self.child, "push", "-q", "origin", "work/unfinished")
+        self.command(self.child, "session-checkpoint", unit, *worker, "--claim", claim,
+                     "--session", session["session_id"], "--commit", unfinished,
+                     "--summary", "Partial work")
+        self.command(self.a, "session-release", unit, *worker, "--session", session["session_id"],
+                     "--reason", "Work returned to the parent")
+        row = self.command(self.b, "session-status", unit, "--session", session["session_id"])["sessions"][0]
+        self.assertEqual((row["state"], row["reason"]), ("abandoned", "Work returned to the parent"))
+        self.assertEqual(row["commit"], unfinished)
+        submission = self.write_and_checkin(self.a, unit, "writer-a")
+        self.assertEqual(submission["state"], "in_review")
+        self.assertEqual(git(self.origin, "merge-base", "--is-ancestor", unfinished,
+                             submission["commit"], check=False).returncode, 1)
+
+    def test_acceptance_refuses_a_missing_completed_session(self):
+        partition = "PT-0001"
+        claim = self.checkout(self.a, partition, "writer-a")
+        scope = self.command(self.a, "status", partition)["status"]
+        session = self.command(self.a, "session-checkout", partition, "--holder", "writer-a",
+                               "--worker", "worker", "--tasks", scope["task_ids"][0])["session"]
+        sid = session["session_id"]
+        git(self.child, "switch", "-qc", "work/child")
+        git(self.child, "commit", "--allow-empty", "-qm", "child-only revision")
+        self.command(self.child, "session-check-in", partition, "--holder", "writer-a",
+                     "--worker", "worker", "--session", sid, "--claim", claim, "--push",
+                     "--summary", "Child work finished", "--evidence", "evidence/review.md")
+        # Exercise the independent acceptance boundary even if a faulty writer
+        # published a submit event that bypassed its normal check-in guard.
+        landing = git(self.a, "rev-parse", "origin/main").stdout.strip()
+        self.append_event("partitions", partition, {
+            "type": "submit", "partition": partition, "slice": partition, "agent": "writer-a",
+            "claim": claim, "commit": landing, "evidence": ["evidence/review.md"]})
+        before = git(self.origin, "rev-parse", "refs/claims/ledger").stdout.strip()
+        result = self.failure(self.reviewer, "accept", partition, "--agent", "reviewer",
+                              "--note", "evidence/review.md")
+        self.assertIn("does not contain completed session commits", result["message"])
+        self.assertIn(sid, result["message"])
+        self.assertEqual(git(self.origin, "rev-parse", "refs/claims/ledger").stdout.strip(), before)
+
+    def test_remote_moved_after_the_push(self):
+        """collab-checkin-01 rejects a branch that moved before readback."""
+        partition = "PT-0001"
+        self.checkout(self.a, partition, "writer-a")
+        git(self.a, "commit", "--allow-empty", "-qm", "advance the work branch")
+        ref = "refs/heads/" + self.branches[partition]
+        base = git(self.origin, "rev-parse", "main").stdout.strip()
+        hook = self.origin / "hooks/post-receive"
+        hook.write_text(f'#!/bin/sh\ngit update-ref {ref} {base}\n', encoding="utf-8")
+        hook.chmod(0o755)
+        before = git(self.origin, "rev-parse", "refs/claims/ledger").stdout.strip()
+        result = self.failure(self.a, "check-in", partition, "--agent", "writer-a",
+                              "--evidence", "evidence/review.md")
+        self.assertIn("remote work branch verification failed", result["message"])
+        self.assertEqual(git(self.origin, "rev-parse", ref).stdout.strip(), base)
+        self.assertEqual(git(self.origin, "rev-parse", "refs/claims/ledger").stdout.strip(), before)
+
     def test_forged_accept_cannot_replace_submitted_revision(self):
         self.checkout(self.a, "PT-0001", "writer-a")
         submitted = self.write_and_checkin(self.a, "PT-0001", "writer-a")
