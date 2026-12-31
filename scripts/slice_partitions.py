@@ -150,6 +150,8 @@ def change(store, args, type_):
         extra = {"claim": my_claim(args, pt)}
         if type_ in ("accept", "reject", "reopen"):
             extra.pop("claim")
+        if type_ == "release" and getattr(args, "override", False):
+            extra["override"] = True
         for field in ("commit", "evidence", "note", "reason"):
             if getattr(args, field, None):
                 extra[field] = getattr(args, field)
@@ -217,6 +219,9 @@ def main(argv=None):
             p.add_argument("--note", required=True)
         if name in ("reject", "block", "release", "reopen"):
             p.add_argument("--reason", required=True)
+        if name == "release":
+            p.add_argument("--override", action="store_true",
+                           help="lead override: release another holder's claim before the stale threshold")
     sessions.add_commands(sub, os.environ.get("SLICE_AGENT"))
     args = parser.parse_args(argv)
     store = Store(args)
