@@ -78,11 +78,18 @@ class WorkBranchPolicy(unittest.TestCase):
 
     def test_landed_branch_is_retired_and_main_kept(self):
         tip = self.branch("work/2026-01-01-docs", land=True)
+        git(self.client, "tag", "-a", "v1.2.3", "-m", "documented release", tip)
+        git(self.client, "push", "origin", "v1.2.3")
         done = retire(self.client, "work/2026-01-01-docs", tip)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertNotIn("refs/heads/work/2026-01-01-docs", self.remote_heads())
-        self.assertEqual(self.remote_heads(), {"refs/heads/main"})
+        self.assertIn("refs/heads/main", self.remote_heads())
+        self.assertIn("refs/heads/preserve/2026-01-01-docs/" + tip, self.remote_heads())
         self.assertIn("landed in origin/main " + self.base, done.stdout)
+        git(self.root, "clone", "--quiet", "origin.git", "release-reader")
+        self.assertEqual(git(self.root / "release-reader", "describe", "--tags", "--abbrev=0",
+                             "origin/main").stdout.strip(), "v1.2.3")
+        self.assertEqual(git(self.root / "release-reader", "tag", "--list").stdout.splitlines(), ["v1.2.3"])
 
     def test_unlanded_tip_needs_explicit_abandon(self):
         tip = self.branch("work/" + TODAY + "-docs")
@@ -96,6 +103,59 @@ class WorkBranchPolicy(unittest.TestCase):
         self.assertIn("abandoned", done.stdout)
         self.assertIn(tip, done.stdout)
         self.assertEqual(self.head("origin/main"), self.base)
+
+    def test_retired_tip_is_available_in_a_fresh_clone(self):
+        """collab-recover-01 keeps a clonable tip and a review receipt naming it."""
+        name = "work/" + TODAY + "-retain"
+        tip = self.branch(name)
+        done = retire(self.client, name, tip, "--preserve", "preserve/maintenance")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        ref = "preserve/maintenance/" + name.removeprefix("work/") + "/" + tip
+        self.assertIn("refs/heads/" + ref, done.stdout)
+        git(self.root, "clone", "--quiet", "origin.git", "reader")
+        self.assertEqual(git(self.root / "reader", "rev-parse", "origin/" + ref).stdout.strip(), tip)
+        self.assertNotIn("refs/heads/" + name, self.remote_heads())
+        record_ref = done.stdout.split("review record ", 1)[1].splitlines()[0]
+        fetched = "refs/remotes/origin/" + record_ref.removeprefix("refs/heads/")
+        self.assertEqual(git(self.root / "reader", "rev-parse", fetched + "^").stdout.strip(), tip)
+        record = git(self.root / "reader", "show", "-s", "--format=%B", fetched).stdout
+        self.assertIn("Source: refs/heads/" + name, record)
+        self.assertIn("Preservation ref: refs/heads/" + ref, record)
+
+    def test_atomic_retirement_refusal_retains_source_when_review_ref_is_rejected(self):
+        name = "work/" + TODAY + "-held"
+        tip = self.branch(name)
+        hook = self.root / "origin.git/hooks/update"
+        hook.write_text('#!/bin/sh\ncase "$1" in refs/heads/retirement-review/*) exit 1;; esac\n')
+        hook.chmod(0o755)
+        result = retire(self.client, name, tip, "--abandon")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("atomic retirement refused", result.stderr)
+        self.assertEqual(git(self.client, "ls-remote", "origin", "refs/heads/" + name).stdout.split()[0], tip)
+        self.assertFalse(any(ref.startswith("refs/heads/preserve/") for ref in self.remote_heads()))
+
+    def test_recovery_finds_raw_body_until_a_durable_branch_contains_it(self):
+        raw = git(self.client, "commit-tree", "HEAD^{tree}", "-p", "HEAD",
+                  "-m", "orphaned body").stdout.strip()
+        code, problems, report = GATE.recover(self.client, [])
+        self.assertEqual(code, 1, report)
+        self.assertTrue(any(raw in problem for problem in problems))
+        child = git(self.client, "commit-tree", "HEAD^{tree}", "-p", raw,
+                    "-m", "preserved follow-up").stdout.strip()
+        git(self.client, "push", "origin", child + ":refs/heads/preserve/body")
+        code, problems, report = GATE.recover(self.client, [raw])
+        self.assertEqual((code, problems), (0, []), report)
+
+    def test_preservation_ref_conflict_keeps_original_branch(self):
+        name = "work/" + TODAY + "-retain"
+        tip = self.branch(name)
+        ref = "refs/heads/preserve/" + name.removeprefix("work/") + "/" + tip
+        git(self.client, "push", "origin", self.base + ":" + ref)
+        refused = retire(self.client, name, tip, "--abandon")
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("preservation readback mismatch", refused.stderr)
+        self.assertEqual(git(self.client, "ls-remote", "origin", ref).stdout.split()[0], self.base)
+        self.assertEqual(git(self.client, "ls-remote", "origin", "refs/heads/" + name).stdout.split()[0], tip)
 
     def test_live_claim_refuses_abandon_until_released(self):
         name = "work/" + TODAY + "-pt-0001-" + HANDLE
