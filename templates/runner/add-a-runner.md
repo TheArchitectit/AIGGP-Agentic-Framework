@@ -16,7 +16,7 @@ in `self-hosted-runner.container`). Measured cause: 23 orphaned
 
 ```sh
 # one checkout of this repo on the host; the lane mounts the tool read-only
-git clone https://github.com/TheArchitectit/AIGGP-Agentic-Framework.git ~/src/AIGGP-Agentic-Framework
+git clone https://github.com/OWNER/REPO.git ~/src/AIGGP-Agentic-Framework
 # then in the lane's .container (the template already has these two lines):
 #   Volume=/home/user001/src/AIGGP-Agentic-Framework/scripts:/usr/local/bin/scratch-sweep:ro
 #   Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/scratch-sweep/runner-scratch-sweep.sh
