@@ -261,13 +261,16 @@ class PartitionTest(unittest.TestCase):
         path.write_text("".join(json.dumps(row) + "\n" for row in rows))
         self.push_a()
         self.ok(sh(self.b, "git", "fetch", "-q", "origin"))
-        self.assertEqual(self.both(self.b, "claim", "PT-0003", "--agent", "early").returncode, 11)
+        # depends_on is route metadata, not a claim gate.
+        self.ok(self.both(self.b, "claim", "PT-0003", "--agent", "early"))
 
         self.archive_accepted_slice("SL-0001")
         self.ok(sh(self.b, "git", "fetch", "-q", "origin", "+refs/claims/ledger:refs/claims/ledger"))
         board = self.ok(self.ledger(self.b, "board")).stdout
         self.assertRegex(board, r"SL-0001\s+\| A\s+\| accepted")
         self.assertRegex(board, r"SL-0002\s+\| B\s+\| proposed")
+        self.ok(self.both(self.b, "release", "PT-0003", "--agent", "early",
+                          "--reason", "dependency metadata is not a claim gate"))
         self.ok(self.both(self.b, "claim", "PT-0003", "--agent", "late"))
         self.ok(self.both(self.b, "check"))
 
@@ -317,6 +320,17 @@ class PartitionTest(unittest.TestCase):
         self.assertIn("PT-0001", out)
         self.assertNotIn("PT-0003", out)
 
+    def test_dependent_partitions_are_claimable_in_either_order(self):
+        path = Path(self.a, "openspec/slices/partitions.jsonl")
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows[1]["depends_on"] = ["PT-0001"]
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        self.ok(sh(self.a, "git", "add", "openspec/slices/partitions.jsonl"))
+        self.ok(sh(self.a, "git", "commit", "-qm", "dependency metadata fixture"))
+        self.ok(sh(self.a, "git", "push", "-q", "origin", "main"))
+        self.ok(self.both(self.b, "claim", "PT-0002", "--agent", "two"))
+        self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
+
     def test_unknown_dependency_is_reported_not_a_traceback(self):
         path = Path(self.a, "openspec/slices/partitions.jsonl")
         rows = [json.loads(l) for l in path.read_text().splitlines()]
@@ -325,10 +339,10 @@ class PartitionTest(unittest.TestCase):
         self.ok(sh(self.a, "git", "add", "openspec/slices/partitions.jsonl"))
         self.ok(sh(self.a, "git", "commit", "-qm", "bad dependency fixture"))
         self.ok(sh(self.a, "git", "push", "-q", "origin", "main"))
-        for args in (("next",), ("board",), ("claim", "PT-0001", "--agent", "one")):
+        for args in (("next",), ("board",)):
             p = self.both(self.b, *args)
             self.assertNotIn("KeyError", p.stderr)
-        self.assertEqual(self.both(self.b, "claim", "PT-0001", "--agent", "one").returncode, 11)
+        self.ok(self.both(self.b, "claim", "PT-0001", "--agent", "one"))
         self.assertIn("unknown partition PT-9999", self.both(self.b, "check").stderr)
 
     def test_hand_pushed_partition_under_a_blocked_parent_fails_check(self):

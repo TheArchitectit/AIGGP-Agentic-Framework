@@ -117,7 +117,7 @@ def do_claim(store, args):
             if sid in parents and parents[sid]["state"] != "proposed":
                 raise Refused(10, "%s parent %s is %s" % (pt, sid, parents[sid]["state"]))
             raise Refused(11, "%s not claimable: %s" % (pt, ", ".join(
-                part_unmet(parts, parts_st, pt)) or "parent/disposition/dependency"))
+                part_unmet(parts, parts_st, pt)) or "parent/disposition/blocker"))
         return ev(args, pt, "claim", claim=cid, operator=args.operator, job=args.job,
                   **scope_claim_metadata(store, pt=pt))
 

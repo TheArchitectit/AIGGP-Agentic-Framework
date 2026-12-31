@@ -184,6 +184,10 @@ hours without activity, and the lead may release another holder's claim
 before that threshold only with `release --override --reason`, which records
 the override, reason and agent in the ledger. Active delegated work sessions
 still block release, and no override authorizes device, model or driver work.
+`depends_on` is route metadata, not a claim gate: a proposed partition is
+claimable even when another partition or slice is unfinished, so independent
+work can run in parallel. Unknown dependencies are still metadata findings,
+and an explicit `blocked_on` hold still prevents a claim.
 
 Review and integrate the source using the repository's normal controls before
 recording acceptance. The submitted commit must be reachable from the

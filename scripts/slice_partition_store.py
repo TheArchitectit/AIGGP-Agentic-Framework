@@ -49,16 +49,13 @@ def scope_claim_metadata(store, pt=None, sid=None):
 
 
 def parent_unmet(reg, parents, key):
-    row = reg[key]
-    missing = [d for d in row.get("depends_on", [])
-               if parents.get(d, {}).get("state") != "accepted"]
-    return missing + list(row.get("blocked_on", []))
+    """Explicit holds only. depends_on is route metadata, not a claim gate."""
+    return list(reg[key].get("blocked_on", []))
 
 
 def part_unmet(parts, parts_st, pt):
-    return [d for d in parts[pt].get("depends_on", [])
-            if parts_st.get(d, {}).get("state") != "accepted"] + \
-        list(parts[pt].get("blocked_on", []))
+    """Explicit holds only. depends_on is route metadata, not a claim gate."""
+    return list(parts[pt].get("blocked_on", []))
 
 
 def eligible(reg, parts, disp, parents, parts_st, pt):
@@ -69,8 +66,6 @@ def eligible(reg, parts, disp, parents, parts_st, pt):
     if parents.get(sid, {}).get("state") != "proposed":
         return False
     if parent_unmet(reg, parents, sid):
-        return False
-    if any(d not in parts for d in p.get("depends_on", [])):
         return False
     return parts_st[pt]["state"] == "proposed" and not part_unmet(parts, parts_st, pt)
 
