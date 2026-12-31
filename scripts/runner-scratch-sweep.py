@@ -123,7 +123,7 @@ def sweep(scratch: Path, min_age_minutes: float, dry_run: bool) -> int:
     total_bytes = 0
     action = "would remove" if dry_run else "removed"
     for entry in sorted(scratch.iterdir()):
-        if not entry.name.startswith(PREFIXES) or not entry.is_dir():
+        if not entry.name.startswith(PREFIXES) or entry.is_symlink() or not entry.is_dir():
             continue
         if _is_live(entry, live):
             print(f"runner-scratch-sweep: skip (in use) {entry}")
