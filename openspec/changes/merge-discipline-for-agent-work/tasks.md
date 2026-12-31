@@ -27,3 +27,8 @@
 
 ## 7. Acceptance
 - [ ] 7.1 Independent audit at the released revision (a session that did not write the change), then publish the capability spec with its closure rows and cut the framework release.
+
+## 7. Push before checks (collab-push-01)
+
+- [ ] State the work order: commit and push, record NOT_RUN, run the checks on the pushed commit, commit and push the measured result.
+- [ ] Require a gate that refuses a check sequence on local changes, a branch ahead of its remote, or a commit on no remote branch.
