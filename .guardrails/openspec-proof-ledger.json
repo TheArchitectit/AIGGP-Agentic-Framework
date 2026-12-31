@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-29T22:26:49Z",
+ "generated": "2026-12-31T19:40:34Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1566,6 +1566,10 @@
    }
   },
   "collaborative-slices": {
+   "collab-board-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
    "collab-branch-01": {
     "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
     "sources": [
@@ -1604,7 +1608,7 @@
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "96985f119487d4f87ba7af9ec32355b0331917658d8c752ba388d91d9d7b2743",
+      "sha256": "ccb994b6aa1b5b9e923ac61dfd5c4db0bae89bc1a5c79be55d82abbfc155c326",
       "lines": [
        11
       ]
@@ -1624,7 +1628,7 @@
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "41bbad7f5c621b2979105e1f95b30eb39a54c8b97af0c253a64387805f2f3daf",
+      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
       "lines": [
        16
       ]
@@ -1636,59 +1640,87 @@
     "sources": [
      {
       "path": "scripts/slice_partition_replay.py",
-      "sha256": "f346de3d5c1f2a7b13e053e21fd4752f968f10ba5b40e8b4ac9198ab06c7289c",
+      "sha256": "b0276932bb5dee36035e865f06f2e3cc8639f5aa99fb076388ce795830e9442b",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/slice_partition_store.py",
-      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
+      "sha256": "041f61863911904ffc738e8ec485f10f5faa325d249cc3bcdcd664047e1e9083",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "41bbad7f5c621b2979105e1f95b30eb39a54c8b97af0c253a64387805f2f3daf",
+      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
       "lines": [
        16
       ]
      }
     ]
    },
+   "collab-discard-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
+   "collab-done-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
+   "collab-gates-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
+   "collab-push-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
+   "collab-recover-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
+   "collab-recut-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
    "collab-ref-01": {
     "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
     "sources": [
      {
       "path": "scripts/slice_ledger.py",
-      "sha256": "9de5dc6dc3c3476138803001e68f3065555326eac128e5cdb209e872794226c4",
+      "sha256": "7a949358053963a102dfbcdfe34b9699bee01c0d98078d2bcfad5ceee36e3dd3",
       "lines": [
        21
       ]
      },
      {
       "path": "scripts/slice_partition_store.py",
-      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
+      "sha256": "041f61863911904ffc738e8ec485f10f5faa325d249cc3bcdcd664047e1e9083",
       "lines": [
        2
       ]
      }
     ]
    },
+   "collab-register-01": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
    "collab-release-01": {
     "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
     "sources": [
      {
       "path": "scripts/slice_ledger.py",
-      "sha256": "9de5dc6dc3c3476138803001e68f3065555326eac128e5cdb209e872794226c4",
+      "sha256": "7a949358053963a102dfbcdfe34b9699bee01c0d98078d2bcfad5ceee36e3dd3",
       "lines": [
        21
       ]
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "41bbad7f5c621b2979105e1f95b30eb39a54c8b97af0c253a64387805f2f3daf",
+      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
       "lines": [
        16
       ]
@@ -1700,14 +1732,14 @@
     "sources": [
      {
       "path": "scripts/slice_partition_replay.py",
-      "sha256": "f346de3d5c1f2a7b13e053e21fd4752f968f10ba5b40e8b4ac9198ab06c7289c",
+      "sha256": "b0276932bb5dee36035e865f06f2e3cc8639f5aa99fb076388ce795830e9442b",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/slice_partition_store.py",
-      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
+      "sha256": "041f61863911904ffc738e8ec485f10f5faa325d249cc3bcdcd664047e1e9083",
       "lines": [
        2
       ]
@@ -1733,7 +1765,7 @@
      },
      {
       "path": "scripts/slice_partition_store.py",
-      "sha256": "1a390700ce87de6479185e7e289efd4402a5cdc2d2ad59eaf460ccd21eea2aad",
+      "sha256": "041f61863911904ffc738e8ec485f10f5faa325d249cc3bcdcd664047e1e9083",
       "lines": [
        2
       ]
@@ -1759,12 +1791,16 @@
      }
     ]
    },
+   "collab-sessions-02": {
+    "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
    "collab-status-01": {
     "spec": "openspec/changes/add-collaborative-slices/specs/collaborative-slices/spec.md",
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "96985f119487d4f87ba7af9ec32355b0331917658d8c752ba388d91d9d7b2743",
+      "sha256": "ccb994b6aa1b5b9e923ac61dfd5c4db0bae89bc1a5c79be55d82abbfc155c326",
       "lines": [
        11
       ]
@@ -9854,8 +9890,8 @@
   }
  },
  "summary": {
-  "total": 374,
+  "total": 383,
   "proven": 354,
-  "unproven": 20
+  "unproven": 29
  }
 }

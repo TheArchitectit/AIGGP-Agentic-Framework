@@ -13,11 +13,11 @@
    "line_sha256": [
     {
      "line": 9,
-     "sha256": "3f58a9059a11309b5cd8d5618f55e8cf9c125c10a539a8bcda6ad7bd8429804a"
+     "sha256": "a9ff2e2667c37ee7f10feef3073b9f85d816bcbc15c44d89c9de16920168f78d"
     },
     {
      "line": 204,
-     "sha256": "7864ead857a72f1ccede76d0e665e5e70742e85d56bb8786cfc54ebd8d36666a"
+     "sha256": "ae7689a2d8ce51bf8edef3a845af5d44d7f974191b387e251a29569bf1018232"
     }
    ],
    "reason": "regenerate_openspec.py (writer-run, without --check) re-pins each entry's sha256 and, after the acceptance re-seal, the acceptance.sha256 line when an artifact changes. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the proof: seal-gap-acceptance.py re-resolves every entry against its bytes, and CI re-derives the seal with --check (it does not write). Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail."
@@ -28,15 +28,15 @@
    "line_sha256": [
     {
      "line": 14,
-     "sha256": "b0a8e786472f7dd95b405adb337b18c9eadc7e0167dfd1b33647a44610d904c0"
+     "sha256": "5783c729f2417e881f14add256f52e3db4010fc4f560272e9ae222cac0d6a14c"
     },
     {
      "line": 153,
-     "sha256": "c884249434edaf2c1e100b53a59b53e0dbd191fa17f84ef74c3ad43d0ffe21ef"
+     "sha256": "56a6dfecca5d130acd61c2bcd2503816b173257563834c57f5e248fd8c5e482d"
     },
     {
      "line": 198,
-     "sha256": "5dc5882f0847028c6393b4499aa6fc3965c805ca745747b507654a70ce046051"
+     "sha256": "315b0e7563956a4cd3bc9c927017501705edc514ee1882324f2f86644095a0e4"
     }
    ],
    "reason": "The acceptance re-seal (writer-run: regenerate_openspec.py without --check invokes seal-gap-acceptance.py --verifier audit-agent) rotates each bound artifact's digest and the claim's bound_digests.entries and subject_digest lines when the gap manifest is re-pinned. A fixed-length hex swap is exactly the substitution-flip shape, and the rotation is the seal's proof: the seal re-resolves every cited artifact against its bytes before writing. CI runs seal-gap-acceptance.py --check, which re-derives the claim; it does not re-seal (the earlier reason's claim that a push re-derives the seal was wrong: CI runs the writer-run regeneration with --check only). Each entry pins the exact post-image bytes of one rotating line; a non-digest edit, any content corruption, and an uncovered whole-file rewrite still fail."
