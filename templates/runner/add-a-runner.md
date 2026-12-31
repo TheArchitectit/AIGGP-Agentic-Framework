@@ -14,19 +14,26 @@ volume (the template carries both lines; see "Scratch sweep after every job"
 in `self-hosted-runner.container`). Measured cause: 23 orphaned
 `rustilio-rebuild-target-*` directories, 279 GB, on one lane.
 
+Set `FRAMEWORK_CLONE_URL` to the clone URL of the framework repository that ships
+`scripts/runner-scratch-sweep.sh`. Throughout the registration steps, `OWNER/REPO`
+identifies the consumer repository whose jobs this runner will execute. Set
+`RUNNER_UNIT` to its quadlet service name (for example, `devgate-runner-payments`);
+the quadlet below uses the same name for its container.
+
 ```sh
-# one checkout of this repo on the host; the lane mounts the tool read-only
-git clone https://github.com/OWNER/REPO.git ~/src/AIGGP-Agentic-Framework
+git clone "${FRAMEWORK_CLONE_URL:?Set the framework repository clone URL}" ~/src/AIGGP-Agentic-Framework
 # then in the lane's .container (the template already has these two lines):
 #   Volume=/home/user001/src/AIGGP-Agentic-Framework/scripts:/usr/local/bin/scratch-sweep:ro
 #   Environment=ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/usr/local/bin/scratch-sweep/runner-scratch-sweep.sh
-systemctl --user daemon-reload && systemctl --user restart <project>-runner
+test -x ~/src/AIGGP-Agentic-Framework/scripts/runner-scratch-sweep.sh &&
+  systemctl --user daemon-reload && systemctl --user restart "${RUNNER_UNIT:?Set the quadlet service name}"
 ```
 
 Verify, by hand, on the lane:
 
 ```sh
-podman exec <project>-runner /usr/local/bin/scratch-sweep/runner-scratch-sweep.sh --dry-run --df
+podman exec "$RUNNER_UNIT" test -x /usr/local/bin/scratch-sweep/runner-scratch-sweep.sh &&
+  podman exec "$RUNNER_UNIT" /usr/local/bin/scratch-sweep/runner-scratch-sweep.sh --dry-run --df
 ```
 
 The tool removes only `rustilio-rebuild-target-*` and `aiggp-gates.*`
