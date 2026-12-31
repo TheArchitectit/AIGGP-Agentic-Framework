@@ -12,7 +12,10 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 TOOL = HERE / "runner-scratch-sweep.py"
@@ -80,6 +83,53 @@ def test_dry_run_removes_nothing():
     removed = module.sweep(scratch, min_age_minutes=0, dry_run=True)
     assert removed == 0
     assert (scratch / "rustilio-rebuild-target-cccc").exists()
+
+
+def test_dry_run_sums_eligible_bytes_without_deleting():
+    module = _load()
+    with tempfile.TemporaryDirectory(prefix="sweep-test-") as root:
+        scratch = Path(root)
+        sizes = {scratch / "aiggp-gates.abc": 640_000_000,
+                 scratch / "rustilio-rebuild-target-def": 1_340_000_000}
+        busy = scratch / "aiggp-gates.busy"
+        for entry in (*sizes, busy):
+            entry.mkdir()
+            _aged(entry)
+        output = StringIO()
+        with (
+            patch.object(module, "_live_process_paths", return_value={str(busy.resolve())}),
+            patch.object(module, "_size_bytes", side_effect=sizes.__getitem__),
+            patch.object(module.shutil, "rmtree") as delete,
+            redirect_stdout(output),
+        ):
+            removed = module.sweep(scratch, min_age_minutes=30, dry_run=True)
+        assert removed == 0
+        delete.assert_not_called()
+        assert all(entry.is_dir() for entry in (*sizes, busy))
+        lines = output.getvalue().splitlines()
+        assert sum("runner-scratch-sweep: would remove " in line for line in lines) == 2
+        assert lines[-1].startswith("runner-scratch-sweep: would free 2.0 GB in 2 directories on ")
+
+
+def test_symlink_to_directory_is_excluded_from_preview_and_removal(tmp_path, capsys):
+    module = _load()
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    target = tmp_path / "outside"
+    target.mkdir()
+    payload = target / "data"
+    payload.write_text("keep me")
+    link = scratch / "aiggp-gates.link"
+    link.symlink_to(target, target_is_directory=True)
+    _aged(target)
+    for dry_run, verb in ((True, "would free"), (False, "freed")):
+        with patch.object(module, "_size_bytes", wraps=module._size_bytes) as size:
+            assert module.sweep(scratch, min_age_minutes=30, dry_run=dry_run) == 0
+            size.assert_not_called()
+        output = capsys.readouterr().out
+        assert f"{verb} 0.0 GB in 0 directories" in output
+        assert str(link) not in output
+        assert link.is_symlink() and payload.read_text() == "keep me"
 
 
 def test_skips_recent_directory():

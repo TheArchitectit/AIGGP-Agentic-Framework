@@ -119,10 +119,11 @@ def sweep(scratch: Path, min_age_minutes: float, dry_run: bool) -> int:
         return 0
     live = _live_process_paths()
     now = time.time()
-    removed = 0
-    freed = 0
+    count = 0
+    total_bytes = 0
+    action = "would remove" if dry_run else "removed"
     for entry in sorted(scratch.iterdir()):
-        if not entry.name.startswith(PREFIXES) or not entry.is_dir():
+        if not entry.name.startswith(PREFIXES) or entry.is_symlink() or not entry.is_dir():
             continue
         if _is_live(entry, live):
             print(f"runner-scratch-sweep: skip (in use) {entry}")
@@ -132,21 +133,20 @@ def sweep(scratch: Path, min_age_minutes: float, dry_run: bool) -> int:
             print(f"runner-scratch-sweep: skip (age {age:.0f}m < {min_age_minutes:.0f}m) {entry}")
             continue
         size = _size_bytes(entry)
-        if dry_run:
-            print(f"runner-scratch-sweep: would remove {entry} ({size / 1e9:.1f} GB, age {age:.0f}m)")
-            continue
-        try:
-            shutil.rmtree(entry)
-        except OSError as error:
-            print(f"runner-scratch-sweep: FAILED to remove {entry}: {error}")
-            continue
-        removed += 1
-        freed += size
-        print(f"runner-scratch-sweep: removed {entry} ({size / 1e9:.1f} GB, age {age:.0f}m)")
+        if not dry_run:
+            try:
+                shutil.rmtree(entry)
+            except OSError as error:
+                print(f"runner-scratch-sweep: FAILED to remove {entry}: {error}")
+                continue
+        count += 1
+        total_bytes += size
+        print(f"runner-scratch-sweep: {action} {entry} ({size / 1e9:.1f} GB, age {age:.0f}m)")
     runner = os.environ.get("RUNNER_NAME", "?")
     verb = "would free" if dry_run else "freed"
-    print(f"runner-scratch-sweep: {verb} {freed / 1e9:.1f} GB in {removed} director{'y' if removed == 1 else 'ies'} on {runner}")
-    return removed
+    noun = "directory" if count == 1 else "directories"
+    print(f"runner-scratch-sweep: {verb} {total_bytes / 1e9:.1f} GB in {count} {noun} on {runner}")
+    return 0 if dry_run else count
 
 
 def main(argv: list[str] | None = None) -> int:
