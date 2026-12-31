@@ -143,7 +143,10 @@ class PartitionTest(unittest.TestCase):
 
     def test_duplicate_holder_refused(self):
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
-        self.assertEqual(self.both(self.b, "claim", "PT-0001", "--agent", "two").returncode, 10)
+        # A second writer checks out a held partition.
+        refusal = self.both(self.b, "claim", "PT-0001", "--agent", "two")
+        self.assertEqual(refusal.returncode, 10)
+        self.assertIn("claimed by one", refusal.stderr)
         self.ok(self.both(self.b, "check"))
 
     def test_release_returns_proposed(self):
@@ -202,6 +205,7 @@ class PartitionTest(unittest.TestCase):
         self.ok(self.both(self.b, "check"))
 
     def test_accept_pins_submitted_commit_not_reviewer_head(self):
+        """A reviewer accepts with a different HEAD from the submitted revision."""
         self.push_a()
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))
         self.ok(self.both(self.a, "submit", "PT-0001", "--agent", "one",
@@ -220,6 +224,7 @@ class PartitionTest(unittest.TestCase):
         self.ok(self.both(self.b, "check"))
 
     def test_slice_state_is_derived_when_every_partition_is_accepted(self):
+        """collab-derived-01 records the accepted parent on the last partition event."""
         self.accept_partition("PT-0001", self.a, self.b)
         self.accept_partition("PT-0002", self.b, self.a)
         self.ok(sh(self.b, "git", "fetch", "-q", "origin",
@@ -287,6 +292,19 @@ class PartitionTest(unittest.TestCase):
         self.assertIn("claim ref", result.stderr)
         self.assertEqual(sh(c, "git", "rev-parse", "origin/main").stdout.strip(),
                          sh(self.a, "git", "rev-parse", "HEAD").stdout.strip())
+
+    def test_a_consumer_migrates_a_slice_ledger_branch(self):
+        # Recreate the documented migration using real persisted claim history.
+        self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "holder"))
+        path = "refs/claims/ledger"
+        sha = self.ok(sh(self.a, "git", "rev-parse", path)).stdout.strip()
+        self.ok(sh(self.a, "git", "push", "origin", sha + ":refs/heads/slice-ledger", ":" + path))
+        self.ok(sh(self.b, "git", "fetch", "origin", "refs/heads/slice-ledger:refs/heads/slice-ledger"))
+        self.ok(sh(self.b, "git", "update-ref", path, "refs/heads/slice-ledger"))
+        self.ok(sh(self.b, "git", "push", "origin", path + ":" + path))
+        self.ok(sh(self.b, "git", "push", "origin", ":refs/heads/slice-ledger"))
+        self.assertEqual(self.ok(sh(self.a, "git", "ls-remote", "origin", path)).stdout.split()[0], sha)
+        self.assertIn("by holder", self.ok(self.both(self.a, "status", "PT-0001")).stdout)
 
     def test_a_push_on_a_stale_tip_is_rejected_and_claims_nothing(self):
         self.ok(self.both(self.a, "claim", "PT-0001", "--agent", "one"))

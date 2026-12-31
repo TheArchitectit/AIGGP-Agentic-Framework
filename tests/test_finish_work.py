@@ -44,6 +44,7 @@ class FinishWork(unittest.TestCase):
             self.assertEqual(self.git('ls-remote', 'origin', 'refs/claims/ledger').split()[0], self.base)
 
     def test_new_remote_tip_survives(self):
+        """collab-branch-01 keeps another writer's new revision after review."""
         other = self.git('commit-tree', 'HEAD^{tree}', '-p', self.tip, '-m', 'new work')
         self.git('push', '-q', 'origin', other + ':refs/heads/work/example')
         self.assertNotEqual(self.finish().returncode, 0)

@@ -192,7 +192,7 @@ the named tests run in CI.
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
 | `collab-scope-01` | **WIRED** | `scripts/collaborative_slices_setup.py` | `tests/test_collaborative_slices_setup.py` |
-| `collab-claim-01` | **WIRED** | `scripts/collaboration_claim.sh`, `scripts/slice_partitions.py` | `tests/test_collaborative_slices_protocol.py` |
+| `collab-claim-01` | **WIRED** | `scripts/collaboration_claim.sh`, `scripts/slice_partitions.py` | `tests/test_collaborative_slices_protocol.py`, `tests/test_collaboration_workflow.py` |
 | `collab-status-01` | **WIRED** | `scripts/collaboration_view.py`, `scripts/collaboration.py` | `tests/test_collaboration_workflow.py` |
 | `collab-checkin-01` | **WIRED** | `scripts/collaboration.py` | `tests/test_collaboration_workflow.py` |
 | `collab-review-01` | **WIRED** | `scripts/slice_partition_store.py`, `scripts/slice_partition_replay.py` | `tests/test_collaborative_slices_protocol.py` |

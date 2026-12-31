@@ -194,6 +194,7 @@ class TestValidationRefusals(SetupCase):
             "duplicate task ref 't1'")
 
     def test_unknown_task_ref_fails(self):
+        """collab-scope-01 rejects a misspelled task reference with its identity."""
         self.assert_refused([package(partitions=[partition(
             tasks=[task("t1")], reqs=[requirement("r1", ["t9"])])])],
             "unknown task ref 't9'")

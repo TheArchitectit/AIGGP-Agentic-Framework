@@ -32,3 +32,9 @@
 
 - [ ] 8.1 State the work order: commit and push, record NOT_RUN, run the checks on the pushed commit, commit and push the measured result.
 - [ ] 8.2 Require a gate that refuses a check sequence on local changes, a branch ahead of its remote, or a commit on no remote branch.
+
+## 9. Reconcile the earlier collaborative-slices scenarios
+
+- [ ] 9.1 Resolve the meaning of `depends_on` at checkout with the capability owner. The earlier `collab-claim-01` scenario refuses an unaccepted dependency. The current two-clone protocol tests permit either claim order and use `blocked_on` for an explicit hold. Preserve the existing behavior and both pieces of evidence pending that decision.
+- [ ] 9.2 Reconcile the parent-integration refusal in `collab-review-01` with the retirement of slice-level integration. Exercise the applicable entry point with one accepted partition revision omitted and verify the named refusal.
+- [ ] 9.3 Exercise a real two-writer race through the claim command, including re-fetch, revalidation and remote readback. A rejected raw Git push alone does not establish the command's retry behavior.
