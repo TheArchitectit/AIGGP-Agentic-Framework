@@ -172,7 +172,7 @@
   "test_package_identity_qualification": 2,
   "test_package_resolution_qualification": 23,
   "test_pi_extension_adapter": 1,
-  "test_publish_trigger": 9,
+  "test_publish_trigger": 11,
   "test_python_root_anchor": 6,
   "test_quickstart_init": 5,
   "test_ratchet_demo": 6,
