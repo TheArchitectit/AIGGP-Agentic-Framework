@@ -3,9 +3,9 @@
 ## Focused command
 
 - Command: `python3 -m pytest -q tests/test_gpu_hybrid_workflow.py`
-- The structural contract suite passed 3 tests at candidate `88de32cd` and
-  again at the follow-up candidate named by this file's commit. These tests do
-  not bind or close the collaborative-slices proof backlog described below.
+- `python3 -m pytest -q tests/test_gpu_hybrid_workflow.py` — 3 passed at
+  candidate `c578f7dc8d0ba126cf3a5fba40271f833f2a5f33`. These tests do not bind
+  or close the collaborative-slices proof backlog described below.
 - These tests check package id consistency, the provisional WIRED/NOT_RUN
   assessment, and contract boundaries in the delta. They are not GPU execution
   tests and do not prove that gates and a live device loop were concurrent.
@@ -42,10 +42,11 @@ DOC-DELIVERABLE binding, the claim was re-sealed and re-derives at 33/33. At the
 follow-up candidate, the remaining general proof-gate failures are the nine
 inherited collaborative-slices requirements. They remain red and owned; this
 change does not waive or resolve them. Read-only mapping of the nine inherited
-failures found six genuine implementation gaps (`collab-board-01`,
-`collab-discard-01`, `collab-done-01`, `collab-gates-01`, `collab-push-01`,
-`collab-register-01`), one partial implementation gap (`collab-recut-01`), and
-two test-coverage gaps (`collab-queue-01`, `collab-sessions-02`). Owner:
+failures found eight implementation gaps (`collab-board-01`, `collab-discard-01`,
+`collab-done-01`, `collab-gates-01`, `collab-push-01`, `collab-register-01`,
+`collab-recut-01`, `collab-sessions-02`) and one test-coverage gap
+(`collab-queue-01`). `collab-sessions-02` also needs the missing two-worker
+scenario test. Owner:
 AIGGP collaborative-slices workstream. These requirements are owned by the
 `merge-discipline-for-agent-work` and `scoped-writer-queue` change packages;
 this GPU workflow change does not add proof markers or claim to resolve them.
