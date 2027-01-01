@@ -22,26 +22,6 @@ EXPECTED = {
 }
 
 
-def closure_rows(spec):
-    rows = {}
-    in_table = False
-    for line in spec.splitlines():
-        if line.strip() == "## Requirement Closure":
-            in_table = True
-            continue
-        if in_table and line.startswith("## "):
-            break
-        if not in_table or not line.startswith("|") or line.startswith("| ---") or "Requirement | Status" in line:
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) != 4:
-            continue
-        match = re.search(r"`(gpu-hybrid-[a-z0-9-]+)`", cells[0])
-        if match:
-            rows[match.group(1)] = (cells[1].strip("*"), cells[2], cells[3])
-    return rows
-
-
 def test_spec_and_procedure_name_the_same_five_requirements():
     spec = SPEC.read_text(encoding="utf-8")
     doc = DOC.read_text(encoding="utf-8")

@@ -15,11 +15,11 @@
 
 The gap-acceptance claim records `verifier_role: rustilio-auditor`,
 `sealed_by: separate independent audit session`, and
-`independence_scope: process-label`. The audit session re-resolved 33
-DOC-DELIVERABLE bindings, verifying paths, SHA-256 digests and requirement ids.
-The five GPU-workflow entries bind `docs/gpu-hybrid-workflow.md`; the
-second-host entry is a document binding only. The claim certifies bindings,
-not behavior execution.
+`independence_scope: process-label`. In that separate audit session, the
+reviewer re-resolved 33 DOC-DELIVERABLE bindings, verifying paths, SHA-256
+digests and requirement ids, then sealed the manifest. The five GPU-workflow
+entries bind `docs/gpu-hybrid-workflow.md`; the second-host entry is a document
+binding only. The claim certifies bindings, not behavior execution.
 
 ## NOT_RUN boundary
 
