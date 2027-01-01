@@ -3,29 +3,42 @@
 ## Focused command
 
 - Command: `python3 -m pytest -q tests/test_gpu_hybrid_workflow.py`
-- Candidate run: `python3 -m pytest -q tests/test_gpu_hybrid_workflow.py` passed
-  3 tests at commit `b52047196238d010a0a3a8423f1009e72842423a`. This run is a
-  structural contract check only.
-- Observed: three structural contract tests passed. They verify that the
-  proposal/procedure ids agree, the provisional closure assessment distinguishes
-  WIRED from NOT_RUN, and the spec delta retains the stated contract
-  boundaries.
+- The structural contract suite passed 3 tests at candidate `88de32cd` and
+  again at the follow-up candidate named by this file's commit.
+- These tests check package id consistency, the provisional WIRED/NOT_RUN
+  assessment, and contract boundaries in the delta. They are not GPU execution
+  tests and do not prove that gates and a live device loop were concurrent.
+- `openspec validate gpu-hybrid-workflow --type change --strict` reports the
+  change valid at the follow-up candidate.
 
-## Evidence boundary
+## Binding evidence
 
-This is evidence for the package's documentation and binding structure only.
-It is not evidence that a GPU loop was executed, that CI ran concurrently with
-one, or that a second-host run occurred. No GPU command was run for this
-framework change. `gpu-hybrid-second-host-05` remains `NOT_RUN` until an
-adopting consumer records both host runs at the exact final landed SHA.
+The gap-acceptance claim records `verifier_role: rustilio-auditor`,
+`sealed_by: separate independent audit session`, and
+`independence_scope: process-label`. The audit session re-resolved 33
+DOC-DELIVERABLE bindings, verifying paths, SHA-256 digests and requirement ids.
+The five GPU-workflow entries bind `docs/gpu-hybrid-workflow.md`; the
+second-host entry is a document binding only. The claim certifies bindings,
+not behavior execution.
 
-## Independent audit
+## NOT_RUN boundary
 
-The first independent audit returned REQUEST-CHANGES and identified false
-EXERCISED cells, missing state-ledger rows, an invalid delta section, stale
-index/proof surfaces, an aggregate-floor regression, and a prose-only
-verification risk. A second audit found five proof bindings absent, no state
-rows, a writer-sealed acceptance claim, a stale run SHA and unrelated floor
-changes. Those findings are being reconciled. This file does not claim an
-independent audit acceptance; a fresh reviewer decision at the exact candidate
-SHA is required before any auditor-owned evidence bundle is sealed.
+`gpu-hybrid-second-host-05` remains NOT_RUN. No consumer has re-run a
+final gates-clean revision on two GPU hosts at the exact landed SHA under this
+proposed workflow. Owner: `@solo-author`; review by 2027-01-08. No device run,
+CI concurrency run, model qualification or second-host confirmation is claimed
+for this framework change.
+
+## Gate finding at candidate 88de32cd
+
+Measured command: `python3 scripts/openspec_proof_gate.py --check` exited 1
+with 10 failures: nine inherited `collaborative-slices/*` requirements and one
+`gpu-hybrid-workflow/gpu-hybrid-second-host-05` whose procedure binding was
+absent at that candidate. The inherited rows remain owned by the AIGGP
+collaborative-slices workstream; the GPU row is owned by `@solo-author`, review
+by 2027-01-08. This is a measured FAIL, not NOT_RUN. After adding the fifth
+DOC-DELIVERABLE binding, the claim was re-sealed and re-derives at 33/33. At the
+follow-up candidate, the remaining general proof-gate failures are the nine
+inherited collaborative-slices requirements. They remain red and owned; this
+change does not waive or resolve them. The gap scan reports 33 implemented, 0
+recorded-absent, 0 failing. Neither result proves second-host GPU behavior.
