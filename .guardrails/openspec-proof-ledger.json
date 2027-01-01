@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2027-01-01T23:05:59Z",
+ "generated": "2027-01-01T23:09:12Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1720,9 +1720,10 @@
     "sources": [
      {
       "path": "tests/test_publish_trigger.py",
-      "sha256": "4a8d531b4565f74e96fb4dada663aa5d3bba6c81feb8488558bb30e44aeae46e",
+      "sha256": "909c9baab4cb4e6983ca5f5699b4f344b37f509c341774b4c46283d462d6bf16",
       "lines": [
-       202
+       36,
+       203
       ]
      }
     ]

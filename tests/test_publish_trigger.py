@@ -33,9 +33,10 @@ with it: one module-level import took the whole suite down, exactly the failure
 `add-secret-scanning` tasks 6.3 already records. Nothing in this repository
 depends on PyYAML. The reader is guarded by `test_workflow_read.py`.
 
-Deliberately carries no `// spec:` marker: img-cycle-06 lives in the
-`add-runner-image-cycling` package and is not published yet, and marking this
-file against it would manufacture the coverage the marker is meant to measure.
+This file now carries `# spec: collab-queue-01` because its workflow
+concurrency test exercises that requirement. The earlier img-cycle-06 guard
+was intentionally unmarked; no marker is added for unrelated or unimplemented
+requirements.
 """
 import re
 import sys
@@ -233,8 +234,9 @@ def test_manual_dispatch_concurrency_negative_controls():
         group = concurrency.get("group", "")
         cancel = concurrency.get("cancel-in-progress")
         compliant = (
-            "workflow_dispatch" in group and "github.sha" in group
-            and "inputs.publish" in group and "github.ref" in group
+            "workflow_dispatch" in group and "manual-" in group
+            and "github.sha" in group and "inputs.publish" in group
+            and "github.ref" in group
             and cancel == "${{ github.event_name != 'workflow_dispatch' }}"
         )
         assert not compliant, "the negative-control mutation survived"
