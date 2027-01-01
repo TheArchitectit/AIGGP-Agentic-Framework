@@ -1,0 +1,1 @@
+{"command":"python3 -m pytest -q tests/test_gpu_hybrid_workflow.py","head":"cec8e757566af2c2eba66fe5dc87655b281c6697","ran_at":"2027-01-01T21:50:00Z","result":"passed"}

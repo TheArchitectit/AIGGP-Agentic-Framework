@@ -45,9 +45,11 @@ re-checked against real hardware. The loop keeps both true at once.
 
 3. **Gates run in parallel, on every push** (gpu-hybrid-gates-03). The project's
    gate suite runs against each pushed step while the loop keeps iterating.
-   Totals are recorded as measured, not as green. A red gate row is named with
-   its owner at that revision: the loop either pays it in a later step or
-   leaves it named. No row is dropped, waived, or retried into green.
+   Totals are recorded as measured, not as green. Before advancing a revision,
+   the gate verdict must name that exact pushed SHA; a green run on a superseded
+   SHA never stands for the current code. A red gate row is named with its owner
+   at that revision: the loop either pays it in a later step or leaves it
+   named. No row is dropped, waived, or retried into green.
 
 4. **Structure holds during the loop** (gpu-hybrid-structure-04). File layout,
    module boundaries, naming and cross-module naming rules hold at every

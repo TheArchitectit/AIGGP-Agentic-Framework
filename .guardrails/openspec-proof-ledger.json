@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-31T20:26:54Z",
+ "generated": "2027-01-01T21:37:21Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1254,7 +1254,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "a0674e8f2ad04e641305687ee56e273b20b07f112b0823e2531e9ee7d5697c7b",
       "lines": [
        1
       ]
@@ -1294,7 +1294,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "a0674e8f2ad04e641305687ee56e273b20b07f112b0823e2531e9ee7d5697c7b",
       "lines": [
        1
       ]
@@ -1589,7 +1589,7 @@
      },
      {
       "path": "scripts/finish-work.sh",
-      "sha256": "042dfde039de52977a777525adfe0918e5b05b8b5709540ecedfa5aab72b74eb",
+      "sha256": "cdba9d55d35d6e3c9cc0ab7328a2de48886ade7c51c2003cb260b2109ed6dee8",
       "lines": [
        2
       ]
@@ -1608,7 +1608,7 @@
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "ccb994b6aa1b5b9e923ac61dfd5c4db0bae89bc1a5c79be55d82abbfc155c326",
+      "sha256": "b84d3c26524a467702284f89d5491997bef80405e4c0c23e2e49fb83ff2fe40b",
       "lines": [
        11
       ]
@@ -1628,7 +1628,7 @@
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
       "lines": [
        16
       ]
@@ -1654,7 +1654,7 @@
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
       "lines": [
        16
       ]
@@ -1673,8 +1673,50 @@
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
     "sources": []
    },
+   "collab-linked-01": {
+    "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/finish-work.sh",
+      "sha256": "cdba9d55d35d6e3c9cc0ab7328a2de48886ade7c51c2003cb260b2109ed6dee8",
+      "lines": [
+       53
+      ]
+     }
+    ]
+   },
+   "collab-paths-01": {
+    "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/collaboration.py",
+      "sha256": "b84d3c26524a467702284f89d5491997bef80405e4c0c23e2e49fb83ff2fe40b",
+      "lines": [
+       131
+      ]
+     },
+     {
+      "path": "scripts/collaborative_slices_setup.py",
+      "sha256": "10e27a01fb88b754db8ce007a5556f8e5038b11ac9548d6a08bcc0db2a3b4fad",
+      "lines": [
+       154
+      ]
+     },
+     {
+      "path": "scripts/slice_partitions.py",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
+      "lines": [
+       106
+      ]
+     }
+    ]
+   },
    "collab-push-01": {
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
+   "collab-queue-01": {
+    "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
     "sources": []
    },
    "collab-recover-01": {
@@ -1689,7 +1731,7 @@
      },
      {
       "path": "scripts/finish-work.sh",
-      "sha256": "042dfde039de52977a777525adfe0918e5b05b8b5709540ecedfa5aab72b74eb",
+      "sha256": "cdba9d55d35d6e3c9cc0ab7328a2de48886ade7c51c2003cb260b2109ed6dee8",
       "lines": [
        2
       ]
@@ -1742,7 +1784,7 @@
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
       "lines": [
        16
       ]
@@ -1773,14 +1815,14 @@
     "sources": [
      {
       "path": "scripts/collaborative_slices_render.py",
-      "sha256": "876a9f5c70452fd6c335d29a425166ad7e770d1112b64a1641d3e4172e996310",
+      "sha256": "0e1faa1ed7c4b38867a2e635cd558407a0bb06af110369611e5e5028bba0c381",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/collaborative_slices_setup.py",
-      "sha256": "5067eba51934b6ada42c5f3139b10f9bbe504ffe04f1080e7446d5ad6763441f",
+      "sha256": "10e27a01fb88b754db8ce007a5556f8e5038b11ac9548d6a08bcc0db2a3b4fad",
       "lines": [
        9
       ]
@@ -1822,7 +1864,7 @@
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "ccb994b6aa1b5b9e923ac61dfd5c4db0bae89bc1a5c79be55d82abbfc155c326",
+      "sha256": "b84d3c26524a467702284f89d5491997bef80405e4c0c23e2e49fb83ff2fe40b",
       "lines": [
        11
       ]
@@ -5170,7 +5212,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "a0674e8f2ad04e641305687ee56e273b20b07f112b0823e2531e9ee7d5697c7b",
       "lines": [
        1
       ]
@@ -5196,7 +5238,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "a0674e8f2ad04e641305687ee56e273b20b07f112b0823e2531e9ee7d5697c7b",
       "lines": [
        1
       ]
@@ -5223,7 +5265,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "a0674e8f2ad04e641305687ee56e273b20b07f112b0823e2531e9ee7d5697c7b",
       "lines": [
        1
       ]
@@ -6364,6 +6406,28 @@
       ]
      }
     ]
+   }
+  },
+  "gpu-hybrid-workflow": {
+   "gpu-hybrid-gates-03": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-loop-01": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-record-02": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-second-host-05": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-structure-04": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
    }
   },
   "hub-architecture": {
@@ -7534,7 +7598,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "a0674e8f2ad04e641305687ee56e273b20b07f112b0823e2531e9ee7d5697c7b",
       "lines": [
        1
       ]
@@ -9912,8 +9976,8 @@
   }
  },
  "summary": {
-  "total": 383,
-  "proven": 355,
-  "unproven": 28
+  "total": 391,
+  "proven": 357,
+  "unproven": 34
  }
 }
