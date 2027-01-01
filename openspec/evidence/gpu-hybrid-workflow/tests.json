@@ -1,1 +1,0 @@
-{"tests":{"tests/test_gpu_hybrid_workflow.py::test_closure_states_are_honest_and_have_distinct_artifacts":"passed","tests/test_gpu_hybrid_workflow.py::test_contract_bounds_stay_explicit_in_the_delta":"passed","tests/test_gpu_hybrid_workflow.py::test_spec_and_procedure_name_the_same_five_requirements":"passed"}}

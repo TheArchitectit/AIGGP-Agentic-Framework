@@ -3,8 +3,9 @@
 ## Focused command
 
 - Command: `python3 -m pytest -q tests/test_gpu_hybrid_workflow.py`
-- Base/run citation: candidate commit recorded in `openspec/state-ledger.jsonl`
-  when this change lands.
+- Candidate run: `python3 -m pytest -q tests/test_gpu_hybrid_workflow.py` passed
+  3 tests at commit `b52047196238d010a0a3a8423f1009e72842423a`. This run is a
+  structural contract check only.
 - Observed: three structural contract tests passed. They verify that the
   proposal/procedure ids agree, the provisional closure assessment distinguishes
   WIRED from NOT_RUN, and the spec delta retains the stated contract
@@ -23,8 +24,8 @@ adopting consumer records both host runs at the exact final landed SHA.
 The first independent audit returned REQUEST-CHANGES and identified false
 EXERCISED cells, missing state-ledger rows, an invalid delta section, stale
 index/proof surfaces, an aggregate-floor regression, and a prose-only
-verification risk. The writer has corrected the package format and closure
-assessment, restored the documented floor calculation, and kept the contract
-tests unmarked so they do not mechanically promote requirements to EXERCISED.
-A fresh independent audit at the exact candidate SHA is required before lead
-approval.
+verification risk. A second audit found five proof bindings absent, no state
+rows, a writer-sealed acceptance claim, a stale run SHA and unrelated floor
+changes. Those findings are being reconciled. This file does not claim an
+independent audit acceptance; a fresh reviewer decision at the exact candidate
+SHA is required before any auditor-owned evidence bundle is sealed.

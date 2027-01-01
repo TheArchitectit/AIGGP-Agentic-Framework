@@ -9,9 +9,29 @@
   ],
   "bindings": [
     {
-      "id": "release-main-coverage-01",
-      "path": "CHANGELOG.md",
-      "sha256": "7de5c10f1d69d67a4f05e1233cb5f4a004ace0e40a51946ecac917337728e9be"
+      "id": "agent-procedure-01",
+      "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
+      "sha256": "df01250ec807cd9e7c34852fcee6dfd418da454072d2163551b10416dffb1634"
+    },
+    {
+      "id": "ci-consumer-qual-01",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
+    },
+    {
+      "id": "ci-consumer-qual-02",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
+    },
+    {
+      "id": "ci-consumer-qual-03",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
+    },
+    {
+      "id": "ci-consumer-qual-04",
+      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
     },
     {
       "id": "coh-consumer-evidence-01",
@@ -49,26 +69,6 @@
       "sha256": "22c2892748cb43ff02df25743a71ed02224a4b1c75b85c2295725c6d04238e96"
     },
     {
-      "id": "ci-consumer-qual-01",
-      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-    },
-    {
-      "id": "ci-consumer-qual-02",
-      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-    },
-    {
-      "id": "ci-consumer-qual-03",
-      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-    },
-    {
-      "id": "ci-consumer-qual-04",
-      "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-      "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-    },
-    {
       "id": "doc-readiness-01",
       "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
       "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
@@ -79,9 +79,9 @@
       "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
     },
     {
-      "id": "gate-readiness-01",
-      "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
-      "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
+      "id": "drift-setup-note-01",
+      "path": "docs/drift-workflow-setup-instructions.md",
+      "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
     },
     {
       "id": "fleet-app-10",
@@ -92,6 +92,11 @@
       "id": "fleet-app-11",
       "path": "openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md",
       "sha256": "a92085f0465a42b0747b5a340450bc87a8310756c9106cea5e9f818a07d2a16a"
+    },
+    {
+      "id": "gate-readiness-01",
+      "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+      "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
     },
     {
       "id": "glf-oi-001",
@@ -107,6 +112,31 @@
       "id": "glf-oi-003",
       "path": "docs/gitlab-adoption-reviews.md",
       "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+    },
+    {
+      "id": "gpu-hybrid-gates-03",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "gpu-hybrid-loop-01",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "gpu-hybrid-record-02",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "gpu-hybrid-structure-04",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "release-main-coverage-01",
+      "path": "CHANGELOG.md",
+      "sha256": "7de5c10f1d69d67a4f05e1233cb5f4a004ace0e40a51946ecac917337728e9be"
     },
     {
       "id": "spec-state-09",
@@ -137,20 +167,10 @@
       "id": "spec-state-14",
       "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
       "sha256": "182c7e8839742d0f474148f0def872aea45d372beeaafe89c4b48497e42eeb0c"
-    },
-    {
-      "id": "drift-setup-note-01",
-      "path": "docs/drift-workflow-setup-instructions.md",
-      "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
-    },
-    {
-      "id": "agent-procedure-01",
-      "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
-      "sha256": "df01250ec807cd9e7c34852fcee6dfd418da454072d2163551b10416dffb1634"
     }
   ],
   "bound_digests": {
-    "entries": "sha256:08996e33127991d74c8ef485bc3bb629bdbac2820c7f75a86b8d649655c7868c"
+    "entries": "sha256:4d8876101432cee9d4b00449cc29e3684772af666ee60640e5597693aa3a5506"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
@@ -158,7 +178,11 @@
   "independent_verification": {
     "observation": {
       "entries": [
-        "release-main-coverage-01",
+        "agent-procedure-01",
+        "ci-consumer-qual-01",
+        "ci-consumer-qual-02",
+        "ci-consumer-qual-03",
+        "ci-consumer-qual-04",
         "coh-consumer-evidence-01",
         "coh-consumer-evidence-02",
         "coh-consumer-evidence-03",
@@ -166,36 +190,36 @@
         "coh-consumer-evidence-05",
         "coh-consumer-evidence-06",
         "coh-consumer-evidence-07",
-        "ci-consumer-qual-01",
-        "ci-consumer-qual-02",
-        "ci-consumer-qual-03",
-        "ci-consumer-qual-04",
         "doc-readiness-01",
         "doc-readiness-02",
-        "gate-readiness-01",
+        "drift-setup-note-01",
         "fleet-app-10",
         "fleet-app-11",
+        "gate-readiness-01",
         "glf-oi-001",
         "glf-oi-002",
         "glf-oi-003",
+        "gpu-hybrid-gates-03",
+        "gpu-hybrid-loop-01",
+        "gpu-hybrid-record-02",
+        "gpu-hybrid-structure-04",
+        "release-main-coverage-01",
         "spec-state-09",
         "spec-state-10",
         "spec-state-11",
         "spec-state-12",
         "spec-state-13",
-        "spec-state-14",
-        "drift-setup-note-01",
-        "agent-procedure-01"
+        "spec-state-14"
       ],
-      "observation": "the audit role re-resolved all 28 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=regenerate_openspec.py \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
+      "observation": "the independent audit role re-resolved all 32 entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; for the four gpu-hybrid DOC-DELIVERABLE bindings (loop-01, record-02, gates-03, structure-04) the audit also read the bound document and confirmed it names each id, makes no execution claim, and that gpu-hybrid-second-host-05 is absent from the manifest and NOT_RUN in the proposal/evidence text; sealed_by=rustilio-auditor \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
     },
     "ok": true,
     "verifier": "audit_verifier"
   },
   "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
-  "sealed_by": "regenerate_openspec.py",
+  "sealed_by": "rustilio-auditor",
   "state": "VERIFIED",
-  "subject_digest": "sha256:08996e33127991d74c8ef485bc3bb629bdbac2820c7f75a86b8d649655c7868c",
+  "subject_digest": "sha256:4d8876101432cee9d4b00449cc29e3684772af666ee60640e5597693aa3a5506",
   "transitions": [
     {
       "reason": "created",
@@ -206,5 +230,5 @@
       "to": "VERIFIED"
     }
   ],
-  "verifier_role": "audit-agent"
+  "verifier_role": "rustilio-auditor"
 }

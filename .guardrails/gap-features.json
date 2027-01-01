@@ -3,10 +3,38 @@
  "note": "The hub proof surfaces after the realization wave: 27 implementation entries (the eight records + the release changelog); the 17 code builds converted to source proofs (monitor_recovery, adapters, game_phase_gate, reviewer_sarif, runner_image_provenance, secret_allowlist_review); game-daily-04 resolved as the code-span phantom (the discovery masks code spans). Zero recorded absences remain.",
  "features": [
   {
-   "id": "release-main-coverage-01",
+   "id": "agent-procedure-01",
    "implementation": {
-    "path": "CHANGELOG.md",
-    "sha256": "7de5c10f1d69d67a4f05e1233cb5f4a004ace0e40a51946ecac917337728e9be"
+    "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
+    "sha256": "df01250ec807cd9e7c34852fcee6dfd418da454072d2163551b10416dffb1634"
+   }
+  },
+  {
+   "id": "ci-consumer-qual-01",
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
+   }
+  },
+  {
+   "id": "ci-consumer-qual-02",
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
+   }
+  },
+  {
+   "id": "ci-consumer-qual-03",
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
+   }
+  },
+  {
+   "id": "ci-consumer-qual-04",
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
+    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
    }
   },
   {
@@ -59,34 +87,6 @@
    }
   },
   {
-   "id": "ci-consumer-qual-01",
-   "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-   }
-  },
-  {
-   "id": "ci-consumer-qual-02",
-   "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-   }
-  },
-  {
-   "id": "ci-consumer-qual-03",
-   "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-   }
-  },
-  {
-   "id": "ci-consumer-qual-04",
-   "implementation": {
-    "path": "openspec/changes/archive/2026-12-10-qualify-consumer-delivery-evidence/evidence/consumer-delivery-qualification.md",
-    "sha256": "b5734443d0d55de033636f20a14708948ff9d4d11953b59402d063091820ba7c"
-   }
-  },
-  {
    "id": "doc-readiness-01",
    "implementation": {
     "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
@@ -101,10 +101,10 @@
    }
   },
   {
-   "id": "gate-readiness-01",
+   "id": "drift-setup-note-01",
    "implementation": {
-    "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
-    "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
+    "path": "docs/drift-workflow-setup-instructions.md",
+    "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
    }
   },
   {
@@ -119,6 +119,13 @@
    "implementation": {
     "path": "openspec/changes/archive/2026-12-10-dg-05-fleet-app-enrollment-traceability/evidence/enrollment-verification.md",
     "sha256": "a92085f0465a42b0747b5a340450bc87a8310756c9106cea5e9f818a07d2a16a"
+   }
+  },
+  {
+   "id": "gate-readiness-01",
+   "implementation": {
+    "path": "openspec/changes/audit-aiggp-future-readiness/evidence/business-readiness-assessment.md",
+    "sha256": "1441f1e3b2a942a324e2fa6c169c91e44ee199accba6f68f986dfb2a80b6cb68"
    }
   },
   {
@@ -140,6 +147,45 @@
    "implementation": {
     "path": "docs/gitlab-adoption-reviews.md",
     "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
+   }
+  },
+  {
+   "id": "gpu-hybrid-gates-03",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
+   "id": "gpu-hybrid-loop-01",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
+   "id": "gpu-hybrid-record-02",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
+   "id": "gpu-hybrid-structure-04",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
+   "id": "release-main-coverage-01",
+   "implementation": {
+    "path": "CHANGELOG.md",
+    "sha256": "7de5c10f1d69d67a4f05e1233cb5f4a004ace0e40a51946ecac917337728e9be"
    }
   },
   {
@@ -183,24 +229,10 @@
     "path": "openspec/changes/archive/2026-12-10-dg-04-archive-task-reconciliation/evidence/reconciliation-records.md",
     "sha256": "182c7e8839742d0f474148f0def872aea45d372beeaafe89c4b48497e42eeb0c"
    }
-  },
-  {
-   "id": "drift-setup-note-01",
-   "implementation": {
-    "path": "docs/drift-workflow-setup-instructions.md",
-    "sha256": "5141da4d5f200910e3823bec4ec224105b941ee5f80d2c3ed31d45fc2fc2d8c5"
-   }
-  },
-  {
-   "id": "agent-procedure-01",
-   "implementation": {
-    "path": "docs/OPEN-SPEC-WORK-PROCEDURE.md",
-    "sha256": "df01250ec807cd9e7c34852fcee6dfd418da454072d2163551b10416dffb1634"
-   }
   }
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:8f98e749fb8cfa17a9226bc7fb47173afa0291d30a7c78d0bccbc25d1002a3fc"
+  "sha256": "sha256:d879201034b644088c55e33f31eb4b396e1aa249130afc797751fb1a8d4f2e2d"
  }
 }
