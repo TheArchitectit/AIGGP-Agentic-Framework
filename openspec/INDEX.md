@@ -201,7 +201,7 @@ Every published capability and requirement is linked to its canonical specificat
 
 ## Active changes
 
-17 active changes are cataloged from their change directories.
+18 active changes are cataloged from their change directories.
 
 | Change | Links |
 |---|---|
@@ -222,6 +222,7 @@ Every published capability and requirement is linked to its canonical specificat
 | Qualify CI token selection readbacks (`qualify-ci-token-readbacks`) | [sprint plan](changes/qualify-ci-token-readbacks/sprint-plan.md) · [proposal](changes/qualify-ci-token-readbacks/proposal.md) · [tasks](changes/qualify-ci-token-readbacks/tasks.md) · [evidence](changes/qualify-ci-token-readbacks/evidence.md) · [delta: ci-token-readbacks/spec](changes/qualify-ci-token-readbacks/specs/ci-token-readbacks/spec.md) |
 | Qualify bounded sweep hardening (`qualify-sweep-hardening`) | [sprint plan](changes/qualify-sweep-hardening/sprint-plan.md) · [proposal](changes/qualify-sweep-hardening/proposal.md) · [tasks](changes/qualify-sweep-hardening/tasks.md) · [synthetic-evidence](changes/qualify-sweep-hardening/synthetic-evidence.md) · [delta: sweep-hardening/spec](changes/qualify-sweep-hardening/specs/sweep-hardening/spec.md) · [OpenSpec metadata](changes/qualify-sweep-hardening/.openspec.yaml) |
 | Qualify v1.4.3 Go marker discovery and handoff (`qualify-v1.4.3-go-marker-release`) | [sprint plan](changes/qualify-v1.4.3-go-marker-release/sprint-plan.md) · [proposal](changes/qualify-v1.4.3-go-marker-release/proposal.md) · [tasks](changes/qualify-v1.4.3-go-marker-release/tasks.md) · [OpenSpec metadata](changes/qualify-v1.4.3-go-marker-release/.openspec.yaml) |
+| Keep changes inside the declared partition (`scoped-writer-queue`) | [sprint plan](changes/scoped-writer-queue/sprint-plan.md) · [proposal](changes/scoped-writer-queue/proposal.md) · [tasks](changes/scoped-writer-queue/tasks.md) · [design](changes/scoped-writer-queue/design.md) · [delta: collaborative-slices/spec](changes/scoped-writer-queue/specs/collaborative-slices/spec.md) |
 
 ## Archived changes
 

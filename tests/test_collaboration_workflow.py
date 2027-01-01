@@ -165,6 +165,36 @@ class CollaborationTest(unittest.TestCase):
             self.accept(pt)
         self.command(self.a, "check")
 
+    def test_wrong_branch_never_pushed(self):
+        self.checkout(self.a, 'PT-0001', 'writer-a')
+        git(self.a, 'switch', '-qc', 'work/unrelated')
+        result = self.failure(self.a, 'check-in', 'PT-0001', '--agent', 'writer-a',
+                              '--evidence', 'evidence/review.md')
+        self.assertIn('branch does not match', str(result))
+        self.assertFalse(git(self.a, 'ls-remote', 'origin', 'refs/heads/work/unrelated').stdout)
+
+    def test_scoped_writers_and_submission(self):
+        path = self.a / 'openspec/slices/partitions.jsonl'
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        for row in rows[:2]:
+            row.update(write_paths=['src/'], shared_paths=['shared.txt'])
+        path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+        git(self.a, 'commit', '-qam', 'declare paths')
+        git(self.a, 'push', 'origin', 'main')
+        self.checkout(self.a, 'PT-0001', 'writer-a')
+        self.failure(self.b, 'checkout', 'PT-0002', '--agent', 'writer-b')
+        (self.a / 'unrelated').write_text('outside')
+        git(self.a, 'add', 'unrelated')
+        git(self.a, 'commit', '-qm', 'outside scope')
+        result = self.failure(self.a, 'check-in', 'PT-0001', '--agent', 'writer-a',
+                              '--evidence', 'evidence/review.md')
+        self.assertIn('outside declared paths', str(result))
+        git(self.a, 'mv', 'unrelated', 'shared.txt')
+        git(self.a, 'commit', '-qm', 'restore scope')
+        result = self.command(self.a, 'check-in', 'PT-0001', '--agent', 'writer-a',
+                              '--evidence', 'evidence/review.md')
+        self.assertEqual(self.accept('PT-0001'), result['commit'])
+
     def test_setup_two_writers_child_trace_and_derived_slice(self):
         found = self.command(self.a, "next")
         self.assertEqual({row["id"] for row in found["claimable"]}, {"PT-0001", "PT-0002"})

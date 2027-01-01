@@ -103,6 +103,40 @@ def ev(args, pt, type_, **extra):
     return event
 
 
+# spec: collab-paths-01
+
+def owns(root, path):
+    return path == root or (root.endswith('/') and path.startswith(root))
+
+
+def check_writers(parts, states, pt):
+    part = parts[pt]
+    for other, state in states.items():
+        if other == pt or state['state'] not in ('claimed', 'in_review', 'blocked'):
+            continue
+        for a, b in ((part, parts[other]), (parts[other], part)):
+            for exclusive in a.get('write_paths', []):
+                for candidate in b.get('write_paths', []) + b.get('shared_paths', []):
+                    if owns(exclusive, candidate) or owns(candidate, exclusive):
+                        raise Refused(11, '%s overlaps %s at %s' % (pt, other, exclusive))
+
+
+def check_paths(part, base, sha):
+    if 'write_paths' not in part and 'shared_paths' not in part:
+        return
+    roots = part.get('write_paths', []) + part.get('shared_paths', [])
+    if not part.get('write_paths') or not base:
+        raise Refused(1, 'missing writer scope or integration base')
+    # Keep both ends of renames. Use the integration parent actually merged,
+    # never the submitted SHA itself after a fast-forward to main.
+    changed = ledger.git('diff', '--no-renames', '--name-only', '-z', base, sha, '--').stdout
+    if not changed:
+        raise Refused(1, 'scoped submission contains no changed paths')
+    for path in changed.split('\0'):
+        if path and not any(owns(root, path) for root in roots):
+            raise Refused(1, '%s outside declared paths: %r' % (part['id'], path))
+
+
 def do_claim(store, args):
     pt = valid_id(args.partition)
     cid = uuid.uuid4().hex[:12]
@@ -118,6 +152,7 @@ def do_claim(store, args):
                 raise Refused(10, "%s parent %s is %s" % (pt, sid, parents[sid]["state"]))
             raise Refused(11, "%s not claimable: %s" % (pt, ", ".join(
                 part_unmet(parts, parts_st, pt)) or "parent/disposition/blocker"))
+        check_writers(parts, parts_st, pt)
         return ev(args, pt, "claim", claim=cid, operator=args.operator, job=args.job,
                   **scope_claim_metadata(store, pt=pt))
 
@@ -165,6 +200,17 @@ def change(store, args, type_):
             sha = ledger.git("rev-parse", "--verify", (extra.get("commit") or "HEAD") + "^{commit}").stdout.strip()
             extra["commit"] = sha
             where = "%s/%s" % (store.led.remote, reg[sid].get("integration", store.led.default))
+            if 'write_paths' in parts[pt] or 'shared_paths' in parts[pt]:
+                if type_ == 'submit':
+                    base = ledger.git('rev-parse', '--verify', where + '^{commit}').stdout.strip()
+                    extra['integration_base'] = base
+                else:
+                    submitted = next((e for e in reversed(store.v2_events(store.led.tip(), pt))
+                                      if e['type'] == 'submit' and e.get('commit') == sha), {})
+                    base = submitted.get('integration_base')
+                if not base or ledger.git('merge-base', '--is-ancestor', base, sha, ok=False).returncode:
+                    raise Refused(1, 'merge the integration branch and resubmit for path review')
+                check_paths(parts[pt], base, sha)
             if type_ == "submit" and not ledger.git("branch", "-r", "--contains", sha).stdout.strip():
                 raise Refused(1, "commit %s is not pushed" % sha[:8])
             if type_ == "accept":

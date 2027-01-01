@@ -151,7 +151,15 @@ def load_manifest(path, root):
         for p_index, part in enumerate(items(source.get("partitions"), where + ".partitions")):
             pw = "%s.partitions[%d]" % (where, p_index)
             obj(part, pw)
-            allowed(part, ("title", "depends_on", "blocked_on", "requirements", "tasks"), pw)
+            # spec: collab-paths-01
+            allowed(part, ("title", "depends_on", "blocked_on", "requirements", "tasks",
+                           "write_paths", "shared_paths"), pw)
+            if "shared_paths" in part or "write_paths" in part:
+                for key in ("write_paths", "shared_paths"):
+                    for path in strings(part.get(key, []), pw + "." + key, empty=key == "shared_paths"):
+                        need(re.fullmatch(r"[A-Za-z0-9_./-]+", path) and
+                             all(piece not in ("", ".", "..") for piece in path.removesuffix("/").split("/")),
+                             "%s: invalid scope path %r" % (pw, path))
             title = text(part.get("title"), pw + ".title")
             need(title not in titles, "%s: duplicate partition title" % pw)
             titles.add(title)
@@ -161,6 +169,9 @@ def load_manifest(path, root):
             mappings = {"id": next_id(counters, "part", "PT"), "title": title,
                         "declared_deps": declared["depends_on"], "blocked_on": declared["blocked_on"],
                         "tasks": [], "requirements": [], "derived": set()}
+            for key in ("write_paths", "shared_paths"):
+                if key in part:
+                    mappings[key] = part[key]
             for t_index, task in enumerate(items(part.get("tasks"), pw + ".tasks")):
                 tw = "%s.tasks[%d]" % (pw, t_index)
                 obj(task, tw)
@@ -246,7 +257,8 @@ def make_rows(manifest, packages, aliases):
                                "requirements": [r["requirement"] for r in part["requirements"]],
                                "tasks": [t["tk"] for t in part["tasks"]],
                                "depends_on": sorted({titles[d] for d in part["declared_deps"] + list(part["derived"])}),
-                               "blocked_on": part["blocked_on"], "title": part["title"]})
+                               "blocked_on": part["blocked_on"], "title": part["title"],
+                               **{k: part[k] for k in ("write_paths", "shared_paths") if k in part}})
     return {"registry.jsonl": registry, "dispositions.jsonl": dispositions,
             "task-map.jsonl": task_map, "requirement-tasks.jsonl": bindings,
             "partitions.jsonl": partitions, "manifest_sha256": digest}

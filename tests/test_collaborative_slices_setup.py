@@ -168,6 +168,19 @@ class TestValidationRefusals(SetupCase):
         self.assertIn(needle, result.stderr)
         self.assertFalse((self.root / "openspec").exists())
 
+    def test_partition_path_scope_round_trip(self):
+        part = partition(write_paths=['src/model/'], shared_paths=['CHECKSUMS.sha256'])
+        target = self.write_ok([package(partitions=[part])])
+        record, = self.rows(target, 'partitions.jsonl')
+        for key in ('write_paths', 'shared_paths'):
+            self.assertEqual(record[key], part[key])
+
+    def test_partition_paths_must_be_repo_relative(self):
+        for path in ('../escape', '/absolute', 'src//', '.', 'src/*'):
+            with self.subTest(path=path):
+                self.assert_refused([package(partitions=[partition(write_paths=[path])])],
+                                    'invalid scope path')
+
     def test_same_bare_id_in_two_packages_is_allowed(self):
         target = self.write_ok([
             package("a", "alias-a", partitions=[partition()]),

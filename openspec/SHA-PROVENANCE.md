@@ -234,6 +234,15 @@ package; the feature is coordination tooling and touches no device surface.
 - `1481ee3b74fbb205c021cd2bc4e18e8963c6cfc4` — derived authored-against tree (parent of the landing commit).
 - `d9d959844e4a0b93284d283ce9baeba1cde63533` — first commit that carried this package (landed-in citation).
 
+## scoped-writer-queue
+
+- **Authored-at:** 2027-01-01
+- **Authored-against:** `6616fd9045cf7603915d11befe3c22e72a1ee14b`
+
+### Citations
+
+- `6616fd9045cf7603915d11befe3c22e72a1ee14b` — existing atomic retirement, scope metadata and CI concurrency contract.
+
 ## merge-discipline-for-agent-work
 
 - **Authored-at:** 2026-12-30 (derived from the first commit carrying the package).

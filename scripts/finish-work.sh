@@ -50,8 +50,14 @@ git merge-base --is-ancestor "$tip" "$main" || die 'reviewed tip missing from re
 if git show-ref --verify --quiet refs/heads/main; then
   git merge-base --is-ancestor refs/heads/main "$main" || die 'local main diverged; branches retained'
 fi
-git switch main
-git merge --ff-only "$main"
+# spec: collab-linked-01
+owner=$(git for-each-ref --format='%(worktreepath)' refs/heads/main)
+if [[ $current != main && -n $owner ]]; then
+  printf 'Local main belongs to another worktree; fast-forward it there when clean.\n'
+else
+  git switch main
+  git merge --ff-only "$main"
+fi
 if [[ -n $remote || -n $local_tip ]]; then
   bash -s -- "$branch" "$tip" --finish-landed <&"$retire_fd"
 fi

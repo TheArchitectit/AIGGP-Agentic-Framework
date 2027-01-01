@@ -128,6 +128,10 @@ def checkin(args):
     if not re.fullmatch(r"[0-9a-f]{12}", claim):
         raise Failure(2, "no valid local claim handle; check out this partition in this checkout")
     revision = git(root, "rev-parse", "HEAD^{commit}")
+    # spec: collab-paths-01
+    expected = claim_file(root, unit).with_suffix('.branch')
+    if not expected.is_file() or expected.read_text().strip() != branch:
+        raise Failure(1, 'branch does not match the claim checkout; nothing pushed')
     ref = "refs/heads/" + branch
     git(root, "push", "origin", ref + ":" + ref)
     observed = git(root, "ls-remote", "--heads", "origin", ref).split()

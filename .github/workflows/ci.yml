@@ -39,8 +39,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # spec: collab-queue-01
+  group: ci-${{ github.event_name == 'workflow_dispatch' && format('manual-{0}-{1}', github.sha, inputs.publish) || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
   tests:

@@ -56,6 +56,22 @@ class FinishWork(unittest.TestCase):
                      'Preservation ref: refs/heads/' + archive, 'Disposition: landed'):
             self.assertIn(line, message)
 
+    def test_finish_preserves_dirty_main_in_another_worktree(self):
+        sibling = self.root.parent / 'main checkout'
+        self.git('worktree', 'add', '-q', str(sibling), 'main')
+        pending = sibling / 'pending'
+        pending.write_text('staged')
+        self.git('-C', sibling, 'add', 'pending')
+        pending.write_text('unstaged')
+        result = self.finish()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git('-C', sibling, 'rev-parse', 'HEAD'), self.base)
+        self.assertEqual(self.git('-C', sibling, 'show', ':pending'), 'staged')
+        self.assertEqual(pending.read_text(), 'unstaged')
+        self.assertEqual(self.git('rev-parse', 'origin/main'), self.tip)
+        self.assertEqual(self.git('ls-remote', '--heads', 'origin', 'work/example'), '')
+        self.assertTrue(self.git('ls-remote', 'origin', 'refs/heads/retirement-review/*'))
+
     def test_rejected_receipt_retains_work_for_retry(self):
         hook = self.root.parent / 'remote.git' / 'hooks' / 'update'
         hook.write_text('#!/bin/sh\ncase "$1" in refs/heads/retirement-review/*) exit 1;; esac\n')

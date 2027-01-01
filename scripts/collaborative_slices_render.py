@@ -38,6 +38,9 @@ def render(rows):
                       "- **Requirements:** %s" % (", ".join(part["requirements"]) or "none"),
                       "- **Depends on:** %s" % (", ".join(part["depends_on"]) or "none"),
                       "- **Blocked on:** %s" % (", ".join(part["blocked_on"]) or "none")])
+        if "write_paths" in part:
+            lines.append("- **Exclusive paths:** " + ", ".join(part["write_paths"]))
+            lines.append("- **Shared paths:** " + (", ".join(part.get("shared_paths", [])) or "none"))
         for task in rows["task-map.jsonl"]:
             if task["tk"] in part["tasks"]:
                 lines.append("  - %s: %s" % (task["tk"], _cell(task["summary"])))
