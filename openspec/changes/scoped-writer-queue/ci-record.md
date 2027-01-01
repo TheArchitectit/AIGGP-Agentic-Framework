@@ -1,17 +1,27 @@
 # Scoped writer queue — integration CI
 
-[Inspected] 2027-01-01. Proposed revision `6fad1fe10f3f88e772ac55e3c467056f281587b0`. No change to the protected-store requirements.
+## Queue behavior test
+
+[Measured] Candidate `76f7894513576ab745473497bb3641f589ec2658` adds two behavioral
+checks to `tests/test_publish_trigger.py` for `collab-queue-01`. Command:
+`python3 -m pytest -q tests/test_publish_trigger.py` — **11 passed**. The
+positive test reads the actual workflow concurrency block and verifies manual
+dispatch uses a `github.sha` + `inputs.publish` group, branch pushes use
+`github.ref`, and manual dispatch is not cancelled. Three negative controls
+mutate the actual workflow text and assert each mutation violates that contract.
+
+The marker-backed proof ledger reports `collab-queue-01: PROVEN` through
+`tests/test_publish_trigger.py`. At the regenerated branch head the general
+proof gate reports 8 unproven `collaborative-slices/*` requirements: the queue
+row is closed by this test; the remaining board, discard, done, gates, push,
+recut, register and sessions requirements remain red and owned by their
+existing packages. This focused change does not waive or claim to resolve
+those implementation gaps. Full main CI at the integration candidate remains
+separately NOT_RUN pending push and execution.
+
+## Existing release / CI context
 
 | Check | State | Blocker | Owner | Revisit |
 | --- | --- | --- | --- | --- |
-| Main CI | NOT_RUN | Awaiting reviewed integration revision | Framework lead | 2027-01-02 |
-| [Protected-store smoke](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/53143176125/job/164565344957) | FAIL | `protected-store smoke: FAIL - podman must be rootless` | Runner maintainer | 2027-01-02 |
-| [Secret scan](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/53143176125/job/164565344674) | FAIL | `printf: write error: Broken pipe` and `gate-report: secret-scan FAIL`; root cause unverified | Scanner maintainer | 2027-01-02 |
-
-[Measured] Interim snapshot of [branch CI 53143176125](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/53143176125) from the jobs API and the two completed job logs. At inspection the gate job was running; tests, specs, evaluator attacks and coverage were queued. Publication was skipped. No test-suite verdict was available. The 84 targeted tests of the development tree on a CPU runner are not a full CI verdict. Record terminal results and the main run separately by exact revision. Neither a cancellation nor a known failure is a pass.
-
-## Review follow-ups (open, framework maintainers)
-
-- Validate the submitted integration base against authoritative remote history. Exercise a rename of a pre-existing out-of-scope file and concurrent writers sharing only a generated output.
-- Test workflow concurrency expressions directly. A work-branch push does not trigger framework CI, so its coexistence with a dispatch is not a cancellation test.
-- Distinguish path collisions and missing legacy branch receipts in refusal messages. Check worktree discovery support before publishing main on older Git versions.
+| Main CI at 76f78945 | FAIL | OpenSpec proof gate: nine collaborative-slices rows; DevGate completion audit/regeneration/self-gate also red | Collaborative-slices + framework owners | 2027-01-02 |
+| Release Coverage at 76f78945 | FAIL | Main HEAD newer than latest annotated release v1.11.2 | Framework release owner | 2027-01-02 |

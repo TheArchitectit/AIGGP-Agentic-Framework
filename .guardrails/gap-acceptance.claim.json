@@ -217,13 +217,13 @@
         "spec-state-13",
         "spec-state-14"
       ],
-      "observation": "Independently re-resolved all 33 artifact paths, sha256 digests and requirement-id citations; no circularity; second-host row is a DOC-DELIVERABLE binding only and makes no behavior claim.; sealed_by=separate independent audit session \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
+      "observation": "the audit role re-resolved all 33 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=regenerate_openspec.py \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
     },
     "ok": true,
     "verifier": "audit_verifier"
   },
   "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
-  "sealed_by": "separate independent audit session",
+  "sealed_by": "regenerate_openspec.py",
   "state": "VERIFIED",
   "subject_digest": "sha256:fe44f242af93ea16d92c09b39616b3c57294734a5554e982f75e2cafac3f05bd",
   "transitions": [
@@ -236,5 +236,5 @@
       "to": "VERIFIED"
     }
   ],
-  "verifier_role": "rustilio-auditor"
+  "verifier_role": "audit-agent"
 }

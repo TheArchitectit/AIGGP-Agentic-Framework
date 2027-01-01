@@ -27,3 +27,8 @@ The framework CI workflow SHALL separate manual verification by revision and pub
 #### Scenario: New push during a manual verification
 - **WHEN** a newer commit is pushed to the same branch
 - **THEN** it cannot cancel the existing manual job through the concurrency group
+
+#### Verification
+
+`tests/test_publish_trigger.py::test_manual_dispatch_concurrency_is_revision_and_intent_scoped` and
+`tests/test_publish_trigger.py::test_manual_dispatch_concurrency_negative_controls` exercise the workflow reader against the actual CI declaration and three changed workflow copies. Run: `python3 -m pytest -q tests/test_publish_trigger.py` (11 passed at candidate `76f7894513576ab745473497bb3641f589ec2658`).

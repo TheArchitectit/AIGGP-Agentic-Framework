@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2027-01-01T21:37:21Z",
+ "generated": "2027-01-01T23:04:14Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1717,7 +1717,15 @@
    },
    "collab-queue-01": {
     "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_publish_trigger.py",
+      "sha256": "4a8d531b4565f74e96fb4dada663aa5d3bba6c81feb8488558bb30e44aeae46e",
+      "lines": [
+       202
+      ]
+     }
+    ]
    },
    "collab-recover-01": {
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
@@ -9977,7 +9985,7 @@
  },
  "summary": {
   "total": 391,
-  "proven": 357,
-  "unproven": 34
+  "proven": 358,
+  "unproven": 33
  }
 }
