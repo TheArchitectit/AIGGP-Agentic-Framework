@@ -720,6 +720,9 @@ jobs:
     # c40aabb. `devgate-podman` is ci-host-a-devgate-podman: a host-level,
     # unprivileged runner on a dedicated `cipodman` user with its own rootless
     # podman — still on CI-HOST-A, still fork-guarded.
+    # Rootless smoke currently shares a label with the rootful ci03 socket
+    # runner. Infra must register a distinct rootless-podman label before this
+    # job can safely target only the dedicated cipodman host.
     runs-on: devgate-podman
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

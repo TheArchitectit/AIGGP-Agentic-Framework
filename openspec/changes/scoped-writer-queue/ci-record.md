@@ -19,15 +19,27 @@ schema and recorded-identity checks. The exact host-side `podman info` result
 was not captured in that run.
 
 [Changed, not yet re-run] `tests/protected_store_smoke.py` now reports safe
-runtime diagnostics on this branch (effective uid, resolved podman executable,
+runtime diagnostics on this branch (effective uid, podman executable basename,
 whether `CONTAINER_HOST`/`DOCKER_HOST` are set, rootless result and exit code);
 Podman stderr content is redacted. `tests/test_protected_store_smoke.py`
 validates the diagnostic and secret redaction with a stubbed failure. This test
-is not a live runner check. Next step: rerun the workflow on the dedicated
-`devgate-podman` runner and use the diagnostics to repair its rootless user
-service per `infra-info/ci-fleet/podman-runner.md`. Until that run passes, the
-protected-store smoke remains FAIL/NOT_RUN for the changed diagnostic code;
-no green is claimed.
+is not a live runner check. The two registered `devgate-podman` runners share the same labels, but
+`ucs03-ci03-podman` intentionally uses a rootful socket while
+`ucs03-devgate-podman` is rootless. GitHub matches labels, not runner names, and
+the runner-group API is unavailable to this repo token, so workflow YAML cannot
+safely select the rootless runner today. Next step (owner: CI runner maintainer,
+review 2027-01-03): register a distinct `rootless-podman` label on the dedicated
+`cipodman` runner using its owner-managed runner procedure, verify the label by
+API and rootless info check, then target that label in CI and rerun. Until that
+infra registration and live rerun pass, the protected-store smoke remains FAIL;
+the diagnostic unit test is not a live pass.
+
+[NOT_RUN] Manual diagnostic dispatch `53223598153` at candidate
+`21022b1bfbe714816868645607f05dc81077b6fe` is still `pending` with no jobs
+assigned. Both registered `devgate-podman` runners are online and idle with
+matching labels; the runner pickup did not occur, so the diagnostic code has
+not run live. Owner: CI runner maintainer; revisit 2027-01-03. No pass is
+inferred from the host-side rootless check.
 
 ## Review follow-ups (open, framework maintainers)
 
