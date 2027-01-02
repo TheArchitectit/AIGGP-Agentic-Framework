@@ -25,7 +25,8 @@ def test_rootless_failure_reports_safe_runtime_diagnostics_only():
     text = stderr.getvalue()
     assert "FAIL - podman must be rootless" in text
     assert f"euid={os.geteuid()}" in text
-    assert "podman=/usr/bin/podman" in text
+    assert "podman_bin=podman" in text
+    assert "/usr/bin/" not in text
     assert "CONTAINER_HOST_set=False" in text
     assert "DOCKER_HOST_set=False" in text
     assert "info_exit=125" in text

@@ -49,7 +49,7 @@ def host_smoke() -> int:
             rootless = rootless[:77] + "..."
         print(
             "protected-store smoke: FAIL - podman must be rootless; "
-            f"euid={os.geteuid()} podman={podman} "
+            f"euid={os.geteuid()} podman_bin={Path(podman).name} "
             f"CONTAINER_HOST_set={bool(os.environ.get('CONTAINER_HOST'))} "
             f"DOCKER_HOST_set={bool(os.environ.get('DOCKER_HOST'))} "
             f"info_exit={info.returncode} rootless_result={rootless!r}",
