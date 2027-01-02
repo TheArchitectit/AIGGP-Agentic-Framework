@@ -23,40 +23,42 @@ separately NOT_RUN pending push and execution.
 
 | Check | State | Blocker | Owner | Revisit |
 | --- | --- | --- | --- | --- |
-| Main CI at `13db5d65` | FAIL | Specs proof gate, DevGate completion-audit/regeneration/self-gate, and evaluator image smoke on rootful runner (historical run `53214308110`) | Collaborative-slices + framework + CI runner owners | 2027-01-03 |
+| Main CI at `13db5d65` | FAIL | Specs proof gate, DevGate completion-audit/regeneration/self-gate, and evaluator image smoke on runner `ucs03-ci03-podman` (historical run `53214308110`) | Collaborative-slices + framework + CI runner owners | 2027-01-03 |
 | Release Coverage at `13db5d65` | FAIL | Main HEAD newer than latest annotated release v1.11.2 | Framework release owner | 2027-01-03 |
 
-[Measured] CI run `53214308110` at main SHA `13db5d65` initially routed the
-protected-store smoke to `ucs03-ci03-podman` (runner 34), where it failed with
-`euid=0`, `CONTAINER_HOST_set=True`, `rootless_result='false'`. Infra inspection
-confirmed runner 34 uses the rootful host socket and runner 28
-(`ucs03-devgate-podman`) is rootless. On 2027-01-02, runner 28 received the
-`rootless-podman` label; runner 34 kept only `devgate-podman`, and the workflow
-selector was changed to `rootless-podman`.
+[Measured] Full CI run `53214308110` at main SHA `13db5d65` executed the
+protected-store smoke on runner `ucs03-ci03-podman` (runner 34), under the
+shared job label `devgate-podman`, and failed with `euid=0`,
+`CONTAINER_HOST_set=True`, `rootless_result='false'`. Infra inspection confirmed
+runner 34 uses the rootful host socket and runner 28 (`ucs03-devgate-podman`)
+is rootless. On 2027-01-02, runner 28 received the `rootless-podman` label;
+runner 34 kept only `devgate-podman`, and the workflow selector was changed to
+`rootless-podman`.
 
-[Unverified] A prior note cited CI run `53226389041` as passing the
-protected-store smoke on runner 28, but the run is not independently resolvable
-from the available GitHub API (`404`), and no recorded job-label list or full
-SHA supports an assertion that this execution used the dedicated
-`rootless-podman` selector. Do not count this as proof of selector routing or
-live smoke closure. The measurable smoke failure at `53214308110` remains the
-last independently resolvable **failure**. The later run `53223598153` is a
-measured protected-store PASS on runner 28 under the old shared
-`devgate-podman` job label; it predates the dedicated selector and is not proof
-of selector routing. Runner 28 currently has the `rootless-podman` label;
-persistence on re-registration remains owned by the CI runner maintainer
-(review 2027-01-03).
+[Measured] Full CI run `53223598153` at SHA `21022b1b` executed the
+protected-store smoke on runner `ucs03-devgate-podman` (runner 28), under the
+old shared job label `devgate-podman`; the smoke, image build, schema and
+identity steps passed, while unrelated Specs, DevGate and Secret Scan jobs
+failed and publication was skipped. This run predates the dedicated selector
+and is not proof of that selector's routing.
+
+[Unverified] A prior note cited run `53226389041` as another selector PASS, but
+GitHub returns 404 for that run and no recorded job-label list/full SHA supports
+it. Do not count it as a run or as selector evidence. Run `53214308110` remains
+the last independently resolvable smoke **failure**. Runner 28 currently has
+the `rootless-podman` label; persistence on re-registration remains owned by
+the CI runner maintainer (review 2027-01-03).
 
 [Changed] `tests/protected_store_smoke.py` now emits safe diagnostics on a
 rootless failure: effective uid, executable basename, environment-presence
 booleans, rootless result and exit code; Podman stderr is redacted.
 `tests/test_protected_store_smoke.py` checks diagnostics and secret redaction.
-The unit test is distinct from the measured runner pass. Main CI dispatch `53236387373` and `53235884619` both point to pre-diagnostic
-SHA `13db5d65`; the latter is an Open-item-gates workflow, not the full CI, and
-did not execute the protected-store smoke. They cannot adjudicate the
-follow-up diagnostics. A full CI run at a commit containing `e802e183` or its
-path-redaction follow-up remains NOT_RUN until the evaluator-image job actually
-executes.
+The unit test is distinct from the measured runner pass. Run `53235884619` is
+an Open-item-gates workflow at SHA `74f45e56`; it did not execute the
+protected-store smoke. Run `53236387373` is the full CI at old main SHA
+`13db5d65`; its pre-diagnostic smoke failed under the old shared label. Neither
+run executed the follow-up diagnostics. A live run whose smoke actually hits the rootless-failure
+branch remains NOT_RUN; diagnostics are verified only by the stubbed unit test.
 
 ## Hub capability observation (work in progress, 2027-01-02)
 
