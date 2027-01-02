@@ -150,6 +150,46 @@
    }
   },
   {
+   "id": "gpu-hybrid-gates-03",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
+   "id": "gpu-hybrid-loop-01",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
+   "id": "gpu-hybrid-record-02",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
+   "id": "gpu-hybrid-second-host-05",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE binding only: the procedure specifies the second-host rule and names this requirement id. This binding does not prove a second-host GPU run occurred. The requirement remains NOT_RUN until an adopting consumer records both runs at the exact final landed SHA; owner @solo-author, review by 2027-01-08."
+  },
+  {
+   "id": "gpu-hybrid-structure-04",
+   "implementation": {
+    "path": "docs/gpu-hybrid-workflow.md",
+    "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+   },
+   "note": "DOC-DELIVERABLE: this document is the proposed workflow procedure and names this requirement id. Binding proves the document bytes/id only; it does not prove any GPU loop was executed. The separate second-host requirement remains NOT_RUN."
+  },
+  {
    "id": "release-main-coverage-01",
    "implementation": {
     "path": "CHANGELOG.md",
@@ -217,6 +257,6 @@
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:18f2610905f7683ea2894b78d736af802a2060b5325aba4176479b0f2f910d81"
+  "sha256": "sha256:714aa5f0a46d73877c17b382d19db14677c6fd7a1fb26bd3b2a354c57213821d"
  }
 }

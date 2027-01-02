@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2027-01-02T02:08:10Z",
+ "generated": "2027-01-02T02:14:46Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1717,7 +1717,16 @@
    },
    "collab-queue-01": {
     "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_publish_trigger.py",
+      "sha256": "909c9baab4cb4e6983ca5f5699b4f344b37f509c341774b4c46283d462d6bf16",
+      "lines": [
+       36,
+       203
+      ]
+     }
+    ]
    },
    "collab-recover-01": {
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
@@ -6408,6 +6417,28 @@
     ]
    }
   },
+  "gpu-hybrid-workflow": {
+   "gpu-hybrid-gates-03": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-loop-01": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-record-02": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-second-host-05": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   },
+   "gpu-hybrid-structure-04": {
+    "spec": "openspec/changes/gpu-hybrid-workflow/specs/gpu-hybrid-workflow/spec.md",
+    "sources": []
+   }
+  },
   "hub-architecture": {
    "mon-auth-expiry-01": {
     "spec": "openspec/changes/2026-12-02-ci-daemon-token-lifetime/specs/hub-architecture/spec.md",
@@ -9987,8 +10018,8 @@
   }
  },
  "summary": {
-  "total": 388,
-  "proven": 359,
-  "unproven": 29
+  "total": 393,
+  "proven": 360,
+  "unproven": 33
  }
 }

@@ -252,6 +252,16 @@ package; the feature is coordination tooling and touches no device surface.
 
 -  `3fadb80e19b4a50d85c586315c36246ba34c643a` — first commit carrying the proposal, tasks and collaborative-slices delta.
 
+## gpu-hybrid-workflow
+
+- **Authored-at:** 2027-01-01
+- **Authored-against:** `961ff0b59ca336c68c5b9bd3062b91c99e54a977`
+  (AIGGP origin/main tree from which this change branch was created).
+
+### Citations
+
+- `961ff0b59ca336c68c5b9bd3062b91c99e54a977` — authored-against tree.
+
 ## podman-runner-capability
 
 - **Authored-at:** 2027-01-02

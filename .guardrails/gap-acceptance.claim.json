@@ -114,6 +114,31 @@
       "sha256": "b480ebfd18652a397c04794914208f5a5348e82d5f34ad9dae019598149e3af7"
     },
     {
+      "id": "gpu-hybrid-gates-03",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "gpu-hybrid-loop-01",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "gpu-hybrid-record-02",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "gpu-hybrid-second-host-05",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
+      "id": "gpu-hybrid-structure-04",
+      "path": "docs/gpu-hybrid-workflow.md",
+      "sha256": "0e1a69ab07179745c4ca4aaea6e954159e382d62eed273f2b38c2e745f188bdb"
+    },
+    {
       "id": "release-main-coverage-01",
       "path": "CHANGELOG.md",
       "sha256": "7de5c10f1d69d67a4f05e1233cb5f4a004ace0e40a51946ecac917337728e9be"
@@ -160,7 +185,7 @@
     }
   ],
   "bound_digests": {
-    "entries": "sha256:16dd9e19c721e6f4d106a5c1d3c37b21f456ea3938733b153ba7dd84457fe8ba"
+    "entries": "sha256:b7b998362ff8c76e11d005a781bc2f59a1d4bb570e899e4c9930feea32456477"
   },
   "claim_id": "gap-manifest-acceptance",
   "evidence_refs": [],
@@ -189,6 +214,11 @@
         "glf-oi-001",
         "glf-oi-002",
         "glf-oi-003",
+        "gpu-hybrid-gates-03",
+        "gpu-hybrid-loop-01",
+        "gpu-hybrid-record-02",
+        "gpu-hybrid-second-host-05",
+        "gpu-hybrid-structure-04",
         "release-main-coverage-01",
         "runner-podman-rootless-01",
         "runner-podman-rootless-02",
@@ -199,15 +229,15 @@
         "spec-state-13",
         "spec-state-14"
       ],
-      "observation": "the audit role re-resolved all 30 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=regenerate_openspec.py \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
+      "observation": "the audit role re-resolved all 35 entry/entries: each artifact exists, its sha256 matches the entry, the artifact names the requirement id, and no citation is circular; sealed_by=separate independent audit session (rustilio-auditor) \u2014 the claim verifies the bindings only, and independence is process-enforced (the independent audit re-runs the gates), not mechanic"
     },
     "ok": true,
     "verifier": "audit_verifier"
   },
   "requirement": "each of the gap manifest's implementation entries cites an artifact that exists, whose sha256 matches the entry, which names the requirement id, with no circular citation",
-  "sealed_by": "regenerate_openspec.py",
+  "sealed_by": "separate independent audit session (rustilio-auditor)",
   "state": "VERIFIED",
-  "subject_digest": "sha256:16dd9e19c721e6f4d106a5c1d3c37b21f456ea3938733b153ba7dd84457fe8ba",
+  "subject_digest": "sha256:b7b998362ff8c76e11d005a781bc2f59a1d4bb570e899e4c9930feea32456477",
   "transitions": [
     {
       "reason": "created",
@@ -218,5 +248,5 @@
       "to": "VERIFIED"
     }
   ],
-  "verifier_role": "audit-agent"
+  "verifier_role": "rustilio-auditor"
 }

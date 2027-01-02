@@ -1,64 +1,61 @@
 # Scoped writer queue — integration CI
 
-[Inspected] 2027-01-01. Proposed revision `6fad1fe10f3f88e772ac55e3c467056f281587b0`. No change to the protected-store requirements.
+## Queue behavior test
+
+[Measured] Candidate `86c545e72577b21886d0e0c1c832ec9bea78d539` adds two
+behavioral checks to `tests/test_publish_trigger.py` for `collab-queue-01`.
+Command: `python3 -m pytest -q tests/test_publish_trigger.py` — **11 passed**.
+The positive test reads the actual workflow concurrency block and verifies manual
+dispatch uses a `github.sha` + `inputs.publish` group, branch pushes use
+`github.ref`, and manual dispatch is not cancelled. Three negative controls
+mutate the actual workflow text and assert each mutation violates that contract.
+
+The marker-backed proof ledger reports `collab-queue-01: PROVEN` through
+`tests/test_publish_trigger.py`. At the regenerated branch head the general
+proof gate reports 8 unproven `collaborative-slices/*` requirements: the queue
+row is closed by this test; the remaining board, discard, done, gates, push,
+recut, register and sessions requirements remain red and owned by their
+existing packages. This focused change does not waive or claim to resolve
+those implementation gaps. Full main CI at the integration candidate remains
+separately NOT_RUN pending push and execution.
+
+## Existing release / CI context
 
 | Check | State | Blocker | Owner | Revisit |
 | --- | --- | --- | --- | --- |
-| Main CI | NOT_RUN | Awaiting reviewed integration revision | Framework lead | 2027-01-02 |
-| [Protected-store smoke](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/53143176125/job/164565344957) | FAIL | `protected-store smoke: FAIL - podman must be rootless` | Runner maintainer | 2027-01-02 |
-| [Secret scan](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/53143176125/job/164565344674) | FAIL | `printf: write error: Broken pipe` and `gate-report: secret-scan FAIL`; root cause unverified | Scanner maintainer | 2027-01-02 |
+| Main CI at `13db5d65` | FAIL | Specs proof gate, DevGate completion-audit/regeneration/self-gate, and evaluator image smoke on rootful runner (historical run `53214308110`) | Collaborative-slices + framework + CI runner owners | 2027-01-03 |
+| Release Coverage at `13db5d65` | FAIL | Main HEAD newer than latest annotated release v1.11.2 | Framework release owner | 2027-01-03 |
 
-[Measured] Interim snapshot of [branch CI 53143176125](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/53143176125) from the jobs API and the two completed job logs. At inspection the gate job was running; tests, specs, evaluator attacks and coverage were queued. Publication was skipped. No test-suite verdict was available. The 84 targeted tests of the development tree on a CPU runner are not a full CI verdict. Record terminal results and the main run separately by exact revision. Neither a cancellation nor a known failure is a pass.
+[Measured] CI run `53214308110` at main SHA `13db5d65` initially routed the
+protected-store smoke to `ucs03-ci03-podman` (runner 34), where it failed with
+`euid=0`, `CONTAINER_HOST_set=True`, `rootless_result='false'`. Infra inspection
+confirmed runner 34 uses the rootful host socket and runner 28
+(`ucs03-devgate-podman`) is rootless. On 2027-01-02, runner 28 received the
+`rootless-podman` label; runner 34 kept only `devgate-podman`, and the workflow
+selector was changed to `rootless-podman`.
 
-## Protected-store smoke follow-up (2027-01-01)
+[Measured] CI run `53226389041` at the Podman-capability candidate ran the
+evaluator-image job on runner 28 `ucs03-devgate-podman`; protected-store smoke,
+image build, schemas and recorded identity passed. This closes the live smoke
+failure for that run, not the overall CI: run `53214308110` still failed Specs,
+DevGate and Release Coverage. The label is live in GitHub; infra-info records
+that owner-managed registration configuration must persist it on next runner
+reconfigure (owner: CI runner maintainer; review 2027-01-03).
 
-[Measured] Main CI run `53214308110` at `13db5d65` routed the protected-store
-smoke to `ucs03-ci03-podman` (runner 34). The step failed with `euid=0`,
-`CONTAINER_HOST_set=True`, `rootless_result='false'`; the image build, schema
-and identity steps were skipped. The sibling `ucs03-devgate-podman` runner (28)
-is rootless, but both runners initially shared the same GitHub label. Read-only
-host inspection confirmed runner 28's service account reports rootless=true,
-and runner 34 uses the rootful host socket per
-`infra-info/ci-fleet/ucs-ci03-runbook.md`.
-
-[Measured] On 2027-01-02, the runner API showed both registered runners online.
-The `rootless-podman` label was added to runner 28 using the supported
-`PUT .../actions/runners/28/labels` API; runner 34 retains only the shared
-`devgate-podman` label. The smoke job is routed to `rootless-podman` only, and a
-workflow test guards that selector. Infra records that the label must persist
-in runner registration configuration at the next reconfigure.
-
-[Historical] Diagnostic CI dispatch `53223598153` at `21022b1b` remained
-pending with no jobs assigned. The earlier same-SHA dispatch `53223036402` ran
-the smoke on runner 34 and failed the rootless check. The pending dispatch was
-serialized behind that run by the manual concurrency group, not blocked by
-runner pickup.
-
-[Measured] After runner 28 was isolated with the `rootless-podman` label, CI
-run `53226389041` at the Podman-capability candidate ran the evaluator image
-job on `ucs03-devgate-podman` (runner id 28). Protected-store smoke, image
-build, schema resolution and recorded-identity checks all passed. This closes
-the live rootless-smoke failure for that run. Label persistence at next runner
-reconfiguration is still owned by the CI runner maintainer (review 2027-01-03).
-
-[Changed, not yet re-run] `tests/protected_store_smoke.py` emits safe diagnostics
-(effective uid, executable basename, environment-presence booleans, rootless
-result and exit code); Podman stderr is redacted. `tests/test_protected_store_smoke.py`
-checks diagnostic behavior and secret redaction. That unit test remains
-separate from the measured live run above.
+[Changed] `tests/protected_store_smoke.py` now emits safe diagnostics on a
+rootless failure: effective uid, executable basename, environment-presence
+booleans, rootless result and exit code; Podman stderr is redacted.
+`tests/test_protected_store_smoke.py` checks diagnostics and secret redaction.
+The unit test is distinct from the measured runner pass.
 
 ## Hub capability observation (work in progress, 2027-01-02)
 
-[Measured] The rootless Podman smoke failure was assigned to runner id 34,
-`ucs03-ci03-podman`, which the CI runbook documents as using the rootful host
-socket. Runner id 28, `ucs03-devgate-podman`, is the rootless host. Hub enrollment
-stores `podman_ok` but did not store the separately measured
-`podman_rootless` capability, so queue/runner monitoring could not explain this
-capability mismatch. A proposed Hub extension is under test: report a nullable
-rootless probe from heartbeat and alert when a job bearing `rootless-podman`
-is observed on a runner measured false/unknown. Focused Hub tests currently
-pass 54/54. Full CI and implementation audit are NOT_RUN; no capability gate or
-live smoke is claimed as complete. The existing release/proof gates remain red.
+[Measured] Runner 34 and runner 28 had different Podman capabilities despite
+sharing a GitHub job label. Hub enrollment stored only `podman_ok` (availability),
+not the separately measured rootless capability. The proposed Hub extension adds
+a nullable rootless heartbeat field and alerts only when GitHub supplies the
+actual runner name for a `rootless-podman` job. Focused Hub tests are in progress;
+this work is not yet audited or deployed, and it does not alter GitHub scheduling.
 
 ## Review follow-ups (open, framework maintainers)
 

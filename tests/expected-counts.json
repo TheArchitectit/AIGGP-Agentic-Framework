@@ -71,6 +71,7 @@
   "test_gitlab_forge_deployment": 14,
   "test_gitlab_forge_support": 7,
   "test_gitlab_template_bootstrap": 9,
+  "test_gpu_hybrid_workflow": 2,
   "test_guardrails_scan_node": 2,
   "test_hub_adapters": 7,
   "test_hub_alert": 18,
@@ -172,7 +173,7 @@
   "test_package_resolution_qualification": 23,
   "test_pi_extension_adapter": 1,
   "test_protected_store_smoke": 1,
-  "test_publish_trigger": 8,
+  "test_publish_trigger": 11,
   "test_python_root_anchor": 6,
   "test_quickstart_init": 5,
   "test_ratchet_demo": 6,
@@ -246,5 +247,5 @@
   "test_work_branch_policy": 9,
   "test_workflow_read": 15
  },
- "total_floor": 2612
+ "total_floor": 2720
 }

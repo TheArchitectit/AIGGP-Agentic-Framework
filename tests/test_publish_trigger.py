@@ -33,9 +33,10 @@ with it: one module-level import took the whole suite down, exactly the failure
 `add-secret-scanning` tasks 6.3 already records. Nothing in this repository
 depends on PyYAML. The reader is guarded by `test_workflow_read.py`.
 
-Deliberately carries no `// spec:` marker: img-cycle-06 lives in the
-`add-runner-image-cycling` package and is not published yet, and marking this
-file against it would manufacture the coverage the marker is meant to measure.
+This file now carries `# spec: collab-queue-01` because its workflow
+concurrency test exercises that requirement. The earlier img-cycle-06 guard
+was intentionally unmarked; no marker is added for unrelated or unimplemented
+requirements.
 """
 import re
 import sys
@@ -197,6 +198,48 @@ def test_a_string_typed_input_would_publish_on_every_dispatch():
     default to "false", and `inputs.publish` is the non-empty string "false" —
     truthy — so the gate publishes on every dispatch, default included."""
     assert evaluate("inputs.publish", STRINGINPUT_NO) is True
+
+
+# spec: collab-queue-01
+def test_manual_dispatch_concurrency_is_revision_and_intent_scoped(workflow):
+    """collab-queue-01: newer branch pushes must not cancel manual verification.
+
+    A manual run is keyed by the SHA it verifies and the publish intent it
+    carries. Branch runs remain keyed by ref. The structural reader refuses a
+    malformed concurrency block instead of treating it as absent/green.
+    """
+    concurrency = workflow.tree.get("concurrency")
+    assert isinstance(concurrency, dict), "workflow concurrency block is absent"
+    group = concurrency.get("group", "")
+    cancel = concurrency.get("cancel-in-progress")
+    assert "workflow_dispatch" in group and "github.sha" in group
+    assert "inputs.publish" in group and "github.ref" in group
+    assert "manual-" in group
+    assert cancel == "${{ github.event_name != 'workflow_dispatch' }}"
+
+
+def test_manual_dispatch_concurrency_negative_controls():
+    """Mutation controls: dropping the SHA or enabling dispatch cancellation is red."""
+    raw = CI.read_text(encoding="utf-8")
+    mutations = (
+        raw.replace("github.sha, inputs.publish", "github.ref, inputs.publish", 1),
+        raw.replace("github.event_name != 'workflow_dispatch'", "true", 1),
+        raw.replace("|| github.ref", "|| github.sha", 1),
+    )
+    for changed in mutations:
+        assert changed != raw, "negative-control mutation did not alter the fixture"
+        parsed = wr.read_workflow(changed)
+        concurrency = parsed.tree.get("concurrency")
+        assert isinstance(concurrency, dict)
+        group = concurrency.get("group", "")
+        cancel = concurrency.get("cancel-in-progress")
+        compliant = (
+            "workflow_dispatch" in group and "manual-" in group
+            and "github.sha" in group and "inputs.publish" in group
+            and "github.ref" in group
+            and cancel == "${{ github.event_name != 'workflow_dispatch' }}"
+        )
+        assert not compliant, "the negative-control mutation survived"
 
 
 def test_the_publish_input_is_declared(workflow):

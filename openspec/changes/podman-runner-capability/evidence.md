@@ -4,8 +4,9 @@
 
 - Command: `python3 -m pytest -q tests/test_monitor_queue_qualification.py
   tests/test_hub_registry.py tests/test_hub_enroll_heartbeat.py
-  tests/test_runner_heartbeat_image.py` — 67 passed at the candidate SHA
-  recorded in the follow-up commit.
+  tests/test_runner_heartbeat_image.py` — 67 passed at the pre-merge candidate;
+  after merge, the combined focused set including smoke/workflow controls passed
+  72 tests at the candidate SHA recorded in the landing commit.
 - `openspec validate podman-runner-capability --type change --strict` — valid.
 - Both new requirements are source-marker-bound: `runner-podman-rootless-01`
   on the heartbeat probe and `runner-podman-rootless-02` on the monitor policy.
