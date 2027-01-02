@@ -51,7 +51,12 @@ persistence on re-registration remains owned by the CI runner maintainer
 rootless failure: effective uid, executable basename, environment-presence
 booleans, rootless result and exit code; Podman stderr is redacted.
 `tests/test_protected_store_smoke.py` checks diagnostics and secret redaction.
-The unit test is distinct from the measured runner pass.
+The unit test is distinct from the measured runner pass. Main CI dispatch `53236387373` and `53235884619` both point to pre-diagnostic
+SHA `13db5d65`; the latter is an Open-item-gates workflow, not the full CI, and
+did not execute the protected-store smoke. They cannot adjudicate the
+follow-up diagnostics. A full CI run at a commit containing `e802e183` or its
+path-redaction follow-up remains NOT_RUN until the evaluator-image job actually
+executes.
 
 ## Hub capability observation (work in progress, 2027-01-02)
 
