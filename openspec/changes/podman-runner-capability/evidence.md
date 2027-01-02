@@ -21,11 +21,15 @@ shared selector). The protected-store smoke, image build, schema resolution and
 recorded-identity checks passed. The publish job was skipped. This proves that
 runner 28 executed the smoke successfully under the old shared label.
 
-The dedicated `rootless-podman` workflow selector was added after that run; it
-is not exercised by run `53223598153`. Later manual dispatch `53223598153` at
-the same SHA was pending/serialized and did not create an additional execution.
-Do not attribute the old-label PASS to the new selector. A new run at a commit
-containing the selector is still required.
+A separate run, `53223036402` at the same SHA, failed the rootless check on
+runner 34 `ucs03-ci03-podman` under the shared label. The dedicated
+`rootless-podman` selector was added later in commit `ea1a296b`; run
+`53223598153` predates that selector and is not evidence for it. A prior note
+cited run `53226389041` as a selector PASS, but that run is not independently
+resolvable from the available GitHub API (`404`) and has no recorded job-label
+list/full-SHA evidence. Treat that citation as unverified, not as a live pass.
+Runner 28 currently carries `rootless-podman`; persistence at reconfiguration
+remains unverified.
 
 ## Capability semantics and remaining ownership
 

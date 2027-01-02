@@ -34,13 +34,18 @@ confirmed runner 34 uses the rootful host socket and runner 28
 `rootless-podman` label; runner 34 kept only `devgate-podman`, and the workflow
 selector was changed to `rootless-podman`.
 
-[Measured] CI run `53226389041` at the Podman-capability candidate ran the
-evaluator-image job on runner 28 `ucs03-devgate-podman`; protected-store smoke,
-image build, schemas and recorded identity passed. This closes the live smoke
-failure for that run, not the overall CI: run `53214308110` still failed Specs,
-DevGate and Release Coverage. The label is live in GitHub; infra-info records
-that owner-managed registration configuration must persist it on next runner
-reconfigure (owner: CI runner maintainer; review 2027-01-03).
+[Unverified] A prior note cited CI run `53226389041` as passing the
+protected-store smoke on runner 28, but the run is not independently resolvable
+from the available GitHub API (`404`), and no recorded job-label list or full
+SHA supports an assertion that this execution used the dedicated
+`rootless-podman` selector. Do not count this as proof of selector routing or
+live smoke closure. The measurable smoke failure at `53214308110` remains the
+last independently resolvable **failure**. The later run `53223598153` is a
+measured protected-store PASS on runner 28 under the old shared
+`devgate-podman` job label; it predates the dedicated selector and is not proof
+of selector routing. Runner 28 currently has the `rootless-podman` label;
+persistence on re-registration remains owned by the CI runner maintainer
+(review 2027-01-03).
 
 [Changed] `tests/protected_store_smoke.py` now emits safe diagnostics on a
 rootless failure: effective uid, executable basename, environment-presence

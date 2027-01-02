@@ -1,6 +1,6 @@
 {
  "schema": "devgate.gap-features/v1",
- "note": "The hub proof surfaces after the realization wave: 30 implementation entries (the eight records + the release changelog); the 17 code builds converted to source proofs (monitor_recovery, adapters, game_phase_gate, reviewer_sarif, runner_image_provenance, secret_allowlist_review); game-daily-04 resolved as the code-span phantom (the discovery masks code spans). Zero recorded absences remain.",
+ "note": "The hub proof surfaces after the realization wave: 35 implementation entries (the eight records + the release changelog); the 17 code builds converted to source proofs (monitor_recovery, adapters, game_phase_gate, reviewer_sarif, runner_image_provenance, secret_allowlist_review); game-daily-04 resolved as the code-span phantom (the discovery masks code spans). Zero recorded absences remain.",
  "features": [
   {
    "id": "agent-procedure-01",
