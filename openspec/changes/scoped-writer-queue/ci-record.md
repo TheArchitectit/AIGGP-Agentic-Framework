@@ -10,6 +10,25 @@
 
 [Measured] Interim snapshot of [branch CI 53143176125](https://github.com/TheArchitectit/AIGGP-Agentic-Framework/actions/runs/53143176125) from the jobs API and the two completed job logs. At inspection the gate job was running; tests, specs, evaluator attacks and coverage were queued. Publication was skipped. No test-suite verdict was available. The 84 targeted tests of the development tree on a CPU runner are not a full CI verdict. Record terminal results and the main run separately by exact revision. Neither a cancellation nor a known failure is a pass.
 
+## Protected-store smoke follow-up (2027-01-01)
+
+[Measured] CI run `53214308110` at main SHA `13db5d65` routed the smoke to the
+online `devgate-podman` runner but the disposable protected-store check exited
+FAIL: `podman must be rootless`. The failing step stopped the image build,
+schema and recorded-identity checks. The exact host-side `podman info` result
+was not captured in that run.
+
+[Changed, not yet re-run] `tests/protected_store_smoke.py` now reports safe
+runtime diagnostics on this branch (effective uid, resolved podman executable,
+whether `CONTAINER_HOST`/`DOCKER_HOST` are set, rootless result and exit code);
+Podman stderr content is redacted. `tests/test_protected_store_smoke.py`
+validates the diagnostic and secret redaction with a stubbed failure. This test
+is not a live runner check. Next step: rerun the workflow on the dedicated
+`devgate-podman` runner and use the diagnostics to repair its rootless user
+service per `infra-info/ci-fleet/podman-runner.md`. Until that run passes, the
+protected-store smoke remains FAIL/NOT_RUN for the changed diagnostic code;
+no green is claimed.
+
 ## Review follow-ups (open, framework maintainers)
 
 - Validate the submitted integration base against authoritative remote history. Exercise a rename of a pre-existing out-of-scope file and concurrent writers sharing only a generated output.

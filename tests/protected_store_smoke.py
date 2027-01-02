@@ -42,7 +42,22 @@ def host_smoke() -> int:
         return 2
     info = run([podman, "info", "--format", "{{.Host.Security.Rootless}}"], timeout=30)
     if info.returncode or info.stdout.strip().lower() != "true":
-        print("protected-store smoke: FAIL - podman must be rootless", file=sys.stderr)
+        # Diagnostic fields are deliberately non-secret: never print env values,
+        # auth files, registry contents, or the full `podman info` document.
+        rootless = info.stdout.strip() or "<empty>"
+        if len(rootless) > 80:
+            rootless = rootless[:77] + "..."
+        print(
+            "protected-store smoke: FAIL - podman must be rootless; "
+            f"euid={os.geteuid()} podman={podman} "
+            f"CONTAINER_HOST_set={bool(os.environ.get('CONTAINER_HOST'))} "
+            f"DOCKER_HOST_set={bool(os.environ.get('DOCKER_HOST'))} "
+            f"info_exit={info.returncode} rootless_result={rootless!r}",
+            file=sys.stderr,
+        )
+        if info.stderr:
+            # stderr may contain registry/auth diagnostics; report shape only.
+            print(f"podman info stderr present ({len(info.stderr)} bytes; content redacted)", file=sys.stderr)
         return 2
 
     repo = Path(__file__).resolve().parents[1]
