@@ -12,34 +12,53 @@
 
 ## Protected-store smoke follow-up (2027-01-01)
 
-[Measured] CI run `53214308110` at main SHA `13db5d65` routed the smoke to the
-online `devgate-podman` runner but the disposable protected-store check exited
-FAIL: `podman must be rootless`. The failing step stopped the image build,
-schema and recorded-identity checks. The exact host-side `podman info` result
-was not captured in that run.
+[Measured] Main CI run `53214308110` at `13db5d65` routed the protected-store
+smoke to `ucs03-ci03-podman` (runner 34). The step failed with `euid=0`,
+`CONTAINER_HOST_set=True`, `rootless_result='false'`; the image build, schema
+and identity steps were skipped. The sibling `ucs03-devgate-podman` runner (28)
+is rootless, but both runners initially shared the same GitHub label. Read-only
+host inspection confirmed runner 28's service account reports rootless=true,
+and runner 34 uses the rootful host socket per
+`infra-info/ci-fleet/ucs-ci03-runbook.md`.
 
-[Changed, not yet re-run] `tests/protected_store_smoke.py` now reports safe
-runtime diagnostics on this branch (effective uid, podman executable basename,
-whether `CONTAINER_HOST`/`DOCKER_HOST` are set, rootless result and exit code);
-Podman stderr content is redacted. `tests/test_protected_store_smoke.py`
-validates the diagnostic and secret redaction with a stubbed failure. This test
-is not a live runner check. The two registered `devgate-podman` runners share the same labels, but
-`ucs03-ci03-podman` intentionally uses a rootful socket while
-`ucs03-devgate-podman` is rootless. GitHub matches labels, not runner names, and
-the runner-group API is unavailable to this repo token, so workflow YAML cannot
-safely select the rootless runner today. Next step (owner: CI runner maintainer,
-review 2027-01-03): register a distinct `rootless-podman` label on the dedicated
-`cipodman` runner using its owner-managed runner procedure, verify the label by
-API and rootless info check, then target that label in CI and rerun. Until that
-infra registration and live rerun pass, the protected-store smoke remains FAIL;
-the diagnostic unit test is not a live pass.
+[Measured] On 2027-01-02, the runner API showed both registered runners online.
+The `rootless-podman` label was added to runner 28 using the supported
+`PUT .../actions/runners/28/labels` API; runner 34 retains only the shared
+`devgate-podman` label. The smoke job is routed to `rootless-podman` only, and a
+workflow test guards that selector. Infra records that the label must persist
+in runner registration configuration at the next reconfigure.
 
-[NOT_RUN] Manual diagnostic dispatch `53223598153` at candidate
-`21022b1bfbe714816868645607f05dc81077b6fe` is still `pending` with no jobs
-assigned. Both registered `devgate-podman` runners are online and idle with
-matching labels; the runner pickup did not occur, so the diagnostic code has
-not run live. Owner: CI runner maintainer; revisit 2027-01-03. No pass is
-inferred from the host-side rootless check.
+[Historical] Diagnostic CI dispatch `53223598153` at `21022b1b` remained
+pending with no jobs assigned. The earlier same-SHA dispatch `53223036402` ran
+the smoke on runner 34 and failed the rootless check. The pending dispatch was
+serialized behind that run by the manual concurrency group, not blocked by
+runner pickup.
+
+[Measured] After runner 28 was isolated with the `rootless-podman` label, CI
+run `53226389041` at the Podman-capability candidate ran the evaluator image
+job on `ucs03-devgate-podman` (runner id 28). Protected-store smoke, image
+build, schema resolution and recorded-identity checks all passed. This closes
+the live rootless-smoke failure for that run. Label persistence at next runner
+reconfiguration is still owned by the CI runner maintainer (review 2027-01-03).
+
+[Changed, not yet re-run] `tests/protected_store_smoke.py` emits safe diagnostics
+(effective uid, executable basename, environment-presence booleans, rootless
+result and exit code); Podman stderr is redacted. `tests/test_protected_store_smoke.py`
+checks diagnostic behavior and secret redaction. That unit test remains
+separate from the measured live run above.
+
+## Hub capability observation (work in progress, 2027-01-02)
+
+[Measured] The rootless Podman smoke failure was assigned to runner id 34,
+`ucs03-ci03-podman`, which the CI runbook documents as using the rootful host
+socket. Runner id 28, `ucs03-devgate-podman`, is the rootless host. Hub enrollment
+stores `podman_ok` but did not store the separately measured
+`podman_rootless` capability, so queue/runner monitoring could not explain this
+capability mismatch. A proposed Hub extension is under test: report a nullable
+rootless probe from heartbeat and alert when a job bearing `rootless-podman`
+is observed on a runner measured false/unknown. Focused Hub tests currently
+pass 54/54. Full CI and implementation audit are NOT_RUN; no capability gate or
+live smoke is claimed as complete. The existing release/proof gates remain red.
 
 ## Review follow-ups (open, framework maintainers)
 

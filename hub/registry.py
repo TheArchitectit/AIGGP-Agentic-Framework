@@ -307,6 +307,9 @@ class Registry(ObservationsMixin, ToolchainRegistryMixin):
             "last_job_seen": None,
             "disk_ok": None,
             "podman_ok": None,
+            # runner-podman-rootless-01: null/absent means unmeasured; never infer
+            # rootless capability from simple Podman availability.
+            "podman_rootless": None,
             "enrolled": True,
             "image_digest": None,
             "image_reason": None,
@@ -343,7 +346,8 @@ class Registry(ObservationsMixin, ToolchainRegistryMixin):
                   address: str | None = None,
                   lane_image_digest=UNREPORTED,
                   gap_outcome: dict | None = None,
-                  host_capacity=UNREPORTED) -> bool:
+                  host_capacity=UNREPORTED,
+                  podman_rootless=UNREPORTED) -> bool:
         """Update freshness + health fields for a verified runner.
 
         The image fields and `scan_state` take UNREPORTED as their default, not
@@ -378,6 +382,8 @@ class Registry(ObservationsMixin, ToolchainRegistryMixin):
             runner["disk_ok"] = disk_ok
         if podman_ok is not None:
             runner["podman_ok"] = podman_ok
+        if podman_rootless is not UNREPORTED:
+            runner["podman_rootless"] = podman_rootless
         if image_digest is not UNREPORTED:
             runner["image_digest"] = image_digest
         if image_reason is not UNREPORTED:

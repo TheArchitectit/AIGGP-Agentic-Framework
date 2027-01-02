@@ -130,10 +130,16 @@ disk_pct="$(df --output=pcent / | tail -1 | tr -d ' %')"
 disk_ok=false
 if [ "$disk_pct" -lt 90 ]; then disk_ok=true; fi
 
+# spec: runner-podman-rootless-01
 podman_ok=false
-if command -v podman >/dev/null 2>&1 \
-    && podman info --format '{{.Host.Security.Rootless}}' >/dev/null 2>&1; then
-    podman_ok=true
+podman_rootless_json=null
+if command -v podman >/dev/null 2>&1; then
+    podman_rootless_raw="$(podman info --format '{{.Host.Security.Rootless}}' 2>/dev/null)" || podman_rootless_raw=""
+    case "${podman_rootless_raw,,}" in
+        true) podman_ok=true; podman_rootless_json=true ;;
+        false) podman_ok=true; podman_rootless_json=false ;;
+        *) podman_rootless_json=null ;;
+    esac
 fi
 
 # --- host capacity (mon-capacity-01) ---------------------------------------
@@ -372,6 +378,7 @@ print(json.dumps({
     "heartbeat_token": os.environ["HEARTBEAT_TOKEN"],
     "disk_ok": sys.argv[1] == "true",
     "podman_ok": sys.argv[2] == "true",
+    "podman_rootless": json.loads(sys.argv[9]) if len(sys.argv) > 9 else None,
     "image_digest": sys.argv[3] or None,
     "image_reason": sys.argv[4] or None,
     "image_pin_divergence": sys.argv[5] or None,
@@ -381,7 +388,7 @@ print(json.dumps({
        if len(sys.argv) > 8 and sys.argv[8] else {}),
     **gap_fields(),
 }))' "$disk_ok" "$podman_ok" "$image_digest" "$image_reason" "$image_pin_divergence" \
-    "$missing_tools_json" "$probe_complete_json" "$host_capacity_json")"
+    "$missing_tools_json" "$probe_complete_json" "$host_capacity_json" "$podman_rootless_json")"
 
 
 code="$(curl -sS -o "$resp" -w '%{http_code}' -X POST \

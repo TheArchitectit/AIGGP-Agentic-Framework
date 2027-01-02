@@ -182,6 +182,29 @@ def test_image_state_rides_the_heartbeat_over_http(tmp_path):
         assert runner["image_digest"] is None, \
             "a host that reported no image kept showing a stale ref"
         assert runner["image_reason"] == "podman not on PATH"
+
+        # Rootless is a separate measured Podman capability, not inferred from
+        # podman_ok. An older spoke omission preserves the last measurement.
+        code, body = hub.post("/heartbeat", {
+            "runner_name": "r1", "heartbeat_token": hb_token,
+            "podman_ok": True, "podman_rootless": True})
+        assert code == 200, body
+        runner = hub.state.registry.find_runner("r1")
+        assert runner["podman_ok"] is True and runner["podman_rootless"] is True
+        code, body = hub.post("/heartbeat", {
+            "runner_name": "r1", "heartbeat_token": hb_token,
+            "podman_ok": True})
+        assert code == 200, body
+        assert hub.state.registry.find_runner("r1")["podman_rootless"] is True
+        code, body = hub.post("/heartbeat", {
+            "runner_name": "r1", "heartbeat_token": hb_token,
+            "podman_ok": True, "podman_rootless": False})
+        assert code == 200, body
+        assert hub.state.registry.find_runner("r1")["podman_rootless"] is False
+        code, body = hub.post("/heartbeat", {
+            "runner_name": "r1", "heartbeat_token": hb_token,
+            "podman_rootless": "false"})
+        assert code == 400 and "podman_rootless" in body["detail"], body
     finally:
         hub.close()
 

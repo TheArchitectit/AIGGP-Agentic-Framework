@@ -23,6 +23,7 @@
       "last_job_seen": "example-run-id",
       "disk_ok": true,
       "podman_ok": true,
+      "podman_rootless": true,
       "image_digest": "ghcr.io/owner/repo/devgate-coherence@sha256:0000000000000000000000000000000000000000000000000000000000000000",
       "image_reason": null,
       "image_pin_divergence": null,

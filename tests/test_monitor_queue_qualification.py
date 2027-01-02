@@ -54,6 +54,74 @@ def _routes(repo, run, jobs):
     }
 
 
+# --- mon-queue-01 / runner capability ---------------------------------------
+
+
+def test_completed_rootless_job_on_nonrootless_runner_alerts(tmp_path):
+    state = _queue_state(tmp_path)
+    runner = {"name": "rootful", "labels": ["devgate-podman"],
+              "podman_ok": True, "podman_rootless": False}
+    run = {"id": 991, "name": "CI", "created_at": _iso(datetime.now(timezone.utc))}
+    server, port = _start_fake_gh({
+        "/repos/owner/repo/actions/runs?per_page=10&status=completed":
+            lambda: (200, {"workflow_runs": [run]}),
+        "/repos/owner/repo/actions/runs/991/jobs?per_page=100":
+            lambda: (200, {"jobs": [{"id": 1, "runner_name": "rootful",
+                                      "labels": ["self-hosted", "rootless-podman"],
+                                      "status": "completed", "conclusion": "failure"}]}),
+    })
+    try:
+        sink = _CollectSink()
+        monitor = MonitorLoop(state, alert_sink=sink)
+        _wire_gh(monitor, port)
+        monitor._check_podman_capability("owner/repo", [runner])
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert len(sink.alerts) == 1
+    assert sink.alerts[0][1] == "runner_capability_mismatch"
+    assert sink.alerts[0][2] == "991:rootful"
+    assert "requires rootless-podman" in sink.alerts[0][3]
+    assert "false" in sink.alerts[0][3]
+
+
+def test_unknown_rootless_capability_alerts_as_unknown(tmp_path):
+    from hub.monitor_policies import podman_capability_mismatches
+    assignments = [{"runner_name": "unknown", "labels": {"rootless-podman"}}]
+    runners = [{"name": "unknown", "labels": ["rootless-podman"],
+                "podman_rootless": None}]
+    mismatches = podman_capability_mismatches("owner/repo", runners, assignments)
+    assert mismatches == [("unknown", "job requires rootless-podman but runner capability is unknown")]
+
+
+def test_rootless_capability_match_and_missing_runner_mapping_do_not_alert(tmp_path):
+    state = _queue_state(tmp_path)
+    runs = [{"id": 992, "name": "CI", "created_at": _iso(datetime.now(timezone.utc))}]
+    server, port = _start_fake_gh({
+        "/repos/owner/repo/actions/runs?per_page=10&status=completed":
+            lambda: (200, {"workflow_runs": runs}),
+        "/repos/owner/repo/actions/runs/992/jobs?per_page=100":
+            lambda: (200, {"jobs": [
+                {"id": 1, "runner_name": "capable", "labels": ["rootless-podman"],
+                 "status": "completed", "conclusion": "success"},
+                {"id": 2, "labels": ["rootless-podman"],
+                 "status": "completed", "conclusion": "success"},
+            ]}),
+    })
+    try:
+        sink = _CollectSink()
+        monitor = MonitorLoop(state, alert_sink=sink)
+        _wire_gh(monitor, port)
+        monitor._check_podman_capability("owner/repo", [
+            {"name": "capable", "labels": ["rootless-podman"], "podman_rootless": True},
+            {"name": "unknown", "labels": ["rootless-podman"], "podman_rootless": None},
+        ])
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert not sink.alerts
+
+
 # --- mon-queue-01 -----------------------------------------------------------
 
 

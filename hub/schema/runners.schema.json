@@ -72,6 +72,10 @@
         "last_job_seen": { "type": ["string", "null"] },
         "disk_ok": { "type": ["boolean", "null"] },
         "podman_ok": { "type": ["boolean", "null"] },
+        "podman_rootless": {
+          "description": "Measured Podman rootless capability from `podman info --format {{.Host.Security.Rootless}}`; separate from podman_ok (binary/runtime availability). Null means unmeasured or unavailable; never infer true from podman_ok.",
+          "type": ["boolean", "null"]
+        },
         "image_digest": {
           "description": "The digest-qualified evaluator ref this host would gate with, or null when it cannot serve the pinned image (img-cycle-03). Null is UNKNOWN, never healthy.",
           "type": ["string", "null"]

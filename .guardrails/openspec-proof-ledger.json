@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-31T20:26:54Z",
+ "generated": "2027-01-02T02:08:10Z",
  "requirements": {
   "adapters-and-loops": {
    "adapter-01": {
@@ -1254,7 +1254,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "8fb4cb1e5d7cf28b6d9cb6a51c9caf9fc3eac2c7d94d03bc7d7c024ae6553e8e",
       "lines": [
        1
       ]
@@ -1294,7 +1294,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "8fb4cb1e5d7cf28b6d9cb6a51c9caf9fc3eac2c7d94d03bc7d7c024ae6553e8e",
       "lines": [
        1
       ]
@@ -1589,7 +1589,7 @@
      },
      {
       "path": "scripts/finish-work.sh",
-      "sha256": "042dfde039de52977a777525adfe0918e5b05b8b5709540ecedfa5aab72b74eb",
+      "sha256": "cdba9d55d35d6e3c9cc0ab7328a2de48886ade7c51c2003cb260b2109ed6dee8",
       "lines": [
        2
       ]
@@ -1608,7 +1608,7 @@
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "ccb994b6aa1b5b9e923ac61dfd5c4db0bae89bc1a5c79be55d82abbfc155c326",
+      "sha256": "b84d3c26524a467702284f89d5491997bef80405e4c0c23e2e49fb83ff2fe40b",
       "lines": [
        11
       ]
@@ -1628,7 +1628,7 @@
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
       "lines": [
        16
       ]
@@ -1654,7 +1654,7 @@
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
       "lines": [
        16
       ]
@@ -1673,8 +1673,50 @@
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
     "sources": []
    },
+   "collab-linked-01": {
+    "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/finish-work.sh",
+      "sha256": "cdba9d55d35d6e3c9cc0ab7328a2de48886ade7c51c2003cb260b2109ed6dee8",
+      "lines": [
+       53
+      ]
+     }
+    ]
+   },
+   "collab-paths-01": {
+    "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
+    "sources": [
+     {
+      "path": "scripts/collaboration.py",
+      "sha256": "b84d3c26524a467702284f89d5491997bef80405e4c0c23e2e49fb83ff2fe40b",
+      "lines": [
+       131
+      ]
+     },
+     {
+      "path": "scripts/collaborative_slices_setup.py",
+      "sha256": "10e27a01fb88b754db8ce007a5556f8e5038b11ac9548d6a08bcc0db2a3b4fad",
+      "lines": [
+       154
+      ]
+     },
+     {
+      "path": "scripts/slice_partitions.py",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
+      "lines": [
+       106
+      ]
+     }
+    ]
+   },
    "collab-push-01": {
     "spec": "openspec/changes/merge-discipline-for-agent-work/specs/collaborative-slices/spec.md",
+    "sources": []
+   },
+   "collab-queue-01": {
+    "spec": "openspec/changes/scoped-writer-queue/specs/collaborative-slices/spec.md",
     "sources": []
    },
    "collab-recover-01": {
@@ -1689,7 +1731,7 @@
      },
      {
       "path": "scripts/finish-work.sh",
-      "sha256": "042dfde039de52977a777525adfe0918e5b05b8b5709540ecedfa5aab72b74eb",
+      "sha256": "cdba9d55d35d6e3c9cc0ab7328a2de48886ade7c51c2003cb260b2109ed6dee8",
       "lines": [
        2
       ]
@@ -1742,7 +1784,7 @@
      },
      {
       "path": "scripts/slice_partitions.py",
-      "sha256": "c82d9277313aedb3d9e6dc24014bc25db092702604e87d7a0b8e7963d69069a4",
+      "sha256": "660a3a1c58d77ae8a1521d6fa37cf02b329eac70006c4f48833bf2f2376bdd8b",
       "lines": [
        16
       ]
@@ -1773,14 +1815,14 @@
     "sources": [
      {
       "path": "scripts/collaborative_slices_render.py",
-      "sha256": "876a9f5c70452fd6c335d29a425166ad7e770d1112b64a1641d3e4172e996310",
+      "sha256": "0e1faa1ed7c4b38867a2e635cd558407a0bb06af110369611e5e5028bba0c381",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/collaborative_slices_setup.py",
-      "sha256": "5067eba51934b6ada42c5f3139b10f9bbe504ffe04f1080e7446d5ad6763441f",
+      "sha256": "10e27a01fb88b754db8ce007a5556f8e5038b11ac9548d6a08bcc0db2a3b4fad",
       "lines": [
        9
       ]
@@ -1822,7 +1864,7 @@
     "sources": [
      {
       "path": "scripts/collaboration.py",
-      "sha256": "ccb994b6aa1b5b9e923ac61dfd5c4db0bae89bc1a5c79be55d82abbfc155c326",
+      "sha256": "b84d3c26524a467702284f89d5491997bef80405e4c0c23e2e49fb83ff2fe40b",
       "lines": [
        11
       ]
@@ -2566,7 +2608,7 @@
     "sources": [
      {
       "path": "hub/registry.py",
-      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
+      "sha256": "deeffc016747c5984beb34d1c8348743d7ff7bba2c8fc39c8a48103830b88fbf",
       "lines": [
        156
       ]
@@ -2580,14 +2622,14 @@
      },
      {
       "path": "tests/test_hub_enroll_heartbeat.py",
-      "sha256": "cf749e5884f267f3da74634841ce98da2f16018e3f52764a2c7dc95f5f3f7dad",
+      "sha256": "a98e2f55f8de6ac362d084ec95acb51926af8c1b3de7821bbd4a6b1f8d0e4c31",
       "lines": [
        1
       ]
      },
      {
       "path": "tests/test_hub_registry.py",
-      "sha256": "b9f0efc3c91d335e6d9342f55289ad28e568b3cacca317404d7ec997186ae93b",
+      "sha256": "29efe3311e37fcbf60293e580f8944b2a5597adcd1668b1b375a67a4d7207fc0",
       "lines": [
        1
       ]
@@ -5170,7 +5212,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "8fb4cb1e5d7cf28b6d9cb6a51c9caf9fc3eac2c7d94d03bc7d7c024ae6553e8e",
       "lines": [
        1
       ]
@@ -5196,7 +5238,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "8fb4cb1e5d7cf28b6d9cb6a51c9caf9fc3eac2c7d94d03bc7d7c024ae6553e8e",
       "lines": [
        1
       ]
@@ -5223,7 +5265,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "8fb4cb1e5d7cf28b6d9cb6a51c9caf9fc3eac2c7d94d03bc7d7c024ae6553e8e",
       "lines": [
        1
       ]
@@ -6438,7 +6480,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        16
       ]
@@ -6457,7 +6499,7 @@
     "sources": [
      {
       "path": "hub/server.py",
-      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
+      "sha256": "ac2a55b9b559315a8f2e2d411df80a4dab2672a9a252dd4285368ca0ad2ff59b",
       "lines": [
        132
       ]
@@ -6511,7 +6553,7 @@
      },
      {
       "path": "hub/server.py",
-      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
+      "sha256": "ac2a55b9b559315a8f2e2d411df80a4dab2672a9a252dd4285368ca0ad2ff59b",
       "lines": [
        23
       ]
@@ -6544,7 +6586,7 @@
      },
      {
       "path": "hub/server.py",
-      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
+      "sha256": "ac2a55b9b559315a8f2e2d411df80a4dab2672a9a252dd4285368ca0ad2ff59b",
       "lines": [
        23
       ]
@@ -6635,7 +6677,7 @@
     "sources": [
      {
       "path": "hub/registry.py",
-      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
+      "sha256": "deeffc016747c5984beb34d1c8348743d7ff7bba2c8fc39c8a48103830b88fbf",
       "lines": [
        8
       ]
@@ -6738,14 +6780,14 @@
      },
      {
       "path": "hub/registry.py",
-      "sha256": "2659d9406d219e49a9179de9cb5503ed91e0431a750280fe533002617a052892",
+      "sha256": "deeffc016747c5984beb34d1c8348743d7ff7bba2c8fc39c8a48103830b88fbf",
       "lines": [
        8
       ]
      },
      {
       "path": "hub/server.py",
-      "sha256": "c1cfd3df8374ec640b658fee43e831c9714f7b0bd573a1fbaa1488d2a32c45af",
+      "sha256": "ac2a55b9b559315a8f2e2d411df80a4dab2672a9a252dd4285368ca0ad2ff59b",
       "lines": [
        23
       ]
@@ -6928,7 +6970,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        21
       ]
@@ -7027,7 +7069,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        19
       ]
@@ -7100,7 +7142,7 @@
      },
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        21
       ]
@@ -7534,7 +7576,7 @@
     "sources": [
      {
       "path": ".github/workflows/ci.yml",
-      "sha256": "63f00b7f96c469036ec5bb7d22531806c91d8b10157a2412449d5d7e8af109c6",
+      "sha256": "8fb4cb1e5d7cf28b6d9cb6a51c9caf9fc3eac2c7d94d03bc7d7c024ae6553e8e",
       "lines": [
        1
       ]
@@ -7603,6 +7645,39 @@
       "sha256": "0417e636b08801ff429e7257470ead7399f9dadd655ee66e9b4af820817b0c74",
       "lines": [
        19
+      ]
+     }
+    ]
+   }
+  },
+  "podman-runner-capability": {
+   "runner-podman-rootless-01": {
+    "spec": "openspec/changes/podman-runner-capability/specs/podman-runner-capability/spec.md",
+    "sources": [
+     {
+      "path": "scripts/runner-heartbeat.sh",
+      "sha256": "1f30fd0f072a7d39e48980d65338588672ecf14ea0f7b4f430da106c8b79c5ef",
+      "lines": [
+       133
+      ]
+     }
+    ]
+   },
+   "runner-podman-rootless-02": {
+    "spec": "openspec/changes/podman-runner-capability/specs/podman-runner-capability/spec.md",
+    "sources": [
+     {
+      "path": "hub/monitor.py",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
+      "lines": [
+       375
+      ]
+     },
+     {
+      "path": "hub/monitor_policies.py",
+      "sha256": "a2c7073228e50e7138f88d8932ed1db6f9d7cd7466552816bb958d509bfdd8c9",
+      "lines": [
+       311
       ]
      }
     ]
@@ -8282,14 +8357,14 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        16
       ]
      },
      {
       "path": "hub/monitor_policies.py",
-      "sha256": "5eb072905bab5cb984b5a6774f9a1411a3068ea24d359bb5e8b34bab1f4849d1",
+      "sha256": "a2c7073228e50e7138f88d8932ed1db6f9d7cd7466552816bb958d509bfdd8c9",
       "lines": [
        15
       ]
@@ -8308,7 +8383,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        16
       ]
@@ -8327,7 +8402,7 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        16
       ]
@@ -8353,21 +8428,21 @@
     "sources": [
      {
       "path": "hub/monitor.py",
-      "sha256": "cb5a93ce37dca959637e8261df3aa0d065d249368e86c786821e4af882c87522",
+      "sha256": "ac044fd76ba2fffd98f7058a81c555c34fa4b7d78e698d4c62c552d34a3354b5",
       "lines": [
        16
       ]
      },
      {
       "path": "hub/monitor_policies.py",
-      "sha256": "5eb072905bab5cb984b5a6774f9a1411a3068ea24d359bb5e8b34bab1f4849d1",
+      "sha256": "a2c7073228e50e7138f88d8932ed1db6f9d7cd7466552816bb958d509bfdd8c9",
       "lines": [
        15
       ]
      },
      {
       "path": "tests/test_monitor_queue_qualification.py",
-      "sha256": "a1d538d42be0e46a0d659a868b0ca03f58f67cdd2be0a8a06b9d94d5dc46fc4d",
+      "sha256": "1c91772c5f81f6a99600b85058bd583b06c66bc7c1af06b454bb2972e0e9ea8b",
       "lines": [
        1
       ]
@@ -9912,8 +9987,8 @@
   }
  },
  "summary": {
-  "total": 383,
-  "proven": 355,
-  "unproven": 28
+  "total": 388,
+  "proven": 359,
+  "unproven": 29
  }
 }

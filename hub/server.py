@@ -347,7 +347,7 @@ class HubHandler(BaseHTTPRequestHandler):
                 self._send(400, {"ok": False, "error": "bad_request",
                                  "detail": f"{key} must be a string of at most {cap} characters"})
                 return
-        for key in ("disk_ok", "podman_ok"):
+        for key in ("disk_ok", "podman_ok", "podman_rootless"):
             if key in data and data[key] is not None and not isinstance(data[key], bool):
                 self._send(400, {"ok": False, "error": "bad_request",
                                  "detail": f"{key} must be a boolean or null"})
@@ -407,7 +407,8 @@ class HubHandler(BaseHTTPRequestHandler):
                           lane_image_digest=data.get("lane_image_digest",
                                                      UNREPORTED),
                           gap_outcome=gap_outcome,
-                          host_capacity=host_capacity)
+                          host_capacity=host_capacity,
+                          podman_rootless=data.get("podman_rootless", UNREPORTED))
             # The row count tells the spoke whether its report landed, which is
             # what mon-tc-02's "a gap report that is silently discarded is worse
             # than a rejected one" asks the hub to make observable. The count, the

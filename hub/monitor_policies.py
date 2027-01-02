@@ -44,28 +44,29 @@ def registered_labels(runners: list[dict]) -> set:
     return out
 
 
-def run_job_labels(client, repo: str, run_id) -> set:
-    """Labels the queued run's jobs target (the runs API carries none).
+def run_job_assignments(client, repo: str, run_id) -> list[dict]:
+    """Measured job assignment facts: runner name, status and labels.
 
-    Returns an empty set when the jobs cannot be read or carry no labels —
-    the run is then not attributable to any registered label and is not
-    alerted. Saying nothing is the honest direction here: an invented match
-    alerts on runs no registered runner could ever drain.
+    Missing/unreadable jobs return no assignments. In particular, callers may
+    not infer a runner from labels alone; several registered runners can share
+    the same set.
     """
     if run_id is None:
-        return set()
+        return []
     result = client.get_with_backoff(
         f"/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")
     if result is None:
-        return set()
+        return []
     status, body = result
     if status != 200 or not isinstance(body, dict):
-        return set()
-    out: set = set()
+        return []
+    out = []
     for job in body.get("jobs", []) or []:
-        for label in job.get("labels") or []:
-            if isinstance(label, str):
-                out.add(label)
+        labels = {label for label in (job.get("labels") or []) if isinstance(label, str)}
+        runner_name = job.get("runner_name")
+        if labels or runner_name:
+            out.append({"labels": labels, "runner_name": runner_name,
+                        "status": job.get("status"), "conclusion": job.get("conclusion")})
     return out
 
 
@@ -299,11 +300,31 @@ def queue_drain(client, config, repo: str, runners: list[dict], raise_alert,
         age_sec = (now - created).total_seconds()
         if age_sec < threshold_sec:
             continue
-        matched = run_job_labels(client, repo, run.get("id")) & registered
+        assignments = run_job_assignments(client, repo, run.get("id"))
+        matched = set().union(*(a["labels"] for a in assignments)) & registered if assignments else set()
         if not matched:
             continue
         raise_alert(repo, "queue_stall", str(run.get("id", "?")),
                     detail=queue_stall_detail(age_sec, threshold_sec, run, matched))
+
+
+# spec: runner-podman-rootless-02
+def podman_capability_mismatches(repo: str, runners: list[dict],
+                                 assignments: list[dict]) -> list[tuple[str, str]]:
+    """Return assigned runner/job pairs where rootless Podman is required but
+    the runner has not measured that capability as true. Unknown is not ready.
+    """
+    by_name = {r.get("name"): r for r in runners if r.get("name")}
+    out = []
+    for assignment in assignments:
+        name = assignment.get("runner_name")
+        labels = assignment.get("labels") or set()
+        runner = by_name.get(name)
+        if (runner is not None and "rootless-podman" in labels
+                and runner.get("podman_rootless") is not True):
+            state = "unknown" if runner.get("podman_rootless") is None else "false"
+            out.append((name, f"job requires rootless-podman but runner capability is {state}"))
+    return out
 
 
 def drift_scan(client, config, repo: str, raise_alert, parse_iso,

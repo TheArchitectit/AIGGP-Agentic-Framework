@@ -116,6 +116,34 @@ def test_heartbeat_updates_freshness(tmp_path):
     assert runner["podman_ok"] is False
 
 
+def test_podman_rootless_is_a_separate_measured_capability(tmp_path):
+    reg = Registry(str(tmp_path / "runners.json"))
+    reg.enroll("r1", "OWNER/REPO", [], "")
+    runner = reg.find_runner("r1")
+    assert runner["podman_ok"] is None
+    assert runner["podman_rootless"] is None
+
+    reg.heartbeat("r1", None, None, True, podman_rootless=True)
+    assert runner["podman_ok"] is True
+    assert runner["podman_rootless"] is True
+
+    reg.heartbeat("r1", None, None, True, podman_rootless=False)
+    assert runner["podman_ok"] is True
+    assert runner["podman_rootless"] is False
+
+
+def test_old_heartbeat_omission_does_not_invent_rootless_capability(tmp_path):
+    reg = Registry(str(tmp_path / "runners.json"))
+    reg.enroll("r1", "OWNER/REPO", [], "")
+    runner = reg.find_runner("r1")
+    reg.heartbeat("r1", None, None, True)
+    assert runner["podman_rootless"] is None
+
+    reg.heartbeat("r1", None, None, True, podman_rootless=False)
+    reg.heartbeat("r1", None, None, True)
+    assert runner["podman_rootless"] is False
+
+
 def test_unknown_runner_rejected(tmp_path):
     reg = Registry(str(tmp_path / "runners.json"))
     assert reg.heartbeat("ghost", None, None, None) is False

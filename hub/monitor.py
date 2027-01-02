@@ -197,6 +197,7 @@ class MonitorLoop:
         # --- 3.1 runner status + queued-run age (mon-online-01, mon-queue-01)
         self._check_runner_status(repo, runners)
         self._check_queue_drain(repo, runners)
+        self._check_podman_capability(repo, runners)
         # --- 3.2 gate conclusions (mon-gates-01), 3.3 drift (mon-drift-01),
         # --- 3.4 spec coherence (coh-int-02, coh-int-07)
         self._check_gate_results(repo, owner)
@@ -367,13 +368,30 @@ class MonitorLoop:
                 self._raise_alert(repo, check_class, runner["name"], detail)
 
     def _check_queue_drain(self, repo: str, runners: list[dict]) -> None:
-        """Check queued workflow runs against REGISTERED runner labels (mon-queue-01).
-
-        The policy — label matching, the per-repository threshold and the
-        alert's four named details — lives in monitor_policies.queue_drain.
-        """
+        """Check queued workflow runs against REGISTERED runner labels (mon-queue-01)."""
         monitor_policies.queue_drain(
             self.client, self.config, repo, runners, self._raise_alert, parse_iso)
+
+    # spec: runner-podman-rootless-02
+    def _check_podman_capability(self, repo: str, runners: list[dict]) -> None:
+        """Warn when an observed rootless-Podman job ran on an incapable/unknown runner."""
+        result = self.client.get_with_backoff(
+            f"/repos/{repo}/actions/runs?per_page=10&status=completed")
+        if result is None:
+            return
+        status, body = result
+        if status != 200 or not isinstance(body, dict):
+            return
+        runs = (body.get("workflow_runs", []) or [])[:10]
+        for run in runs:
+            run_id = run.get("id")
+            assignments = monitor_policies.run_job_assignments(self.client, repo, run_id)
+            if not any("rootless-podman" in a.get("labels", set()) for a in assignments):
+                continue
+            for runner_name, detail in monitor_policies.podman_capability_mismatches(
+                    repo, runners, assignments):
+                self._raise_alert(repo, "runner_capability_mismatch",
+                                  f"{run_id}:{runner_name}", detail)
 
     def _check_gate_results(self, repo: str, owner: str = "") -> None:
         """Check latest check-run conclusions on watched branches (mon-gates-01)."""
