@@ -45,7 +45,7 @@ and is not proof of that selector's routing.
 [Unverified] A prior note cited run `53226389041` as another selector PASS, but
 GitHub returns 404 for that run and no recorded job-label list/full SHA supports
 it. Do not count it as a run or as selector evidence. Run `53214308110` remains
-the last independently resolvable smoke **failure**. Runner 28 currently has
+the last finalized, independently resolvable smoke **failure**. Runner 28 currently has
 the `rootless-podman` label; persistence on re-registration remains owned by
 the CI runner maintainer (review 2027-01-03).
 
@@ -55,10 +55,13 @@ booleans, rootless result and exit code; Podman stderr is redacted.
 `tests/test_protected_store_smoke.py` checks diagnostics and secret redaction.
 The unit test is distinct from the measured runner pass. Run `53235884619` is
 an Open-item-gates workflow at SHA `74f45e56`; it did not execute the
-protected-store smoke. Run `53236387373` is the full CI at old main SHA
-`13db5d65`; its pre-diagnostic smoke failed under the old shared label. Neither
-run executed the follow-up diagnostics. A live run whose smoke actually hits the rootless-failure
-branch remains NOT_RUN; diagnostics are verified only by the stubbed unit test.
+protected-store smoke. Run `53236387373` is a full CI dispatch at old main SHA
+`13db5d65` and remains queued/in progress. Its evaluator-image job completed
+with a protected-store smoke failure on runner `ucs03-ci03-podman` (runner 34)
+under `devgate-podman`; later CI jobs have not reached terminal status. Neither
+run executed the follow-up diagnostics. A live run whose smoke actually hits
+the diagnostic failure branch remains NOT_RUN; diagnostics are verified only
+by the stubbed unit test.
 
 ## Hub capability observation (work in progress, 2027-01-02)
 
